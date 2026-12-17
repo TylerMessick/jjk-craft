@@ -1,0 +1,333 @@
+jjk-craft/
+  gradle.properties            # pinned versions, mod_version
+  DECISIONS.md                 # one line per unspecified choice made
+  src/main/java/com/tylermessick/jjkcraft/
+    JjkCraft.java              # @Mod entry, registries, config
+    core/                      # SorcererData attachment, Grade, CeMath, Vows, Takeover
+    combat/                    # EpicFightBridge, BlackFlash, Reinforcement, Hitstop
+    move/                      # MoveRegistry, CastPipeline, Cooldowns
+    move/exec/                 # one class per executor (section 7)
+    domain/                    # DomainManager, DomainInstance, Barrier, Clash, SimpleDomain, Amplification
+    rct/                       # ReverseCursedTechnique, Fatigue
+    cinematic/                 # CinematicLock (server), CinematicDirector (client), TimelinePlayer, PostFx
+    entity/                    # curses, bosses, shikigami, SpellFx, Debris, BarrierEntity
+    boss/                      # BossFramework, Phase, per-boss classes
+    world/                     # NegativeEnergy chunk attachment, spawns, structures, events
+    item/                      # cursed tools, fingers, tokens, consumables
+    client/hud/                # CeBar, TechniqueBar, DomainGem, ClashBar, Callout
+    client/screen/             # SorcererProfileScreen, MissionBoardScreen
+    net/                       # payloads (section 5)
+    mixin/                     # experimental-world mixins
+    test/                      # GameTests
+  src/main/resources/
+    data/jjkcraft/jjkcraft/technique/*.json
+    data/jjkcraft/jjkcraft/move/*.json
+    data/jjkcraft/jjkcraft/domain/*.json
+    data/jjkcraft/jjkcraft/curse/*.json
+    data/jjkcraft/jjkcraft/tool/*.json
+    data/jjkcraft/dimension/domain.json, dimension_type/domain.json, worldgen/biome/domain_void.json
+    data/jjkcraft/worldgen/structure/*, template_pool/*
+    assets/jjkcraft/cinematics/*.json
+    assets/jjkcraft/geo/*.geo.json, animations/*.animation.json, textures/entity/*.png (+ *_e.png)
+    assets/jjkcraft/animmodels/ (Epic Fight)
+    assets/jjkcraft/lang/en_us.json
+    assets/jjkcraft/shaders/post/*.json, shaders/program/*
+  tools/
+    preview/                   # three.js preview pages per batch (section 11)
+    codex/                     # codex generator reading data JSON
+    validate.py                # JSON schema checks for every data file
+  .github/workflows/build.yml
+
+=====BLOCK=====
+record SorcererData(
+  Origin origin,            // SORCERER | HEAVENLY_RESTRICTION | VESSEL | NON_SORCERER (default)
+  ResourceLocation technique, // null until Awakening
+  int gradeIndex,           // 0=G4 1=G3 2=G2 3=SEMI1 4=G1 5=SPECIAL
+  long xp,
+  float ce,                 // current
+  Map<ResourceLocation,Integer> cooldowns, // move id -> server tick when ready
+  int burnoutUntil,         // server tick
+  int zoneUntil,            // server tick
+  int rctFatigue,           // 0..60
+  int throatStrain,         // 0..100, Cursed Speech only
+  int fingers,              // count eaten, 0..20
+  int fingerMask,           // which fingers, bits 0..19
+  int takeover,             // 0..100
+  int domainMastery,        // 0..5
+  int clashWins,
+  int blackFlashCount,
+  List<VowInstance> vows,
+  int lastCombatTick,
+  boolean infinityOn, boolean reinforcing, boolean simpleDomainOn, boolean amplificationOn
+)
+
+=====BLOCK=====
+inCombat        = now - lastCombatTick < 100t        // set on dealing or taking damage
+regenPerTick    = regen/20 * (inCombat && !inZone ? 0.5 : 1) * (inDomainNotOwner ? 0.25 : 1)
+moveCost        = move.ce * (1 - control) * vowCostMult
+outgoingDamage  = move.damage * output * vowMult * (inZone ? 1.25 : 1) * pvpMult(source, target)
+reinforcedMelee = baseMelee * 1.30, armor +4, kbRes +0.5, drain 4 CE/s
+blackFlashWindow= 2 + round(control / 0.225) + (inZone ? 1 : 0)   // ticks after contact frame
+blackFlashDmg   = hitDamage * 2.5
+zoneDuration    = min(zoneRemaining + 600t, 1800t)
+domainDuration  = 400t + 20t * floor(ceAfterCast / 50)
+domainRadius    = min(28, (gradeIndex == 5 ? 24 : 16) + 2 * floor(domainMastery / 2))
+refinement      = domain.baseRefinement + {0,0,1,2,4,6}[gradeIndex] + domainMastery
+burnoutTicks    = gradeIndex == 5 ? 400t : 900t
+rctHealPerTick  = (gradeIndex == 5 ? 10 : 4) / 20 HP, costs 2 CE per HP
+xpForCurseKill  = {25, 80, 250, 700, 2000, 6000}[curseGrade]
+xpForBlackFlash = 250
+
+=====BLOCK=====
+{
+  "id": "limitless",
+  "rarity": "legendary",
+  "roll_weight": 2,
+  "palette": { "dark": "#0B1E5C", "mid": "#2E6BFF", "light": "#A8E6FF", "accent": "#8A3BFF" },
+  "slots": { "z": "infinity", "x": "blue", "c": "red", "v": "maximum_blue", "b": "hollow_purple" },
+  "domain": "unlimited_void",
+  "passives": [],
+  "simple_domain_grade": 1
+}
+
+=====BLOCK=====
+{
+  "id": "hollow_purple",
+  "technique": "limitless",
+  "slot": "b",
+  "unlock": { "grade": 4, "fingers": 0 },
+  "input": "tap",                 // tap | hold | toggle | charge
+  "charge_t": 0,
+  "ce": 300,                      // or "ce_per_s" for toggles
+  "cooldown_t": 1800,
+  "executor": "beam",
+  "params": { "length": 60, "radius": 3, "damage": 40, "erase_blocks": true, "pierce": -1, "soul": false },
+  "tags": ["maximum", "terrain_breaking", "ignores_infinity"],
+  "anim": { "cast": "jjkcraft:limitless/hollow_purple", "hand_sign": "crossed_fingers" },
+  "cinematic": "jjkcraft:hollow_purple",
+  "vfx": "hollow_purple",
+  "sounds": { "cast": "jjkcraft:limitless.purple_cast", "travel": "jjkcraft:limitless.purple_roar", "impact": "jjkcraft:limitless.purple_thump", "voice": "jjkcraft:voice.hollow_purple" },
+  "pvp": { "damage_mult": 0.6 }
+}
+
+=====BLOCK=====
+{
+  "id": "unlimited_void",
+  "technique": "limitless",
+  "type": "closed",              // closed | open | incomplete
+  "ce": 500,
+  "base_refinement": 12,
+  "barrier_hp": { "inside": 400, "outside": 120 },
+  "interior": "jjkcraft:void_starfield",
+  "sure_hit": { "executor": "freeze_info", "interval_t": 20, "params": { "mob_freeze": "full", "player_on_t": 80, "player_off_t": 20 } },
+  "rules": ["owner_immune_from_frozen"],
+  "cinematic": "jjkcraft:domain_unlimited_void",
+  "hand_sign": "crossed_fingers"
+}
+
+=====BLOCK=====
+{
+  "id": "hollow_purple",
+  "length": 3.5,
+  "short": [1.6, 2.8],
+  "marks": { "impact": 2.3, "release": 3.5 },
+  "camera": [
+    { "t": 0.0, "pos": [0.6, 1.2, -1.4], "look": [0, 1.4, 6], "fov": 60, "ease": "snap" },
+    { "t": 0.4, "pos": [-0.5, 1.5, 0.6], "look": "bone:left_hand", "fov": 45, "ease": "snap" },
+    { "t": 0.9, "pos": [0.5, 1.5, 0.6], "look": "bone:right_hand", "fov": 45, "ease": "snap" },
+    { "t": 1.3, "orbit": { "deg": 90, "radius": 2.5 }, "fov": 50, "ease": "in_out" },
+    { "t": 1.9, "pos": [0, 1.5, 0.9], "look": "bone:hands_mid", "fov": 30, "ease": "snap" },
+    { "t": 2.4, "pos": [30, 6, 20], "look": [0, 1, 20], "fov": 55, "ease": "snap" }
+  ],
+  "post": [
+    { "t": 0.0, "letterbox": 0.12, "saturation": 0.4, "keep_hues": ["#2E6BFF", "#FF2E3F"] },
+    { "t": 1.9, "chromatic": 0.6, "vignette": 0.5 },
+    { "t": 2.3, "flash_white_frames": 1, "invert_frames": 1 },
+    { "t": 3.5, "letterbox": 0, "saturation": 1, "chromatic": 0 }
+  ],
+  "title": { "t": 1.3, "kanji": "虚式「茈」", "en": "Hollow Technique: Purple", "hold": 1.2 },
+  "vfx": [ { "t": 0.4, "preset": "blue_orb", "anchor": "bone:left_hand" }, { "t": 0.9, "preset": "red_orb", "anchor": "bone:right_hand" }, { "t": 2.4, "preset": "purple_sphere_launch" } ],
+  "sound": [ { "t": 0.0, "event": "jjkcraft:limitless.hum" }, { "t": 2.3, "event": "jjkcraft:limitless.purple_thump" } ],
+  "shake": [ { "t": 2.4, "trauma": 0.8, "decay": 1.5 } ]
+}
+
+=====BLOCK=====
+{
+  "id": "fly_head",
+  "grade": 0,
+  "hp": 6, "armor": 0, "speed": 0.32,
+  "group": [3, 5],
+  "spawn": { "ne_min": 0, "ne_max": 30, "weight": 40, "light_max": 7, "biomes": "#minecraft:is_overworld" },
+  "ai": "swarm_nip",
+  "attacks": [ { "id": "nip", "damage": 1, "reach": 1.5, "cooldown_t": 20, "anim": "attack_nip" } ],
+  "drops": [ { "item": "jjkcraft:cursed_core_g4", "chance": 0.5 } ],
+  "model": "jjkcraft:fly_head"
+}
+
+=====BLOCK=====
+{
+  "id": "split_soul_katana",
+  "grade": 5,
+  "weapon": "epicfight:tachi",
+  "damage": 11, "speed": 1.6,
+  "effects": [ { "type": "soul_damage" } ],
+  "unique": true,
+  "source": "boss:rootmaw"
+}
+
+=====BLOCK=====
+IDLE --keyPress(slot)--> client sends C2S_CastRequest{moveId, look, targetId?}
+server VALIDATE: technique owns move; grade/fingers unlocked; not burnout (unless move.tags has 'tool');
+                 not in CinematicLock; not cooldown; ce >= moveCost; not simpleDomainOn/amplificationOn (technique moves);
+                 cursed_speech: throatStrain + strain <= 100
+  fail -> S2C_CastRejected{reason} -> client plays fizzle on caster only -> IDLE
+  ok   -> spend CE; set cooldown; broadcast S2C_CastStart{caster, moveId, seed}
+CHARGING (input=charge|hold) --release or charge_t reached--> ACTIVE ; --damaged >= 25% maxHP--> INTERRUPTED (refund 50% CE)
+ACTIVE: executor.start(ctx); executor.tick(ctx) each tick; hits fire on anim contact ticks
+  if move.cinematic && fullCinematicAllowed -> CinematicLock.begin(...) and damage queues to 'impact' mark
+RECOVERY (anim recovery ticks; cancel window last 2t for light melee into technique)
+-> IDLE
+
+=====BLOCK=====
+On reinforced melee contact frame at tick T against target X:
+  window = [T+1, T+blackFlashWindow]
+  if attack input from the same player arrives with server tick in window AND attacker still reinforcing:
+     replace the follow-up hit with BLACK_FLASH: damage*2.5, stagger 30t, ignores Infinity,
+     hitstop 8t both, play cinematic 'black_flash' (attacker + X only), blackFlashCount++, xp+=250,
+     zoneUntil = now + zoneDuration; rctFatigue = 0
+  input timestamps: client sends its tick with the attack; server accepts if |clientTick - serverTick| <= 3
+     (ping compensation), using the earlier of the two
+
+=====BLOCK=====
+IDLE --hold G 12t + ce>=domain.ce + grade>=G1 + !burnout--> CASTING (12t sign, caster invulnerable except >=25% maxHP hit in first 12t)
+CASTING --any other domain CASTING/ACTIVE within radius sum, started <= 120t apart--> CLASH
+CASTING --done--> BUILDING: snapshot sphere; allocate instance in jjkcraft:domain (cell = 10,000 blocks apart);
+          copy terrain; teleport occupants keeping relative offsets; spawn BarrierEntity(hp)
+          (type=open: no instance, no barrier; radius 40 in place; block damage per config)
+BUILDING --> ACTIVE: every interval_t apply sure_hit to each occupant without counter; tick domainDuration
+ACTIVE --timer|barrierHp<=0|owner dead|owner logs out--> COLLAPSE
+COLLAPSE: return every occupant to entry pos (or nearest safe block), restore temporary blocks,
+          owner burnoutUntil = now + burnoutTicks; barrier broken -> owner stunned 40t
+
+=====BLOCK=====
+CLASH: both players see ClashBar; server emits BEAT every 10t for 120t max.
+  a player's press counts if within +-3t of a beat; bar += refinement (A) or -= refinement (B) per clean beat
+  bar range -100..100; reach either edge -> winner's domain proceeds to BUILDING with both inside;
+  loser: domain cancelled, burnout, no sure-hit applied. Timeout at 120t: if |bar| < 10 both collapse, else bar sign wins.
+  Mobs/bosses: fixed press accuracy by grade (0.5 .. 0.9).
+
+=====BLOCK=====
+SimpleDomain: toggle N; requires grade >= technique.simple_domain_grade; drain 8 CE/s; move speed cap 0.05 b/t;
+  no technique moves; ends at ce=0 or toggle. Visual: 2-block ground circle.
+Amplification: toggle (hold Left Alt + N) at G1+; drain 12 CE/s; own technique moves blocked; contact with any
+  technique effect (projectile, field, sure-hit, Infinity) nullifies that effect on this player.
+
+=====BLOCK=====
+hold H (grade >= Semi-1): each tick heal rctHealPerTick if ce >= 2*heal; rctFatigue +1 per 20t; at 60 -> locked 400t
+tap H at G1+: cleanse slowness, poison, wither, bleed, soul stacks for 80 CE (cooldown 200t)
+Special: Alt+H clears burnout for 100 CE (once per domain); output heal: look at ally + hold H, 3 CE per HP,
+  vs curses deals 2x as positive energy damage
+
+=====BLOCK=====
+reveal_technique: holding a move key 20t posts the technique name in chat -> that cast output*1.25
+restricted_range: chosen move works only within 8 blocks -> that move damage*1.40
+time_vow: no technique 06:00-18:00 game time -> output*1.30 at night; casting by day = break
+life_vow: hp <= 8 -> output*1.50 ; hp == max -> output*0.80
+break (detected condition violated or vow removed within 1 game day): all technique moves locked 24000t
+
+=====BLOCK=====
+eat cursed_finger_N: non-vessel -> 20 HP damage, item consumed, nothing else.
+  vessel -> fingers++, set bit N, unlock shrine moves by count (1,3,6,10 domain,15 fuga,20 world_cutting),
+            takeover += 5
+fingers >= 15 && hp < 6 && hit: 10% chance -> TAKEOVER: 400t, AI controls player (attacks nearest entity incl. allies),
+  player sees red-tinted camera with input locked; ends at timer or if player hp reaches 1 (cannot die during)
+fingers == 20: B (hold 40t) -> KINGS_VESSEL form 1200t, cooldown 24000t: Output +30%, +10 armor, crimson glyph
+  overlay, all shrine cooldowns x0.5, no Takeover rolls during form. PvP limits in section 9.
+
+=====BLOCK=====
+begin(cinematicId, caster, participants): participants = caster + targets resolved by executor.previewTargets()
+  for each participant: freeze motion, AI, gravity; invulnerable to non-cinematic damage; store pos
+  if any participant is a player: mode = SHORT and length <= 50t (PvP rule)
+  send S2C_CinematicStart{id, caster, participants, seed, mode, startTick}
+  at 'impact' mark: apply queued damage/knockback using stored positions
+  at 'release' mark (or length + 10t timeout): unfreeze all; S2C_CinematicEnd
+anti-spam: per caster, FULL allowed once per 900t, else SHORT
+
+=====BLOCK=====
+id,technique,slot,input,unlock,ce,cd_t,executor,damage,range,key_params
+infinity,limitless,z,toggle,0,6/s,0,infinity_field,0,1,stop_radius=1;bypass=amplification|sure_hit|inverted_spear|black_flash|soul
+blue,limitless,x,tap|hold,0,40,120,pull_field,4/s,12,tap=blink(8);hold_t=60;lift_blocks=loose
+red,limitless,c,charge,1,70,200,push_beam,14,30,charge_t=16;knockback=20;break_hardness<=3
+maximum_blue,limitless,v,tap,2,120,500,pull_field,6/s,12,radius=6;dur_t=100;lift=4
+hollow_purple,limitless,b,tap,4,300,1800,beam,40,60,radius=3;erase_blocks=config;ignores_infinity
+divine_dogs,ten_shadows,z,tap|hold,0,50,400,summon,5,24,count=2;hp=30;hold=merge_totality_if_one_dead
+nue,ten_shadows,x,tap|hold,0,60,500,summon,10,30,tap=lightning_dive+stun20t;hold=carry_flight(300t)
+toad,ten_shadows,c,tap,1,30,160,tongue_pull,0,14,bind_t=40
+max_elephant,ten_shadows,v,tap,2,90,600,flood_wave,8,12,width=6
+rabbit_escape,ten_shadows,v,hold,2,40,600,decoy_swarm,0,8,count=30;dur_t=80
+shadow_travel,ten_shadows,b,tap,3,20/s,0,shadow_travel,0,0,blocked_light>=12;shadow_inventory=9
+mahoraga,ten_shadows,b,hold,4,400,24000,summon_trial,0,0,hostile_to_all;tame_on_kill;adapt_every_t=80;adapt_turns=4
+dismantle,shrine,z,tap,f1,30,40,invisible_slash,8,24,arc=3;cut_soft_blocks
+cleave,shrine,x,tap,f3,60,160,touch_strike,6+0.2*maxHP,3,scales_toughness
+dismantle_web,shrine,c,tap,f6,110,300,grid_slash,6x5,16,grid=6x6
+fuga,shrine,v,tap,f15,250,1200,flame_arrow,30,48,blast_radius=8;fire_field=20
+world_cutting_slash,shrine,b,tap,f20,400,2400,world_cut,50,40,ignores=infinity|armor|barrier
+dont_move,cursed_speech,z,tap,0,30,100,command_cone,0,10,root_t=40;strain=15
+blast_away,cursed_speech,x,tap,0,40,120,command_cone,0,10,knockback=12;strain=20
+get_crushed,cursed_speech,c,tap,1,60,200,command_area,12,4,slowness=2;strain=30
+sleep,cursed_speech,v,tap,2,50,300,command_cone,0,10,mob_sleep_t=100;player_blackout_t=30;strain=25
+explode,cursed_speech,b,tap,4,150,1200,command_area,24,6,strain=60
+nail_volley,straw_doll,z,tap,0,15,30,projectile,4x3,32,count=3;embeds=true
+hairpin,straw_doll,x,tap,0,40,160,detonate_marks,6,20,mark=embedded_nail
+resonance,straw_doll,c,tap,1,90,500,remote_curse,16,64,needs=remnant;soul;through_walls
+hammer_slam,straw_doll,v,tap,2,30,120,melee_launch,10,3,launch=4
+ratio_mark,ratio,z,tap,0,20,80,mark,0,16,line=0.7;hits_on_line=crit2x
+overtime,ratio,x,toggle,0,0,0,buff_window,0,0,game_time=18000..6000;output=1.5
+collapse,ratio,c,tap,1,80,400,wall_collapse,12,6,section=7x7
+cleaver_rush,ratio,v,tap,2,40,160,dash_combo,4x4,4,last_hit_on_line
+swap_self,boogie_woogie,z,tap,0,10,12,swap,0,30,targets=self+crosshair
+swap_pair,boogie_woogie,x,tap,0,15,20,swap,0,30,targets=last_two_tagged
+fake_clap,boogie_woogie,c,tap,1,5,12,fake_clap,0,30,mob_dodge=true
+brother_rush,boogie_woogie,v,tap,2,60,300,swap_combo,6x3,30,swaps=3;last_can_black_flash
+piercing_blood,blood_manipulation,z,charge,0,50+2hp,160,beam,18,40,charge_t=20;pierce=3
+slicing_exorcism,blood_manipulation,x,tap,0,30+1hp,80,projectile,7x2,24,bounce=1
+flowing_red_scale,blood_manipulation,c,tap,1,40+2hp,600,buff,0,0,dur_t=200;speed=0.3;melee=0.4;immune=slowness|poison
+supernova,blood_manipulation,v,tap,2,80+4hp,360,orbit_burst,4x6,5,orbs=6
+soul_touch,idle_transfiguration,z,tap,0,30,60,touch_strike,10,3,ignores_armor;slowness2_t=60;soul
+transfigured_humans,idle_transfiguration,x,tap,0,60,400,minion_convert,0,6,max=4;from=villager|zombie|skeleton
+polymorphic_soul_isomer,idle_transfiguration,c,tap,1,70,300,minion_launch,8,24,per_minion
+body_repel,idle_transfiguration,v,tap,2,20,40,form_cycle,0,0,forms=blade_arm|wing_glide|spike_shell
+instant_spirit_body,idle_transfiguration,b,tap,4,300,2400,transform,0,0,dur_t=400;melee=2x;armor=20;soul_hits
+ember_insects,disaster_flames,z,tap,0,25,60,homing_swarm,3x5,24,explode_on_hit
+volcano,disaster_flames,x,tap,0,60,200,eruption,14,20,telegraph_t=20;launch=8;lava_t=60
+flame_breath,disaster_flames,c,hold,1,15/s,0,breath_cone,4/s,6,ignores_fire_res
+maximum_meteor,disaster_flames,b,tap,4,350,2400,meteor,45,40,radius=10;height=80;crater
+gavel_strike,deadly_sentencing,z,tap,0,15,20,melee_heavy,9,3,
+gavel_grow,deadly_sentencing,x,tap,0,30,120,melee_sweep,14,5,
+judgeman,deadly_sentencing,c,tap,1,40,600,decoy,0,0,dur_t=200;taunt
+executioners_sword,deadly_sentencing,v,tap,2,0,0,verdict_weapon,lethal,4,requires=death_penalty;dur_t=1200
+absorb,cursed_spirit_manipulation,z,tap,0,30,40,absorb_curse,0,6,hp_below=0.2;grade<=own;roster=8
+release,cursed_spirit_manipulation,x,tap,0,20*grade,100,release_summon,0,0,dur_t=1200
+roster_swap,cursed_spirit_manipulation,c,tap,1,0,0,roster_cycle,0,0,
+prism_serpent,cursed_spirit_manipulation,v,tap,2,100,800,mount_ram,16,30,requires=prism_serpent_in_roster
+uzumaki,cursed_spirit_manipulation,b,tap,4,250,2400,spiral_blast,8*sum_grades,40,consumes_roster
+ce_reinforcement,any,alt,hold,0,4/s,0,reinforce,0,0,melee=0.3;armor=4;kbres=0.5
+simple_domain,any,n,toggle,1,8/s,0,simple_domain,0,2,
+domain_amplification,any,alt+n,toggle,4,12/s,0,amplification,0,0,
+rct_heal,any,h,hold,3,2/hp,0,rct,0,0,
+domain_expansion,any,g,hold,4,domain.ce,0,domain_cast,0,0,hold_t=12
+
+=====BLOCK=====
+technique_assignment = "random"      # random | admin
+unique_techniques = true
+canon_permadeath = false             # Ten Shadows shikigami gone forever when destroyed
+curses_replace_hostiles = false
+technique_block_damage = "temporary" # off | temporary | permanent
+domain_block_damage = "temporary"
+max_domain_occupants = 16
+cinematic_max_mode = "full"          # server cap: full | short | off
+pvp_technique_mult = 0.6
+pvp_shrine_mult = 0.5
+finger_duplicates = false
+night_parade_enabled = true
+culling_game_vote_threshold = 0.5

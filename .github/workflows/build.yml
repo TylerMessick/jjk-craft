@@ -1,0 +1,130 @@
+name: build
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Resolve dependency versions (info only)
+        continue-on-error: true
+        run: |
+          {
+            echo "neoforge 21.1.x:"; curl -s https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml | grep -o '<version>21\.1\.[0-9]*</version>' | tail -3
+            echo "geckolib 1.21.1:"; curl -s https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/software/bernie/geckolib/geckolib-neoforge-1.21.1/maven-metadata.xml | grep -o '<version>[^<]*</version>' | tail -3
+            echo "epic fight 1.21.1 neoforge (version_number id type date):"
+            curl -s 'https://api.modrinth.com/v2/project/epic-fight/version?game_versions=%5B%221.21.1%22%5D&loaders=%5B%22neoforge%22%5D' \
+              | python3 -c "import json,sys; [print(v['version_number'], v['id'], v['version_type'], v['date_published'][:10]) for v in json.load(sys.stdin)[:8]]"
+          } > ci-info.txt 2>&1
+          cat ci-info.txt
+      - name: Validate data
+        run: python3 tools/validate.py
+      - name: Build and unit tests
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew build writeClasspath --no-daemon 2>&1 | tee build.log
+      - name: GameTests
+        run: |
+          set -o pipefail
+          timeout 1200 ./gradlew runGameTestServer --no-daemon 2>&1 | tee gametest.log
+      - name: Publish build log on failure
+        if: failure()
+        run: |
+          mkdir -p /tmp/bl && cp build.log gametest.log ci-info.txt /tmp/bl/ 2>/dev/null || true
+          cp -r build/reports /tmp/bl/reports 2>/dev/null || true
+          cp run-gametest/logs/latest.log /tmp/bl/gametest-latest.log 2>/dev/null || true
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git checkout --orphan build-log
+          git rm -rfq --cached . >/dev/null
+          git clean -fdxq -e build -e run-gametest
+          cp -r /tmp/bl/* .
+          git add -f -A
+          git commit -qm "build log ${GITHUB_SHA}"
+          git push -f origin build-log
+      - name: Publish compile classpath for local type-checks
+        run: |
+          HASH=$(cat gradle.properties build.gradle | sha256sum | cut -c1-16)
+          if git ls-remote --exit-code origin "refs/heads/classpath" >/dev/null 2>&1; then
+            git fetch -q --depth 1 origin classpath && OLD=$(git show FETCH_HEAD:hash.txt 2>/dev/null || true)
+          fi
+          if [ "$OLD" = "$HASH" ]; then echo "classpath unchanged"; exit 0; fi
+          rm -rf /tmp/cp && mkdir -p /tmp/cp/jars
+          while read -r f; do
+            [ -f "$f" ] || continue
+            n=$(basename "$f"); cp "$f" "/tmp/cp/jars/$n"; echo "jars/$n" >> /tmp/cp/cp.txt
+          done < build/classpath.txt
+          cd /tmp/cp
+          for f in jars/*; do s=$(stat -c%s "$f"); if [ "$s" -gt 90000000 ]; then split -b 90m "$f" "$f.part-" && rm "$f"; fi; done
+          echo "$HASH" > hash.txt
+          git init -q -b classpath && git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -qm "classpath ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" classpath
+      - name: Publish jar and logs to the 'jar' branch
+        run: |
+          mkdir -p /tmp/out && cp build/libs/*.jar /tmp/out/ && cp build.log gametest.log ci-info.txt /tmp/out/ 2>/dev/null || true
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git checkout --orphan jar
+          git rm -rfq --cached . >/dev/null
+          git clean -fdxq -e build
+          cp /tmp/out/* .
+          git add -f *.jar *.log ci-info.txt
+          git commit -qm "jar ${GITHUB_SHA}"
+          git push -f origin jar
+  smoke:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install software OpenGL
+        run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri mesa-utils imagemagick >/dev/null
+      - name: Client smoke scene
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          MESA_GL_VERSION_OVERRIDE: "4.5"
+        run: |
+          chmod +x gradlew
+          mkdir -p run-smoke
+          printf 'onboardAccessibility:false\npauseOnLostFocus:false\nnarrator:0\nsoundCategory_master:0.0\nguiScale:3\ntutorialStep:none\njoinedFirstServer:true\nskipMultiplayerWarning:true\n' > run-smoke/options.txt
+          timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runSmokeClient --no-daemon > client-gradle.log 2>&1 || true
+      - name: Check smoke results
+        id: check
+        continue-on-error: true
+        run: |
+          python3 tools/check_smoke.py run-smoke
+      - name: Publish smoke logs and screenshots
+        if: always()
+        run: |
+          mkdir -p /tmp/logs
+          cp client-gradle.log /tmp/logs/ 2>/dev/null || true
+          cp run-smoke/smoke.log /tmp/logs/ 2>/dev/null || true
+          cp run-smoke/smoke-check.txt /tmp/logs/ 2>/dev/null || true
+          cp run-smoke/logs/latest.log /tmp/logs/client-latest.log 2>/dev/null || true
+          cp -r run-smoke/screenshots /tmp/logs/screenshots 2>/dev/null || true
+          cp -r run-smoke/crash-reports /tmp/logs/crash-reports 2>/dev/null || true
+          if ls /tmp/logs/screenshots/*.png >/dev/null 2>&1; then montage /tmp/logs/screenshots/*.png -tile 3x -geometry 640x360+4+4 -title "${GITHUB_SHA::8}" /tmp/logs/montage.png || true; fi
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git checkout --orphan smoke-log
+          git rm -rfq --cached . >/dev/null
+          git clean -fdxq
+          cp -r /tmp/logs/* .
+          git add -f -A
+          git commit -qm "smoke logs ${GITHUB_SHA}"
+          git push -f origin smoke-log
+      - name: Fail on smoke problems
+        if: steps.check.outcome == 'failure'
+        run: exit 1

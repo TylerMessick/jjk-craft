@@ -1,0 +1,637 @@
+
+Build spec
+0. How to use this spec
+This tab is the build contract for Jujutsu Craft. The Design tab says what it should feel like; this tab says exactly what to build. Where they differ, this tab wins.
+Keywords. MUST = required to ship. SHOULD = required unless it breaks a MUST; record why in DECISIONS.md. MAY = optional polish.
+Units. Time in ticks (t, 20 per second). Health and damage in HP (2 HP = 1 heart). Distance in blocks. Cursed energy in CE. Percentages as decimals in data (0.25).
+Builder rules
+
+Build in milestone order (section 10). A milestone is done only when every acceptance test in it passes in CI. Do not start the next one before that.
+
+Every tunable number lives in a data JSON file, never a Java constant. The only numbers in Java are the formulas in section 3.
+
+Never ship a stub. A move ships with its animation, VFX, sound, lang name, description, data record and smoke-test entry, or it does not ship.
+
+Priority when two goals conflict: (a) no desync and no crash, (b) feel: timing, animation, VFX, camera, (c) amount of content.
+
+When something is not specified: choose the option closest to how it works in the show, write one line in DECISIONS.md, and keep going. Do not stop to ask. Stop and ask only before spending money, making anything public, or changing these locked decisions.
+
+Send renders, preview pages and screenshots often while building, not only at the end.
+
+Server is authoritative for every number. Clients predict only animation and VFX.
+
+Follow the anime-minecraft-mod skill’s release rule and its hard-learned rules (repeated in sections 8 and 11).
+1. Locked decisions and identity
+These are fixed. Changing any of them needs Tyler’s word.
+ | 
+Key | 
+Value
+ | 
+Display name | 
+Jujutsu Craft
+ | 
+Mod id | 
+jjkcraft
+ | 
+Java package | 
+com.tylermessick.jjkcraft
+ | 
+Repository | 
+New private repo TylerMessick/jjk-craft. The earlier practice build is left untouched; its experimental-world mixins MAY be copied in.
+ | 
+Platform | 
+Minecraft 1.21.1, NeoForge 21.1.x, Java 21
+ | 
+Hard dependencies | 
+GeckoLib 4.x for 1.21.1, Epic Fight for 1.21.1. Pin exact versions in gradle.properties at M0 (latest stable release then).
+ | 
+Soft dependencies | 
+FTB Chunks, Open Parties and Claims (claim checks only, via reflection-free API calls guarded by ModList.isLoaded).
+ | 
+Technique assignment | 
+Random weighted roll at Awakening. No pick menu. Only Reroll Tokens (boss drops) change it. Config technique_assignment = "random" | "admin", default random.
+ | 
+Vessel 20-finger form in PvP | 
+Allowed. Slightly nerfed against players only (section 9). Full power against mobs and bosses.
+ | 
+Unique techniques | 
+Config unique_techniques, default true: one holder per technique per server; rolls skip taken techniques.
+Content rules (MUST). Technique, move, domain and item names follow the show and go in the lang file. Every texture, model, effect shape and GUI element is drawn new for this mod; nothing is traced or copied from official art. No named characters and no character likenesses in game: bosses, summons, mobs and NPCs are original designs with original names, and transformations read as the technique, not as a person.
+Design tab to build names. The Design tab uses show references for clarity. In code and in game, use these:
+ | 
+Design tab | 
+In game | 
+Notes
+ | 
+Technique headings with a person’s name, e.g. “Limitless (Gojo)” | 
+Technique name only: limitless | 
+No person named anywhere in lang.
+ | 
+Sukuna’s Fingers | 
+Cursed Finger (cursed_finger, 20 variants cursed_finger_01.._20) | 
+
+ | 
+Ryomen Sukuna boss | 
+The Calamity King (calamity_king) | 
+Original design: tall, bone-masked, crimson robes, a jaw-shaped shrine halo. Two arms, no face markings.
+ | 
+Vessel takeover AI / 20-finger form | 
+King’s Vessel form (kings_vessel) | 
+Crimson glyph overlay on the skin layer, original pattern.
+ | 
+Hanami | 
+Rootmaw (rootmaw) | 
+Forest disaster curse, original design.
+ | 
+Dagon | 
+Tidewyrm (tidewyrm) | 
+Ocean disaster curse; its domain keeps the move name Horizon of the Captivating Skandha.
+ | 
+Jogo | 
+Cindercrown (cindercrown) | 
+Volcanic disaster curse.
+ | 
+Mahito (boss) | 
+Patchwork (patchwork) | 
+Stitched soul-sculptor curse.
+ | 
+Mahoraga | 
+Move name stays Mahoraga; creature wheel_general is an original design (eight-spoked wheel crown, sword arm) | 
+
+ | 
+Kogane | 
+Tally (tally) | 
+Original scorekeeper shikigami.
+ | 
+Star Religious Group Compound | 
+Veiled Star Temple (veiled_star_temple) | 
+
+ | 
+Blindfold lift in Unlimited Void | 
+Eyes glow #A8E6FF | 
+No blindfold.
+ | 
+Rika and Yuta, Hakari etc. (v1.1) | 
+Techniques only, any companion original | 
+
+Also renamed: the Rainbow Dragon curse is Prism Serpent (prism_serpent). Boss and curse designs follow section 6; none copies a character’s look.
+2. Repo layout, build and CI
+One Gradle project (NeoForge ModDevGradle), data under src/main/resources/data/jjkcraft/, client assets under assets/jjkcraft/, design tooling under tools/.
+CI (build.yml), every push to main:
+
+./gradlew build (compile + unit tests).
+
+python tools/validate.py (schemas in section 4; fails on any unknown field or missing lang key).
+
+./gradlew runGameTestServer (all GameTests in section 10).
+
+Client smoke run under Xvfb: loads a fixed test world, runs the scripted smoke scene (36 ticks per move, screenshot at +14, a second pass cast at a 35 degree angle onto a slope for directional moves), writes smoke.log and screenshots.
+
+Push the jar to the jar branch and the smoke log + screenshots to the smoke-log branch.
+CI fails if any move in the registry is missing from the smoke scene, or if the client log stops after “Loaded advancements” (a blocking screen).
+3. Player state and formulas
+All player state is one NeoForge data attachment, jjkcraft:sorcerer, saved with the player, copied on death, and synced to the owner on change. Fields visible to others (aura scale, Zone, Infinity, King’s Vessel form) sync to trackers through a separate small payload.< cooldowns, // move id -> server tick when ready
+  int burnoutUntil,         // server tick
+  int zoneUntil,            // server tick
+  int rctFatigue,           // 0..60
+  int throatStrain,         // 0..100, Cursed Speech only
+  int fingers,              // ]]>< vows,
+  int lastCombatTick,
+  boolean infinityOn, boolean reinforcing, boolean simpleDomainOn, boolean amplificationOn
+)]]>
+Grade table (data file data/jjkcraft/jjkcraft/grades.json, index 0 to 5)
+ | 
+Index | 
+Grade | 
+Max CE | 
+Output | 
+Control | 
+Regen CE/s | 
+Bonus HP | 
+XP to next | 
+Exam to enter
+ | 
+0 | 
+Grade 4 | 
+100 | 
+1.00 | 
+0.00 | 
+2 | 
+0 | 
+1,000 | 
+none
+ | 
+1 | 
+Grade 3 | 
+180 | 
+1.15 | 
+0.08 | 
+3 | 
+5 | 
+3,000 | 
+none
+ | 
+2 | 
+Grade 2 | 
+300 | 
+1.35 | 
+0.16 | 
+5 | 
+10 | 
+7,000 | 
+exam_g2
+ | 
+3 | 
+Semi-1 | 
+450 | 
+1.60 | 
+0.25 | 
+7 | 
+15 | 
+15,000 | 
+exam_semi1
+ | 
+4 | 
+Grade 1 | 
+650 | 
+1.90 | 
+0.35 | 
+9 | 
+20 | 
+30,000 | 
+exam_g1
+ | 
+5 | 
+Special | 
+1,000 | 
+2.20 | 
+0.45 | 
+12 | 
+25 | 
+none | 
+exam_special
+Formulas (the only numbers allowed in Java)<
+Awakening roll (weights in techniques.json, renormalized over techniques not taken when unique_techniques=true): Straw Doll, Ratio, Blood Manipulation, Boogie Woogie 14 each; Ten Shadows, Cursed Speech, Disaster Flames, Cursed Spirit Manipulation, Deadly Sentencing, Idle Transfiguration 6 each; Limitless 2. Origin roll first: Sorcerer 90%, Heavenly Restriction 7%, Vessel 3% (Vessel always gets shrine). Rolls use the world seed XOR the player UUID so a re-join never rerolls.
+4. Data schemas
+Each content type is a datapack registry loaded on world load and synced to clients. tools/validate.py enforces these shapes: unknown fields, missing required fields and missing lang keys fail CI. Lang keys: technique.jjkcraft.<id>, move.jjkcraft.<id> and .desc, domain.jjkcraft.<id>, entity.jjkcraft.<id>, item.jjkcraft.<id>.
+The // comments in the examples below explain fields; real data files hold plain JSON with no comments.
+Technique (technique/limitless.json)
+Move (move/hollow_purple.json)
+Domain (domain/unlimited_void.json)
+Cinematic (assets/jjkcraft/cinematics/hollow_purple.json, times in seconds, anchors relative to caster facing)
+Curse (curse/fly_head.json)
+Cursed tool (tool/split_soul_katana.json)
+5. Systems as state machines
+Each system below is a server-side state machine. Transitions not listed are illegal and MUST be ignored, not crash.
+Cast pipeline (every move) client sends C2S_CastRequest{moveId, look, targetId?}
+server VALIDATE: technique owns move; grade/fingers unlocked; not burnout (unless move.tags has 'tool');
+                 not in CinematicLock; not cooldown; ce >= moveCost; not simpleDomainOn/amplificationOn (technique moves);
+                 cursed_speech: throatStrain + strain ]]>< S2C_CastRejected{reason} -> client plays fizzle on caster only -> IDLE
+  ok   -> spend CE; set cooldown; broadcast S2C_CastStart{caster, moveId, seed}
+CHARGING (input=charge|hold) --release or charge_t reached--> ACTIVE ; --damaged >= 25% maxHP--> INTERRUPTED (refund 50% CE)
+ACTIVE: executor.start(ctx); executor.tick(ctx) each tick; hits fire on anim contact ticks
+  if move.cinematic && fullCinematicAllowed -> CinematicLock.begin(...) and damage queues to 'impact' mark
+RECOVERY (anim recovery ticks; cancel window last 2t for light melee into technique)
+-> IDLE]]>
+Black Flash<
+Domain lifecycle=domain.ce + grade>=G1 + !burnout--> CASTING (12t sign, caster invulnerable except >=25% maxHP hit in first 12t)
+CASTING --any other domain CASTING/ACTIVE within radius sum, started ]]>< CLASH
+CASTING --done--> BUILDING: snapshot sphere; allocate instance in jjkcraft:domain (cell = 10,000 blocks apart);
+          copy terrain; teleport occupants keeping relative offsets; spawn BarrierEntity(hp)
+          (type=open: no instance, no barrier; radius 40 in place; block damage per config)
+BUILDING --> ACTIVE: every interval_t apply sure_hit to each occupant without counter; tick domainDuration
+ACTIVE --timer|barrierHp]]>< COLLAPSE
+COLLAPSE: return every occupant to entry pos (or nearest safe block), restore temporary blocks,
+          owner burnoutUntil = now + burnoutTicks; barrier broken -> owner stunned 40t]]>
+Counters checked per occupant per sure-hit tick, in order: heavenly_restriction origin, amplificationOn, simpleDomainOn or holding Hollow Wicker Basket, party member of owner. Any match = no sure-hit.
+Clash winner's domain proceeds to BUILDING with both inside;
+  loser: domain cancelled, burnout, no sure-hit applied. Timeout at 120t: if |bar| ]]><
+Simple Domain / Domain Amplification= technique.simple_domain_grade; drain 8 CE/s; move speed cap 0.05 b/t;
+  no technique moves; ends at ce=0 or toggle. Visual: 2-block ground circle.
+Amplification: toggle (hold Left Alt + N) at G1+; drain 12 CE/s; own technique moves blocked; contact with any
+  technique effect (projectile, field, sure-hit, Infinity) nullifies that effect on this player.]]>
+Reverse Cursed Technique= Semi-1): each tick heal rctHealPerTick if ce >= 2*heal; rctFatigue +1 per 20t; at 60 -> locked 400t
+tap H at G1+: cleanse slowness, poison, wither, bleed, soul stacks for 80 CE (cooldown 200t)
+Special: Alt+H clears burnout for 100 CE (once per domain); output heal: look at ally + hold H, 3 CE per HP,
+  vs curses deals 2x as positive energy damage]]>
+Binding vows (vow registry; each has a condition, a bonus and a break check run every 20t) that cast output*1.25
+restricted_range: chosen move works only within 8 blocks -> that move damage*1.40
+time_vow: no technique 06:00-18:00 game time -> output*1.30 at night; casting by day = break
+life_vow: hp ]]>< output*1.50 ; hp == max -> output*0.80
+break (detected condition violated or vow removed within 1 game day): all technique moves locked 24000t]]>
+Fingers, Takeover and King’s Vessel form 20 HP damage, item consumed, nothing else.
+  vessel -> fingers++, set bit N, unlock shrine moves by count (1,3,6,10 domain,15 fuga,20 world_cutting),
+            takeover += 5
+fingers >= 15 && hp ]]>< TAKEOVER: 400t, AI controls player (attacks nearest entity incl. allies),
+  player sees red-tinted camera with input locked; ends at timer or if player hp reaches 1 (cannot die during)
+fingers == 20: B (hold 40t) -> KINGS_VESSEL form 1200t, cooldown 24000t: Output +30%, +10 armor, crimson glyph
+  overlay, all shrine cooldowns x0.5, no Takeover rolls during form. PvP limits in section 9.]]>
+Cinematic Lock<
+Network payloads (all CustomPacketPayload, versioned 1): C2S_CastRequest, C2S_ToggleState, C2S_ClashPress, C2S_AttackStamp, S2C_SorcererSync, S2C_TrackedState, S2C_CastStart, S2C_CastRejected, S2C_CinematicStart, S2C_CinematicEnd, S2C_DomainState, S2C_ClashState, S2C_FxSpawn.
+6. Canonical content tables
+These rows are the source for the data files. One row = one move/<id>.json. unlock is a grade index (0 = Grade 4 ... 5 = Special) or fN for fingers. Damage is HP before Output. cd_t is ticks. Executors are defined in section 7.
+Moves (61)<=12;shadow_inventory=9
+mahoraga,ten_shadows,b,hold,4,400,24000,summon_trial,0,0,hostile_to_all;tame_on_kill;adapt_every_t=80;adapt_turns=4
+dismantle,shrine,z,tap,f1,30,40,invisible_slash,8,24,arc=3;cut_soft_blocks
+cleave,shrine,x,tap,f3,60,160,touch_strike,6+0.2*maxHP,3,scales_toughness
+dismantle_web,shrine,c,tap,f6,110,300,grid_slash,6x5,16,grid=6x6
+fuga,shrine,v,tap,f15,250,1200,flame_arrow,30,48,blast_radius=8;fire_field=20
+world_cutting_slash,shrine,b,tap,f20,400,2400,world_cut,50,40,ignores=infinity|armor|barrier
+dont_move,cursed_speech,z,tap,0,30,100,command_cone,0,10,root_t=40;strain=15
+blast_away,cursed_speech,x,tap,0,40,120,command_cone,0,10,knockback=12;strain=20
+get_crushed,cursed_speech,c,tap,1,60,200,command_area,12,4,slowness=2;strain=30
+sleep,cursed_speech,v,tap,2,50,300,command_cone,0,10,mob_sleep_t=100;player_blackout_t=30;strain=25
+explode,cursed_speech,b,tap,4,150,1200,command_area,24,6,strain=60
+nail_volley,straw_doll,z,tap,0,15,30,projectile,4x3,32,count=3;embeds=true
+hairpin,straw_doll,x,tap,0,40,160,detonate_marks,6,20,mark=embedded_nail
+resonance,straw_doll,c,tap,1,90,500,remote_curse,16,64,needs=remnant;soul;through_walls
+hammer_slam,straw_doll,v,tap,2,30,120,melee_launch,10,3,launch=4
+ratio_mark,ratio,z,tap,0,20,80,mark,0,16,line=0.7;hits_on_line=crit2x
+overtime,ratio,x,toggle,0,0,0,buff_window,0,0,game_time=18000..6000;output=1.5
+collapse,ratio,c,tap,1,80,400,wall_collapse,12,6,section=7x7
+cleaver_rush,ratio,v,tap,2,40,160,dash_combo,4x4,4,last_hit_on_line
+swap_self,boogie_woogie,z,tap,0,10,12,swap,0,30,targets=self+crosshair
+swap_pair,boogie_woogie,x,tap,0,15,20,swap,0,30,targets=last_two_tagged
+fake_clap,boogie_woogie,c,tap,1,5,12,fake_clap,0,30,mob_dodge=true
+brother_rush,boogie_woogie,v,tap,2,60,300,swap_combo,6x3,30,swaps=3;last_can_black_flash
+piercing_blood,blood_manipulation,z,charge,0,50+2hp,160,beam,18,40,charge_t=20;pierce=3
+slicing_exorcism,blood_manipulation,x,tap,0,30+1hp,80,projectile,7x2,24,bounce=1
+flowing_red_scale,blood_manipulation,c,tap,1,40+2hp,600,buff,0,0,dur_t=200;speed=0.3;melee=0.4;immune=slowness|poison
+supernova,blood_manipulation,v,tap,2,80+4hp,360,orbit_burst,4x6,5,orbs=6
+soul_touch,idle_transfiguration,z,tap,0,30,60,touch_strike,10,3,ignores_armor;slowness2_t=60;soul
+transfigured_humans,idle_transfiguration,x,tap,0,60,400,minion_convert,0,6,max=4;from=villager|zombie|skeleton
+polymorphic_soul_isomer,idle_transfiguration,c,tap,1,70,300,minion_launch,8,24,per_minion
+body_repel,idle_transfiguration,v,tap,2,20,40,form_cycle,0,0,forms=blade_arm|wing_glide|spike_shell
+instant_spirit_body,idle_transfiguration,b,tap,4,300,2400,transform,0,0,dur_t=400;melee=2x;armor=20;soul_hits
+ember_insects,disaster_flames,z,tap,0,25,60,homing_swarm,3x5,24,explode_on_hit
+volcano,disaster_flames,x,tap,0,60,200,eruption,14,20,telegraph_t=20;launch=8;lava_t=60
+flame_breath,disaster_flames,c,hold,1,15/s,0,breath_cone,4/s,6,ignores_fire_res
+maximum_meteor,disaster_flames,b,tap,4,350,2400,meteor,45,40,radius=10;height=80;crater
+gavel_strike,deadly_sentencing,z,tap,0,15,20,melee_heavy,9,3,
+gavel_grow,deadly_sentencing,x,tap,0,30,120,melee_sweep,14,5,
+judgeman,deadly_sentencing,c,tap,1,40,600,decoy,0,0,dur_t=200;taunt
+executioners_sword,deadly_sentencing,v,tap,2,0,0,verdict_weapon,lethal,4,requires=death_penalty;dur_t=1200
+absorb,cursed_spirit_manipulation,z,tap,0,30,40,absorb_curse,0,6,hp_below=0.2;grade]]><
+Bosses (original designs)
+ | 
+id | 
+Display name | 
+HP | 
+Phases | 
+Domain | 
+Drops
+ | 
+finger_bearer | 
+Finger Bearer | 
+300 | 
+2 | 
+none | 
+Cursed Finger, Special Core
+ | 
+rootmaw | 
+Rootmaw | 
+600 | 
+3 | 
+none | 
+Split Soul Katana, Cursed Finger
+ | 
+tidewyrm | 
+Tidewyrm | 
+700 | 
+3 | 
+Horizon of the Captivating Skandha | 
+Cursed Finger x2
+ | 
+cindercrown | 
+Cindercrown | 
+650 | 
+3 | 
+Coffin of the Iron Mountain | 
+Cursed Finger, Reroll Token (Disaster Flames)
+ | 
+patchwork | 
+Patchwork | 
+600 | 
+3 | 
+Self-Embodiment of Perfection | 
+Cursed Finger, Reroll Token (Idle Transfiguration)
+ | 
+wheel_general | 
+(move: Mahoraga) | 
+900 | 
+1 adaptive | 
+none | 
+tame or Wheel trophy
+ | 
+calamity_king | 
+The Calamity King | 
+2,400 | 
+4 | 
+Malevolent Shrine | 
+King’s Shrine trophy, title
+Boss HP scales +60% per extra player within 48 blocks. Every phase change plays a cinematic boss_<id>_p<n>.
+Curses (30): fly_head, crawling_mouth, grass_lurker, jar_head, lamp_moth, drain_eye (G4); roppongi_lump, hospital_hand, stair_crawler, bus_stop_mother, mirror_twin, school_bell (G3); smile_curse, bridge_weeper, rail_centipede, well_mouth, doll_choir, fog_tailor (G2); prism_serpent, tunnel_maw, hanging_shrine, crowd_of_hands, kiln_father, orchard_widow (G1); finger_bearer, grave_bloom, night_parade_herald, shibuya_conductor, veil_keeper, wanderer_of_ruin (Special). Every name here is original.
+Cursed tools: slaughter_demon, cursed_nunchaku, dragon_bone, kamutoke, split_soul_katana, inverted_spear_of_heaven, chain_of_a_thousand_miles, playful_cloud, black_rope, inventory_curse, hollow_wicker_basket, cursed_spectacles, prison_realm. Stats and sources as in the Design tab’s Cursed tools table, with Hanami read as Rootmaw and the vault as the Veiled Star Temple.
+7. Executors and server helpers
+An executor is a Java class implementing MoveExecutor { void start(Ctx); boolean tick(Ctx); List<Entity> previewTargets(Ctx); }. tick returns false when finished. Moves pick an executor by name and pass params. New moves SHOULD reuse an executor; add a new one only when no existing one can express the move, and record it in DECISIONS.md.
+ | 
+Executor | 
+Params | 
+Behavior
+ | 
+projectile | 
+count, speed, gravity, embeds, bounce, damage | 
+Spawns SpellFx projectiles; embedded ones become marks.
+ | 
+beam | 
+length, radius, damage, pierce, erase_blocks, charge_t | 
+Instant or charged ray; hits along line; optional terrain erase (respects claims and config).
+ | 
+push_beam | 
+knockback, break_hardness | 
+Beam that pushes and breaks weak blocks.
+ | 
+pull_field | 
+radius, dur_t, dps, lift, blink | 
+Point at lookPoint; pulls entities and loose blocks inward. Tap variant teleports the caster.
+ | 
+infinity_field | 
+stop_radius, bypass | 
+Toggle; cancels projectile motion and melee within radius unless source has a bypass tag.
+ | 
+summon | 
+entity, count, hp, dur_t, behaviors | 
+Spawns allied GeckoLib summons with their own AI; tracks ownership; clears on technique change.
+ | 
+summon_trial | 
+entity, tame_on_kill, adapt | 
+Spawns a hostile-to-all summon; on kill by owner, owner gains it permanently.
+ | 
+tongue_pull, swap, swap_combo, fake_clap | 
+range, targets | 
+Movement-control helpers built on pull and teleport.
+ | 
+flood_wave, eruption, meteor, grid_slash, invisible_slash, world_cut, wall_collapse | 
+shape params | 
+Area damage with ground-hugging paths (alongGround); terrain changes go through TerrainChange (temporary or permanent per config).
+ | 
+touch_strike, melee_heavy, melee_sweep, melee_launch, dash_combo | 
+damage, reach, effects | 
+Epic Fight attack animations with authored colliders.
+ | 
+command_cone, command_area | 
+strain, effects | 
+Cursed Speech commands; adds strain; doubles strain vs higher-grade targets.
+ | 
+mark, detonate_marks, remote_curse | 
+mark type | 
+Places and consumes marks; remote_curse needs a Remnant item linked to the target UUID.
+ | 
+buff, buff_window, transform, form_cycle | 
+duration, stats | 
+Timed attribute modifiers; forms render through the player form layer.
+ | 
+minion_convert, minion_launch, absorb_curse, release_summon, roster_cycle, mount_ram, spiral_blast | 
+roster params | 
+Minion and roster systems.
+ | 
+homing_swarm, orbit_burst, breath_cone, flame_arrow, decoy, decoy_swarm, verdict_weapon, shadow_travel | 
+as named | 
+Remaining single-purpose executors.
+ | 
+freeze_info, area_dot, soul_touch_aura, free_summons, trial | 
+interval, params | 
+Domain sure-hit executors.
+Server helpers (one Fx utility class, as in earlier mods):
+
+Aim: aim(dir) sets yaw = atan2(dx, dz); lookPoint(player, max); rayEnd(player, max).
+
+Areas: around(pos, r), cone(origin, dir, angle, len), line(from, to, radius).
+
+Ground: surface(pos), groundPath(from, dir, len), alongGround(...). Direction for ground moves is the flat look direction.
+
+Control: root(e, t), pull(e, to, strength), knock(e, dir, strength), teleport(e, pos), effect(e, mob_effect, t, amp).
+
+Timing: Scheduler.schedule(t, fn), Scheduler.repeat(every, times, fn).
+
+Hits: Hit.strike(source, target, damage, tags); tags drive soul damage, Infinity bypass, PvP multipliers, Black Flash eligibility.
+
+Terrain: TerrainChange.apply(level, blocks, mode), where mode = OFF, TEMPORARY (restore after 1200t) or PERMANENT, and every change checks claims first.
+8. Rendering, animation and VFX rules
+The Design tab’s Animation spec and Textures sections set the targets (timings, hand signs, palettes, budgets). These are the implementation rules that make those targets work in this engine.
+Animation
+
+Player moves: Epic Fight AttackAnimation per move, authored in Blockbench on the Epic Fight biped armature, exported to assets/jjkcraft/animmodels/. Phase times come from the Design tab’s timing table; hits fire on the contact phase, read server-side.
+
+Hand signs: a separate HandSignLayer model (10 bones per hand) rendered over first- and third-person arms only for the sign’s frames. Each sign is one GeckoLib animation on that layer.
+
+Entities: GeckoLib 4 with three controllers, base, action, face. Sounds and particles fire from GeckoLib keyframe events, never from separate timers, so they land on the frame.
+
+Hitstop: freeze both entities’ animation time and motion for the listed ticks; target flashes white 1 frame via overlay color.
+
+Smears: heavy hits use a 2 to 3 frame bone-scale stretch plus a ribbon smear mesh attached to the limb bone.
+
+Blend out at least 4 frames; never snap to idle.
+Shapes and VFX (from the anime-minecraft-mod skill)
+
+One synced SpellFx entity carries kind, attr, size, len, life, style, speed, follow and yaw/pitch from aim(dir). Each kind has a client renderer built from cubes, glow quads and ribbon meshes. Palette per technique via Pal.of(technique) = {dark, mid, light, accent} from the technique JSON.
+
+Yaw convention: aim(dir) sets yaw = atan2(dx, dz). Models built facing +z render with Axis.YP.rotationDegrees(+yRot); models built facing +x use yRot - 90. Smoke tests MUST include an angled cast, because yaw 0 hides mirroring bugs.
+
+Ground trails, waves, cracks, spikes and floors hug the terrain: sample the ground client-side, cached per shape; hits follow the same ground path. Ground-kind shapes snap to the real surface at spawn. Never run a flat line from the caster’s feet.
+
+Keep the screen readable: mists and particle clouds small and translucent, big creatures modest near the player, domes and barriers MUST NOT block the caster’s view from inside (render the barrier inner face at 15% alpha), no LARGE_SMOKE, no bright additive glow on white.
+
+Emissive: every entity texture has a _e.png glowmask rendered full-bright with RenderType.eyes-style blending.
+
+Debris: pooled block-fragment entities, max 64 on screen, culled at 48 blocks.
+
+LOD: thin cubes with Lod.keep() / Lod.n() by distance; creature kinds at or above FIRST_CREATURE are never thinned.
+
+Clean up on state change: technique change, death or logout discards summons, marks, auras, blades and barriers owned by that player.
+Post effects and cinematics
+
+PostFx drives one post chain with uniforms: saturation, keepHue (two hues), invert, chromatic, radialBlur, vignette, letterbox. Values interpolate from the cinematic post track.
+
+Camera: CinematicDirector overrides the camera entity position and rotation in ViewportEvent.ComputeCameraAngles and the render-position hook; FOV via ComputeFov. Restore with a 4-frame blend.
+
+Title cards: brush-style font drawn as our own bitmap font asset; kanji from the cinematic JSON.
+
+Reduced Flashing setting removes invert and white frames and halves chromatic.
+Art production rules
+
+16 texels per block on every model; textures 16x16 items, 64x64 small entities, 128x128 large, up to 256x128 bosses.
+
+Cube budgets: small curse 40, large 120, boss 250.
+
+Everything is drawn new for this mod. No traced or ripped art, logos or title cards.
+9. PvP numbers and config
+pvpMult(source, target) = 1.0 unless both are players. Against players these apply, from data/jjkcraft/jjkcraft/pvp.json:
+ | 
+Rule | 
+Value vs players | 
+vs mobs and bosses
+ | 
+Technique damage, all techniques | 
+0.60x | 
+1.0x
+ | 
+Shrine moves (Vessel) | 
+0.50x | 
+1.0x
+ | 
+King’s Vessel form Output bonus | 
++15% | 
++30%
+ | 
+King’s Vessel form duration | 
+900t | 
+1200t
+ | 
+World-Cutting Slash | 
+Cannot take a player below 1 HP from above 50% max HP in one hit; 0.5x | 
+50 HP, ignores armor
+ | 
+Malevolent Shrine sure-hit | 
+4 HP/s, radius 32 | 
+6 HP/s, radius 40
+ | 
+Fuga | 
+0.5x, fire field 10 s | 
+full, fire field 20 s
+ | 
+Cleave | 
+6 + 10% max HP | 
+6 + 20% max HP
+ | 
+Unlimited Void freeze | 
+80t on, 20t off | 
+full duration
+ | 
+Cinematics with any player participant | 
+SHORT, 50t max | 
+FULL allowed
+ | 
+Respawn protection | 
+200t of no technique damage | 
+n/a
+ | 
+Black Flash | 
+2.5x as normal (skill reward is not nerfed) | 
+2.5x
+The Shrine nerf is deliberately small: a 20-finger Vessel still wins most even fights, but a Special-grade Limitless or a well-timed Simple Domain can answer it.
+Config (config/jjkcraft-server.toml, server-synced)
+Client config (jjkcraft-client.toml): cinematic_mode (full, short, off), reduced_flashing, move_callouts, kanji_titles, screen_shake_scale (0 to 1.5), hud_scale, ce_colorblind_palette.
+10. Milestones and acceptance tests
+Each milestone ships a jar to the jar branch only when every listed test passes in CI and the release gate in section 11 is met. GameTest names are the class and method to write.
+ | 
+Milestone | 
+Scope | 
+Acceptance tests (all MUST pass)
+ | 
+M0 Foundation | 
+Repo, CI, gradle pins, registries, SorcererData, CE bar, grades, Awakening roll (no cinematic), validate.py, mixins | 
+CeTests.regenOutOfCombat (2 CE/s at G4 over 200t, within 1). CeTests.regenHalvedInCombat. AwakeningTests.rollIsDeterministic (same seed + UUID gives the same technique). AwakeningTests.uniqueSkipsTaken. WorldTests.noExperimentalPrompt (client smoke log passes “Loaded advancements”).
+ | 
+M1 Combat core | 
+Epic Fight bridge, CE Reinforcement, Black Flash + cinematic, The Zone, training dummy readout, Cinematic Lock | 
+BlackFlashTests.hitsInsideWindow and .missesOutsideWindow (window 2t at G4). BlackFlashTests.pingCompensation (client stamp 2t late still lands). ZoneTests.stacksTo1800. CinematicTests.lockAppliesDamageAtImpactMark. CinematicTests.pvpForcesShort.
+ | 
+M2 First techniques | 
+Limitless, Ten Shadows (no Mahoraga), Straw Doll: all moves, anims, VFX, sounds, Hollow Purple cinematic, hand sign layer | 
+CastTests.rejectsOnCooldown, .rejectsLowCe, .refundOnInterrupt. LimitlessTests.infinityStopsArrow and .blackFlashBypassesInfinity. TenShadowsTests.dogsDespawnOnTechniqueChange. StrawDollTests.resonanceNeedsRemnant. Smoke scene covers all 15 moves plus angled casts.
+ | 
+M3 Domains | 
+Domain dimension, instances, barrier, sure-hit, burnout, clash, Simple Domain, Amplification, RCT; Unlimited Void, Chimera Shadow Garden | 
+DomainTests.occupantsReturnToEntry. .barrierBreaksFromOutsideAt120. .burnoutBlocksTechnique. ClashTests.higherRefinementWinsEqualPresses. ClashTests.timeoutTieCollapsesBoth. CounterTests.simpleDomainBlocksSureHit, .hrImmune, .amplificationBlocksSureHit. RctTests.fatigueLocksAt60. Two-client smoke: clash resolves the same on both.
+ | 
+M4 Curses and world | 
+Negative Energy map, 30 curses, Tokyo Jujutsu High, missions, exams, Finger Bearer, Detention Center | 
+NegativeEnergyTests.villagersRaiseValue, .exorcismLowersValue. SpawnTests.gradeFollowsValue. ExamTests.passPromotes. Every curse spawns, attacks and dies in the smoke scene.
+ | 
+M5 Remaining techniques | 
+The other 9 techniques, their domains, vows, cursed tools, Cursed Forge, fingers and Takeover | 
+SpeechTests.strainOverflowSilences. BoogieTests.swapPreservesVelocity. VowTests.breakLocksTechniques. FingerTests.nonVesselTakesDamage, .unlockOrder. TakeoverTests.cannotDieDuringTakeover. SentencingTests.verdictUsesLogs. Smoke covers all 61 moves.
+ | 
+M6 Bosses and events | 
+Rootmaw, Tidewyrm, Cindercrown, Patchwork, wheel_general, Night Parade, Kyoto Jujutsu High, Veiled Star Temple | 
+BossTests.phaseChangeAtThreshold per boss. BossTests.scalesWithPlayers. MahoragaTests.adaptsAfterFourTurns, .tamedOnOwnerKill. EventTests.nightParadeSixWaves.
+ | 
+M7 Shibuya and the Calamity King | 
+Shibuya Station, raid, Calamity King, all 20 fingers placed, King’s Vessel form | 
+FingerTests.all20Reachable (each source drops its finger in a test world). KingTests.fourPhases. KingsVesselTests.pvpNerfApplied (World-Cutting Slash leaves a full-HP player above 0).
+ | 
+M8 v1.0 | 
+Culling Game, PvP tuning, grief safeguards, performance pass, config screens, Codex | 
+CullingGameTests.scoring. TerrainTests.temporaryRestoresAfter1200t, .claimsRespected. Performance: 4 players, 20 curses, one domain: client 60 fps on the CI reference profile, server 20 tps over 2,400t.
+11. Definition of done and release gate
+A move is done when every box is true. A milestone is done when every move in it is done and its tests pass.
+Per move
+
+Data JSON passes validate.py; lang name and description present.
+
+Epic Fight or GeckoLib animation with antic, contact and recovery matching the Design tab’s timing class; hand sign if listed.
+
+VFX in the technique palette, readable at 20 blocks, no white-out, terrain-hugging where it travels on the ground.
+
+Three sound layers (cast, travel, impact) plus an empty voice slot.
+
+Cinematic file if the Design tab lists one, with FULL and SHORT ranges, tested in single-player and in PvP.
+
+Correct at yaw 0 and at an angle; correct on a slope.
+
+In the smoke scene with a screenshot; the screenshot is checked by eye before release.
+
+Cleans up on technique change, death and logout.
+Release gate (every milestone, in this order)
+
+Build the three.js preview page for the batch (tools/preview/<milestone>.html): one entry per new move with timed phases and beats, cube-built models, palette swatches. Render key ticks headlessly, look at the montage, fix anything blown out, sideways, floating or clipped. Send the page to Tyler.
+
+Update the codex (tools/codex, reads the data JSON), rebuild it, run its check, and republish the codex artifact to the same link.
+
+Bump mod_version, commit with the required trailers, push to main.
+
+Wait for CI. Read smoke.log (every move cast, hooks OK), skip narrator and OpenAL noise, review the screenshot montage. If the client log stops after “Loaded advancements”, a screen is blocking; fix before going on.
+
+Copy the jar from the jar branch and send it to Tyler with a two-line note: what’s new, what to try first.
+Never ship: a stub move, a missing animation, a placeholder texture, a failing test, a desync seen in the two-client smoke run, or any official art, logo or character likeness.

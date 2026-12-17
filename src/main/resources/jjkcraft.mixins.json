@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.tylermessick.jjkcraft.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["PrimaryLevelDataMixin", "WorldDimensionsMixin"],
+  "client": ["WorldOpenFlowsMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

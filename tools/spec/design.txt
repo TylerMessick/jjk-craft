@@ -1,0 +1,1089 @@
+
+Jujutsu Craft: Game Design Document
+ · 
+Overview
+Jujutsu Craft is a NeoForge 1.21.1 mod that turns Minecraft into a Jujutsu Kaisen action game: a cursed energy economy, one innate technique per player, domains that pull fights into their own space, and an authored cinematic for every finisher. It replaces the earlier personal build and is planned in milestones that each ship a playable jar.
+Design pillars
+
+Every move reads like the anime. Windup, hand sign, impact frame, sound and aftermath are authored per move. No move is a particle puff with a damage number.
+
+Execution beats grinding. Black Flash timing, domain clashes, Simple Domain reads and RCT management decide fights more than gear does.
+
+Domains are the centerpiece. A real pocket space, a real sure-hit, real counters, and a burnout cost after.
+
+Cinematics never steal the fight. Special-move cutscenes run 1.5 to 4 seconds, freeze everyone involved for that span, and can be set to Full, Short or Off.
+
+Readable in multiplayer. Every big move has a tell another player can see and answer.
+Target feel: a fight with a Grade 1 curse should look like a 20-second anime clip: dash in, trade blows, land a Black Flash, eat a counter, pop Simple Domain, then end it with a technique finisher and a camera cut.
+Stack: NeoForge 1.21.1, Java 21. Epic Fight for player combat animation, hit colliders and stamina-free move phases. GeckoLib 4 for curses, shikigami and animated props. Blockbench for all models and animations. A custom client cinematic director and post-process shaders for cutscenes.
+Scope of v1.0: 12 innate techniques, 6 player domains, 30 curses, 7 bosses, 5 structures, 3 server events, and a Culling Game PvP mode.
+Build source of truth: the Build spec tab. It turns this design into exact ids, schemas, formulas and tests, and it wins wherever the two differ. In the built mod, technique, move and item names follow the show, while bosses, summons and NPCs are original designs with original names (the mapping is in the Build spec).
+Cursed energy and progression
+Cursed energy (CE) is the one resource every technique, domain and counter spends, and a player’s grade decides how much of it they hold and how well they use it. Hunger and hearts stay vanilla; CE is its own bar.
+Awakening. A new player is a non-sorcerer: curses are invisible (rendered as a faint heat shimmer) and deal fear damage. Killing a Grade 4 curse with any weapon, or wearing Cursed Spectacles, triggers Awakening: a 3-second cutscene, curses become visible, and the player receives an innate technique. Server config picks how: random (weighted roll, default), choose (pick from a menu once), or admin.
+Origins (chosen at Awakening) | Origin | 
+CE | 
+Body | 
+Notes | Sorcerer | 
+Full pool | 
+Normal | 
+Gets an innate technique. Default. | Heavenly Restriction | 
+None | 
++60% damage, +40% speed, +8 armor, sees curses | 
+No technique, no domain. Immune to sure-hit (no CE to lock onto). Built for cursed tools. | Vessel | 
+Full pool | 
+Normal | 
+Starts with Shrine sealed. Unlocks by eating Sukuna’s Fingers (see Shrine).
+CE stats (grow with grade and training) | Stat | 
+Grade 4 | 
+Special grade | 
+What it does | Pool | 
+100 | 
+1,000 | 
+Max CE. | Output | 
+1.0x | 
+2.2x | 
+Multiplies technique damage. | Control | 
+0% | 
+45% | 
+Cuts CE cost and widens the Black Flash window. | Regen | 
+2/s out of combat | 
+12/s out of combat | 
+Halved in combat. Quartered inside a domain.
+Grades. Grade 4, 3, 2, Semi-1, 1, Special. Sorcerer XP comes from exorcising curses (XP scales with curse grade), Jujutsu High missions and Black Flashes (+250 XP each). Each grade above 3 needs a promotion exam: a scripted fight with an examiner at Jujutsu High. Grade unlocks: | Grade | 
+Unlocks | 4 | 
+Technique moves 1 and 2, CE Reinforcement | 3 | 
+Move 3, Simple Domain | 2 | 
+Move 4, Binding Vows, Black Flash can trigger The Zone | Semi-1 | 
+Extension technique, Reverse Cursed Technique (self-heal) | 1 | 
+Maximum technique, Domain Amplification, Domain Expansion | Special | 
+RCT output (heal others), domain refinement +2, technique reset after burnout
+CE Reinforcement. Hold Left Alt: melee damage +30%, armor +4, knockback resistance +50%, drains 4 CE/s. Required for Black Flash.
+Black Flash. On any reinforced melee hit, a 2-tick window (100 ms) opens on the impact frame; pressing attack again inside it lands a Black Flash for 2.5x damage, 1.5 seconds of target stagger and the black-lightning cinematic. Control widens the window to 4 ticks at Special. The window is never shown on screen; players learn the rhythm from the sound cue. After the first Black Flash in a fight, the player enters The Zone for 30 seconds: Output +25%, window +1 tick, CE regen not halved. Chaining Black Flashes stacks The Zone timer up to 90 seconds.
+Binding Vows (Sorcerer Profile menu, Grade 2+)
+
+Reveal technique. Holding the move key 1 second announces the technique in chat and above the head; that cast gets +25% Output.
+
+Restricted range. Pick one technique move to only work within 8 blocks; it gets +40% damage permanently.
+
+Time vow. Give up all technique use from 06:00 to 18:00 in-game; +30% Output at night.
+
+Life vow. At 4 hearts or less, Output +50%; at full health, Output -20%.
+Breaking a vow (the system breaks it if conditions are dodged with commands or mods) locks all techniques for one in-game day.
+Sukuna’s Fingers. 20 finger items, each a unique loot drop from a specific curse, structure or event. A Vessel who eats one unlocks the next Shrine move. A non-Vessel who eats one takes 10 hearts of damage and gains nothing. Each finger eaten raises the Takeover meter; at 15+ fingers, dropping under 3 hearts has a 10% chance per hit to hand control to an AI Sukuna for 20 seconds, which attacks everything nearby, allies included.
+Innate techniques
+v1.0 ships 12 techniques, each with four moves, an extension or maximum technique, and a domain where canon gives one. Damage is in HP before Output (2 HP = 1 heart; a Grade 1 player has 40 HP with the grade health bonus). Every move is a data record, so balance changes are JSON edits, not code.
+Default keys (all rebindable): Z, X, C, V = moves 1 to 4. B = extension or maximum technique. Hold G 0.6 s = Domain Expansion. N = Simple Domain. Hold H = Reverse Cursed Technique. Hold Left Alt = CE Reinforcement. Tap a move key to cast; hold it to charge where the move allows.
+Roster weights for the random roll: common (Straw Doll, Ratio, Blood Manipulation, Boogie Woogie) 14% each; rare (Ten Shadows, Cursed Speech, Disaster Flames, Cursed Spirit Manipulation, Deadly Sentencing, Idle Transfiguration) 6% each; legendary (Limitless) 2%. Shrine is Vessel-only.
+Limitless (Gojo)
+Space control: stop everything, pull it in, push it out, erase it. | Move | 
+Key | 
+CE | 
+Cooldown | 
+Effect | Infinity | 
+Z (toggle) | 
+6/s | 
+none | 
+Projectiles and melee stop 1 block out. Bypassed by Domain Amplification, sure-hit, Inverted Spear of Heaven, Black Flash, and soul attacks. | Blue | 
+X | 
+40 | 
+6 s | 
+Tap: blink 8 blocks. Hold: a pull point 12 blocks ahead for 3 s, 4 HP/s, drags mobs and loose blocks in. | Red | 
+C | 
+70 | 
+10 s | 
+0.8 s charge, then a beam: 14 HP, 20-block knockback, breaks blocks of hardness 3 or less (config). | Maximum Blue | 
+V | 
+120 | 
+25 s | 
+6-block pull zone for 5 s that crushes: 6 HP/s, lifts everything 4 blocks. | Hollow Purple | 
+B | 
+300 | 
+90 s | 
+Cutscene. Blue and Red merge; a 60-block line, 40 HP, erases a 3-block-radius tunnel (config).
+Domain: Unlimited Void.
+Ten Shadows (Megumi)
+A summoner. Each shikigami is a GeckoLib entity with its own AI and hand sign. A destroyed shikigami is gone for one in-game day (config canon_permadeath makes it permanent). | Move | 
+Key | 
+CE | 
+Cooldown | 
+Effect | Divine Dogs | 
+Z | 
+50 | 
+20 s | 
+Two wolves (30 HP each) that flank and bite for 5 HP. Hold Z with one dog dead to merge into Divine Dog: Totality. | Nue | 
+X | 
+60 | 
+25 s | 
+Winged owl. Tap: lightning dive at target, 10 HP and stun. Hold: grab the caster and fly 15 s. | Toad | 
+C | 
+30 | 
+8 s | 
+Tongue pull or bind a target for 2 s. | Max Elephant / Rabbit Escape | 
+V | 
+90 / 40 | 
+30 s | 
+Tap: elephant drops a 6-block flood wave. Hold: 30 rabbits scatter as decoys for 4 s. | Shadow Travel | 
+B (tap) | 
+20/s | 
+none | 
+Sink into the shadow and move under the floor; blocked by light level 12+. Sneak on a shadow to open a 9-slot shadow inventory. | Mahoraga | 
+B (hold 2 s) | 
+400 | 
+1 day | 
+Cutscene. Summons Mahoraga hostile to everyone, the caster included. Defeating it tames it permanently. Adapts: every 4 s a damage type hits it, the wheel turns; after 4 turns it is immune to that type and heals 25%.
+Domain: Chimera Shadow Garden (incomplete).
+Shrine (Sukuna, Vessel only)
+Gated by fingers eaten. The strongest kit in the mod, paid for with the Takeover meter. | Move | 
+Fingers | 
+CE | 
+Cooldown | 
+Effect | Dismantle | 
+1 | 
+30 | 
+2 s | 
+Invisible ranged slash, 8 HP, cuts soft blocks in a 3-block arc. | Cleave | 
+3 | 
+60 | 
+8 s | 
+Touch range. Damage = 20% of target max HP + 6, scaled to the target’s toughness. | Dismantle Web | 
+6 | 
+110 | 
+15 s | 
+A 6x6 grid of slashes, 6 HP per cut, 5 cuts. | Fuga (Open) | 
+15 | 
+250 | 
+60 s | 
+Cutscene. Flame bow, arrow explodes in an 8-block radius, sets a 20-block fire field. | World-Cutting Slash | 
+20 | 
+400 | 
+120 s | 
+Cutscene. Cuts space: ignores Infinity, armor and barriers. 50 HP line.
+Domain: Malevolent Shrine (unlocks at 10 fingers).
+Cursed Speech (Inumaki)
+Commands cost CE and Throat Strain (0 to 100). A target of a higher grade doubles the strain. At 100 the caster coughs blood, takes 6 HP and loses speech for 30 s. Throat Syrup clears 50 strain. | Move | 
+Key | 
+CE | 
+Strain | 
+Effect | Don’t Move | 
+Z | 
+30 | 
+15 | 
+Root all targets in a 10-block cone for 2 s. | Blast Away | 
+X | 
+40 | 
+20 | 
+12-block knockback. | Get Crushed | 
+C | 
+60 | 
+30 | 
+12 HP and slowness in a 4-block radius. | Sleep | 
+V | 
+50 | 
+25 | 
+Mobs sleep 5 s; players black out for 1.5 s. | Explode | 
+B | 
+150 | 
+60 | 
+24 HP in a 6-block radius. Cutscene.
+No domain. Cursed Speech gets Simple Domain at Grade 4 instead of 3.
+Straw Doll (Nobara)
+Hammer and nails. Range and curse-at-a-distance. | Move | 
+Key | 
+CE | 
+Cooldown | 
+Effect | Nail Volley | 
+Z | 
+15 | 
+1.5 s | 
+Throw 3 nails, 4 HP each. | Hairpin | 
+X | 
+40 | 
+8 s | 
+Every nail stuck in a target or block within 20 blocks detonates for 6 HP. | Resonance | 
+C | 
+90 | 
+25 s | 
+Needs a Remnant (any target’s drop from a hit). Nail the doll: 16 HP to that target anywhere within 64 blocks, through walls, soul damage. Cutscene. | Hammer Slam | 
+V | 
+30 | 
+6 s | 
+Reinforced hammer hit, 10 HP, launches upward.
+No domain.
+Ratio (Nanami)
+Precision melee. Rewards aim more than any other kit. | Move | 
+Key | 
+CE | 
+Cooldown | 
+Effect | 7:3 Mark | 
+Z | 
+20 | 
+4 s | 
+Paints a line at the 7:3 point of the target’s body. Hits landed on the line are forced crits for 2x damage. | Overtime | 
+X (toggle) | 
+0 | 
+none | 
+Usable only 18:00 to 06:00 in-game. Output +50%, tie comes off. | Collapse | 
+C | 
+80 | 
+20 s | 
+Strike a wall at its 7:3 point: a 7x7 section shatters into falling-block shrapnel, 12 HP. Cutscene. | Cleaver Rush | 
+V | 
+40 | 
+8 s | 
+4-hit reinforced combo; the last hit always lands on the 7:3 line.
+No domain.
+Boogie Woogie (Todo)
+Position swaps on a clap. Anything with CE within 30 blocks can be swapped: players, mobs, curses, thrown items, shikigami. The skill ceiling is the fake clap. | Move | 
+Key | 
+CE | 
+Cooldown | 
+Effect | Swap Self | 
+Z | 
+10 | 
+0.6 s | 
+Swap places with the crosshair target. | Swap Pair | 
+X | 
+15 | 
+1 s | 
+Swap the last two entities you tagged with a hit or a look. | Fake Clap | 
+C | 
+5 | 
+0.6 s | 
+Identical clap, sound and hand flash, no swap. Mob AI dodges as if a swap is coming. | Brother Rush | 
+V | 
+60 | 
+15 s | 
+Three swaps and three reinforced punches in 1.5 s, the last can Black Flash.
+No domain.
+Blood Manipulation (Choso)
+Spends HP and CE together. Blood Packs restore 10 HP worth of blood without healing the user’s real HP. | Move | 
+Key | 
+CE + HP | 
+Cooldown | 
+Effect | Piercing Blood | 
+Z | 
+50 + 2 | 
+8 s | 
+1 s charge between the palms, then a beam that pierces 3 targets for 18 HP. Cutscene on a full charge. | Slicing Exorcism | 
+X | 
+30 + 1 | 
+4 s | 
+Two spinning blood disks that bounce once, 7 HP each. | Flowing Red Scale | 
+C | 
+40 + 2 | 
+30 s | 
+10 s buff: speed +30%, melee +40%, immune to slowness and poison. | Supernova | 
+V | 
+80 + 4 | 
+18 s | 
+Six blood orbs orbit then burst in a 5-block radius, 4 HP each.
+No domain.
+Idle Transfiguration (Mahito)
+Touches the soul. A Mahito player takes 50% less damage from anything that does not hit the soul (Shrine, Resonance, Split Soul Katana, Mahito-vs-Mahito, Black Flash). | Move | 
+Key | 
+CE | 
+Cooldown | 
+Effect | Soul Touch | 
+Z | 
+30 | 
+3 s | 
+Palm strike, 10 HP that ignores armor, slowness II 3 s. | Transfigured Humans | 
+X | 
+60 | 
+20 s | 
+Turn a villager, zombie or skeleton into a Transfigured Human minion (max 4). | Polymorphic Soul Isomer | 
+C | 
+70 | 
+15 s | 
+Launch stored minions as fleshy missiles, 8 HP each. | Body Repel | 
+V | 
+20 | 
+2 s | 
+Cycle self-shapes: blade arm (+reach, +6 HP melee), wing glide, spike shell (thorns 4). | Instant Spirit Body of Distorted Killing | 
+B | 
+300 | 
+120 s | 
+Cutscene. 20 s transformation: 2x melee, +20 armor, every hit is soul damage.
+Domain: Self-Embodiment of Perfection.
+Disaster Flames (Jogo)
+Area denial with fire. Fire from this kit ignores Fire Resistance. | Move | 
+Key | 
+CE | 
+Cooldown | 
+Effect | Ember Insects | 
+Z | 
+25 | 
+3 s | 
+Five homing fire insects, 3 HP each, explode on contact. | Volcano | 
+X | 
+60 | 
+10 s | 
+Marks the ground 1 s, then erupts: 14 HP, launch 8 blocks, 3 s of lava pool. | Flame Breath | 
+C | 
+15/s | 
+none | 
+Cone of fire, 6 blocks, 4 HP/s. | Maximum: Meteor | 
+B | 
+350 | 
+120 s | 
+Cutscene. A 12-block molten rock drops from 80 blocks up: 45 HP in a 10-block radius, crater and fire field.
+Domain: Coffin of the Iron Mountain.
+Deadly Sentencing (Higuruma)
+A domain-first kit. The gavel is weak outside a domain and lethal after a guilty verdict. | Move | 
+Key | 
+CE | 
+Cooldown | 
+Effect | Gavel Strike | 
+Z | 
+15 | 
+1 s | 
+Heavy melee, 9 HP. | Gavel Grow | 
+X | 
+30 | 
+6 s | 
+The gavel grows to 5 blocks for one swing, 14 HP, sweeps. | Judgeman | 
+C | 
+40 | 
+30 s | 
+Summon Judgeman as a 10 s decoy that draws aggro. | Executioner’s Sword | 
+V | 
+0 | 
+none | 
+Only after a Death Penalty verdict: 60 s of a sword whose hits kill the convicted target outright.
+Domain: Deadly Sentencing.
+Cursed Spirit Manipulation (Geto)
+A collector. Any curse at your grade or lower, under 20% HP, can be absorbed. | Move | 
+Key | 
+CE | 
+Cooldown | 
+Effect | Absorb | 
+Z | 
+30 | 
+2 s | 
+Swallow a weakened curse into the Curse Roster (8 slots; bosses take 2). | Release | 
+X | 
+20 x grade | 
+5 s | 
+Release the selected curse as an ally for 60 s with its own AI and moves. | Swap | 
+C | 
+0 | 
+none | 
+Cycle the selected Roster slot. | Rainbow Dragon | 
+V | 
+100 | 
+40 s | 
+Only if the Roster holds the Rainbow Dragon (Grade 1 drop): ride and ram, 16 HP, nearly unbreakable. | Maximum: Uzumaki | 
+B | 
+250 | 
+120 s | 
+Cutscene. Consumes every stored curse into one spiral blast; damage = 8 x the sum of their grades.
+No domain.
+Planned for v1.1
+Copy (Yuta) with Rika and Authentic Mutual Love; Idle Death Gamble (Hakari) with the jackpot domain; Projection Sorcery (Naoya); Star Rage (Yuki); Comedian (Takaba). Each enters only when it has a full animation set and a cutscene, never as a stub.
+Domains, counters, RCT and Black Flash
+A Domain Expansion builds a closed barrier, moves everyone inside into a private copy of that space, and gives the caster a sure-hit: their technique lands on every target inside who has no counter. Every domain costs most of the pool and burns the technique out afterward, so casting one is a commitment.
+How a domain works
+
+Cast. Hold G 0.6 s. The hand sign plays (cutscene, see Cutscene system). The caster is invulnerable during the cast; anyone can interrupt it only with a hit that does 25%+ of the caster’s max HP in the first 0.6 s.
+
+Barrier. A sphere, radius 16 blocks at Grade 1 rising to 28 at Special. Everyone inside is moved into a domain dimension instance that copies the terrain inside the sphere for the duration (open domains skip this; see Malevolent Shrine).
+
+Sure-hit. Every 1 s the domain’s sure-hit effect applies to each target without a counter.
+
+Duration. 20 s base, +1 s per 50 CE left in the pool on cast. Ends early if the barrier breaks or the caster dies.
+
+Burnout. The caster cannot use any technique move for 45 s (Special: 20 s, or 0 s if they spend 100 CE on RCT reset). Melee, tools and CE Reinforcement still work.
+Barrier HP. The barrier is built to keep people in, so it is weak from outside: 400 HP from inside, 120 HP from outside. Breaking it ends the domain and stuns the caster 2 s.
+Refinement and clashes. Each domain has a Refinement score: 10 + grade bonus (0 to 6) + domain mastery (0 to 5, from casts and wins). When two domains are cast within 6 s of each other in overlapping range, a Domain Clash starts: a center-screen tug bar where both casters tap their domain key on beats that pulse every 0.5 s. Each clean beat pushes the bar by your Refinement. First to the edge wins; the loser’s domain collapses and they take burnout with no sure-hit dealt. Clashes last 6 s max; a tie collapses both.
+Counters | Counter | 
+Unlock | 
+Cost | 
+Effect | 
+Trade-off | Simple Domain | 
+Grade 3 | 
+8 CE/s | 
+A 2-block circle at your feet; sure-hit does not apply inside it. | 
+You can move only 1 block per second and cannot use technique moves. | Hollow Wicker Basket | 
+Cursed tool item | 
+4 CE/s | 
+Same as Simple Domain. | 
+Both hands locked; no attacks at all. | Domain Amplification | 
+Grade 1 | 
+12 CE/s | 
+Coat your body: techniques that touch you are nullified (Infinity, sure-hit, Idle Transfiguration). | 
+Your own technique is off while it is on. | Break the barrier | 
+Any | 
+none | 
+Deal 120 HP to the barrier from outside, or 400 from inside. | 
+Needs time or a big hit. | Counter-domain | 
+Grade 1 | 
+Domain cost | 
+Start a clash. | 
+Losing means full burnout and you are still inside theirs. | Heavenly Restriction | 
+Origin | 
+none | 
+Sure-hit cannot lock on. | 
+Still trapped inside with the caster.
+Player domains in v1.0 | Domain | 
+Technique | 
+Type | 
+Sure-hit (every 1 s) | 
+Inside rules | Unlimited Void | 
+Limitless | 
+Closed | 
+Info overload: players are frozen with a white-out screen for 4 s, then 1 s free, repeat. Mobs frozen for the full duration. | 
+Caster takes no damage from frozen targets. Pairs with any free attack. | Malevolent Shrine | 
+Shrine | 
+Open (no barrier) | 
+Dismantle and Cleave on everything in range, blocks included: 6 HP/s to entities, terrain shredded (rolled back after on servers). Radius 40. | 
+Ends with an automatic Fuga if the caster has 15+ fingers. Cannot be broken; only escaped or clashed. | Chimera Shadow Garden | 
+Ten Shadows | 
+Incomplete, no sure-hit | 
+The floor becomes shadow: shikigami summon for free and duplicate (2 of each), caster can Shadow Travel anywhere. | 
+Weakest refinement (base 7), cheapest cast (200 CE). | Self-Embodiment of Perfection | 
+Idle Transfiguration | 
+Closed | 
+Soul Touch on every target: 8 HP that ignores armor, stacking slowness; at 5 stacks the target is transfigured (mobs die, players take 30 HP). | 
+Domain Amplification fully blocks it. | Coffin of the Iron Mountain | 
+Disaster Flames | 
+Closed | 
+Volcanic heat: 7 HP/s fire damage, ignores Fire Resistance, sets targets ablaze. | 
+Lava floor, ash fog limits view to 10 blocks. | Deadly Sentencing | 
+Deadly Sentencing | 
+Closed, no violence | 
+No damage. A trial starts (below). | 
+All violence inside is blocked until the verdict.
+Deadly Sentencing trial. Judgeman reads one charge from the defendant’s recent record (kills of villagers, players, iron golems, broken vows, griefed blocks logged by the mod). The defendant gets one chance: answer from three options, or stay silent. The prosecutor (caster) answers too. The verdict is scored on what the logs show, not on luck. Guilty verdicts, by severity: Confiscation (lose the technique for the rest of the fight), or Death Penalty (the caster’s gavel becomes the Executioner’s Sword). Not guilty ends the domain with burnout.
+Reverse Cursed Technique
+
+Self heal (Semi-1): hold H, 2 CE per HP healed, 4 HP/s; 10 HP/s at Special.
+
+Limb and effect reset (Grade 1): clears slowness, poison, wither, bleed and Mahito stacks for 80 CE.
+
+Technique reset (Special): clears domain burnout for 100 CE.
+
+Output RCT (Special): heal another player at 3 CE per HP, or deal positive-energy damage to curses (2x vs curses).
+
+Brain burn: each second of RCT adds 1 Fatigue; at 60 RCT stops for 20 s. Black Flash resets Fatigue (canon: the Zone sharpens RCT).
+Black Flash rules sit under Cursed energy. Inside a domain, Black Flash still lands and is the only melee hit that can break through Infinity.
+Cursed tools
+Cursed tools are the gear layer: they hold their own CE, work for Heavenly Restriction players, and several exist to break specific techniques. Each is an Epic Fight weapon with its own move set, so a tool changes how you fight, not just your damage number.
+Getting them. Grade 4 to 2 tools are forged at the Cursed Forge (Jujutsu High) from Cursed Cores (curse drops; core grade = curse grade) plus vanilla metals. Grade 1 and Special tools are unique drops from bosses, events and structure vaults, one per world unless config allows duplicates. | Tool | 
+Grade | 
+Weapon type | 
+Signature effect | 
+Source | Slaughter Demon | 
+4 | 
+Short sword | 
++15% damage to Grade 3 and lower curses. | 
+Forge | Cursed Nunchaku | 
+3 | 
+Dual | 
+4-hit chains build a stack; 4 stacks = guaranteed Black Flash window +2 ticks. | 
+Forge | Dragon-Bone | 
+2 | 
+Greatsword | 
+Stores 20% of damage you take; release it all on the next hit as a jet burst. | 
+Forge | Kamutoke | 
+1 | 
+Short staff | 
+Lightning strike on a 12-block target every 8 s; one use per CE refill in canon, here a 60 s cooldown. | 
+Shibuya event | Split Soul Katana | 
+Special | 
+Katana | 
+Every hit is soul damage: ignores armor, hardness and Mahito’s resistance. | 
+Hanami boss | Inverted Spear of Heaven | 
+Special | 
+Short spear | 
+Hits nullify active techniques on the target for 3 s: drops Infinity, ends Simple Domain, unsummons one shikigami. | 
+Star Religious Group Compound vault | Chain of a Thousand Miles | 
+Special | 
+Chain | 
+Reach up to 30 blocks; pairs with the Spear for a thrown spear on a chain. | 
+Same vault | Playful Cloud | 
+Special | 
+Three-section staff | 
+Pure physical force: damage scales with the user’s melee damage, not CE. Best HR weapon. | 
+Culling Game reward | Black Rope | 
+Special | 
+Rope | 
+Wraps a target 2 s and dispels one active technique or summon per wrap; 5 uses then breaks. | 
+Night Parade event | Inventory Curse | 
+Special | 
+Worn curse | 
+Extra 27-slot inventory worn around the body; holds any item, even unique tools. | 
+Toji-style HR quest | Hollow Wicker Basket | 
+1 | 
+Held | 
+Simple Domain counter for players without Simple Domain (see Domains). | 
+Kyoto Jujutsu High shop | Cursed Spectacles | 
+4 | 
+Helmet slot | 
+Non-sorcerers can see curses. | 
+Forge | Prison Realm | 
+Special | 
+Artifact | 
+A cube that seals one boss-tier target for 1 minute when it is within 4 blocks for 1 s straight. One use per world, recharges after 7 days. | 
+Shibuya event
+Binding vow on tools. At Grade 2, a player can bind a vow to one tool (e.g. only use it under 50% HP) for +25% damage on that tool.
+Sukuna’s Fingers are also cursed objects: 20 finger items placed across the world (see Curses, bosses and world gen), shown in a Finger Ledger in the Codex.
+Curses, bosses and world gen
+Curses grow out of people’s fear, so the world spawns them where fear is: villages, places where players die, and at night. Vanilla hostiles stay by default; config curses_replace_hostiles swaps night spawns over to curses entirely.
+Negative Energy map. Every chunk holds a Negative Energy value (0 to 100), saved per chunk. It rises with villager count (+1 per villager), player and villager deaths (+10 each, decays over 3 days), night (+15), and cursed structures (+40 near them). Spawn grade follows the value: 0 to 30 Grade 4, 31 to 55 Grade 3, 56 to 75 Grade 2, 76 to 90 Grade 1, 91+ can spawn a Special-grade wanderer once per world day. Exorcising curses lowers the chunk’s value, so clearing a village actually makes it safer.
+Curse roster (30 in v1.0, all GeckoLib, grotesque and asymmetric; sample below) | Curse | 
+Grade | 
+HP | 
+Behavior | 
+Drop | Fly Head | 
+4 | 
+6 | 
+Swarms of 5, buzz and nip. | 
+Grade 4 Core | Crawling Mouth | 
+4 | 
+12 | 
+Hides in grass, lunges and grabs ankles (root 1 s). | 
+Grade 4 Core | Roppongi Lump | 
+3 | 
+30 | 
+Slow; splits into two smaller lumps at half HP. | 
+Grade 3 Core | Hospital Hand | 
+3 | 
+24 | 
+Long arms reach through walls 2 blocks thick. | 
+Grade 3 Core | Smile Curse | 
+2 | 
+60 | 
+Teleports behind the player when not looked at. | 
+Grade 2 Core | Rainbow Dragon | 
+1 | 
+140 | 
+Flying serpent, ram attacks, armored scales. | 
+Grade 1 Core, Roster unlock for Geto | Finger Bearer | 
+Special | 
+300 | 
+Boss (below). | 
+Finger
+Bosses | Boss | 
+Where | 
+Phases | 
+Signature moves | 
+Drops | Finger Bearer | 
+Detention Center structure | 
+2 | 
+Wall-crawl pounce, regenerating limbs, Phase 2 grows a second mouth that spits Grade 3 curses. | 
+Finger, Special Core | Hanami | 
+Cursed Forest biome variant | 
+3 | 
+Root eruptions, Flower Field (slows and drains CE), wooden armor that must be cracked with Black Flash or soul damage. | 
+Split Soul Katana, Finger | Dagon | 
+Ocean monument variant | 
+3 | 
+Fish shikigami swarms; Phase 3 casts Horizon of the Captivating Skandha (beach domain, sure-hit shikigami bites). | 
+Finger x2 | Jogo | 
+Volcano structure in Badlands | 
+3 | 
+Ember Insects, Volcano, Meteor; Phase 3 casts Coffin of the Iron Mountain. | 
+Finger, Disaster Flames reroll token | Mahito | 
+Sewer under any large village | 
+3 | 
+Transfigured Human hordes, Body Repel shapes; Phase 3 Instant Spirit Body and his domain. Takes 50% less from non-soul hits. | 
+Finger, Idle Transfiguration reroll token | Mahoraga | 
+Summoned by Ten Shadows, or wild in Shibuya floor 4 | 
+1 (adaptive) | 
+Sword of Extermination (positive energy, 2x vs curses), wheel adaptation per damage type. | 
+Tamed (Ten Shadows) or Wheel trophy | Ryomen Sukuna | 
+Shibuya raid, final floor; or summoned at a 20-finger shrine | 
+4 | 
+Dismantle, Cleave, Fuga, World-Cutting Slash, Malevolent Shrine, Mahoraga summon in Phase 4. Built for 4 players. | 
+Sukuna’s Shrine trophy, title, all-technique cosmetic
+Every boss phase change plays a 2 to 3 s cinematic (see Cutscene system). Boss HP scales by +60% per extra player within 48 blocks.
+Structures (jigsaw structures with templates per piece)
+
+Tokyo Jujutsu High. Hub. Spawns once near world spawn. Mission board, Cursed Forge, training dummies that report damage and Black Flash timing, grade exam arena, dorms with a respawn bed.
+
+Kyoto Jujutsu High. Rival hub 2,000+ blocks away. Shop (Hollow Wicker Basket, Throat Syrup, Blood Packs), exchange-event arena.
+
+Detention Center. A Finger Bearer lair with a pocket-domain interior that shifts rooms.
+
+Shibuya Station. Rare city structure, 5 underground floors; home of the Shibuya raid.
+
+Star Religious Group Compound. Mountain temple with a vault guarded by HR assassin mobs; holds the Inverted Spear and the Chain.
+Sukuna’s Fingers (20). Finger Bearer x3 (respawns per new structure), Hanami 1, Dagon 2, Jogo 1, Mahito 1, Detention Center vaults 3, Shibuya floors 4, Night Parade top wave 2, Culling Game top scorer 1, Special-grade wanderers 2. The Finger Ledger shows the source of each missing finger, not its location.
+Server events
+
+Night Parade of a Hundred Demons. Triggers on a full moon if a player is Grade 2+. Six waves of curses march on Jujutsu High over one night.
+
+Shibuya Incident. Triggered by entering Shibuya floor 1. A veil drops over the structure, no one leaves until the raid ends or everyone dies. Five floors, the last is Sukuna.
+
+Culling Game. An admin or vote-started PvP mode (see Multiplayer).
+Animation spec
+Every player move is an Epic Fight attack animation with authored phases, and every curse, shikigami and prop is a GeckoLib animation; nothing moves by code-driven rotation alone. All animations are keyed in Blockbench at 60 fps for smooth client playback, while gameplay events (hits, spawns, damage) fire on 20 tps server ticks.
+Pipelines
+
+Player body: Epic Fight biped armature, authored in Blockbench with the Epic Fight animation exporter. Each move is an AttackAnimation JSON with phases antic, preDelay, contact, recovery, a collider per phase, and root motion for lunges.
+
+Hands and fingers: Epic Fight’s biped has no finger bones, so hand signs use a separate Hand Sign Layer: a 10-bone-per-hand model rendered over the first-person and third-person arms during a sign, swapped in for its frames only.
+
+Entities: GeckoLib 4 .geo.json + .animation.json, with controllers base (idle, walk, run), action (attacks, casts) and face (eyes, mouths). Animation events in GeckoLib keyframes trigger sounds and particles so they line up to the frame.
+
+Camera-linked moments run through the Cutscene system, not the animation, so animations stay reusable outside cinematics.
+Timing standards (ticks at 20 tps; 1 tick = 50 ms) | Move class | 
+Antic | 
+Contact | 
+Recovery | 
+Hitstop on hit | 
+Camera shake | Light melee | 
+2 | 
+1 | 
+4 | 
+2 | 
+0.1 | Heavy / reinforced melee | 
+5 | 
+2 | 
+7 | 
+4 | 
+0.25 | Black Flash | 
+(reuses the hit) | 
+1 | 
+10 | 
+8 | 
+0.6 + chromatic split | Quick technique (Dismantle, Swap) | 
+3 | 
+1 | 
+4 | 
+3 | 
+0.15 | Charged technique (Red, Piercing Blood) | 
+8 to 16 | 
+2 | 
+10 | 
+5 | 
+0.4 | Summon with hand sign | 
+10 | 
+n/a | 
+6 | 
+n/a | 
+0.1 | Domain cast | 
+12 (sign) + cutscene | 
+n/a | 
+8 | 
+n/a | 
+0.5 on barrier close
+Rules every animation follows
+
+Anticipation before power. No move goes straight to contact; the smallest antic is 2 ticks with a visible pullback.
+
+Hitstop on both sides. Attacker and target freeze for the hitstop ticks; the target flashes white for 1 frame.
+
+Smears and stretch. Heavy hits get 2 to 3 frames of bone scale stretch along the swing and a smear mesh on the limb.
+
+Follow-through. Recovery shows the body settling, never a snap to idle. Blend out is 4 frames minimum.
+
+Cancel windows. Light melee can cancel into a technique in the last 2 recovery ticks; techniques cannot cancel into each other except Boogie Woogie swaps.
+
+Readable tells. Every move that can be dodged shows its tell at least 6 ticks before contact (glow on the hands, a sign, a sound).
+
+Mirror check. Third-person must read in silhouette at 20 blocks; first-person must show the hands for every sign.
+Hand sign library (Hand Sign Layer clips, 10 to 14 frames each) | Sign | 
+Used by | Crossed index and middle fingers | 
+Unlimited Void, Hollow Purple start | Enmaten (both palms, fingers interlocked upward) | 
+Malevolent Shrine | Dog shadow | 
+Divine Dogs | Bird shadow (thumbs linked) | 
+Nue | Toad shadow | 
+Toad | Palms pressed, one thumb out | 
+Mahoraga, Chimera Shadow Garden | Prayer palms, fingers bent | 
+Self-Embodiment of Perfection | Open hand, palm up, Judgeman’s gavel grip | 
+Deadly Sentencing | Clap | 
+Boogie Woogie (every swap) | Fingertips to mouth seal | 
+Cursed Speech (seal opens on cast) | Palms apart, blood ball between | 
+Piercing Blood charge
+Animation budget for v1.0 | Group | 
+Clips | Player base (idle, guard, dodges, CE Reinforcement stance, Simple Domain stance, RCT, hits taken, knockdown, get-up) | 
+32 | Technique moves (12 techniques, about 6 clips each with charge loops) | 
+80 | Cursed tool move sets (13 tools, 4 to 6 clips each) | 
+65 | Hand signs | 
+11 | Curses (30, about 6 each) | 
+180 | Bosses (7, 18 to 30 each) | 
+160 | Shikigami and summons | 
+40 | Props (domain shrine, barrier close, Prison Realm) | 
+15
+About 580 clips. Quality gate: a clip ships only when its in-game capture side by side with a reference frame of the move reads as the same beat.
+Textures, models and art direction
+The look is “anime frames in Minecraft’s pixel grid”: every model and texture keeps vanilla’s 16 texels per block so the mod sits in the world naturally, and the anime energy comes from color, emissive light, VFX and camera, not from higher resolution.
+Resolution and model rules | Asset | 
+Texture | 
+Model budget | 
+Notes | Items and tools | 
+16x16 (hero tools 32x32 in hand only) | 
+Blockbench 3D in hand | 
+Hero tools: Split Soul Katana, Inverted Spear, Playful Cloud, Kamutoke. | Blocks | 
+16x16 | 
+Vanilla cubes | 
+Cursed Forge, barrier blocks, shrine pieces, talisman blocks. | Small curses | 
+64x64 | 
+40 cubes max | 
+1 texel = 1/16 block, same as vanilla mobs. | Large curses and shikigami | 
+128x128 | 
+120 cubes max | 
+Mahoraga, Rainbow Dragon, Rika (v1.1). | Bosses | 
+128x128 or 256x128 | 
+250 cubes max | 
+Separate emissive map. | Player overlays | 
+64x64 skin layer | 
+none | 
+Sukuna markings, glowing eyes, blood on face.
+Emissive maps. Every curse, shikigami and VFX texture has a _e emissive layer rendered full-bright: eyes, mouths, cursed energy veins, technique glow. This is what makes a curse read at night.
+Palettes | Element | 
+Core colors | 
+Notes | Base cursed energy | 
+#1B1F3B, #3A5BFF, #9DB4FF | 
+Blue-black flame, always with a darker core than edge. | Limitless | 
+Blue #2E6BFF, Red #FF2E3F, Purple #8A3BFF, Six Eyes #A8E6FF | 
+Purple always has white noise inside. | Shrine and Sukuna | 
+#8B0000, #1A0000, bone #E8DCC4 | 
+Slashes are invisible except a 1-frame white line. | Ten Shadows | 
+Ink #0B0B12, rim violet #5E3FA8, white highlights | 
+Shikigami look brushed in ink. | Disaster Flames | 
+#FF6A00, #FFD23F, ash #3B3B3B | 
+Smoke always dark, never gray-white. | Blood Manipulation | 
+#7A0010, highlight #FF2A3D | 
+Wet specular dot on every blood mesh. | Idle Transfiguration | 
+Flesh #C98E7A, stitches #3B1F1F, soul cyan #5BE3D3 | 
+Soul hits flash cyan. | Black Flash | 
+Black #000000, red #FF1E1E edges | 
+Spark lasts 6 frames with full chromatic split.
+Curse design language. Grotesque and asymmetric: extra eyes and mouths in the wrong places, sickly skin tones, one limb too long. Grade shows in scale and detail: Grade 4 curses are blobs with one feature; Special grades get full anatomy and an unsettling idle (Mahito’s stitches crawl, Hanami’s eyes are branches).
+VFX (custom particle and mesh system, not vanilla particles)
+
+CE aura: layered camera-facing quads with an 8-frame flame flipbook (16x32), emissive, 3 layers at different speeds; scales with Output.
+
+Impact frames: on Black Flash and finishers, a 2-frame inverted-color flash of the whole screen with black outlines (post shader).
+
+Slashes: curved ribbon meshes that fade over 6 frames; Dismantle shows only 1 frame.
+
+Debris: block-textured fragment entities (pooled, max 64 on screen) on any terrain-breaking move.
+
+Barrier: domain barrier is a sphere mesh with a black ink spill texture that closes from the bottom up over 1 s.
+Domain interiors
+
+Unlimited Void: custom sky shader (a starfield with slow-moving galaxies, white rim), floor is a mirror plane.
+
+Malevolent Shrine: a GeckoLib shrine prop (mouth gate, skull piles, horned roof) dropped on the battlefield; sky turns blood-red with black clouds.
+
+Chimera Shadow Garden: ink-black liquid floor with rippling reflections.
+
+Self-Embodiment of Perfection: a giant ribcage of hands closing overhead.
+
+Coffin of the Iron Mountain: volcano interior, lava floor, ash fog.
+
+Deadly Sentencing: a courtroom of white walls with Judgeman seated above.
+Audio (paired with art): every move gets 3 sound layers: the cast, the travel and the impact, plus a voice-line slot. Voice lines are optional sound events left empty in the release so players can drop in their own resource pack; the mod ships original sound design only.
+Special move cutscene system
+Every maximum technique, domain, Black Flash and boss phase change plays an authored cinematic: a 0.8 to 4 second camera sequence with post effects, title card and synced sound, while the server freezes everyone involved so the fight resumes exactly where it was. Cutscenes are data files, so new ones need no code.
+How it works
+
+Trigger. The server resolves the move, picks its cinematic id, and locks the participants: the caster plus every entity the move will hit, chosen at trigger time.
+
+Cinematic Lock. Participants are frozen (no movement, no AI, no damage taken) for the cinematic’s length. Damage and knockback are queued and applied on the cinematic’s impact mark, using the positions locked at trigger. This keeps hits fair and stops lag from changing results.
+
+Playback. The server sends one packet: cinematic id, caster, participant list, seed. Each client’s Cinematic Director plays the timeline locally, relative to the caster’s position and facing.
+
+Bystanders (within 64 blocks, not participants) see a spectator version: no camera takeover, full VFX, the title card and sound. They are not frozen, but cannot damage locked participants.
+
+Release. Control returns on the last frame with a 4-frame camera blend back to the player view.
+Timeline format (assets/jujutsucraft/cinematics/<id>.json). Tracks:
+
+camera: keyframes of position and look target relative to the caster or a participant, FOV, roll, easing (linear, ease-in-out, snap).
+
+post: shader params over time: saturation, color keep (keep one hue), invert, chromatic aberration, radial blur, vignette, letterbox.
+
+title: kanji line + English line, brush font, position and fade timing.
+
+vfx: spawn VFX presets at bone or world anchors.
+
+sound: sound events at times, plus a voice slot.
+
+shake: trauma values over time.
+
+marks: named times such as impact and release that gameplay reads.
+Player settings: Full, Short (a 0.6 to 1.5 s cut of the same file, flagged by a short range), or Off (VFX and sound only, no camera). Reduced Flashing removes invert frames and halves chromatic strength. PvP rule: when any participant is a player, Short is forced and the max length is 2.5 s, so cinematics never decide a duel by stealing time.
+Anti-spam: the same player can trigger a Full cinematic once per 45 s; repeats inside that window play Short.
+Hollow Purple (3.5 s; Short 1.2 s) | Time | 
+Camera | 
+VFX and post | 
+Sound | 
+Gameplay | 0.00 | 
+Low angle behind the caster’s right shoulder, FOV 60 to 50 | 
+Letterbox in; saturation drops to 40% except blue and red | 
+Low hum rising | 
+Lock: caster + everything in a 60-block line | 0.40 | 
+Cut to the left hand, close-up | 
+Blue orb forms, pulls dust in | 
+Blue whine |  | 0.90 | 
+Cut to the right hand, close-up | 
+Red orb forms, pushes dust out | 
+Red crackle |  | 1.30 | 
+Slow 90 degree orbit around the caster | 
+Orbs circle each other; title: 虚式「茈」 / Hollow Technique: Purple | 
+Both tones layer; voice slot |  | 1.90 | 
+Extreme close-up on the merge point | 
+Visual time slow (0.25x), chromatic rising, screen darkens | 
+Sound drops to silence |  | 2.30 | 
+Hold | 
+1 white frame, then 1 invert frame | 
+Single heavy thump | 
+impact mark: damage applied | 2.40 | 
+Wide side shot, 30 blocks out | 
+Purple sphere tears down the line, terrain erased, debris | 
+Roar, then debris | 
+Terrain erased (config) | 3.50 | 
+Blend back | 
+Letterbox out | 
+Ringing tail | 
+release
+Unlimited Void (4.0 s; Short 1.5 s) | Time | 
+Camera | 
+VFX and post | 
+Sound | 
+Gameplay | 0.00 | 
+Front close-up of the hand sign | 
+Crossed-finger sign glows white | 
+Breath, silence | 
+Lock: everyone in barrier radius | 0.60 | 
+Pull back fast to a wide high angle | 
+Black ink barrier spills from the ground and closes upward | 
+Ink rush |  | 1.60 | 
+Black screen 6 frames | 
+Title: 領域展開「無量空処」 / Domain Expansion: Unlimited Void | 
+Deep swell | 
+Teleport all into the domain instance | 2.00 | 
+Slow push in from the targets’ side | 
+Starfield void reveals, mirror floor | 
+Choir-like pad |  | 3.00 | 
+Extreme close-up on the caster’s eyes | 
+Blindfold lifts; eye overlay glows #A8E6FF | 
+Chime |  | 3.60 | 
+Snap to each target’s first-person view | 
+White-out begins | 
+High tone | 
+impact: first sure-hit tick | 4.00 | 
+Release |  |  | 
+Domain timer starts
+Malevolent Shrine (4.0 s; Short 1.5 s) | Time | 
+Camera | 
+VFX and post | 
+Sound | 
+Gameplay | 0.00 | 
+Low angle up at the Enmaten sign | 
+Hands glow red; color keep red | 
+Bone creak | 
+Lock: everyone within 40 blocks | 0.70 | 
+Ground-level dolly | 
+Red cracks race out across the terrain | 
+Rumble |  | 1.40 | 
+Crane up behind the caster | 
+Shrine prop rises from the ground; sky turns blood-red | 
+Gate groan |  | 2.40 | 
+Wide aerial | 
+Title: 領域展開「伏魔御厨子」 / Domain Expansion: Malevolent Shrine; radius ring draws on the ground | 
+Choir drone |  | 3.40 | 
+Fast push to a target | 
+First slash lines appear for 1 frame | 
+Slash swarm | 
+impact: sure-hit starts | 4.00 | 
+Release |  |  | 
+Domain timer starts
+Black Flash (0.8 s; Short 0.4 s; plays for attacker and target only) | Time | 
+Camera | 
+VFX and post | 
+Sound | 
+Gameplay | 0.00 | 
+Snap to a side profile 2 blocks out, FOV 40 | 
+8-tick hitstop | 
+Silence | 
+Lock: attacker and target | 0.05 | 
+Hold | 
+Invert impact frame with black lightning and red edges | 
+Crack | 
+impact: 2.5x damage | 0.10 | 
+Hold, shake 0.6 | 
+Red-black sparks distort space, radial blur, title 黒閃 small | 
+Thunderclap |  | 0.50 | 
+Push in on the target’s knockback | 
+Sparks fade | 
+Tail | 
+Stagger 1.5 s starts | 0.80 | 
+Release |  |  | 
+The Zone starts or extends
+Fuga (3.0 s; Short 1.0 s) | Time | 
+Camera | 
+VFX and post | 
+Sound | 
+Gameplay | 0.00 | 
+Over-the-shoulder, caster’s palm in frame | 
+Fire ignites in the palm; title: 「開」 / Open | 
+Ignition whoosh | 
+Lock: caster + targets in the blast radius | 0.50 | 
+Side profile | 
+Flame stretches into a bow and arrow, heat haze shader | 
+Roaring draw |  | 1.40 | 
+Behind the arrowhead, FOV 30 | 
+Release; streak follows the arrow | 
+Release crack |  | 1.80 | 
+Wide from 40 blocks | 
+Dome explosion, flash, color keep orange | 
+Boom, low end | 
+impact: 8-block blast | 3.00 | 
+Release | 
+Fire field remains | 
+Crackle tail | 
+
+Mahoraga summon (3.5 s; Short 1.5 s) | Time | 
+Camera | 
+VFX and post | 
+Sound | 
+Gameplay | 0.00 | 
+Low front of the caster | 
+Hand sign, shadow pools under the feet; title: 八握剣異戟神将魔虚羅 | 
+Chant slot | 
+Lock: caster + anyone within 20 blocks | 1.00 | 
+Ground level, behind the shadow | 
+The wheel rises first, turning once | 
+Wheel clank |  | 1.80 | 
+Slow tilt up the full body | 
+Mahoraga emerges, ink dripping off | 
+Low drone |  | 2.80 | 
+Hard cut to Mahoraga’s face | 
+Wings open on the head; red emissive eyes | 
+Single wheel clank |  | 3.50 | 
+Release |  |  | 
+Mahoraga spawns hostile to all
+Shorter cinematics (Full length, beats)
+
+Resonance (1.8 s). Close-up on the straw doll and the nail; hammer comes down; cut to the target, wherever it is, as a nail of light bursts from its chest. impact on the cut.
+
+Collapse (1.6 s). Push in on the 7:3 line on the wall; cleaver strikes; the wall shatters in slow motion around the targets.
+
+Piercing Blood, full charge (1.2 s). Palm-to-palm close-up, blood ball compresses; cut behind the beam as it fires, sonic ring at the muzzle.
+
+Maximum: Meteor (3.0 s). Caster raises a hand; camera tilts to the sky as the meteor forms; wide shot of it falling, then a dust wall.
+
+Instant Spirit Body of Distorted Killing (2.5 s). Mahito’s body folds inward and re-forms; close-up on the new face; stitches glow cyan.
+
+Uzumaki (2.5 s). Stored curses spiral out of the caster’s palm into one vortex, then a straight blast.
+
+World-Cutting Slash (2.8 s). Hand sign close-up, chant slot, then the screen itself splits along a diagonal line for 4 frames.
+
+Explode, Cursed Speech (1.4 s). Mouth-seal close-up, seal opens; the word hits as a shockwave ring.
+
+Domain Clash (shown during the clash). Split screen: both casters’ signs side by side, the barriers grinding at the seam; the tug bar sits on top.
+
+Deadly Sentencing verdict (2.0 s). Judgeman slams the gavel; the verdict text stamps across the screen (Guilty: Confiscation, Guilty: Death Penalty, Not Guilty).
+
+Awakening (3.0 s). First kill of a curse: world desaturates, curses fade in one by one, the technique name writes itself on screen.
+
+Boss phase changes (2 to 3 s each). One per phase, authored per boss: e.g. Hanami’s armor cracks and flowers bloom across the arena; Sukuna’s Phase 4 shows Mahoraga rising behind him.
+UI and HUD
+The HUD adds one CE bar and one technique bar and stays out of the way otherwise; everything else lives in the Sorcerer Profile screen. Vanilla hearts, hunger and hotbar stay where they are.
+HUD
+
+CE bar: a horizontal blue-black flame bar above the hunger bar, with the exact number shown at its right end. Flickers when under 20%.
+
+Technique bar: 5 slots (Z, X, C, V, B) to the right of the hotbar, each a 16x16 icon with a radial cooldown sweep and the CE cost below. Greyed during burnout with a countdown.
+
+Domain gem: a diamond left of the hotbar that fills as domain CE is available; glows when castable; shows burnout as a cracked gem.
+
+State icons: The Zone (black-red spark, timer), Infinity on, Simple Domain on, Takeover meter (Vessel only, 20 finger pips), Throat Strain (Cursed Speech only).
+
+Grade badge: small rank seal by the XP bar (Grade 4 to Special).
+
+Move callout: a brush-font kanji + English name appears bottom center for 1 s on maximum techniques and domains (toggle).
+
+Sure-hit warning: red screen edges when you stand inside an enemy domain’s sure-hit range without a counter.
+
+Domain Clash bar: center screen tug bar during a clash, beat pulses shown as rings.
+Sorcerer Profile (default K) | Tab | 
+Contents | Profile | 
+Grade, XP to next exam, CE stats, origin, Black Flash count, curses exorcised. | Technique | 
+Move tree for your technique, unlocks by grade, move details with CE, cooldown and damage. | Vows | 
+Active binding vows, conditions, bonuses, and break penalties. | Domain | 
+Domain mastery level, refinement score, clash record. | Codex | 
+Curses met, techniques seen in other players, cursed tools found, Finger Ledger.
+Mission board (Jujutsu High). Three missions refresh each in-game day: exorcise a curse in a named area, escort a villager, clear a chunk’s Negative Energy below 30. Rewards: Sorcerer XP, Cursed Cores, yen (mod currency for the Kyoto shop).
+Settings (in the mod config screen): cutscene mode, Reduced Flashing, move callouts, screen shake scale, HUD scale, kanji on or off, colorblind palette for CE (yellow-black).
+Multiplayer
+The server owns every number: CE, cooldowns, grades, vows, domain state and cinematic locks are server-side, and clients only predict animation and VFX. A friend server of 2 to 16 players is the target; it must also run single-player with no changes.
+Authority and sync
+
+Player data lives in NeoForge data attachments (CE, grade, technique, vows, fingers, mastery), synced to the owning client on change and to others only where they show (aura size, Zone state, Infinity on).
+
+Move casts are client requests; the server validates CE, cooldown, range and line of sight, then broadcasts the cast. A rejected cast plays a fizzle on the caster only.
+
+Hits use Epic Fight’s server-side colliders. Ranged techniques are server entities with client interpolation.
+Domains with several players. Each active domain is one instance in a shared jujutsucraft:domain dimension, spaced 10,000 blocks apart, up to 16 occupants each. On collapse everyone returns to their exact entry position, or the nearest safe block. Two domains in the same area always resolve through a Clash, never by stacking.
+Party and teams. Parties of up to 4 (Jujutsu High teams): shared mission credit, no friendly fire by default, party members are never caught in an ally’s sure-hit, and Output RCT can target them.
+PvP balance | Rule | 
+Value | Technique damage vs players | 
+60% of listed | Unlimited Void freeze on players | 
+4 s on, 1 s off (mobs: full duration) | Cinematics with a player participant | 
+Short only, 2.5 s max | Respawn protection | 
+10 s of no technique damage | Unique techniques (config) | 
+On by default: one holder per technique per server; a dead holder keeps it
+Culling Game mode. An admin or majority vote starts it. The map is split into 4 colonies by barrier walls. Each player gets 5 points for a sorcerer kill and 1 for a curse; a Kogane (shikigami HUD announcer) calls out rules and scores. At 100 points a player may add one rule to the game (from a preset list: no flying, double Black Flash damage, etc.). Lasts 2 real hours or until one player reaches 300 points.
+Grief and performance safeguards
+
+Terrain-breaking moves (Red, Hollow Purple, Malevolent Shrine, Meteor, Collapse) respect claims (FTB Chunks and Open Parties and Claims if present) and a server config technique_block_damage (off, temporary, permanent). Temporary snapshots the blocks and restores them 60 s after.
+
+VFX level of detail by distance; particle and debris caps per player; cinematics for bystanders beyond 64 blocks show VFX only.
+
+Target budget: a 4-player domain fight with 20 curses holds 60 fps on a mid-range PC and 20 tps on the server.
+Technical plan and milestones
+The mod is data-driven: techniques, moves, domains, curses and cinematics are JSON records read by a small set of Java executors, so most content and all balance can change without new code. It builds the same way as Spire Link: GitHub Actions compiles and tests every push and publishes the jar to a jar branch.
+Architecture
+
+Registries. Technique, Move, Domain, CurseType and Cinematic as NeoForge datapack registries. A move record holds key slot, CE cost, cooldown, damage, range, animation id, cinematic id, VFX preset and the executor to run.
+
+Move executors. About 25 reusable Java executors (projectile, beam, pull field, summon, swap, dash, area pulse, mark, transform) that move records point to. A new move is usually a new record, not new code.
+
+Player data. Data attachments for CE, grade, XP, technique, vows, fingers, Takeover, domain mastery, Throat Strain, Zone timer. Synced with custom payloads.
+
+Combat layer. Epic Fight integration: animations, colliders, hitstop, Black Flash timing window read from the contact phase. Hard dependency.
+
+Entities. GeckoLib 4 for every curse, boss, shikigami and prop. Shared boss framework: phases, multi-bar HP, phase cinematics, add spawns, scaling by nearby players.
+
+Domain system. A jujutsucraft:domain dimension with instance allocation, terrain copy of the sphere into the instance, sure-hit ticker, barrier entity with HP, clash resolver. Reuses the experimental-world mixins from the earlier Jujutsu Craft build so world loads don’t prompt.
+
+Cinematic Director. Client timeline player (camera, post shaders, titles, VFX, sound, shake) plus the server Cinematic Lock.
+
+VFX. Custom render types for emissive quads, ribbon meshes and post shaders; pooled debris entities.
+
+World. Negative Energy chunk attachment, spawn rules, jigsaw structures, event controllers (Night Parade, Shibuya, Culling Game).
+
+Tests. GameTests for CE math, cooldowns, vow breaks, domain collapse return, clash outcome, Cinematic Lock damage timing; JSON schema checks for every record.
+Milestones (each ends with a playable jar on the jar branch)
+
+M0 Foundation. Repo, CI, registries, player data, CE bar, Awakening without cutscene. Exit: CE drains and regens correctly in GameTests.
+
+M1 Combat core. Epic Fight player set, CE Reinforcement, Black Flash with its cinematic, The Zone, training dummy readout. Exit: Black Flash lands at the 2-tick window on a server with 100 ms ping.
+
+M2 First three techniques. Limitless, Ten Shadows (no Mahoraga), Straw Doll, with all animations, VFX and Hollow Purple’s cinematic. Exit: every move passes the side-by-side quality gate.
+
+M3 Domains. Domain dimension, barrier, sure-hit, burnout, Simple Domain, Domain Amplification, clashes; Unlimited Void and Chimera Shadow Garden. Exit: a two-player clash resolves the same on both clients.
+
+M4 Curses and world. Negative Energy map, 30 curses, Tokyo Jujutsu High, missions, grade exams, Finger Bearer and the Detention Center.
+
+M5 Remaining techniques. The other 9 techniques, their domains, RCT, binding vows, cursed tools and the Cursed Forge.
+
+M6 Bosses and events. Hanami, Dagon, Jogo, Mahito, Mahoraga, Night Parade, Kyoto Jujutsu High, Star Religious Group Compound.
+
+M7 Shibuya and Sukuna. Shibuya Station, the raid, the Sukuna boss, all 20 fingers placed, Takeover.
+
+M8 Multiplayer polish and v1.0. Culling Game, PvP tuning, grief safeguards, performance pass, config screen, Codex.
+Release rule. A milestone ships only when CI is green, every new move has its animation, VFX, sound and (where listed) cinematic, and a 10-minute play session on a dedicated server shows no desync.
+Decisions (Dec 17)
+
+Technique assignment: random roll at Awakening, no menu. Reroll tokens from bosses are the only way to change it.
+
+A new repository; the earlier practice build stays as it is.
+
+The 20-finger Vessel form is playable in PvP, slightly nerfed against real players (numbers in the Build spec tab).

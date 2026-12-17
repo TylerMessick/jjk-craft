@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Build spec section 4: schema checks for every data file. Fails on unknown fields, missing required fields,
+wrong types, id/filename mismatches, broken cross-references and missing lang keys."""
+import json, os, re, sys
+
+ROOT = os.path.join(os.path.dirname(__file__), '..', 'src', 'main', 'resources')
+DATA = os.path.join(ROOT, 'data', 'jjkcraft', 'jjkcraft')
+LANG = os.path.join(ROOT, 'assets', 'jjkcraft', 'lang', 'en_us.json')
+errors = []
+
+def err(path, msg):
+    errors.append(f'{os.path.relpath(path, ROOT)}: {msg}')
+
+NUM = (int, float)
+HEX = re.compile(r'^#[0-9A-Fa-f]{6}$')
+RL = re.compile(r'^[a-z0-9_.-]+:[a-z0-9_./-]+$')
+
+# field -> (required, type or validator)
+def obj(fields):
+    return ('obj', fields)
+
+PALETTE = obj({'dark': (True, 'hex'), 'mid': (True, 'hex'), 'light': (True, 'hex'), 'accent': (True, 'hex')})
+SCHEMAS = {
+    'technique': {
+        'id': (True, str), 'rarity': (True, ('common', 'rare', 'legendary', 'vessel')), 'roll_weight': (True, int),
+        'palette': (True, PALETTE), 'slots': (True, 'slots'), 'domain': (False, str), 'passives': (False, list),
+        'simple_domain_grade': (False, int),
+    },
+    'move': {
+        'id': (True, str), 'technique': (True, str), 'slot': (True, ('z', 'x', 'c', 'v', 'b', 'alt', 'n', 'h', 'g')),
+        'unlock': (True, obj({'grade': (False, int), 'fingers': (False, int)})),
+        'input': (True, ('tap', 'hold', 'toggle', 'charge', 'tap|hold')), 'charge_t': (False, int),
+        'ce': (False, NUM), 'ce_per_s': (False, NUM), 'hp_cost': (False, NUM), 'cooldown_t': (True, int),
+        'executor': (True, str), 'params': (False, dict), 'tags': (False, list),
+        'anim': (True, obj({'cast': (True, 'rl'), 'hand_sign': (False, str)})), 'cinematic': (False, 'rl'),
+        'vfx': (True, str),
+        'sounds': (True, obj({'cast': (True, 'rl'), 'travel': (True, 'rl'), 'impact': (True, 'rl'), 'voice': (True, 'rl')})),
+        'pvp': (False, obj({'damage_mult': (False, NUM)})),
+    },
+    'domain': {
+        'id': (True, str), 'technique': (True, str), 'type': (True, ('closed', 'open', 'incomplete')), 'ce': (True, NUM),
+        'base_refinement': (True, int), 'barrier_hp': (True, obj({'inside': (True, NUM), 'outside': (True, NUM)})),
+        'interior': (True, 'rl'),
+        'sure_hit': (True, obj({'executor': (True, str), 'interval_t': (True, int), 'params': (False, dict)})),
+        'rules': (False, list), 'cinematic': (False, 'rl'), 'hand_sign': (True, str),
+    },
+    'curse': {
+        'id': (True, str), 'grade': (True, int), 'hp': (True, NUM), 'armor': (True, NUM), 'speed': (True, NUM),
+        'group': (True, list),
+        'spawn': (True, obj({'ne_min': (True, int), 'ne_max': (True, int), 'weight': (True, int), 'light_max': (True, int), 'biomes': (True, str)})),
+        'ai': (True, str), 'attacks': (True, list), 'drops': (False, list), 'model': (True, 'rl'),
+    },
+    'tool': {
+        'id': (True, str), 'grade': (True, int), 'weapon': (True, str), 'damage': (True, NUM), 'speed': (True, NUM),
+        'effects': (False, list), 'unique': (False, bool), 'source': (True, str),
+    },
+}
+LANG_KEYS = {'technique': ['technique.jjkcraft.{}'], 'move': ['move.jjkcraft.{}', 'move.jjkcraft.{}.desc'],
+             'domain': ['domain.jjkcraft.{}'], 'curse': ['entity.jjkcraft.{}'], 'tool': ['item.jjkcraft.{}']}
+
+def check(path, value, spec, where):
+    req_type = spec
+    if isinstance(req_type, tuple) and req_type and req_type[0] == 'obj':
+        if not isinstance(value, dict):
+            err(path, f'{where} must be an object'); return
+        check_fields(path, value, req_type[1], where + '.')
+        return
+    if req_type == 'hex':
+        if not (isinstance(value, str) and HEX.match(value)): err(path, f'{where} must be #RRGGBB, got {value!r}')
+    elif req_type == 'rl':
+        if not (isinstance(value, str) and RL.match(value)): err(path, f'{where} must be a namespaced id, got {value!r}')
+    elif req_type == 'slots':
+        ok_keys = {'z', 'x', 'c', 'v', 'b'} | {k + '_hold' for k in 'zxcvb'}
+        if not isinstance(value, dict): err(path, f'{where} must be an object'); return
+        for k, v in value.items():
+            if k not in ok_keys: err(path, f'{where} has unknown slot {k!r}')
+            if not isinstance(v, str): err(path, f'{where}.{k} must be a move id')
+    elif isinstance(req_type, tuple) and all(isinstance(x, str) for x in req_type):
+        if value not in req_type: err(path, f'{where} must be one of {req_type}, got {value!r}')
+    elif req_type is NUM:
+        if isinstance(value, bool) or not isinstance(value, NUM): err(path, f'{where} must be a number')
+    elif req_type is int:
+        if isinstance(value, bool) or not isinstance(value, int): err(path, f'{where} must be an integer')
+    else:
+        if not isinstance(value, req_type): err(path, f'{where} must be {req_type.__name__}')
+
+def check_fields(path, data, fields, prefix=''):
+    for k in data:
+        if k not in fields: err(path, f'unknown field {prefix}{k}')
+    for k, (required, t) in fields.items():
+        if k not in data:
+            if required: err(path, f'missing required field {prefix}{k}')
+            continue
+        check(path, data[k], t, prefix + k)
+
+def load(path):
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except Exception as e:
+        err(path, f'invalid JSON: {e}'); return None
+
+lang = load(LANG) or {}
+content = {}
+for kind, fields in SCHEMAS.items():
+    d = os.path.join(DATA, kind)
+    content[kind] = {}
+    if not os.path.isdir(d):
+        continue
+    for name in sorted(os.listdir(d)):
+        if not name.endswith('.json'):
+            continue
+        p = os.path.join(d, name)
+        data = load(p)
+        if data is None: continue
+        if not isinstance(data, dict): err(p, 'top level must be an object'); continue
+        check_fields(p, data, fields)
+        if data.get('id') != name[:-5]: err(p, f'id {data.get("id")!r} does not match file name')
+        content[kind][name[:-5]] = (p, data)
+        for k in LANG_KEYS[kind]:
+            key = k.format(name[:-5])
+            if key not in lang: err(LANG, f'missing lang key {key}')
+
+# cross references
+techs = content['technique']
+for mid, (p, m) in content['move'].items():
+    if m.get('technique') not in techs and m.get('technique') != 'any': err(p, f'technique {m.get("technique")!r} does not exist')
+for did, (p, dd) in content['domain'].items():
+    if dd.get('technique') not in techs: err(p, f'technique {dd.get("technique")!r} does not exist')
+for tid, (p, t) in techs.items():
+    dom = t.get('domain')
+    if dom and f'domain.jjkcraft.{dom}' not in lang: err(LANG, f'missing lang key domain.jjkcraft.{dom}')
+    for slot, move in (t.get('slots') or {}).items():
+        if move in content['move'] and content['move'][move][1].get('technique') != tid:
+            err(t and p, f'slot {slot} points at {move}, which belongs to another technique')
+
+# single-file tables
+grades = load(os.path.join(DATA, 'grades.json'))
+if grades is not None:
+    g = grades.get('grades') if isinstance(grades, dict) else None
+    if not isinstance(g, list) or len(g) != 6:
+        err(os.path.join(DATA, 'grades.json'), 'must hold exactly 6 grades')
+    else:
+        gf = {'id': (True, str), 'max_ce': (True, NUM), 'output': (True, NUM), 'control': (True, NUM), 'regen': (True, NUM),
+              'bonus_hp': (True, NUM), 'xp_next': (True, int), 'exam': (True, str)}
+        for i, row in enumerate(g):
+            check_fields(os.path.join(DATA, 'grades.json'), row, gf, f'grades[{i}].')
+        for i in range(6):
+            if f'grade.jjkcraft.{i}' not in lang: err(LANG, f'missing lang key grade.jjkcraft.{i}')
+origins = load(os.path.join(DATA, 'origins.json'))
+if origins is not None:
+    check_fields(os.path.join(DATA, 'origins.json'), origins,
+                 {k: (True, NUM) for k in ('sorcerer', 'heavenly_restriction', 'vessel', 'hr_damage', 'hr_speed', 'hr_armor')})
+
+# rolled weights must match the spec (section 3)
+SPEC_WEIGHTS = {**{k: 14 for k in ('straw_doll', 'ratio', 'blood_manipulation', 'boogie_woogie')},
+                **{k: 6 for k in ('ten_shadows', 'cursed_speech', 'disaster_flames', 'cursed_spirit_manipulation', 'deadly_sentencing', 'idle_transfiguration')},
+                'limitless': 2, 'shrine': 0}
+for tid, w in SPEC_WEIGHTS.items():
+    if tid not in techs: err(DATA, f'technique {tid} missing')
+    elif techs[tid][1].get('roll_weight') != w: err(techs[tid][0], f'roll_weight must be {w}')
+
+counts = {k: len(v) for k, v in content.items()}
+if errors:
+    print(f'validate.py: {len(errors)} problem(s)')
+    for e in errors: print('  ' + e)
+    sys.exit(1)
+print('validate.py OK', counts)
