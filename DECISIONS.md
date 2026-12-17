@@ -4,7 +4,7 @@ One line per choice the Build spec left open (Build spec section 0), newest at t
 
 - M0: Repo is public, not private. Tyler created it public and said "idc it can be public" (Dec 17, 2026).
 - M0: SorcererData is a mutable class implementing INBTSerializable, not a Java record; fields match section 3. Tick fields are `long` level game time, so cooldowns and burnout survive restarts.
-- M0: Epic Fight is pinned once CI resolves its 1.21.1 NeoForge version (no maven access from the build machine); until the M1 EpicFightBridge it is an optional dependency in neoforge.mods.toml.
+- M0: Pinned the latest stable releases on Dec 17, 2026: NeoForge 21.1.268, GeckoLib 4.9.6, Epic Fight 21.17.3.1-mc1.21.1-neoforge (Modrinth). Epic Fight is on the classpath from M0 but stays optional in neoforge.mods.toml until the M1 EpicFightBridge.
 - M0: Awakening trigger before curses exist (M4): killing any entity in the tag jjkcraft:awakening_triggers. At M0 that tag lists vanilla hostiles; at M4 it becomes the Grade 4 curses. Cursed Spectacles add the second trigger at M5.
 - M0: A Vessel roll when Shrine is already held (unique_techniques=true) awakens as a plain Sorcerer and rolls a normal technique. If every rollable technique is taken, uniqueness is ignored for that roll.
 - M0: Origin and technique draws always consume two random numbers in the same order, so the technique roll never shifts when origin weights change.

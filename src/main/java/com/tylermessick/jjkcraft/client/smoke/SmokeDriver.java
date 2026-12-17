@@ -43,7 +43,7 @@ public final class SmokeDriver {
     private static final boolean ENABLED = Boolean.getBoolean("jjkcraft.smoke");
     private static final String WORLD = "jjk_smoke";
 
-    private record Step(int wait, Runnable action) {}
+    private record Step(int delay, Runnable action) {}
 
     private static boolean started;
     private static int inWorldTicks = -1;
@@ -87,7 +87,7 @@ public final class SmokeDriver {
             log("SMOKE FAIL step threw " + t);
             JjkCraft.LOG.error("smoke step failed", t);
         }
-        waitLeft = s.wait();
+        waitLeft = s.delay();
     }
 
     private static void createWorld(Minecraft mc) {
