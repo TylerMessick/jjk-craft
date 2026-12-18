@@ -700,12 +700,12 @@ public final class CounterFx {
         // two soft bands of light climbing the body, half a cycle apart
         float c1 = Draw3.frac(time / 34f) * 1.2f - 0.1f, c2 = Draw3.frac(time / 34f + 0.5f) * 1.2f - 0.1f;
         for (Seg s : segs) {
-            Tint halo = (p, across) -> Draw3.argb((1 - Draw3.smooth((across - 0.5f) / 0.5f)) * 0.30f * breathe * A, GOLD);
+            Tint halo = (p, across) -> Draw3.argb((1 - Draw3.smooth((across - 0.5f) / 0.5f)) * 0.42f * breathe * A, GOLD);
             Tint rim = (p, across) -> Draw3.argb((across > 0.99f ? 0f : 0.42f) * breathe * A, GOLD_LIGHT);
             Tint bands = (p, across) -> {
                 float y = (float) ((p.y - feet) / h);
                 float b = Math.max(bandA(y, c1), bandA(y, c2));
-                return Draw3.argb(b * (0.34f - 0.18f * across) * A, Draw3.lerp(GOLD_LIGHT, GOLD, across));
+                return Draw3.argb(b * (0.52f - 0.24f * across) * A, Draw3.lerp(GOLD_LIGHT, GOLD, across));
             };
             wrap(L.GLOW, s, s.half(), s.half() + 0.17f, 0f, 0.1f, false, halo);
             wrap(L.HOT, s, s.half() + 0.01f, s.half() + 0.03f, 0f, 0.06f, false, rim);

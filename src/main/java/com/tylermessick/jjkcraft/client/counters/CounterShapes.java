@@ -183,20 +183,26 @@ final class CounterShapes {
         float sweep = Draw3.ease(Mth.clamp(age / 14f, 0f, 1f));
         float fade = 1 - Draw3.smooth((t - 0.55f) / 0.45f);
         float y = -0.05f + 1.1f * sweep;
-        // the band: a hoop round the body at height y (front half bright, back half dim), with a soft sheath
-        int n = 32;
-        for (int s = 0; s < n; s++) {
-            double a0 = s * Math.PI * 2 / n, a1 = (s + 1) * Math.PI * 2 / n;
-            float yy = Mth.clamp(y, 0f, 1f);
-            Vec3 p0 = hoop(b, yy, a0, 0.12f), p1 = hoop(b, yy, a1, 0.12f);
-            float front0 = (float) (0.35 + 0.65 * Math.max(0, p0.subtract(b.base).dot(b.toCam) / 0.4)),
-                    front1 = (float) (0.35 + 0.65 * Math.max(0, p1.subtract(b.base).dot(b.toCam) / 0.4));
-            Draw3.ribbon(L.GLOW, p0, p1, 0.22f, 0.22f, Draw3.argb(0.30f * front0 * fade, GOLD), Draw3.argb(0.30f * front1 * fade, GOLD));
-            Draw3.ribbon(L.HOT, p0, p1, 0.04f, 0.04f, Draw3.argb(0.6f * front0 * fade, GOLD_LIGHT), Draw3.argb(0.6f * front1 * fade, GOLD_LIGHT));
-            // the light it leaves behind: a short trail down the body
-            Vec3 q0 = hoop(b, Mth.clamp(yy - 0.12f, 0, 1), a0, 0.08f), q1 = hoop(b, Mth.clamp(yy - 0.12f, 0, 1), a1, 0.08f);
-            Draw3.quad(L.GLOW, q0, q1, p1, p0, Draw3.argb(0, GOLD), Draw3.argb(0, GOLD), Draw3.argb(0.18f * front1 * fade, GOLD),
-                    Draw3.argb(0.18f * front0 * fade, GOLD));
+        // the wash: a broad front of warm light climbing the body's own limbs (no hoop round it), bright at its leading
+        // edge and leaving a fading glow below it, so it reads as positive energy washing the body clean
+        double feet = pl.getPosition(partial).y, hgt = pl.getBbHeight();
+        float yy = y;
+        for (CounterFx.Seg sg : CounterFx.segs(pl, partial)) {
+            CounterFx.Tint wash = (p, across) -> {
+                float py = (float) ((p.y - feet) / hgt);
+                float d = (yy - py) / 0.16f;
+                float edge = d < -1 || d > 1 ? 0 : (1 - d * d) * (1 - d * d);
+                float trail = py < yy ? 0.35f * (1 - Mth.clamp((yy - py) / 0.6f, 0, 1)) : 0;
+                return Draw3.argb(Math.max(edge, trail) * (0.62f - 0.3f * across) * fade, Draw3.lerp(GOLD_LIGHT, GOLD, across));
+            };
+            CounterFx.Tint sheath = (p, across) -> {
+                float py = (float) ((p.y - feet) / hgt);
+                float d = Math.abs(yy - py) / 0.2f;
+                float edge = d >= 1 ? 0 : (1 - d * d);
+                return Draw3.argb(edge * (1 - Draw3.smooth((across - 0.4f) / 0.6f)) * 0.32f * fade, GOLD);
+            };
+            CounterFx.wrap(L.GLOW, sg, sg.half(), sg.half() + 0.16f, 0f, 0.08f, false, sheath);
+            CounterFx.wrap(L.HOT, sg, 0f, sg.half() + 0.02f, sg.depth() + 0.03f, 0.04f, true, wash);
         }
         // specks shed at fixed places round the body as the band passes them
         for (int i = 0; i < 18; i++) {
@@ -229,21 +235,18 @@ final class CounterShapes {
         float t = age / Math.max(1, life);
         float fade = 1 - Draw3.smooth((t - 0.4f) / 0.6f);
         Vec3 head = b.base.add(0, b.h * 0.9, 0);
-        float r = 0.32f + 0.45f * Draw3.ease(Mth.clamp(age / 10f, 0, 1));
-        int n = 36;
-        for (int s = 0; s < n; s++) {
-            double a0 = s * Math.PI * 2 / n, a1 = (s + 1) * Math.PI * 2 / n;
-            Vec3 p0 = head.add(Math.cos(a0) * r, 0.15 + 0.04 * Math.sin(a0 * 3 + time * 0.3), Math.sin(a0) * r);
-            Vec3 p1 = head.add(Math.cos(a1) * r, 0.15 + 0.04 * Math.sin(a1 * 3 + time * 0.3), Math.sin(a1) * r);
-            Draw3.ribbon(L.GLOW, p0, p1, 0.16f, 0.16f, Draw3.argb(0.32f * fade, GOLD), Draw3.argb(0.32f * fade, GOLD));
-            Draw3.ribbon(L.HOT, p0, p1, 0.035f, 0.035f, Draw3.argb(0.65f * fade, GOLD_LIGHT), Draw3.argb(0.65f * fade, GOLD_LIGHT));
-        }
+        // a bloom of warm light at the brow, then rays lifting off the crown (no ring round the head)
+        float open = Draw3.ease(Mth.clamp(age / 6f, 0, 1));
+        Vec3 brow = head.add(b.toCam.scale(0.2)).add(0, 0.02, 0);
+        Draw3.blob(L.GLOW, brow, 0.45f * open, Draw3.argb(0.30f * fade, GOLD));
+        Draw3.blob(L.HOT, brow, 0.12f * open, Draw3.argb(0.65f * fade * (1 - 0.5f * t), GOLD_LIGHT));
         for (int i = 0; i < 8; i++) {
             double a = i * Math.PI / 4 + 0.2;
             float ph = Mth.clamp((age - i * 0.6f) / 14f, 0f, 1f);
-            Vec3 from = head.add(Math.cos(a) * 0.2, 0.1, Math.sin(a) * 0.2);
-            Vec3 to = from.add(Math.cos(a) * 0.25 * ph, 0.2 + 0.9 * ph, Math.sin(a) * 0.25 * ph);
-            Draw3.ribbon(L.HOT, from, to, 0.05f * (1 - ph), 0.005f, Draw3.argb(0.5f * fade * (1 - ph * 0.5f), GOLD_LIGHT), Draw3.argb(0, GOLD));
+            Vec3 from = head.add(Math.cos(a) * 0.18, 0.12, Math.sin(a) * 0.18);
+            Vec3 to = from.add(Math.cos(a) * 0.3 * ph, 0.25 + 1.1 * ph, Math.sin(a) * 0.3 * ph);
+            Draw3.ribbon(L.GLOW, from, to, 0.14f * (1 - ph), 0.02f, Draw3.argb(0.28f * fade, GOLD), Draw3.argb(0, GOLD));
+            Draw3.ribbon(L.HOT, from, to, 0.05f * (1 - ph), 0.005f, Draw3.argb(0.6f * fade * (1 - ph * 0.5f), GOLD_LIGHT), Draw3.argb(0, GOLD));
         }
     }
 
