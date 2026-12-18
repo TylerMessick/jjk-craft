@@ -1036,5 +1036,725 @@
     "sounds": [
       "jjkcraft:curse/school_bell/death"
     ]
+  },
+  "curse.smile_curse.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.smile_curse.spawn",
+    "sounds": [
+      "jjkcraft:curse/smile_curse/spawn"
+    ]
+  },
+  "curse.smile_curse.death": {
+    "subtitle": "subtitles.jjkcraft.curse.smile_curse.death",
+    "sounds": [
+      "jjkcraft:curse/smile_curse/death"
+    ]
+  },
+  "curse.smile_curse.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.smile_curse.impact",
+    "sounds": [
+      "jjkcraft:curse/smile_curse/impact"
+    ]
+  },
+  "curse.smile_curse.bite": {
+    "subtitle": "subtitles.jjkcraft.curse.smile_curse.bite",
+    "sounds": [
+      "jjkcraft:curse/smile_curse/bite"
+    ]
+  },
+  "curse.smile_curse.reach": {
+    "subtitle": "subtitles.jjkcraft.curse.smile_curse.reach",
+    "sounds": [
+      "jjkcraft:curse/smile_curse/reach"
+    ]
+  },
+  "curse.smile_curse.teleport": {
+    "subtitle": "subtitles.jjkcraft.curse.smile_curse.teleport",
+    "sounds": [
+      "jjkcraft:curse/smile_curse/teleport"
+    ]
+  },
+  "curse.bridge_weeper.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.bridge_weeper.spawn",
+    "sounds": [
+      "jjkcraft:curse/bridge_weeper/spawn"
+    ]
+  },
+  "curse.bridge_weeper.death": {
+    "subtitle": "subtitles.jjkcraft.curse.bridge_weeper.death",
+    "sounds": [
+      "jjkcraft:curse/bridge_weeper/death"
+    ]
+  },
+  "curse.bridge_weeper.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.bridge_weeper.impact",
+    "sounds": [
+      "jjkcraft:curse/bridge_weeper/impact"
+    ]
+  },
+  "curse.bridge_weeper.drag": {
+    "subtitle": "subtitles.jjkcraft.curse.bridge_weeper.drag",
+    "sounds": [
+      "jjkcraft:curse/bridge_weeper/drag"
+    ]
+  },
+  "curse.bridge_weeper.wail": {
+    "subtitle": "subtitles.jjkcraft.curse.bridge_weeper.wail",
+    "sounds": [
+      "jjkcraft:curse/bridge_weeper/wail"
+    ]
+  },
+  "curse.bridge_weeper.weep": {
+    "subtitle": "subtitles.jjkcraft.curse.bridge_weeper.weep",
+    "sounds": [
+      "jjkcraft:curse/bridge_weeper/weep"
+    ]
+  },
+  "curse.rail_centipede.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.rail_centipede.spawn",
+    "sounds": [
+      "jjkcraft:curse/rail_centipede/spawn"
+    ]
+  },
+  "curse.rail_centipede.death": {
+    "subtitle": "subtitles.jjkcraft.curse.rail_centipede.death",
+    "sounds": [
+      "jjkcraft:curse/rail_centipede/death"
+    ]
+  },
+  "curse.rail_centipede.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.rail_centipede.impact",
+    "sounds": [
+      "jjkcraft:curse/rail_centipede/impact"
+    ]
+  },
+  "curse.rail_centipede.bite": {
+    "subtitle": "subtitles.jjkcraft.curse.rail_centipede.bite",
+    "sounds": [
+      "jjkcraft:curse/rail_centipede/bite"
+    ]
+  },
+  "curse.rail_centipede.charge": {
+    "subtitle": "subtitles.jjkcraft.curse.rail_centipede.charge",
+    "sounds": [
+      "jjkcraft:curse/rail_centipede/charge"
+    ]
+  },
+  "curse.rail_centipede.horn": {
+    "subtitle": "subtitles.jjkcraft.curse.rail_centipede.horn",
+    "sounds": [
+      "jjkcraft:curse/rail_centipede/horn"
+    ]
+  },
+  "curse.rail_centipede.derail": {
+    "subtitle": "subtitles.jjkcraft.curse.rail_centipede.derail",
+    "sounds": [
+      "jjkcraft:curse/rail_centipede/derail"
+    ]
+  },
+  "curse.well_mouth.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.well_mouth.spawn",
+    "sounds": [
+      "jjkcraft:curse/well_mouth/spawn"
+    ]
+  },
+  "curse.well_mouth.death": {
+    "subtitle": "subtitles.jjkcraft.curse.well_mouth.death",
+    "sounds": [
+      "jjkcraft:curse/well_mouth/death"
+    ]
+  },
+  "curse.well_mouth.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.well_mouth.impact",
+    "sounds": [
+      "jjkcraft:curse/well_mouth/impact"
+    ]
+  },
+  "curse.well_mouth.snatch": {
+    "subtitle": "subtitles.jjkcraft.curse.well_mouth.snatch",
+    "sounds": [
+      "jjkcraft:curse/well_mouth/snatch"
+    ]
+  },
+  "curse.well_mouth.pull": {
+    "subtitle": "subtitles.jjkcraft.curse.well_mouth.pull",
+    "sounds": [
+      "jjkcraft:curse/well_mouth/pull"
+    ]
+  },
+  "curse.well_mouth.swallow": {
+    "subtitle": "subtitles.jjkcraft.curse.well_mouth.swallow",
+    "sounds": [
+      "jjkcraft:curse/well_mouth/swallow"
+    ]
+  },
+  "curse.doll_choir.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.doll_choir.spawn",
+    "sounds": [
+      "jjkcraft:curse/doll_choir/spawn"
+    ]
+  },
+  "curse.doll_choir.death": {
+    "subtitle": "subtitles.jjkcraft.curse.doll_choir.death",
+    "sounds": [
+      "jjkcraft:curse/doll_choir/death"
+    ]
+  },
+  "curse.doll_choir.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.doll_choir.impact",
+    "sounds": [
+      "jjkcraft:curse/doll_choir/impact"
+    ]
+  },
+  "curse.doll_choir.sing": {
+    "subtitle": "subtitles.jjkcraft.curse.doll_choir.sing",
+    "sounds": [
+      "jjkcraft:curse/doll_choir/sing"
+    ]
+  },
+  "curse.doll_choir.shriek": {
+    "subtitle": "subtitles.jjkcraft.curse.doll_choir.shriek",
+    "sounds": [
+      "jjkcraft:curse/doll_choir/shriek"
+    ]
+  },
+  "curse.doll_choir.break": {
+    "subtitle": "subtitles.jjkcraft.curse.doll_choir.break",
+    "sounds": [
+      "jjkcraft:curse/doll_choir/break"
+    ]
+  },
+  "curse.fog_tailor.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.fog_tailor.spawn",
+    "sounds": [
+      "jjkcraft:curse/fog_tailor/spawn"
+    ]
+  },
+  "curse.fog_tailor.death": {
+    "subtitle": "subtitles.jjkcraft.curse.fog_tailor.death",
+    "sounds": [
+      "jjkcraft:curse/fog_tailor/death"
+    ]
+  },
+  "curse.fog_tailor.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.fog_tailor.impact",
+    "sounds": [
+      "jjkcraft:curse/fog_tailor/impact"
+    ]
+  },
+  "curse.fog_tailor.needles": {
+    "subtitle": "subtitles.jjkcraft.curse.fog_tailor.needles",
+    "sounds": [
+      "jjkcraft:curse/fog_tailor/needles"
+    ]
+  },
+  "curse.fog_tailor.shears": {
+    "subtitle": "subtitles.jjkcraft.curse.fog_tailor.shears",
+    "sounds": [
+      "jjkcraft:curse/fog_tailor/shears"
+    ]
+  },
+  "curse.fog_tailor.fog": {
+    "subtitle": "subtitles.jjkcraft.curse.fog_tailor.fog",
+    "sounds": [
+      "jjkcraft:curse/fog_tailor/fog"
+    ]
+  },
+  "curse.fog_tailor.snip_big": {
+    "subtitle": "subtitles.jjkcraft.curse.fog_tailor.snip_big",
+    "sounds": [
+      "jjkcraft:curse/fog_tailor/snip_big"
+    ]
+  },
+  "curse.fog_tailor.stitch": {
+    "subtitle": "subtitles.jjkcraft.curse.fog_tailor.stitch",
+    "sounds": [
+      "jjkcraft:curse/fog_tailor/stitch"
+    ]
+  },
+  "curse.fog_tailor.blink": {
+    "subtitle": "subtitles.jjkcraft.curse.fog_tailor.blink",
+    "sounds": [
+      "jjkcraft:curse/fog_tailor/blink"
+    ]
+  },
+  "curse.prism_serpent.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.prism_serpent.spawn",
+    "sounds": [
+      "jjkcraft:curse/prism_serpent/spawn"
+    ]
+  },
+  "curse.prism_serpent.death": {
+    "subtitle": "subtitles.jjkcraft.curse.prism_serpent.death",
+    "sounds": [
+      "jjkcraft:curse/prism_serpent/death"
+    ]
+  },
+  "curse.prism_serpent.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.prism_serpent.impact",
+    "sounds": [
+      "jjkcraft:curse/prism_serpent/impact"
+    ]
+  },
+  "curse.prism_serpent.ram": {
+    "subtitle": "subtitles.jjkcraft.curse.prism_serpent.ram",
+    "sounds": [
+      "jjkcraft:curse/prism_serpent/ram"
+    ]
+  },
+  "curse.prism_serpent.shards": {
+    "subtitle": "subtitles.jjkcraft.curse.prism_serpent.shards",
+    "sounds": [
+      "jjkcraft:curse/prism_serpent/shards"
+    ]
+  },
+  "curse.prism_serpent.deflect": {
+    "subtitle": "subtitles.jjkcraft.curse.prism_serpent.deflect",
+    "sounds": [
+      "jjkcraft:curse/prism_serpent/deflect"
+    ]
+  },
+  "curse.tunnel_maw.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.tunnel_maw.spawn",
+    "sounds": [
+      "jjkcraft:curse/tunnel_maw/spawn"
+    ]
+  },
+  "curse.tunnel_maw.death": {
+    "subtitle": "subtitles.jjkcraft.curse.tunnel_maw.death",
+    "sounds": [
+      "jjkcraft:curse/tunnel_maw/death"
+    ]
+  },
+  "curse.tunnel_maw.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.tunnel_maw.impact",
+    "sounds": [
+      "jjkcraft:curse/tunnel_maw/impact"
+    ]
+  },
+  "curse.tunnel_maw.inhale": {
+    "subtitle": "subtitles.jjkcraft.curse.tunnel_maw.inhale",
+    "sounds": [
+      "jjkcraft:curse/tunnel_maw/inhale"
+    ]
+  },
+  "curse.tunnel_maw.swallow": {
+    "subtitle": "subtitles.jjkcraft.curse.tunnel_maw.swallow",
+    "sounds": [
+      "jjkcraft:curse/tunnel_maw/swallow"
+    ]
+  },
+  "curse.tunnel_maw.burrow": {
+    "subtitle": "subtitles.jjkcraft.curse.tunnel_maw.burrow",
+    "sounds": [
+      "jjkcraft:curse/tunnel_maw/burrow"
+    ]
+  },
+  "curse.tunnel_maw.emerge": {
+    "subtitle": "subtitles.jjkcraft.curse.tunnel_maw.emerge",
+    "sounds": [
+      "jjkcraft:curse/tunnel_maw/emerge"
+    ]
+  },
+  "curse.tunnel_maw.spit": {
+    "subtitle": "subtitles.jjkcraft.curse.tunnel_maw.spit",
+    "sounds": [
+      "jjkcraft:curse/tunnel_maw/spit"
+    ]
+  },
+  "curse.hanging_shrine.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.hanging_shrine.spawn",
+    "sounds": [
+      "jjkcraft:curse/hanging_shrine/spawn"
+    ]
+  },
+  "curse.hanging_shrine.death": {
+    "subtitle": "subtitles.jjkcraft.curse.hanging_shrine.death",
+    "sounds": [
+      "jjkcraft:curse/hanging_shrine/death"
+    ]
+  },
+  "curse.hanging_shrine.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.hanging_shrine.impact",
+    "sounds": [
+      "jjkcraft:curse/hanging_shrine/impact"
+    ]
+  },
+  "curse.hanging_shrine.noose": {
+    "subtitle": "subtitles.jjkcraft.curse.hanging_shrine.noose",
+    "sounds": [
+      "jjkcraft:curse/hanging_shrine/noose"
+    ]
+  },
+  "curse.hanging_shrine.toll": {
+    "subtitle": "subtitles.jjkcraft.curse.hanging_shrine.toll",
+    "sounds": [
+      "jjkcraft:curse/hanging_shrine/toll"
+    ]
+  },
+  "curse.crowd_of_hands.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.crowd_of_hands.spawn",
+    "sounds": [
+      "jjkcraft:curse/crowd_of_hands/spawn"
+    ]
+  },
+  "curse.crowd_of_hands.death": {
+    "subtitle": "subtitles.jjkcraft.curse.crowd_of_hands.death",
+    "sounds": [
+      "jjkcraft:curse/crowd_of_hands/death"
+    ]
+  },
+  "curse.crowd_of_hands.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.crowd_of_hands.impact",
+    "sounds": [
+      "jjkcraft:curse/crowd_of_hands/impact"
+    ]
+  },
+  "curse.crowd_of_hands.grasp": {
+    "subtitle": "subtitles.jjkcraft.curse.crowd_of_hands.grasp",
+    "sounds": [
+      "jjkcraft:curse/crowd_of_hands/grasp"
+    ]
+  },
+  "curse.crowd_of_hands.leap": {
+    "subtitle": "subtitles.jjkcraft.curse.crowd_of_hands.leap",
+    "sounds": [
+      "jjkcraft:curse/crowd_of_hands/leap"
+    ]
+  },
+  "curse.crowd_of_hands.throw": {
+    "subtitle": "subtitles.jjkcraft.curse.crowd_of_hands.throw",
+    "sounds": [
+      "jjkcraft:curse/crowd_of_hands/throw"
+    ]
+  },
+  "curse.kiln_father.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.kiln_father.spawn",
+    "sounds": [
+      "jjkcraft:curse/kiln_father/spawn"
+    ]
+  },
+  "curse.kiln_father.death": {
+    "subtitle": "subtitles.jjkcraft.curse.kiln_father.death",
+    "sounds": [
+      "jjkcraft:curse/kiln_father/death"
+    ]
+  },
+  "curse.kiln_father.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.kiln_father.impact",
+    "sounds": [
+      "jjkcraft:curse/kiln_father/impact"
+    ]
+  },
+  "curse.kiln_father.throw": {
+    "subtitle": "subtitles.jjkcraft.curse.kiln_father.throw",
+    "sounds": [
+      "jjkcraft:curse/kiln_father/throw"
+    ]
+  },
+  "curse.kiln_father.breath": {
+    "subtitle": "subtitles.jjkcraft.curse.kiln_father.breath",
+    "sounds": [
+      "jjkcraft:curse/kiln_father/breath"
+    ]
+  },
+  "curse.kiln_father.slam": {
+    "subtitle": "subtitles.jjkcraft.curse.kiln_father.slam",
+    "sounds": [
+      "jjkcraft:curse/kiln_father/slam"
+    ]
+  },
+  "curse.orchard_widow.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.orchard_widow.spawn",
+    "sounds": [
+      "jjkcraft:curse/orchard_widow/spawn"
+    ]
+  },
+  "curse.orchard_widow.death": {
+    "subtitle": "subtitles.jjkcraft.curse.orchard_widow.death",
+    "sounds": [
+      "jjkcraft:curse/orchard_widow/death"
+    ]
+  },
+  "curse.orchard_widow.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.orchard_widow.impact",
+    "sounds": [
+      "jjkcraft:curse/orchard_widow/impact"
+    ]
+  },
+  "curse.orchard_widow.fruit": {
+    "subtitle": "subtitles.jjkcraft.curse.orchard_widow.fruit",
+    "sounds": [
+      "jjkcraft:curse/orchard_widow/fruit"
+    ]
+  },
+  "curse.orchard_widow.roots": {
+    "subtitle": "subtitles.jjkcraft.curse.orchard_widow.roots",
+    "sounds": [
+      "jjkcraft:curse/orchard_widow/roots"
+    ]
+  },
+  "curse.orchard_widow.grieve": {
+    "subtitle": "subtitles.jjkcraft.curse.orchard_widow.grieve",
+    "sounds": [
+      "jjkcraft:curse/orchard_widow/grieve"
+    ]
+  },
+  "curse.grave_bloom.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.grave_bloom.spawn",
+    "sounds": [
+      "jjkcraft:curse/grave_bloom/spawn"
+    ]
+  },
+  "curse.grave_bloom.death": {
+    "subtitle": "subtitles.jjkcraft.curse.grave_bloom.death",
+    "sounds": [
+      "jjkcraft:curse/grave_bloom/death"
+    ]
+  },
+  "curse.grave_bloom.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.grave_bloom.impact",
+    "sounds": [
+      "jjkcraft:curse/grave_bloom/impact"
+    ]
+  },
+  "curse.grave_bloom.whip": {
+    "subtitle": "subtitles.jjkcraft.curse.grave_bloom.whip",
+    "sounds": [
+      "jjkcraft:curse/grave_bloom/whip"
+    ]
+  },
+  "curse.grave_bloom.petals": {
+    "subtitle": "subtitles.jjkcraft.curse.grave_bloom.petals",
+    "sounds": [
+      "jjkcraft:curse/grave_bloom/petals"
+    ]
+  },
+  "curse.grave_bloom.spores": {
+    "subtitle": "subtitles.jjkcraft.curse.grave_bloom.spores",
+    "sounds": [
+      "jjkcraft:curse/grave_bloom/spores"
+    ]
+  },
+  "curse.grave_bloom.harvest": {
+    "subtitle": "subtitles.jjkcraft.curse.grave_bloom.harvest",
+    "sounds": [
+      "jjkcraft:curse/grave_bloom/harvest"
+    ]
+  },
+  "curse.grave_bloom.phase": {
+    "subtitle": "subtitles.jjkcraft.curse.grave_bloom.phase",
+    "sounds": [
+      "jjkcraft:curse/grave_bloom/phase"
+    ]
+  },
+  "curse.grave_bloom.burst": {
+    "subtitle": "subtitles.jjkcraft.curse.grave_bloom.burst",
+    "sounds": [
+      "jjkcraft:curse/grave_bloom/burst"
+    ]
+  },
+  "curse.night_parade_herald.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.night_parade_herald.spawn",
+    "sounds": [
+      "jjkcraft:curse/night_parade_herald/spawn"
+    ]
+  },
+  "curse.night_parade_herald.death": {
+    "subtitle": "subtitles.jjkcraft.curse.night_parade_herald.death",
+    "sounds": [
+      "jjkcraft:curse/night_parade_herald/death"
+    ]
+  },
+  "curse.night_parade_herald.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.night_parade_herald.impact",
+    "sounds": [
+      "jjkcraft:curse/night_parade_herald/impact"
+    ]
+  },
+  "curse.night_parade_herald.pole": {
+    "subtitle": "subtitles.jjkcraft.curse.night_parade_herald.pole",
+    "sounds": [
+      "jjkcraft:curse/night_parade_herald/pole"
+    ]
+  },
+  "curse.night_parade_herald.gaze": {
+    "subtitle": "subtitles.jjkcraft.curse.night_parade_herald.gaze",
+    "sounds": [
+      "jjkcraft:curse/night_parade_herald/gaze"
+    ]
+  },
+  "curse.night_parade_herald.procession": {
+    "subtitle": "subtitles.jjkcraft.curse.night_parade_herald.procession",
+    "sounds": [
+      "jjkcraft:curse/night_parade_herald/procession"
+    ]
+  },
+  "curse.night_parade_herald.drum": {
+    "subtitle": "subtitles.jjkcraft.curse.night_parade_herald.drum",
+    "sounds": [
+      "jjkcraft:curse/night_parade_herald/drum"
+    ]
+  },
+  "curse.night_parade_herald.phase": {
+    "subtitle": "subtitles.jjkcraft.curse.night_parade_herald.phase",
+    "sounds": [
+      "jjkcraft:curse/night_parade_herald/phase"
+    ]
+  },
+  "curse.night_parade_herald.burst": {
+    "subtitle": "subtitles.jjkcraft.curse.night_parade_herald.burst",
+    "sounds": [
+      "jjkcraft:curse/night_parade_herald/burst"
+    ]
+  },
+  "curse.shibuya_conductor.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.shibuya_conductor.spawn",
+    "sounds": [
+      "jjkcraft:curse/shibuya_conductor/spawn"
+    ]
+  },
+  "curse.shibuya_conductor.death": {
+    "subtitle": "subtitles.jjkcraft.curse.shibuya_conductor.death",
+    "sounds": [
+      "jjkcraft:curse/shibuya_conductor/death"
+    ]
+  },
+  "curse.shibuya_conductor.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.shibuya_conductor.impact",
+    "sounds": [
+      "jjkcraft:curse/shibuya_conductor/impact"
+    ]
+  },
+  "curse.shibuya_conductor.punch": {
+    "subtitle": "subtitles.jjkcraft.curse.shibuya_conductor.punch",
+    "sounds": [
+      "jjkcraft:curse/shibuya_conductor/punch"
+    ]
+  },
+  "curse.shibuya_conductor.last_train": {
+    "subtitle": "subtitles.jjkcraft.curse.shibuya_conductor.last_train",
+    "sounds": [
+      "jjkcraft:curse/shibuya_conductor/last_train"
+    ]
+  },
+  "curse.shibuya_conductor.rush": {
+    "subtitle": "subtitles.jjkcraft.curse.shibuya_conductor.rush",
+    "sounds": [
+      "jjkcraft:curse/shibuya_conductor/rush"
+    ]
+  },
+  "curse.shibuya_conductor.train": {
+    "subtitle": "subtitles.jjkcraft.curse.shibuya_conductor.train",
+    "sounds": [
+      "jjkcraft:curse/shibuya_conductor/train"
+    ]
+  },
+  "curse.shibuya_conductor.phase": {
+    "subtitle": "subtitles.jjkcraft.curse.shibuya_conductor.phase",
+    "sounds": [
+      "jjkcraft:curse/shibuya_conductor/phase"
+    ]
+  },
+  "curse.shibuya_conductor.burst": {
+    "subtitle": "subtitles.jjkcraft.curse.shibuya_conductor.burst",
+    "sounds": [
+      "jjkcraft:curse/shibuya_conductor/burst"
+    ]
+  },
+  "curse.veil_keeper.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.veil_keeper.spawn",
+    "sounds": [
+      "jjkcraft:curse/veil_keeper/spawn"
+    ]
+  },
+  "curse.veil_keeper.death": {
+    "subtitle": "subtitles.jjkcraft.curse.veil_keeper.death",
+    "sounds": [
+      "jjkcraft:curse/veil_keeper/death"
+    ]
+  },
+  "curse.veil_keeper.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.veil_keeper.impact",
+    "sounds": [
+      "jjkcraft:curse/veil_keeper/impact"
+    ]
+  },
+  "curse.veil_keeper.unveil": {
+    "subtitle": "subtitles.jjkcraft.curse.veil_keeper.unveil",
+    "sounds": [
+      "jjkcraft:curse/veil_keeper/unveil"
+    ]
+  },
+  "curse.veil_keeper.drape": {
+    "subtitle": "subtitles.jjkcraft.curse.veil_keeper.drape",
+    "sounds": [
+      "jjkcraft:curse/veil_keeper/drape"
+    ]
+  },
+  "curse.veil_keeper.gaze": {
+    "subtitle": "subtitles.jjkcraft.curse.veil_keeper.gaze",
+    "sounds": [
+      "jjkcraft:curse/veil_keeper/gaze"
+    ]
+  },
+  "curse.veil_keeper.phase": {
+    "subtitle": "subtitles.jjkcraft.curse.veil_keeper.phase",
+    "sounds": [
+      "jjkcraft:curse/veil_keeper/phase"
+    ]
+  },
+  "curse.veil_keeper.burst": {
+    "subtitle": "subtitles.jjkcraft.curse.veil_keeper.burst",
+    "sounds": [
+      "jjkcraft:curse/veil_keeper/burst"
+    ]
+  },
+  "curse.wanderer_of_ruin.spawn": {
+    "subtitle": "subtitles.jjkcraft.curse.wanderer_of_ruin.spawn",
+    "sounds": [
+      "jjkcraft:curse/wanderer_of_ruin/spawn"
+    ]
+  },
+  "curse.wanderer_of_ruin.death": {
+    "subtitle": "subtitles.jjkcraft.curse.wanderer_of_ruin.death",
+    "sounds": [
+      "jjkcraft:curse/wanderer_of_ruin/death"
+    ]
+  },
+  "curse.wanderer_of_ruin.impact": {
+    "subtitle": "subtitles.jjkcraft.curse.wanderer_of_ruin.impact",
+    "sounds": [
+      "jjkcraft:curse/wanderer_of_ruin/impact"
+    ]
+  },
+  "curse.wanderer_of_ruin.staff": {
+    "subtitle": "subtitles.jjkcraft.curse.wanderer_of_ruin.staff",
+    "sounds": [
+      "jjkcraft:curse/wanderer_of_ruin/staff"
+    ]
+  },
+  "curse.wanderer_of_ruin.collapse": {
+    "subtitle": "subtitles.jjkcraft.curse.wanderer_of_ruin.collapse",
+    "sounds": [
+      "jjkcraft:curse/wanderer_of_ruin/collapse"
+    ]
+  },
+  "curse.wanderer_of_ruin.topple": {
+    "subtitle": "subtitles.jjkcraft.curse.wanderer_of_ruin.topple",
+    "sounds": [
+      "jjkcraft:curse/wanderer_of_ruin/topple"
+    ]
+  },
+  "curse.wanderer_of_ruin.phase": {
+    "subtitle": "subtitles.jjkcraft.curse.wanderer_of_ruin.phase",
+    "sounds": [
+      "jjkcraft:curse/wanderer_of_ruin/phase"
+    ]
+  },
+  "curse.wanderer_of_ruin.burst": {
+    "subtitle": "subtitles.jjkcraft.curse.wanderer_of_ruin.burst",
+    "sounds": [
+      "jjkcraft:curse/wanderer_of_ruin/burst"
+    ]
   }
 }
