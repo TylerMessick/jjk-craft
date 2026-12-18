@@ -271,10 +271,11 @@ final class SmokeLimitless {
             place(mc, 14, -3, 145, 0, FRONT);
         });
         add(6, () -> face(mc, 145, 0));
+        // shots at cast ticks 28 and 30: the sign is up from 25, the 1.65 s white frame and the launch come at 33-34
         add(3, () -> down("b"));
-        add(26, () -> up("b"));
-        add(4, () -> { shot("47o_purple_sign_front"); mc.options.setCameraType(FP); });
-        add(28, () -> shot("47p_purple_sign_first_person"));
+        add(25, () -> up("b"));
+        add(2, () -> { shot("47o_purple_sign_front"); mc.options.setCameraType(FP); });
+        add(31, () -> shot("47p_purple_sign_first_person"));
         add(2, () -> { expect("hollow_purple"); cinematics("full"); mc.options.setCameraType(BACK); });
         add(4, () -> { mc.options.setCameraType(FP); cmd("jjk debug ce 60"); });
         add(6, () -> shot("48_techbar_cooldowns"));
