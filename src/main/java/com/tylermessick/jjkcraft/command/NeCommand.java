@@ -38,7 +38,8 @@ public final class NeCommand {
                         .then(Commands.literal("add").then(Commands.argument("radius", IntegerArgumentType.integer(0, 256))
                                 .executes(c -> edit(c, (l, p) -> NegativeEnergy.addSource(l, p, IntegerArgumentType.getInteger(c, "radius"), NegativeEnergy.STRUCTURE)))))
                         .then(Commands.literal("remove").executes(c -> edit(c, NegativeEnergy::removeSource))))
-                .then(Commands.literal("spawn").executes(NeCommand::spawn));
+                .then(Commands.literal("spawn").executes(NeCommand::spawn))
+                .then(Commands.literal("purge").executes(NeCommand::purge));
     }
 
     private interface Edit {
@@ -62,11 +63,22 @@ public final class NeCommand {
         return b.value();
     }
 
+    /** Removes every curse in the dimension outright (no death, no exorcism): for tests and the smoke scene. */
+    private static int purge(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerLevel l = c.getSource().getLevel();
+        List<CurseEntity> all = new java.util.ArrayList<>();
+        for (var e : l.getAllEntities()) if (e instanceof CurseEntity ce) all.add(ce);
+        all.forEach(CurseEntity::discard);
+        c.getSource().sendSuccess(() -> Component.literal("Removed " + all.size() + " curses"), false);
+        return all.size();
+    }
+
     private static int spawn(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         List<CurseEntity> out = CurseSpawner.tryNear(p.serverLevel(), p, true);
         String names = out.stream().map(CurseEntity::curseId).collect(Collectors.joining(", "));
         int v = NegativeEnergy.value(p.serverLevel(), p.blockPosition());
+        com.tylermessick.jjkcraft.JjkCraft.LOG.info("/jjk ne spawn at Negative Energy {}: [{}]", v, names);
         if (out.isEmpty()) c.getSource().sendFailure(Component.translatable("jjkcraft.ne.spawn_none", v));
         else c.getSource().sendSuccess(() -> Component.translatable("jjkcraft.ne.spawned", out.size(), names, v), false);
         return out.size();

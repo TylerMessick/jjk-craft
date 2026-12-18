@@ -39,6 +39,7 @@ final class SmokeWorld {
         // ------------------------------------------------------------ visibility, by day so the shimmer is judged fairly
         add(10, () -> {
             cmd("jjk domain endall");
+            cmd("jjk ne purge");
             cmd(String.format(Locale.ROOT, "kill @e[type=!minecraft:player,x=%.0f,y=%.0f,z=%.0f,distance=..48]", X, Y, Z));
             cmd("gamerule doMobSpawning false");
             cmd("difficulty easy");
@@ -83,7 +84,8 @@ final class SmokeWorld {
 
         // ------------------------------------------------------------ the Negative Energy readout: 8 villagers at night
         add(6, () -> {
-            cmd("kill @e[tag=jjk_w]");
+            cmd("jjk ne purge");
+            cmd("jjk ne clear");
             cmd("jjk debug origin sorcerer");
             cmd("time set 18000");
             for (int i = 0; i < 8; i++)
@@ -100,8 +102,7 @@ final class SmokeWorld {
             var ne = WorldClient.ne;
             log("SMOKE world: NE readout " + (ne == null ? "none" : ne.value() + " (villagers " + ne.villagers() + ", deaths " + ne.deaths()
                     + ", night " + ne.night() + ", structures " + ne.structures() + ", exorcised -" + ne.relief() + ")"));
-            if (ne == null || ne.villagers() != 8 || ne.night() != NegativeEnergy.NIGHT
-                    || ne.value() != Math.max(0, ne.villagers() + ne.deaths() + ne.night() + ne.structures() - ne.relief()))
+            if (ne == null || ne.villagers() != 8 || ne.night() != NegativeEnergy.NIGHT || ne.value() != 8 + NegativeEnergy.NIGHT)
                 log("SMOKE FAIL expected 8 villagers and night in the Negative Energy readout, adding up");
             shot("84_world_ne_readout_villagers_night");
         });
@@ -121,7 +122,7 @@ final class SmokeWorld {
 
         // ------------------------------------------------------------ an exorcism lowers the value
         add(10, () -> {
-            cmd("kill @e[type=#jjkcraft:curses]");
+            cmd("jjk ne purge");
             cmd(String.format(Locale.ROOT, "execute in minecraft:overworld run tp @s %.1f %.1f %.1f 30 14", X, Y, Z));
             mc.options.setCameraType(FP);
         });
@@ -152,7 +153,7 @@ final class SmokeWorld {
         add(4, () -> {
             if (mc.getDebugOverlay().showDebugScreen()) mc.getDebugOverlay().toggleOverlay();
             cmd("jjk ne clear");
-            cmd("kill @e[type=#jjkcraft:curses]");
+            cmd("jjk ne purge");
             cmd("time set 13000");
             cmd("difficulty peaceful");
             mc.options.setCameraType(FP);
@@ -163,14 +164,19 @@ final class SmokeWorld {
     /** Pins the value, forces a spawn attempt in front of the player, and checks what came against the band. */
     private static void spawnAt(Minecraft mc, int value, String name) {
         add(40, () -> {
-            cmd("kill @e[type=#jjkcraft:curses]");
+            cmd("jjk ne purge");
             cmd(String.format(Locale.ROOT, "execute in minecraft:overworld run tp @s %.1f %.1f %.1f 30 10", X, Y, Z));
             cmd("jjk ne set " + value);
             mc.options.setCameraType(FP);
         });
-        add(30, () -> cmd("jjk ne spawn"));
+        java.util.Set<Integer> old = new java.util.HashSet<>();
+        add(30, () -> {
+            mc.level.entitiesForRendering().forEach(en -> { if (en instanceof CurseEntity) old.add(en.getId()); });
+            cmd("jjk ne spawn");
+        });
         add(4, () -> {
-            List<CurseEntity> cs = mc.level.getEntitiesOfClass(CurseEntity.class, new AABB(X - 24, Y - 4, Z - 24, X + 24, Y + 8, Z + 24), CurseEntity::isAlive);
+            List<CurseEntity> cs = mc.level.getEntitiesOfClass(CurseEntity.class, new AABB(X - 24, Y - 4, Z - 24, X + 24, Y + 8, Z + 24),
+                    c -> c.isAlive() && !old.contains(c.getId()));
             var reg = mc.level.registryAccess().registry(JjkRegistries.CURSE);
             int data = reg.map(r -> r.size()).orElse(0);
             int band = CurseGrades.band(value);
