@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "jjkcraft:block/mission_board"
+  },
+  "facing=east": {
+   "model": "jjkcraft:block/mission_board",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "jjkcraft:block/mission_board",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "jjkcraft:block/mission_board",
+   "y": 270
+  }
+ }
+}

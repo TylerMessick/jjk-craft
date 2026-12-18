@@ -1,0 +1,29 @@
+{
+  "id": "malevolent_shrine",
+  "technique": "shrine",
+  "type": "open",
+  "ce": 450,
+  "base_refinement": 13,
+  "barrier_hp": {
+    "inside": 400,
+    "outside": 120
+  },
+  "interior": "jjkcraft:malevolent_shrine",
+  "sure_hit": {
+    "executor": "shrine_slashes",
+    "interval_t": 5,
+    "params": {
+      "damage_per_s": 6,
+      "pvp_damage_per_s": 4,
+      "pvp_radius": 32,
+      "shred_per_cut": 14,
+      "shred_max": 520,
+      "shred_hardness": 0.8,
+      "auto_fuga_fingers": 15,
+      "unlock_fingers": 10
+    }
+  },
+  "rules": [],
+  "cinematic": "jjkcraft:domain_malevolent_shrine",
+  "hand_sign": "enmaten"
+}

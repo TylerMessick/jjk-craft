@@ -1,0 +1,37 @@
+{
+  "id": "fly_head",
+  "grade": 0,
+  "hp": 6,
+  "armor": 0,
+  "speed": 0.32,
+  "group": [
+    3,
+    5
+  ],
+  "spawn": {
+    "ne_min": 0,
+    "ne_max": 30,
+    "weight": 40,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "swarm_nip",
+  "attacks": [
+    {
+      "id": "nip",
+      "damage": 1,
+      "reach": 1.5,
+      "cooldown_t": 20,
+      "anim": "attack_nip",
+      "contact_t": 5,
+      "recovery_t": 6
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g4",
+      "chance": 0.5
+    }
+  ],
+  "model": "jjkcraft:fly_head"
+}

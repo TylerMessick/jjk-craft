@@ -1,0 +1,13 @@
+{
+  "id": "chimera_shadow_garden",
+  "technique": "ten_shadows",
+  "type": "incomplete",
+  "ce": 200,
+  "base_refinement": 7,
+  "barrier_hp": { "inside": 200, "outside": 60 },
+  "interior": "jjkcraft:shadow_ink",
+  "sure_hit": { "executor": "free_summons", "interval_t": 20, "params": { "duplicate": 2, "free_shadow_travel": true } },
+  "rules": ["no_sure_hit"],
+  "cinematic": "jjkcraft:domain_chimera_shadow_garden",
+  "hand_sign": "palms_thumb"
+}
