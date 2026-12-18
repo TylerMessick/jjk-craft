@@ -53,7 +53,7 @@ public final class CurseEntities {
         curse("kiln_father", 1.8f, 3.0f);
         curse("orchard_widow", 1.4f, 3.2f);
         // Special
-        curse("finger_bearer", 2.2f, 3.4f);
+        curse("finger_bearer", 2.2f, 3.4f, FingerBearer::new);
         curse("grave_bloom", 2.4f, 3.0f);
         curse("night_parade_herald", 1.4f, 3.6f);
         curse("shibuya_conductor", 1.2f, 3.2f);
@@ -62,7 +62,12 @@ public final class CurseEntities {
     }
 
     private static void curse(String id, float w, float h) {
-        TYPES.put(id, ENTITIES.register(id, () -> EntityType.Builder.<CurseEntity>of(CurseEntity::new, MobCategory.MONSTER)
+        curse(id, w, h, CurseEntity::new);
+    }
+
+    /** A curse with its own CurseEntity subclass (bosses). */
+    private static void curse(String id, float w, float h, EntityType.EntityFactory<CurseEntity> factory) {
+        TYPES.put(id, ENTITIES.register(id, () -> EntityType.Builder.<CurseEntity>of(factory, MobCategory.MONSTER)
                 .sized(w, h).clientTrackingRange(10).build(JjkCraft.id(id).toString())));
     }
 

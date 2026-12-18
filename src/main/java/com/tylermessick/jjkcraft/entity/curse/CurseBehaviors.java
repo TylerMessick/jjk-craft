@@ -22,5 +22,6 @@ public final class CurseBehaviors {
     public static void init() {
         CursesLow.register();
         CursesHigh.register();
+        FingerBearer.register();
     }
 }

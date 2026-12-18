@@ -195,6 +195,39 @@ if origins is not None:
     check_fields(os.path.join(DATA, 'origins.json'), origins,
                  {k: (True, NUM) for k in ('sorcerer', 'heavenly_restriction', 'vessel', 'hr_damage', 'hr_speed', 'hr_armor')})
 
+# M4 hub tables: exams.json (an exam for every grade row that names one), missions.json, finger_ledger.json (20 fingers),
+# hub_site.json (every piece's template exists)
+exams = load(os.path.join(DATA, 'exams.json'))
+if exams is not None:
+    ef = {'id': (True, str), 'hp': (True, NUM), 'damage': (True, NUM), 'speed': (True, NUM), 'armor': (True, NUM), 'moves': (True, list),
+          'time_t': (True, int), 'yield_frac': (True, NUM), 'move_cd_t': (True, int)}
+    ids = set()
+    for i, row in enumerate(exams.get('exams', [])):
+        check_fields(os.path.join(DATA, 'exams.json'), row, ef, f'exams[{i}].')
+        ids.add(row.get('id'))
+        for mv in row.get('moves', []):
+            if mv not in ('strike', 'dash', 'talisman', 'stomp', 'flash'): err(os.path.join(DATA, 'exams.json'), f'unknown examiner move {mv!r}')
+    if grades is not None and isinstance(grades.get('grades'), list):
+        for row in grades['grades']:
+            if row.get('exam', 'none') != 'none' and row['exam'] not in ids: err(os.path.join(DATA, 'exams.json'), f'no exam {row["exam"]!r}')
+missions = load(os.path.join(DATA, 'missions.json'))
+if missions is not None:
+    check_fields(os.path.join(DATA, 'missions.json'), missions, {k: (True, int) for k in ('per_day', 'area_min', 'area_max', 'area_radius', 'cleanse_below')}
+                 | {k: (True, list) for k in ('exorcise_count', 'exorcise_xp', 'cleanse_xp', 'deliver_xp', 'yen')})
+    for k in ('exorcise_count', 'exorcise_xp', 'cleanse_xp', 'deliver_xp', 'yen'):
+        if len(missions.get(k, [])) != 6: err(os.path.join(DATA, 'missions.json'), f'{k} needs one value per grade (6)')
+ledger = load(os.path.join(DATA, 'finger_ledger.json'))
+if ledger is not None:
+    total = sum(r.get('count', 0) for r in ledger.get('sources', []))
+    if total != 20: err(os.path.join(DATA, 'finger_ledger.json'), f'sources must add up to 20 fingers, got {total}')
+    for r in ledger.get('sources', []):
+        if f'jjkcraft.ledger.{r.get("source")}' not in lang: err(LANG, f'missing lang key jjkcraft.ledger.{r.get("source")}')
+site = load(os.path.join(DATA, 'hub_site.json'))
+if site is not None:
+    for pc in site.get('pieces', []):
+        if not os.path.exists(os.path.join(ROOT, 'data', 'jjkcraft', 'structure', 'hub', pc['template'] + '.nbt')):
+            err(os.path.join(DATA, 'hub_site.json'), f'missing template structure/hub/{pc["template"]}.nbt')
+
 # rolled weights must match the spec (section 3)
 SPEC_WEIGHTS = {**{k: 14 for k in ('straw_doll', 'ratio', 'blood_manipulation', 'boogie_woogie')},
                 **{k: 6 for k in ('ten_shadows', 'cursed_speech', 'disaster_flames', 'cursed_spirit_manipulation', 'deadly_sentencing', 'idle_transfiguration')},

@@ -1,0 +1,254 @@
+package com.tylermessick.jjkcraft.client.smoke;
+
+import com.tylermessick.jjkcraft.JjkCraft;
+import com.tylermessick.jjkcraft.client.cinematic.CinematicDirector;
+import com.tylermessick.jjkcraft.client.hub.HubClient;
+import com.tylermessick.jjkcraft.client.hub.MissionBoardScreen;
+import com.tylermessick.jjkcraft.core.ModAttachments;
+import com.tylermessick.jjkcraft.entity.curse.CurseEntity;
+import com.tylermessick.jjkcraft.entity.curse.FingerBearer;
+import com.tylermessick.jjkcraft.hub.CursedFingerItem;
+import com.tylermessick.jjkcraft.hub.ExaminerEntity;
+import com.tylermessick.jjkcraft.hub.HubNet;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.List;
+
+import static com.tylermessick.jjkcraft.client.smoke.SmokeDriver.add;
+import static com.tylermessick.jjkcraft.client.smoke.SmokeDriver.cmd;
+import static com.tylermessick.jjkcraft.client.smoke.SmokeDriver.log;
+import static com.tylermessick.jjkcraft.client.smoke.SmokeDriver.shot;
+
+/**
+ * Hub section (m4-hub): Tokyo Jujutsu High from the gate and from above, the mission board (block and screen), taking and
+ * completing a mission, a promotion exam won against the examiner, the Detention Center outside and two shifted rooms of
+ * its pocket interior, and the Finger Bearer fight through Phase 2 to its death and drop. Shots are numbered 8x.
+ * The driver pauses while a screen is open, so the board screen is worked from this class's own tick listener.
+ */
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, value = Dist.CLIENT)
+final class SmokeHub {
+    private SmokeHub() {}
+
+    static final CameraType FP = CameraType.FIRST_PERSON, BACK = CameraType.THIRD_PERSON_BACK, FRONT = CameraType.THIRD_PERSON_FRONT;
+
+    /** Board-screen script: each entry runs after its delay while the board screen is open. */
+    private record UiStep(int delay, Runnable r) {}
+    private static final Deque<UiStep> UI = new ArrayDeque<>();
+    private static int uiWait;
+
+    @SubscribeEvent
+    static void onTick(ClientTickEvent.Post e) {
+        Minecraft mc = Minecraft.getInstance();
+        if (UI.isEmpty() || !(mc.screen instanceof MissionBoardScreen)) return;
+        if (uiWait > 0) { uiWait--; return; }
+        UiStep s = UI.poll();
+        try {
+            s.r().run();
+        } catch (Throwable t) {
+            log("SMOKE FAIL hub ui step threw " + t);
+        }
+        uiWait = s.delay();
+    }
+
+    private static void ui(int delay, Runnable r) {
+        UI.add(new UiStep(delay, r));
+    }
+
+    private static int grade(Minecraft mc) {
+        return mc.player.getData(ModAttachments.SORCERER).gradeIndex;
+    }
+
+    static void scene(Minecraft mc) {
+        // ------------------------------------------------------------ setup: a Grade 3 sorcerer at midday, hard to hurt
+        add(10, () -> {
+            cmd("jjk domain endall");
+            cmd("jjk reset");
+            cmd("jjk technique jjkcraft:limitless");
+            cmd("jjk debug grade 1");
+            cmd("jjk debug ce 100");
+            cmd("time set 6000");
+            cmd("difficulty normal");
+            cmd("effect give @s minecraft:resistance infinite 4 true");
+            cmd("effect give @s minecraft:regeneration infinite 2 true");
+            cmd("effect give @s minecraft:saturation infinite 0 true");
+            cmd("jjk hub ledger reset");
+            mc.options.setCameraType(FP);
+        });
+        // ------------------------------------------------------------ Tokyo Jujutsu High: from the gate, from above
+        add(80, () -> cmd("jjk hub tp gate_view"));
+        add(4, () -> cmd("tp @s ~ ~ ~8 180 -4"));
+        add(60, () -> shot("80a_hub_gate"));
+        add(6, () -> cmd("tp @s ~ ~34 ~26 180 30"));
+        add(70, () -> shot("80b_hub_above"));
+        add(4, () -> cmd("tp @s ~-70 ~6 ~-44 -118 27"));
+        add(60, () -> shot("80c_hub_above_west"));
+        add(4, () -> { cmd("jjk hub tp training"); cmd("tp @s ~ ~ ~ 0 8"); });
+        add(50, () -> shot("80d_hub_training_ground"));
+        add(4, () -> { cmd("jjk hub tp dorm_bed"); cmd("tp @s ~2 ~ ~ 90 15"); });
+        add(40, () -> shot("80e_hub_dorm_room"));
+        add(4, () -> { cmd("jjk hub tp forge"); cmd("tp @s ~-4 ~ ~ -90 10"); });
+        add(40, () -> shot("80f_hub_forge_room"));
+        // ------------------------------------------------------------ the board: block, screen, take, complete
+        add(4, () -> { cmd("jjk hub tp board"); cmd("tp @s ~ ~ ~1.5 180 12"); });
+        add(40, () -> shot("81a_hub_board_block"));
+        add(2, () -> {
+            int opened = HubClient.opened;
+            ui(12, () -> shot("81b_hub_board_screen"));
+            ui(2, () -> PacketDistributor.sendToServer(new HubNet.C2SBoardAction(HubNet.C2SBoardAction.TAKE, 0)));
+            ui(12, () -> {
+                shot("81c_hub_board_taken");
+                var s = HubClient.state;
+                log(s != null && s.active() == 0 ? "SMOKE hub mission taken: " + s.offers().get(0).type() : "SMOKE FAIL hub mission not taken");
+            });
+            ui(2, () -> mc.setScreen(null));
+            cmd("jjk hub board");
+            if (opened < 0) log("SMOKE FAIL unreachable");
+        });
+        add(10, () -> {
+            if (HubClient.opened == 0) log("SMOKE FAIL hub board screen never opened");
+            mc.options.setCameraType(FP);
+            cmd("tp @s ~ ~ ~3 0 -10");
+        });
+        add(10, () -> shot("81d_hub_mission_tracker"));
+        add(4, () -> cmd("jjk hub mission progress 9"));
+        add(10, () -> {
+            long before = mc.player.getData(ModAttachments.SORCERER).xp;
+            ui(12, () -> shot("81e_hub_board_complete"));
+            ui(2, () -> PacketDistributor.sendToServer(new HubNet.C2SBoardAction(HubNet.C2SBoardAction.TURN_IN, 0)));
+            ui(14, () -> {
+                shot("81f_hub_board_turned_in");
+                var s = HubClient.state;
+                boolean done = s != null && (s.doneMask() & 1) != 0 && s.active() < 0;
+                log(done ? "SMOKE hub mission completed, XP " + before + " -> " + s.xp() : "SMOKE FAIL hub mission not completed");
+            });
+            ui(2, () -> mc.setScreen(null));
+            cmd("jjk hub board");
+        });
+        // ------------------------------------------------------------ promotion exam: Grade 3 -> Grade 2 against the examiner
+        add(20, () -> {
+            cmd("jjk debug grade 1");
+            cmd("jjk hub xp 3000");
+            cmd("give @s minecraft:netherite_sword");
+            cmd("effect give @s minecraft:strength 600 2 true");
+            cmd("jjk hub tp arena_start");
+        });
+        add(30, () -> { cmd("jjk hub exam"); mc.options.setCameraType(BACK); });
+        add(14, () -> shot("82a_hub_exam_bow"));
+        add(26, () -> shot("82b_hub_exam_engage"));
+        for (int k = 0; k < 4; k++) {
+            add(14, () -> attackExaminer(mc));
+        }
+        add(6, () -> shot("82c_hub_exam_fight"));
+        add(16, () -> attackExaminer(mc));
+        add(10, () -> mc.options.setCameraType(FRONT));
+        add(8, () -> shot("82d_hub_exam_fight_front"));
+        add(4, () -> cmd("damage @e[type=jjkcraft:examiner,limit=1,sort=nearest] 400 minecraft:player_attack by @s"));
+        add(12, () -> { mc.options.setCameraType(BACK); shot("82e_hub_exam_yield"); });
+        add(20, () -> {
+            shot("82f_hub_promoted");
+            int g = grade(mc);
+            log(g == 2 ? "SMOKE hub exam won: promoted to Grade 2" : "SMOKE FAIL hub exam did not promote (grade index " + g + ")");
+        });
+        // ------------------------------------------------------------ the Detention Center: outside, then the shifting interior
+        add(10, () -> {
+            cmd("clear @s");
+            cmd("time set 18000");
+            cmd("place template jjkcraft:detention/exterior -237 -60 20");
+            mc.options.setCameraType(FP);
+        });
+        add(30, () -> cmd("tp @s -220 -52 64 180 12"));
+        add(70, () -> shot("83a_hub_detention_outside"));
+        add(4, () -> cmd("tp @s -220.5 -59 43.5 180 0"));
+        add(30, () -> shot("83b_hub_detention_veil"));
+        // walk into the veil: the real crossing
+        add(4, () -> cmd("tp @s -220.5 -59 39.5 180 0"));
+        add(50, () -> {
+            log(mc.level.dimension().location().getPath().equals("detention") ? "SMOKE hub entered the Detention Center" : "SMOKE FAIL hub veil did not cross");
+            cmd("tp @s ~ ~ ~ 0 5");
+        });
+        add(14, () -> shot("83c_hub_detention_hall"));
+        // stand at the hall's north doorway and look into the room beyond, shift, look again
+        add(4, () -> cmd("jjk hub detention look 4"));
+        add(4, () -> cmd("tp @s ~ ~ ~-6 180 4"));
+        add(20, () -> shot("83d_hub_room_before_shift"));
+        add(4, () -> cmd("jjk hub detention shift"));
+        add(16, () -> shot("83e_hub_room_after_shift"));
+        add(4, () -> cmd("jjk hub detention shift"));
+        add(16, () -> shot("83f_hub_room_after_shift_2"));
+        add(4, () -> { cmd("jjk hub detention look vault"); cmd("tp @s ~3 ~ ~3 135 25"); });
+        add(20, () -> shot("83g_hub_vault_room"));
+        // ------------------------------------------------------------ the Finger Bearer: wake, climb and pounce, Phase 2, death and drop
+        add(4, () -> { cmd("jjk hub detention look lair"); cmd("tp @s ~ ~ ~7 180 6"); });
+        add(40, () -> {
+            var b = bearer(mc);
+            log(b != null ? "SMOKE hub finger bearer awake" : "SMOKE FAIL hub finger bearer did not wake");
+            mc.options.setCameraType(BACK);
+            shot("84a_hub_bearer_awake");
+        });
+        add(30, () -> shot("84b_hub_bearer_t30"));
+        add(30, () -> shot("84c_hub_bearer_t60"));
+        add(30, () -> shot("84d_hub_bearer_t90"));
+        add(30, () -> shot("84e_hub_bearer_t120"));
+        add(4, () -> cmd("jjk hub bearer sever 0"));
+        add(8, () -> shot("84f_hub_bearer_limb_torn"));
+        add(4, () -> cmd("jjk hub bearer hp 49"));
+        boolean[] cine = new boolean[1];
+        add(12, () -> { cine[0] = CinematicDirector.active(); shot("84g_hub_bearer_p2_cine_a"); });
+        add(16, () -> shot("84h_hub_bearer_p2_cine_b"));
+        add(16, () -> {
+            shot("84i_hub_bearer_p2_cine_c");
+            var b = bearer(mc);
+            log(cine[0] && b != null && b.phase() == 2 ? "SMOKE hub finger bearer phase 2 with cinematic" : "SMOKE FAIL hub phase 2 (cinematic " + cine[0] + ")");
+        });
+        add(30, () -> shot("84j_hub_bearer_p2_mouth"));
+        add(50, () -> {
+            shot("84k_hub_bearer_p2_spit");
+            List<CurseEntity> spat = mc.level.getEntitiesOfClass(CurseEntity.class, mc.player.getBoundingBox().inflate(40), c -> !(c instanceof FingerBearer));
+            log("SMOKE hub spat curses " + spat.size());
+        });
+        add(40, () -> shot("84l_hub_bearer_p2_later"));
+        add(4, () -> cmd("kill @e[type=jjkcraft:finger_bearer]"));
+        add(20, () -> shot("84m_hub_bearer_death"));
+        add(45, () -> {
+            shot("84n_hub_bearer_drop");
+            List<ItemEntity> items = mc.level.getEntitiesOfClass(ItemEntity.class, mc.player.getBoundingBox().inflate(30),
+                    i -> i.getItem().getItem() instanceof CursedFingerItem);
+            log(!items.isEmpty() ? "SMOKE hub finger dropped" : "SMOKE FAIL hub no finger dropped");
+        });
+        // ------------------------------------------------------------ back to the overworld for the next section
+        add(10, () -> {
+            cmd("kill @e[type=item]");
+            for (String id : new String[]{"roppongi_lump", "hospital_hand", "stair_crawler", "bus_stop_mother", "mirror_twin", "school_bell"})
+                cmd("kill @e[type=jjkcraft:" + id + "]");
+            cmd("execute in minecraft:overworld run tp @s 20 -60 0 -90 0");
+            cmd("effect clear @s");
+            cmd("difficulty peaceful");
+            cmd("time set 13000");
+            mc.options.setCameraType(FP);
+        });
+        add(30, () -> {});
+    }
+
+    private static FingerBearer bearer(Minecraft mc) {
+        for (FingerBearer b : mc.level.getEntitiesOfClass(FingerBearer.class, mc.player.getBoundingBox().inflate(48))) return b;
+        return null;
+    }
+
+    private static void attackExaminer(Minecraft mc) {
+        var list = mc.level.getEntitiesOfClass(ExaminerEntity.class, mc.player.getBoundingBox().inflate(6));
+        if (list.isEmpty()) return;
+        ExaminerEntity ex = list.get(0);
+        mc.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, ex.getEyePosition());
+        mc.gameMode.attack(mc.player, ex);
+        mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+    }
+}
