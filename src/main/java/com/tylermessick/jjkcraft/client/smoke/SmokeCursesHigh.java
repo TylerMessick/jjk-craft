@@ -101,6 +101,7 @@ final class SmokeCursesHigh {
             cmd("kill @e[tag=jjk_chd]");
             cmd("time set 6000");
             cmd("effect clear @s minecraft:darkness");
+            cmd("kill @e[type=jjkcraft:spell_fx]");
             cmd("effect clear @s minecraft:nausea");
             if (sp.id().equals("rail_centipede")) {     // a wall behind the dummy for it to derail into
                 cmd(String.format(Locale.ROOT, "fill %d -60 %d %d -58 %d minecraft:stone_bricks", (int) CX - 3, (int) (dz - 2.5), (int) CX + 3, (int) (dz - 2.5)));
@@ -112,10 +113,10 @@ final class SmokeCursesHigh {
             look(ox, CY, oz, lookX, lookY, lookZ);
         });
         add(2, () -> shot(pre + "a_idle_day"));
-        add(8, () -> cmd("time set 18000"));
+        add(20, () -> cmd("time set 18000"));          // the server can lag the client a few ticks: wait well past the change
         add(2, () -> shot(pre + "b_idle_night_glow"));
+        add(20, () -> cmd("time set 6000"));
         add(4, () -> {
-            cmd("time set 6000");
             server(mc, srv -> {
                 CurseEntity c = curse(srv);
                 TrainingDummy d = dummy(srv);
@@ -148,7 +149,7 @@ final class SmokeCursesHigh {
                 if (c != null) c.hurt(c.damageSources().generic(), c.getMaxHealth() * 0.6f);
             }));
             add(17, () -> {});
-            add(24, () -> shot(pre + "d_phase_burst"));
+            add(44, () -> shot(pre + "d_phase_burst"));
             add(4, () -> shot(pre + "e_phase_two_aura"));
         }
         add(2, () -> server(mc, srv -> {

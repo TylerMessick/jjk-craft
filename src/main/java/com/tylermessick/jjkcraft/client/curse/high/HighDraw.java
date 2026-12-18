@@ -331,8 +331,8 @@ final class HighDraw {
     /** The well's pull: mud arms spiralling inward over the ground, a dark hole at the heart, pale hands sliding in. */
     static void vortex(SpellFx fx, FxCanvas c) {
         float r = c.size(), f = c.fade(), spin = c.age * 0.06f;
-        blob(c, Layer.INK, r * 0.28f, 18, fx.getId(), 0.15f, 0.04f, argb(0.85f * f, 0x050203));
-        blob(c, Layer.GLOW, r * 0.16f, 14, fx.getId() + 1, 0.2f, 0.05f, argb(0.5f * f, THROAT));
+        blob(c, Layer.INK, r * 0.15f, 18, fx.getId(), 0.15f, 0.04f, argb(0.85f * f, 0x050203));
+        blob(c, Layer.GLOW, r * 0.08f, 14, fx.getId() + 1, 0.2f, 0.05f, argb(0.5f * f, THROAT));
         for (int arm = 0; arm < 6; arm++) {
             Vec3 prev = null;
             for (int i = 0; i <= 16; i++) {

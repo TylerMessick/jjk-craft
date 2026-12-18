@@ -171,6 +171,8 @@ public abstract class HighCurse implements CurseBehavior {
 
     @Override
     public float hurt(CurseEntity e, DamageSource src, float amount) {
+        // a kill (Float.MAX_VALUE) passes untouched: scaling it can overflow to Infinity and leave the curse at NaN health
+        if (!Float.isFinite(amount) || amount > 1e9f || src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return amount;
         amount = defend(e, src, amount);
         if (special() && s(e).getInt("phase") == 1 && e.getHealth() - amount <= e.getMaxHealth() * 0.5f) {
             // the turn at half health: the blow that crosses it stops at exactly half (the turn absorbs the rest),
@@ -383,7 +385,7 @@ public abstract class HighCurse implements CurseBehavior {
 
     /** Living things (not curses) within r of p. */
     protected static List<LivingEntity> victims(CurseEntity e, Vec3 p, double r) {
-        return Fx.only(Fx.around(e.level(), p, r, e), x -> !(x instanceof CurseEntity));
+        return Fx.only(Fx.around(e.level(), p, r, e), x -> !(x instanceof CurseEntity) && !(x instanceof Player pl && (pl.isCreative() || pl.isSpectator())));
     }
 
     protected static SpellFx fx(CurseEntity e, String kind, Vec3 at, float size, int life) {
@@ -397,10 +399,10 @@ public abstract class HighCurse implements CurseBehavior {
         return f;
     }
 
-    /** Discards every shape this curse owns (death). */
+    /** Discards every shape this curse owns (death: pools, fog, veils and auras go with it). */
     protected static void discardFx(CurseEntity e) {
         for (SpellFx f : e.level().getEntitiesOfClass(SpellFx.class, e.getBoundingBox().inflate(64), f -> f.ownerId() == e.getId())) {
-            if (f.life() <= 0 || "ch_aura".equals(f.kind())) f.discard();
+            f.discard();
         }
     }
 
