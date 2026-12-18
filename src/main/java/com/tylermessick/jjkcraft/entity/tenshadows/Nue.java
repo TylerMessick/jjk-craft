@@ -298,6 +298,12 @@ public class Nue extends Shikigami {
         return getPassengers().isEmpty() && ownerUuid != null && ownerUuid.equals(e.getUUID());
     }
 
+    /** While carrying, the rider's eyes sit inside the Nue's box: don't let the rider's crosshair pick its own ride. */
+    @Override
+    public boolean isPickable() {
+        return !isVehicle() && super.isPickable();
+    }
+
     @Override
     @Nullable
     public LivingEntity getControllingPassenger() {

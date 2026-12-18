@@ -73,28 +73,19 @@ public final class TenShadowsClient {
         }
     }
 
-    /** Your own view while under: ink creeping in from the edges, a thin violet line where it ends. */
+    static final net.minecraft.resources.ResourceLocation VIGNETTE = JjkCraft.id("textures/fx/tenshadows/shadow_vignette.png");
+
+    /** Your own view while under: ink creeping in from the edges in liquid fingers, a thin violet line where it ends
+     *  (texture drawn by tools/preview/m2-ten-shadows/gen_vignette.py). It breathes slightly so it reads as liquid. */
     static void vignette(GuiGraphics g, DeltaTracker dt) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || !submerged(mc.player) || !mc.options.getCameraType().isFirstPerson()) return;
         int w = g.guiWidth(), h = g.guiHeight();
-        int steps = 14;
-        int band = Math.max(4, Math.min(w, h) / 7);
-        for (int i = 0; i < steps; i++) {
-            float k = 1 - i / (float) steps;
-            int a = (int) (k * k * 200);
-            int inset = i * band / steps;
-            int col = (a << 24) | 0x07060B;
-            int t = band / steps + 1;
-            g.fill(inset, inset, w - inset, inset + t, col);
-            g.fill(inset, h - inset - t, w - inset, h - inset, col);
-            g.fill(inset, inset + t, inset + t, h - inset - t, col);
-            g.fill(w - inset - t, inset + t, w - inset, h - inset - t, col);
-        }
-        int edge = (70 << 24) | 0x5E3FA8;
-        g.fill(band, band, w - band, band + 1, edge);
-        g.fill(band, h - band - 1, w - band, h - band, edge);
-        g.fill(band, band + 1, band + 1, h - band - 1, edge);
-        g.fill(w - band - 1, band + 1, w - band, h - band - 1, edge);
+        float t = (mc.player.tickCount + dt.getGameTimeDeltaPartialTick(true)) / 20f;
+        int grow = (int) (Math.min(w, h) * (0.015f + 0.012f * (float) Math.sin(t * 1.7f)));
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+        g.blit(VIGNETTE, -grow, -grow, w + 2 * grow, h + 2 * grow, 0, 0, 256, 256, 256, 256);
+        com.mojang.blaze3d.systems.RenderSystem.disableBlend();
     }
 }

@@ -60,6 +60,24 @@ final class SmokeTenShadows {
             return this;
         }
 
+        /** A side-on look: the camera player steps to (x, y, z) in first person with the HUD hidden, looking at (tx, ty, tz). */
+        TL view(int t, double x, double y, double z, double tx, double ty, double tz) {
+            double dx = tx - x, dy = ty - (y + 1.62), dz = tz - z;
+            float pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
+            tp(t, x, y, z, yawTo(x, z, tx, tz), pitch);
+            return at(t, () -> {
+                Minecraft.getInstance().options.setCameraType(FP);
+                Minecraft.getInstance().options.hideGui = true;
+            });
+        }
+
+        TL unview(int t) {
+            return at(t, () -> {
+                Minecraft.getInstance().options.hideGui = false;
+                Minecraft.getInstance().options.setCameraType(BACK);
+            });
+        }
+
         void commit(int total) {
             List<Map.Entry<Integer, List<Runnable>>> l = new ArrayList<>(ev.entrySet());
             int start = l.isEmpty() ? 0 : l.get(0).getKey();
@@ -92,6 +110,13 @@ final class SmokeTenShadows {
                 x, OY, z, yaw));
     }
 
+    /** Takes the husks away out of sight (no death flash, no drops left lying around) and any item on the ground. */
+    static void clearHusks() {
+        cmd("tp @e[tag=jjk_smoke] 0 -200 0");
+        cmd("kill @e[type=minecraft:item]");
+        cmd("clear @s minecraft:rotten_flesh");
+    }
+
     static void scene(Minecraft mc) {
         add(10, () -> {
             cmd("jjk technique jjkcraft:ten_shadows");
@@ -106,6 +131,8 @@ final class SmokeTenShadows {
             cmd("gamerule doMobSpawning false");
             cmd("time set 6000");
             cmd("effect give @s minecraft:resistance 1200 4 true");
+            // the camera player's crosshair picks nothing here, so Epic Fight draws no target outline over the shots
+            cmd("attribute @s minecraft:player.entity_interaction_range modifier add jjkcraft:smoke_no_pick -10 add_value");
             cmd(String.format(Locale.ROOT, "tp @s %.1f %.1f %.1f -90 18", OX, OY, OZ));
             husk(OX + 9, OZ, 90);
             husk(OX + 10, OZ + 3, 90);
@@ -116,8 +143,9 @@ final class SmokeTenShadows {
         new TL().cam(0, BACK)
                 .press(1, "z", 2, "divine_dogs", 20)
                 .shot(6, "52a_dogs_pools_flow").shot(11, "52b_dogs_rising").shot(22, "52c_dogs_out")
-                .tp(24, OX + 5, OY, OZ - 6, yawTo(OX + 5, OZ - 6, OX + 9, OZ + 1), 8)
-                .shot(38, "52d_dogs_flank").shot(48, "52e_dogs_bite").shot(60, "52f_dogs_bite_b")
+                .view(24, OX + 5, OY, OZ + 8, OX + 9.5, OY + 0.9, OZ + 1.5)
+                .shot(36, "52d_dogs_flank").shot(46, "52e_dogs_bite").shot(58, "52f_dogs_bite_b")
+                .unview(64)
                 .commit(66);
 
         // ---- Totality: one dog destroyed, hold Z: the survivor's power rises as Totality
@@ -126,10 +154,12 @@ final class SmokeTenShadows {
             fresh();
             cmd(String.format(Locale.ROOT, "tp @s %.1f %.1f %.1f -90 10", OX, OY, OZ));
         });
+        // the hold is sent once the key has been down 6 ticks, so the camera steps aside only after that
         new TL().cam(0, BACK)
                 .press(1, "z", 12, "divine_dogs", 30)
-                .tp(5, OX + 7, OY, OZ - 4.5, yawTo(OX + 7, OZ - 4.5, OX + 2.4, OZ), 12)
-                .shot(11, "53a_totality_pool").shot(18, "53b_totality_rising").shot(34, "53c_totality_out")
+                .view(11, OX + 7.5, OY, OZ - 5.5, OX + 2.4, OY + 1.3, OZ)
+                .shot(13, "53a_totality_pool").shot(20, "53b_totality_rising").shot(34, "53c_totality_out")
+                .unview(38)
                 .commit(40);
 
         // ---- Nue (tap): rises, climbs, dives on the husk in lightning
@@ -141,8 +171,9 @@ final class SmokeTenShadows {
         new TL().cam(0, BACK)
                 .press(1, "x", 2, "nue", 20)
                 .shot(8, "54a_nue_rising").shot(21, "54b_nue_out")
-                .tp(23, OX + 5, OY, OZ - 7, yawTo(OX + 5, OZ - 7, OX + 7, OZ), -12)
+                .view(23, OX + 4, OY, OZ - 8, OX + 8, OY + 2.6, OZ)
                 .shot(31, "54c_nue_dive").shot(36, "54d_nue_dive_b").shot(40, "54e_nue_strike").shot(45, "54f_nue_strike_b")
+                .unview(50)
                 .commit(52);
 
         // ---- Nue (hold): carried in flight, steered forward, let go safely
@@ -172,29 +203,33 @@ final class SmokeTenShadows {
         new TL().cam(0, BACK)
                 .press(1, "c", 2, "toad", 20)
                 .shot(10, "56a_toad_rising").shot(22, "56b_toad_tongue_out")
-                .tp(24, OX + 3, OY, OZ - 6, yawTo(OX + 3, OZ - 6, OX + 4, OZ), 14)
-                .shot(28, "56c_toad_reel").shot(40, "56d_toad_bound").shot(62, "56e_toad_bound_b").shot(80, "56f_toad_sinks")
-                .commit(86);
+                .view(24, OX + 4.5, OY, OZ - 7, OX + 4.5, OY + 0.7, OZ)
+                .shot(28, "56c_toad_reel").shot(40, "56d_toad_bound").shot(62, "56e_toad_bound_b").shot(96, "56f_toad_sinks")
+                .unview(100)
+                .commit(102);
 
         // ---- Max Elephant, angled (30 degrees off the axis): rises, stomps, floods the ground ahead
         float yaw = -60f;
         double dx = -Math.sin(Math.toRadians(yaw)), dz = Math.cos(Math.toRadians(yaw));
         double rx = -dz, rz = dx; // the caster's right hand
+        double cz = OZ - 4;
         add(4, () -> {
             fresh();
-            cmd(String.format(Locale.ROOT, "tp @s %.1f %.1f %.1f %.1f 16", OX, OY, OZ - 4, yaw));
-            cmd(String.format(Locale.ROOT, "tp @e[tag=jjk_smoke,limit=1,sort=nearest] %.2f %.1f %.2f", OX + dx * 10, OY, OZ - 4 + dz * 10));
+            cmd(String.format(Locale.ROOT, "tp @s %.1f %.1f %.1f %.1f 16", OX, OY, cz, yaw));
+            cmd(String.format(Locale.ROOT, "tp @e[tag=jjk_smoke,limit=1,sort=nearest] %.2f %.1f %.2f", OX + dx * 10, OY, cz + dz * 10));
         });
-        double vx = OX + dx * 10 + rx * 10, vz = OZ - 4 + dz * 10 + rz * 10;
+        double vx = OX + dx * 4.5 + rx * 8, vz = cz + dz * 4.5 + rz * 8;
         new TL().cam(0, BACK)
                 .press(1, "v", 2, "max_elephant", 20)
                 .shot(10, "57a_elephant_pool_rising").shot(26, "57b_elephant_out")
-                .tp(30, vx, OY, vz, yawTo(vx, vz, OX + dx * 7, OZ - 4 + dz * 7), 14)
+                .view(30, vx, OY, vz, OX + dx * 6, OY + 1.4, cz + dz * 6)
                 .shot(39, "57c_elephant_stomp").shot(52, "57d_elephant_spray").shot(64, "57e_flood_start")
                 .shot(72, "57f_flood_wave").shot(80, "57g_flood_far").shot(100, "57h_flood_drains")
+                .unview(108)
                 .commit(112);
 
-        // ---- Max Elephant on the slope: the wave climbs the stone-brick steps (and hits the dummy)
+        // ---- Max Elephant on the slope: the wave climbs the stone-brick steps (and hits the dummy). The camera
+        // watches from the top step, looking back down the slope at the elephant.
         add(4, () -> {
             fresh();
             cmd("tp @s 19 -60 0 -90 14");
@@ -202,8 +237,9 @@ final class SmokeTenShadows {
         new TL().cam(0, BACK)
                 .press(1, "v", 2, "max_elephant", 20)
                 .shot(28, "58a_elephant_slope")
-                .tp(34, 26, -60, -11, yawTo(26, -11, 29, 0), 18)
+                .view(34, 31.5, -55, 7.5, 25, -59.5, 0)
                 .shot(66, "58b_flood_slope").shot(74, "58c_flood_slope_b").shot(86, "58d_flood_slope_drain")
+                .unview(92)
                 .commit(96);
 
         // ---- Rabbit Escape: husks closing in are turned onto the rabbits
@@ -217,18 +253,19 @@ final class SmokeTenShadows {
         new TL().cam(0, BACK)
                 .press(1, "v", 12, "rabbit_escape", 30)
                 .shot(10, "59a_rabbits_burst").shot(18, "59b_rabbits_scatter").shot(40, "59c_rabbits_decoys")
-                .cam(50, FRONT).shot(66, "59d_rabbits_swirl").shot(88, "59e_rabbits_sink")
+                .tp(50, OX, OY, OZ, -130, 24).shot(66, "59d_rabbits_swirl").shot(88, "59e_rabbits_sink")
                 .commit(96);
         add(4, () -> {
             CastKeys.force("v", false);
-            cmd("kill @e[tag=jjk_smoke]");
+            clearHusks();
             fresh();
         });
 
-        // ---- Shadow Travel: refused in daylight, then at night: sink, travel under, rise
-        add(4, () -> cmd(String.format(Locale.ROOT, "tp @s %.1f %.1f %.1f -90 20", OX, OY, OZ)));
+        // ---- Shadow Travel: refused in daylight, then at night: sink, travel under, rise (night vision on the camera
+        // player only, so the night shots stay readable; the light check is the block light, which it doesn't change)
+        add(4, () -> cmd(String.format(Locale.ROOT, "tp @s %.1f %.1f %.1f -90 24", OX, OY, OZ)));
         int[] rej = new int[1];
-        new TL().cam(0, FRONT)
+        new TL().cam(0, BACK)
                 .at(0, () -> rej[0] = CastClient.REJECTED.size())
                 .press(1, "b", 2, null, 0)
                 .shot(14, "5a_st_refused_daylight")
@@ -237,12 +274,15 @@ final class SmokeTenShadows {
                     if (r.size() > rej[0] && r.get(r.size() - 1).startsWith("b:shadow_travel")) log("SMOKE refused ok " + r.get(r.size() - 1) + " (daylight)");
                     else log("SMOKE FAIL shadow travel in daylight was not refused: " + r);
                 })
-                .at(20, () -> cmd("time set 18000"))
-                .commit(26);
-        new TL().cam(0, FRONT)
+                .at(20, () -> {
+                    cmd("time set 18000");
+                    cmd("effect give @s minecraft:night_vision 400 0 true");
+                    cmd("title @s actionbar \"\"");
+                })
+                .commit(60);
+        new TL().cam(0, BACK)
                 .press(1, "b", 2, "shadow_travel", 20)
-                .shot(6, "5b_st_sinking").shot(11, "5c_st_sunk")
-                .cam(14, BACK).shot(20, "5d_st_under_pool")
+                .shot(6, "5b_st_sinking").shot(11, "5c_st_sunk").shot(20, "5d_st_under_pool")
                 .key(22, 44, mc.options.keyUp)
                 .shot(36, "5e_st_travel_wake").cam(40, FP).shot(44, "5f_st_fp_vignette").cam(46, BACK)
                 .press(48, "b", 2, null, 0)
@@ -253,8 +293,10 @@ final class SmokeTenShadows {
         add(4, () -> {
             mc.options.keyUp.setDown(false);
             mc.options.keyShift.setDown(false);
-            cmd("kill @e[tag=jjk_smoke]");
+            mc.options.hideGui = false;
+            clearHusks();
             cmd("effect clear @s");
+            cmd("attribute @s minecraft:player.entity_interaction_range modifier remove jjkcraft:smoke_no_pick");
             cmd("time set 13000");
             cmd("difficulty peaceful");
             cmd("jjk debug grade 5");
