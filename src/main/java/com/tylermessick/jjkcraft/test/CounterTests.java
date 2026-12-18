@@ -93,6 +93,9 @@ public final class CounterTests {
         ServerPlayer p = CastTests.sorcerer(h, "limitless", 1);
         ServerPlayer bare = CastTests.sorcerer(h, "ten_shadows", 1);
         bare.setPos(h.absoluteVec(new Vec3(4.5, 1, 4.5)));
+        // an occupant with no counter at all, to see the sure-hit land
+        net.minecraft.world.entity.animal.Cow cow = h.spawn(EntityType.COW, new Vec3(3.5, 1, 0.5));
+        cow.setNoAi(true);
         IronGolem owner = owner(h);
         SorcererData d = p.getData(ModAttachments.SORCERER);
         h.assertTrue(CounterSystem.toggleSimpleDomain(p) == Reject.NONE, "Simple Domain must switch on at Grade 3");
@@ -100,13 +103,14 @@ public final class CounterTests {
         h.assertTrue(Counters.blocksSureHit(p, owner), "Simple Domain must block the sure-hit");
         h.assertFalse(Counters.blocksSureHit(bare, owner), "a sorcerer without a counter is hit");
 
-        StubDomain dom = new StubDomain(owner, h.getLevel(), owner.position(), List.of(p, bare));
+        StubDomain dom = new StubDomain(owner, h.getLevel(), owner.position(), List.of(p, bare, cow));
         RecordingSureHit s = new RecordingSureHit();
-        float hp = p.getHealth(), bareHp = bare.getHealth();
+        float hp = p.getHealth(), cowHp = cow.getHealth();
         beat(dom, s);
-        h.assertTrue(!s.hit.contains(p) && s.hit.contains(bare), "the stub domain's sure-hit must skip the Simple Domain user only, hit " + s.hit);
+        h.assertTrue(!s.hit.contains(p) && s.hit.contains(bare) && s.hit.contains(cow),
+                "the stub domain's sure-hit must skip the Simple Domain user only, hit " + s.hit);
         h.assertTrue(p.getHealth() == hp, "the Simple Domain user must take no sure-hit damage");
-        h.assertTrue(bare.getHealth() < bareHp, "the bare sorcerer must take the sure-hit");
+        h.assertTrue(cow.getHealth() < cowHp, "an occupant without a counter takes the sure-hit");
         // a sure-hit strike that reaches Hit directly is stopped there too
         h.assertTrue(Hit.strike(owner, null, p, 4f, List.of(Hit.SURE_HIT, Hit.RAW)) == 0f, "Hit must refuse a sure-hit on a Simple Domain user");
 
@@ -114,6 +118,7 @@ public final class CounterTests {
         h.assertFalse(d.simpleDomainOn, "simpleDomainOn must clear");
         h.assertFalse(Counters.blocksSureHit(p, owner), "with Simple Domain off the sure-hit lands again");
         owner.discard();
+        cow.discard();
         finish(h, p, bare);
     }
 
