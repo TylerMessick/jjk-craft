@@ -101,8 +101,12 @@ public final class TenShadowsClient {
 
     /** Vanilla model pose while hanging from the Nue (HumanoidModelMixin): both arms straight up on the talons, the legs
      *  swinging slowly against each other, like the nue_hang clip Epic Fight's model plays. */
+    /** How often the vanilla hanging pose was applied (smoke diagnostics). */
+    public static int hangPoseCalls;
+
     public static void hangPose(net.minecraft.client.model.HumanoidModel<?> m, net.minecraft.world.entity.LivingEntity e, float age) {
         if (!(e.getVehicle() instanceof Nue)) return;
+        hangPoseCalls++;
         float sw = net.minecraft.util.Mth.sin(age * (float) Math.PI / 20f);
         m.rightArm.xRot = (float) -Math.PI + 0.06f * sw;
         m.leftArm.xRot = (float) -Math.PI - 0.06f * sw;

@@ -152,7 +152,6 @@ public class Nue extends Shikigami {
                 if (position().distanceTo(to) < 0.5 || modeT > 24) {
                     if (o.startRiding(this, true)) {
                         mode(M_CARRY);
-                        JjkAnimations.play(o, "nue_hang");
                         carryLeft = carryT;
                         setDeltaMovement(new Vec3(0, 0.35, 0));
                         if (move != null) Moves.play(this, move.sounds().impact(), 0.7f, 1.4f);
@@ -162,6 +161,9 @@ public class Nue extends Shikigami {
                 }
             }
             case M_CARRY -> {
+                // the hanging loop starts a moment after the ride (Epic Fight switches the rider's motion to SIT on its
+                // first riding tick and would replace a clip started with it), then is renewed once per 40-tick cycle
+                if (modeT % 40 == 3) JjkAnimations.play(o, "nue_hang");
                 if (getControllingPassenger() == null) {
                     endCarry();
                 } else if (--carryLeft <= 0) {
