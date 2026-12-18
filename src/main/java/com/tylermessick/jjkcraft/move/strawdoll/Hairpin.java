@@ -58,12 +58,14 @@ final class Hairpin implements MoveExecutor {
     private static void detonate(Ctx ctx, Nails.Nail n) {
         if (!n.alive()) return;
         Vec3 tip = n.worldTip(), dir = n.worldDir();
-        Vec3 mid = tip.subtract(dir.scale(SdFx.NAIL_LEN * 0.5));
+        // the nail is drawn NAIL_LEN * its size long (nail_size), so its middle and head sit that far back from the tip
+        float nailLen = SdFx.NAIL_LEN * Math.max(0.1f, n.fx.size());
+        Vec3 mid = tip.subtract(dir.scale(nailLen * 0.5));
         float damage = ctx.f("damage");
         double r = ctx.params().f("blast_radius", 2f);
         Entity host = n.host();
         SpellFx nailFx = n.fx;
-        Ctx.FxBuilder burst = ctx.fx(SdFx.HAIRPIN).size(ctx.params().f("burst_size", 1f)).life(12);
+        Ctx.FxBuilder burst = ctx.fx(SdFx.HAIRPIN).size(ctx.params().f("burst_size", 1f)).len(nailLen).life(12);
         if (n.state() == Nails.State.IN_ENTITY && host != null) {
             burst.follow(host).style(SdFx.NAIL_IN_ENTITY).target(nailFx.target()).dir(Fx.dir(nailFx.aimYaw(), nailFx.aimPitch()));
         } else {

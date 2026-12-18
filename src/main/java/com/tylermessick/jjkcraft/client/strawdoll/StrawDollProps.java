@@ -62,6 +62,8 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
     private static final Map<Integer, ArrayDeque<Sample>> SWING = new HashMap<>();
     /** Last drawn hand positions of the local player, in its body frame {right, up, forward} (smoke-scene diagnostics). */
     public static volatile Vec3 debugHandL = Vec3.ZERO, debugHandR = Vec3.ZERO;
+    /** Frames the first-person props were drawn (smoke-scene diagnostics). */
+    public static volatile int fpFrames;
 
     @Override
     protected void renderLayer(LivingEntityPatch<LivingEntity> patch, LivingEntity entity, RenderLayer<LivingEntity, EntityModel<LivingEntity>> layer,
@@ -70,7 +72,23 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
         try {
             draw(patch, entity, pose, buffers, light, poses, partial);
         } catch (Throwable t) {
-            if (FAILED.add(t.getClass().getName())) JjkCraft.LOG.error("straw doll props failed to draw", t);
+            reportFailure(t);
+        }
+    }
+
+    static void reportFailure(Throwable t) {
+        if (FAILED.add(t.getClass().getName())) JjkCraft.LOG.error("straw doll props failed to draw", t);
+    }
+
+    /**
+     * True while a Straw Doll cast shows its props on {@code e}: the held items are not drawn then (the hammer takes
+     * the right hand, the doll or nails the left). Used by PatchedItemInHandLayerMixin.
+     */
+    public static boolean hidesHeldItems(LivingEntity e) {
+        try {
+            return e != null && e.level() != null && findProp(e) != null;
+        } catch (Throwable t) {
+            return false;
         }
     }
 
@@ -112,8 +130,11 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
         }
 
         if ((style & SdFx.PROP_HAMMER) != 0) hammer(patch, e, pose, buffers, light, poses, partial, p, pal, glow, move, age, handR);
-        if ((style & SdFx.PROP_NAILS) != 0) nails(e, p, pal, glow, age, handL, fwd, partial);
-        if ((style & SdFx.PROP_DOLL) != 0) doll(e, buffers, light, p, pal, glow, age, handL, yawDeg);
+        if ((style & SdFx.PROP_NAILS) != 0) {
+            Vec3 cam = mc.gameRenderer.getMainCamera().getPosition();
+            nails(p, pal, glow, age, handL, fwd, e.getViewVector(partial), e.getEyePosition(partial).subtract(cam), nailParams(e));
+        }
+        if ((style & SdFx.PROP_DOLL) != 0) doll(p, pal, glow, age, handL, yawDeg, 0.52f);
         if ((style & SdFx.PROP_SNAP) != 0) snap(p, pal, glow, age, handR, fwd);
     }
 
@@ -191,21 +212,27 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
 
     // ---------------------------------------------------------------- nail volley: three nails in the fist, then the toss
 
-    private void nails(LivingEntity e, Painter p, Pal pal, int glow, float age, Vec3 handL, Vec3 fwd, float partial) {
+    /** Nail Volley's tuning: {strike_forward, strike_right, strike_down, nail_size}. */
+    static float[] nailParams(LivingEntity e) {
+        Params pr = Moves.get(e.level().registryAccess(), "nail_volley").map(Params::new).orElse(null);
+        return pr == null ? new float[]{0.85f, 0.22f, 0.2f, 1f}
+                : new float[]{pr.f("strike_forward", 0.85f), pr.f("strike_right", 0.22f), pr.f("strike_down", 0.2f), pr.f("nail_size", 1f)};
+    }
+
+    /**
+     * Three nails in the left fist, tossed up to the strike point in front of the face on tick 2..3 where the hammer
+     * meets them. {@code fwd} is the body's forward, {@code look} the view direction, {@code eye} the eye position, all
+     * in the painter's coordinates (camera-relative world, or view space in first person).
+     */
+    static void nails(Painter p, Pal pal, int glow, float age, Vec3 handL, Vec3 fwd, Vec3 look, Vec3 eye, float[] np) {
         if (age >= 3f) return;
         Vec3 up = new Vec3(0, 1, 0), right = fwd.cross(up).normalize();
-        Vec3 cam = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
-        Params pr = Moves.get(e.level().registryAccess(), "nail_volley").map(Params::new).orElse(null);
-        float size = pr == null ? 1f : pr.f("nail_size", 1f);
+        float size = np[3];
         double len = SdFx.NAIL_LEN * size * 0.8;
-        Vec3 look = e.getViewVector(partial);
         Vec3 r = look.cross(up);
         r = r.lengthSqr() < 1e-6 ? right : r.normalize();
         Vec3 u = r.cross(look).normalize();
-        Vec3 strike = e.getEyePosition(partial).subtract(cam)
-                .add(look.scale(pr == null ? 0.85 : pr.f("strike_forward", 0.85f)))
-                .add(r.scale(pr == null ? 0.22 : pr.f("strike_right", 0.22f)))
-                .add(u.scale(-(pr == null ? 0.2 : pr.f("strike_down", 0.2f))));
+        Vec3 strike = eye.add(look.scale(np[0])).add(r.scale(np[1])).add(u.scale(-np[2]));
         float toss = Mth.clamp((age - 2f), 0f, 1f);
         for (int i = -1; i <= 1; i++) {
             Vec3 held = Painter.tilt(Painter.tilt(up, fwd, 35), right, i * 14);
@@ -227,9 +254,14 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
 
     // ---------------------------------------------------------------- resonance: the doll and the nail
 
-    private void doll(LivingEntity e, MultiBufferSource buffers, int light, Painter p, Pal pal, int glow, float age, Vec3 handL, float yawDeg) {
+    /**
+     * The straw doll in the left hand, facing away from the caster (yaw {@code yawDeg}), {@code scale} blocks per doll:
+     * bundled straw with crimson cord bound round the ankles, waist, wrists and neck, a cord-tied topknot and straw
+     * splaying from every cut end. Drawn opaque with depth so the bindings sit on the straw from every side.
+     */
+    static void doll(Painter p, Pal pal, int glow, float age, Vec3 handL, float yawDeg, float scale) {
         float pop = StrawDollKinds.ease(Mth.clamp(age / 2.5f, 0f, 1f));
-        float ds = 0.52f * pop;
+        float ds = scale * pop;
         if (ds < 0.02f) return;
         PoseStack ps = new PoseStack();
         ps.translate(handL.x, handL.y, handL.z);
@@ -238,50 +270,77 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
         ps.scale(ds, ds, ds);
         ps.translate(-0.5, -6.5 / 16.0, -0.5);
         Matrix4f frame = new Matrix4f(ps.last().pose());
-        // the doll itself, box for box as models/item/straw_doll.json (gen_straw_doll.py), straw lines along each bundle
-        int straw = 0xD3A15A, strawHead = 0xDDB066, cord = 0x8E1C26, knot = 0xB07A3A;
-        p.box(frame, 6.0, 0.0, 7.1, 7.8, 6.2, 8.9, straw, 2);
-        p.box(frame, 8.2, 0.0, 7.1, 10.0, 6.2, 8.9, straw, 2);
-        p.box(frame, 5.9, 1.0, 7.0, 7.9, 1.8, 9.0, cord, 0);
-        p.box(frame, 8.1, 1.0, 7.0, 10.1, 1.8, 9.0, cord, 0);
+        int straw = 0xD9A75E, strawDark = 0xB88844, strawHead = 0xE2B86C, cord = 0xB3202E, cordDark = 0x7E1420;
+        p.solid(true);
+        // straw: legs, body, neck, the arm bundle through the shoulders, head, topknot
+        p.box(frame, 6.0, 0.0, 7.1, 7.8, 6.4, 8.9, straw, 2);
+        p.box(frame, 8.2, 0.0, 7.1, 10.0, 6.4, 8.9, straw, 2);
         p.box(frame, 5.6, 6.0, 6.7, 10.4, 11.2, 9.3, straw, 4);
-        p.box(frame, 5.4, 6.2, 6.5, 10.6, 7.2, 9.5, cord, 0);
+        p.box(frame, 6.8, 11.0, 7.2, 9.2, 12.0, 8.8, strawDark, 2);
         p.box(frame, 1.6, 9.0, 7.2, 14.4, 10.6, 8.8, straw, 2);
-        p.box(frame, 2.6, 8.8, 7.0, 3.6, 10.8, 9.0, cord, 0);
-        p.box(frame, 12.4, 8.8, 7.0, 13.4, 10.8, 9.0, cord, 0);
-        p.box(frame, 6.6, 11.0, 7.1, 9.4, 11.9, 8.9, cord, 0);
         p.box(frame, 5.7, 11.8, 6.7, 10.3, 15.4, 9.3, strawHead, 4);
-        p.box(frame, 6.7, 15.4, 7.4, 9.3, 16.4, 8.6, knot, 0);
+        p.box(frame, 7.0, 15.4, 7.5, 9.0, 16.6, 8.5, strawDark, 2);
+        // the bindings: a full wrap of cord standing well proud of the straw, darker on the lower turn
+        p.box(frame, 5.6, 1.1, 6.7, 8.2, 2.1, 9.3, cord, 0);
+        p.box(frame, 7.8, 1.1, 6.7, 10.4, 2.1, 9.3, cord, 0);
+        p.box(frame, 5.2, 6.5, 6.3, 10.8, 7.7, 9.7, cord, 0);
+        p.box(frame, 5.3, 7.7, 6.4, 10.7, 8.1, 9.6, cordDark, 0);
+        p.box(frame, 2.4, 8.6, 6.8, 3.7, 11.0, 9.2, cord, 0);
+        p.box(frame, 12.3, 8.6, 6.8, 13.6, 11.0, 9.2, cord, 0);
+        p.box(frame, 6.4, 11.1, 6.8, 9.6, 12.0, 9.2, cord, 0);
+        p.box(frame, 6.7, 15.5, 7.2, 9.3, 16.1, 8.8, cord, 0);
+        // straw splaying out of the cut ends: hands, feet and the top of the knot
+        splay(p, frame, new Vec3(1.6, 9.8, 8.0), new Vec3(-1, 0, 0), straw);
+        splay(p, frame, new Vec3(14.4, 9.8, 8.0), new Vec3(1, 0, 0), straw);
+        splay(p, frame, new Vec3(6.9, 0.0, 8.0), new Vec3(0, -1, 0), straw);
+        splay(p, frame, new Vec3(9.1, 0.0, 8.0), new Vec3(0, -1, 0), straw);
+        splay(p, frame, new Vec3(8.0, 16.6, 8.0), new Vec3(0, 1, 0), strawHead);
+        p.solid(false);
 
         // the nail: point on the doll's back at the heart, driven through on the hammer's contact frame (5 -> 7)
         Vec3 back = at(frame, 8.0, 9.4, 6.6), front = at(frame, 8.0, 9.4, 9.4);
         Vec3 d = front.subtract(back).normalize();
-        double len = SdFx.NAIL_LEN * 0.62;
+        double len = SdFx.NAIL_LEN * 0.62 * (scale / 0.52f);
         float drive = StrawDollKinds.ease(Mth.clamp((age - 5f) / 2f, 0f, 1f));
         Vec3 tip = back.add(d.scale(-0.02 + drive * len * 0.72));
-        p.nail(tip, d, len, 0.62, pal.accent(), StrawDollKinds.STEEL_DARK, Math.min(1f, age / 2f));
+        p.nail(tip, d, len, 0.62 * (scale / 0.52f), pal.accent(), StrawDollKinds.STEEL_DARK, Math.min(1f, age / 2f));
         Vec3 head = tip.subtract(d.scale(len));
 
         // the strike: thorns burst back out of the nail head, the doll flares and keeps a pulse of cursed energy
         float t = age - 7f;
+        double ks = scale / 0.52;
         if (t >= 0) {
             float ee = StrawDollKinds.ease(t / 2f), f = 1f - Mth.clamp((t - 2f) / 8f, 0f, 1f);
             Vec3[] b = Painter.basis(d);
             for (int i = 0; i < 6; i++) {
                 double ang = Math.toRadians(i * 60 + 30);
                 Vec3 radial = b[0].scale(Math.cos(ang)).add(b[1].scale(Math.sin(ang)));
-                p.thorn(head, Painter.tilt(d.scale(-1), radial, 55), (i % 2 == 0 ? 0.55 : 0.35) * ee, 0.035, 45, glow, pal.light(), pal.dark(), f);
+                p.thorn(head, Painter.tilt(d.scale(-1), radial, 55), (i % 2 == 0 ? 0.55 : 0.35) * ee * ks, 0.035 * ks, 45, glow, pal.light(), pal.dark(), f);
             }
-            p.thorn(head, d.scale(-1), 0.7 * ee, 0.045, 45, glow, pal.light(), pal.dark(), f);
-            if (t < 3) p.star(FxCanvas.Layer.HOT, head, 0.55 * (1 - t / 3f) + 0.1, 0.04, 45, FxCanvas.argb(0.85f, pal.light()));
+            p.thorn(head, d.scale(-1), 0.7 * ee * ks, 0.045 * ks, 45, glow, pal.light(), pal.dark(), f);
+            if (t < 3) p.star(FxCanvas.Layer.HOT, head, (0.55 * (1 - t / 3f) + 0.1) * ks, 0.04 * ks, 45, FxCanvas.argb(0.85f, pal.light()));
             float pulse = 0.55f + 0.45f * Mth.sin(age * 0.9f);
             Vec3 heart = back.lerp(front, 0.5);
-            p.glow(heart, 0.22 + 0.12 * pulse, FxCanvas.argb((0.18f + 0.22f * f) * pulse, glow));
+            p.glow(heart, (0.22 + 0.12 * pulse) * ks, FxCanvas.argb((0.18f + 0.22f * f) * pulse, glow));
             p.ribbon(FxCanvas.Layer.HOT, at(frame, 8, 1, 8), at(frame, 8, 16, 8), 0.035, 0.035, FxCanvas.argb(0.25f * pulse, pal.light()),
                     FxCanvas.argb(0.25f * pulse, pal.light()));
         } else if (age > 3f) {
             // the hammer is up: the doll waits, a faint glow on the nail
-            p.glow(head, 0.12, FxCanvas.argb(0.25f * Mth.clamp((age - 3f) / 2f, 0, 1), glow));
+            p.glow(head, 0.12 * ks, FxCanvas.argb(0.25f * Mth.clamp((age - 3f) / 2f, 0, 1), glow));
+        }
+    }
+
+    /** Five short straws fanning out of a bundle's cut end at {@code c} (model pixels) along {@code out}. */
+    private static void splay(Painter p, Matrix4f frame, Vec3 c, Vec3 out, int col) {
+        Vec3 side = Math.abs(out.y) > 0.5 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0), depth = new Vec3(0, 0, 1);
+        double[][] fan = {{-0.55, 0.2, 1.5}, {-0.25, -0.35, 1.9}, {0.0, 0.3, 2.2}, {0.3, -0.25, 1.8}, {0.6, 0.15, 1.4}};
+        for (double[] f : fan) {
+            Vec3 base = c.add(side.scale(f[0] * 1.4)).add(depth.scale(f[1] * 1.2));
+            Vec3 dir = out.add(side.scale(f[0] * 0.9)).add(depth.scale(f[1] * 0.7)).normalize();
+            Vec3 tip = base.add(dir.scale(f[2]));
+            Vec3 a = at(frame, base.x, base.y, base.z), b = at(frame, tip.x, tip.y, tip.z);
+            double hw = a.distanceTo(at(frame, base.x + 0.32, base.y, base.z));
+            p.prism(FxCanvas.Layer.GLOW, a, b, hw, col, 1f);
         }
     }
 
@@ -292,7 +351,7 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
 
     // ---------------------------------------------------------------- hairpin: the snap
 
-    private void snap(Painter p, Pal pal, int glow, float age, Vec3 handR, Vec3 fwd) {
+    static void snap(Painter p, Pal pal, int glow, float age, Vec3 handR, Vec3 fwd) {
         float t = age - 4f;
         if (t < -2f || t > 6f) return;
         if (t < 0) { // fingers gather cursed energy

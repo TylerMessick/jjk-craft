@@ -44,6 +44,12 @@ public final class CinematicDirector {
     // frozen frame of reference: caster position and facing at start
     static Vec3 origin = Vec3.ZERO;
     static float originYaw;
+    // camera keys marked "clear": one turn about the anchor (degrees) and scale of their offsets, chosen once per
+    // cinematic so every such key sees its anchor without a block in between
+    static Double clearYaw;
+    static float clearScale = 1f;
+    /** The last choice, for the smoke log. */
+    public static volatile String lastClear = "";
 
     public static void start(S2CCinematicStart p) {
         Minecraft mc = Minecraft.getInstance();
@@ -68,6 +74,8 @@ public final class CinematicDirector {
         firedShakes.clear();
         origin = c.position();
         originYaw = c.getYRot();
+        clearYaw = null;
+        clearScale = 1f;
         blendFrames = 0;
         PostFx.reset();
     }
@@ -205,7 +213,64 @@ public final class CinematicDirector {
             Vec3 c = anchor(o.has("around") ? o.get("around").getAsString() : "head", partial);
             return c.add(local(new Vec3(Math.sin(ang) * radius, 0.1, Math.cos(ang) * radius)));
         }
-        return b.add(local(vec(k.get("pos"))));
+        Vec3 off = local(vec(k.get("pos")));
+        if (k.has("clear") && k.get("clear").getAsBoolean() && !base.equals("caster")) {
+            if (clearYaw == null) chooseClear(partial);
+            off = rotY(off, clearYaw).scale(clearScale);
+        }
+        return b.add(off);
+    }
+
+    private static Vec3 rotY(Vec3 v, double deg) {
+        double r = Math.toRadians(deg), c = Math.cos(r), sn = Math.sin(r);
+        return new Vec3(v.x * c - v.z * sn, v.y, v.x * sn + v.z * c);
+    }
+
+    /**
+     * Picks the turn about the anchor and the pull-in for the keys marked "clear": the first of a few candidates
+     * (as authored, then swung to either side, then pulled closer) from which every such key's camera sees its anchor
+     * with nothing solid in between or around the lens. Falls back to the authored spot.
+     */
+    private static void chooseClear(float partial) {
+        clearYaw = 0.0;
+        clearScale = 1f;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || data == null) return;
+        List<JsonObject> keys = new ArrayList<>();
+        for (JsonObject k : data.camera()) if (k.has("clear") && k.get("clear").getAsBoolean() && k.has("pos")) keys.add(k);
+        double[] yaws = {0, 35, -35, 70, -70, 110, -110, 150, -150, 180};
+        float[] scales = {1f, 0.8f, 0.6f, 0.45f};
+        for (float sc : scales) {
+            for (double y : yaws) {
+                boolean ok = true;
+                for (JsonObject k : keys) {
+                    String base = k.has("anchor") ? k.get("anchor").getAsString() : "caster";
+                    Vec3 a = anchor(base, partial);
+                    if (!clearView(mc.level, a, a.add(rotY(local(vec(k.get("pos"))), y).scale(sc)))) {
+                        ok = false;
+                        break;
+                    }
+                }
+                if (ok) {
+                    clearYaw = y;
+                    clearScale = sc;
+                    lastClear = data.id() + " turn " + (int) y + " scale " + sc;
+                    return;
+                }
+            }
+        }
+        lastClear = data.id() + " no clear spot";
+    }
+
+    private static boolean clearView(net.minecraft.world.level.Level level, Vec3 from, Vec3 cam) {
+        Vec3 d = cam.subtract(from);
+        double len = d.length();
+        if (len < 1e-3) return true;
+        Vec3 past = from.add(d.scale((len + 0.4) / len));
+        var hit = level.clip(new net.minecraft.world.level.ClipContext(from, past, net.minecraft.world.level.ClipContext.Block.VISUAL,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
+        if (hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS) return false;
+        return level.noBlockCollision(null, new net.minecraft.world.phys.AABB(cam, cam).inflate(0.25));
     }
 
     private static Vec3 look(JsonObject k, float partial) {

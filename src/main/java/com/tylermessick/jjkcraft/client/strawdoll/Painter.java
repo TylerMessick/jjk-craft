@@ -31,15 +31,32 @@ public final class Painter {
     /** 0.45..1: how much world light reaches steel and straw (cursed-energy glow ignores it). */
     public final float lit;
 
+    /** True: GLOW and INK quads go to an opaque, depth-writing buffer (props that must read as solid objects). */
+    private boolean solid;
+
     public Painter(Matrix4f m, MultiBufferSource buffers, Vec3 eye, int packedLight) {
+        this(m, buffers, eye, packedLight, null, null);
+    }
+
+    /**
+     * A painter with its own camera axes ({@code left}, {@code up} in this painter's coordinates), e.g. view space
+     * in the first-person hand pass; null for the world camera's.
+     */
+    public Painter(Matrix4f m, MultiBufferSource buffers, Vec3 eye, int packedLight, Vec3 left, Vec3 up) {
         this.m = m;
         this.buffers = buffers;
         this.eye = eye;
         Camera cam = Minecraft.getInstance().gameRenderer.getMainCamera();
         Vector3f l = cam.getLeftVector(), u = cam.getUpVector();
-        this.camLeft = new Vec3(l.x(), l.y(), l.z());
-        this.camUp = new Vec3(u.x(), u.y(), u.z());
+        this.camLeft = left != null ? left : new Vec3(l.x(), l.y(), l.z());
+        this.camUp = up != null ? up : new Vec3(u.x(), u.y(), u.z());
         this.lit = lightOf(packedLight);
+    }
+
+    /** Switches solid mode (see {@link #solid}); returns this. */
+    public Painter solid(boolean on) {
+        this.solid = on;
+        return this;
     }
 
     /** A painter for a SpellFx draw: offsets from the shape, camera from the canvas. */
@@ -60,6 +77,7 @@ public final class Painter {
     // ---------------------------------------------------------------- raw
 
     private VertexConsumer vc(FxCanvas.Layer l) {
+        if (solid && l != FxCanvas.Layer.HOT) return buffers.getBuffer(StrawDollRenderTypes.SOLID);
         RenderType t = switch (l) {
             case GLOW -> FxRenderTypes.GLOW;
             case INK -> FxRenderTypes.INK;
@@ -69,7 +87,7 @@ public final class Painter {
     }
 
     private void v(VertexConsumer vc, Vec3 p, int argb, boolean hot) {
-        float a = ((argb >>> 24) & 255) / 255f, r = Pal.r(argb), g = Pal.g(argb), b = Pal.b(argb);
+        float a = solid && !hot ? 1f : ((argb >>> 24) & 255) / 255f, r = Pal.r(argb), g = Pal.g(argb), b = Pal.b(argb);
         if (hot) {
             float mx = Math.max(r, Math.max(g, b));
             if (mx > FxCanvas.HOT_MAX) { float k = FxCanvas.HOT_MAX / mx; r *= k; g *= k; b *= k; }
@@ -270,8 +288,8 @@ public final class Painter {
             quad(FxCanvas.Layer.GLOW, a, b, cc, d, fc);
             if (strands <= 0 || Math.abs(n.y) > 0.7) continue;
             // straw runs along the bundle: strands follow the longer edge of each side face
-            Vec3 lift = n.scale(0.002);
-            int sc = FxCanvas.argb(0.55f, Pal.shade(col, (float) (k * 0.62)));
+            Vec3 lift = n.scale(solid ? 0.0035 : 0.002);
+            int sc = FxCanvas.argb(0.55f, Pal.shade(col, (float) (k * (solid ? 0.74 : 0.62))));
             boolean alongAD = d.distanceToSqr(a) >= b.distanceToSqr(a);
             for (int s = 1; s <= strands; s++) {
                 double u = s / (strands + 1.0), w = 0.05;

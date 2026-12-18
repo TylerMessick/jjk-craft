@@ -60,4 +60,27 @@ public final class StrawDollTests {
             CastTests.done(h, p);
         });
     }
+
+    /** Remnants are per target: with two carried, Resonance curses the nearer owner and spends only that one. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void resonanceSpendsOnlyItsTargetsRemnant(GameTestHelper h) {
+        ServerPlayer p = CastTests.sorcerer(h, "straw_doll", 1);
+        p.setPos(h.absoluteVec(new Vec3(2.5, 1, 0.5)));
+        TrainingDummy near = h.spawn(ModRegistries.TRAINING_DUMMY.get(), new BlockPos(2, 1, 4));
+        TrainingDummy far = h.spawn(ModRegistries.TRAINING_DUMMY.get(), new BlockPos(4, 1, 4));
+        // neither in a hand (a Remnant in hand is picked first): the nearest owner wins
+        p.getInventory().selected = 8;
+        p.getInventory().setItem(1, Remnants.make(far));
+        p.getInventory().setItem(2, Remnants.make(near));
+        h.assertTrue(Remnants.reachable(p, 64) == near, "Resonance should pick the nearer owner of a carried Remnant");
+        float farHp = far.getHealth();
+        Reject ok = CastPipeline.press(p, "c", false, new Vec3(0, 0, 1), -1);
+        h.assertTrue(ok == Reject.NONE, "Resonance with two Remnants should cast, got " + ok);
+        h.runAtTickTime(40, () -> {
+            h.assertTrue(Remnants.slotOf(p, near.getUUID()) < 0, "Resonance spends the Remnant of the target it cursed");
+            h.assertTrue(Remnants.slotOf(p, far.getUUID()) >= 0, "the other target's Remnant stays");
+            h.assertTrue(far.getHealth() == farHp, "only the cursed target is hurt");
+            CastTests.done(h, p);
+        });
+    }
 }

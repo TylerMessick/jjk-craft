@@ -42,6 +42,7 @@ public final class StrawDollClient {
                 JjkCraft.LOG.error("could not add the Straw Doll prop layer to Epic Fight's player renderer", t);
             }
         });
+        StrawDollFirstPerson.init();
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, e -> tick());
         NeoForge.EVENT_BUS.addListener(ViewportEvent.ComputeCameraAngles.class, StrawDollClient::camera);
     }

@@ -21,6 +21,16 @@ final class SmokeStrawDoll {
     private SmokeStrawDoll() {}
 
     static void scene(Minecraft mc) {
+        // Earlier sections leave living things about (the flat world's own horses and chickens, anything that spawned
+        // during the night on easy): a Hairpin burst or a nail that catches one tears off a second Remnant, and
+        // Resonance then has two owners to choose from. Name them in the log, then take them out of the scene.
+        add(2, () -> {
+            log("SMOKE straw doll: living things in the scene before the section: " + livingAround(mc));
+            cmd("tp @e[type=!minecraft:player,type=!jjkcraft:training_dummy,type=!jjkcraft:spell_fx,distance=..96] 0 -250 0");
+            cmd("kill @e[type=minecraft:item]");
+            cmd("kill @e[type=minecraft:experience_orb]");
+            cmd("clear @s jjkcraft:remnant");
+        });
         add(10, () -> {
             cmd("jjk reset");
             cmd("time set 6000");
@@ -60,44 +70,101 @@ final class SmokeStrawDoll {
 
         // Resonance through a wall: doll close-up, hammer down, cut to the target, the nail of light, the title
         add(4, () -> {
+            log("SMOKE remnants carried before Resonance: " + remnantNames(mc));
             cmd("jjk debug cooldowns");
             cmd("jjk debug ce 100");
-            cmd("fill 20 -60 -3 20 -58 4 minecraft:stone_bricks");
+            // the wall stands 2 blocks short of the dummy: the authored cut camera (2.9 back toward the caster) would sit
+            // behind it, so the director has to swing the camera to a clear side
+            cmd("fill 22 -60 -3 22 -58 4 minecraft:stone_bricks");
             cmd("tp @s 17.5 -60 0.5 -90 2");
         });
         add(6, () -> {});
         multi(mc, "c", "resonance", BACK, new int[]{3, 7, 9, 13, 20, 24, 30},
                 "64a_resonance_doll", "64b_resonance_hammer_down", "64c_resonance_strike", "64d_resonance_doll_glow",
                 "64e_resonance_cut_target", "64f_resonance_light_nail", "64g_resonance_title");
+        add(1, () -> log("SMOKE resonance cut camera: " + CinematicDirector.lastClear));
         add(1, () -> log("SMOKE hand positions in the body frame {right, up, forward}: left " + StrawDollProps.debugHandL + " right " + StrawDollProps.debugHandR));
         add(10, () -> {
-            if (hasRemnant(mc)) log("SMOKE FAIL the Remnant was not spent by Resonance");
-            cmd("fill 20 -60 -3 20 -58 4 minecraft:air");
+            if (hasRemnant(mc)) log("SMOKE FAIL the Remnant was not spent by Resonance, still carried: " + remnantNames(mc));
+            else log("SMOKE remnant spent by Resonance");
+            cmd("fill 22 -60 -3 22 -58 4 minecraft:air");
             cmd("jjk debug cooldowns");
         });
         rejected(mc, "64h_resonance_needs_remnant", "c", "NEEDS");
 
-        // Hammer Slam on a sturdy villager 37 degrees off the look line: wind-up, smear, impact frame, launch, trail
+        // first person: the hammer meets the tossed nails, the snap, the doll and the nail (cinematic off so the camera
+        // stays in the eyes), all against the dummy
+        add(4, () -> { cmd("jjk debug cooldowns"); cmd("jjk debug ce 100"); cmd("tp @s 20.5 -60 0 -90 6"); });
+        multi(mc, "z", "nail_volley", FP, new int[]{2, 3, 4, 7}, "66a_fp_volley_nails_up", "66b_fp_volley_toss",
+                "66c_fp_volley_strike", "66d_fp_volley_away");
+        add(2, () -> log("SMOKE first-person props drawn " + StrawDollProps.fpFrames + " frames"));
+        add(4, () -> { cmd("jjk debug cooldowns"); cmd("jjk debug ce 100"); });
+        multi(mc, "x", "hairpin", FP, new int[]{3, 5, 8}, "66e_fp_hairpin_gather", "66f_fp_hairpin_snap", "66g_fp_hairpin_burst");
+        add(4, () -> {
+            cmd("jjk debug cooldowns");
+            cmd("jjk debug ce 100");
+            log("SMOKE remnants carried before first-person Resonance: " + remnantNames(mc));
+            setCinematicMode("off");
+        });
+        multi(mc, "c", "resonance", FP, new int[]{2, 4, 6, 8, 12}, "66h_fp_resonance_doll", "66i_fp_resonance_raise",
+                "66j_fp_resonance_drive", "66k_fp_resonance_struck", "66l_fp_resonance_after");
+        add(4, () -> setCinematicMode("full"));
+
+        // Hammer Slam on a sturdy villager 37 degrees off the look line: wind-up, smear, impact frame, launch, trail.
+        // Slowness keeps it from wandering off before the swing (movement only: the launch is not affected).
         add(4, () -> {
             cmd("jjk debug cooldowns");
             cmd("jjk debug ce 100");
             cmd("tp @s 20 -60 0 -90 6");
             cmd("summon minecraft:villager 22 -60 1.5 {Rotation:[90.0f,0.0f],Health:100.0f,"
                     + "attributes:[{id:\"minecraft:generic.max_health\",base:100.0d}]}");
+            cmd("effect give @e[type=minecraft:villager] minecraft:slowness 30 255 true");
         });
-        add(6, () -> {});
+        add(6, () -> cmd("tp @e[type=minecraft:villager] 22 -60 1.5 90 0"));
         multi(mc, "v", "hammer_slam", BACK, new int[]{3, 6, 8, 12, 16},
                 "65a_hammer_windup_angled", "65b_hammer_swing_angled", "65c_hammer_impact_angled", "65d_hammer_launch_angled",
                 "65e_hammer_airborne_angled");
         add(30, () -> { cmd("jjk debug cooldowns"); cmd("tp @s 20 -60 0 -90 6"); cmd("tp @e[type=minecraft:villager] 22 -60 1.5 90 0"); });
         add(6, () -> {});
         multi(mc, "v", "hammer_slam", FRONT, new int[]{4, 7}, "65f_hammer_windup_front", "65g_hammer_impact_front");
+        add(30, () -> { cmd("jjk debug cooldowns"); cmd("tp @s 20 -60 0 -90 10"); cmd("tp @e[type=minecraft:villager] 21.8 -60 0.4 90 0"); });
+        add(6, () -> {});
+        multi(mc, "v", "hammer_slam", FP, new int[]{3, 6, 8, 11}, "65h_fp_hammer_windup", "65i_fp_hammer_swing",
+                "65j_fp_hammer_impact", "65k_fp_hammer_launch");
         add(6, () -> {
             cmd("kill @e[type=minecraft:villager]");
             cmd("time set 13000");
             cmd("jjk debug cooldowns");
             mc.options.setCameraType(FP);
         });
+    }
+
+    static java.util.List<String> remnantNames(Minecraft mc) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (ItemStack s : mc.player.getInventory().items) {
+            if (!s.is(StrawDollMoves.REMNANT.get())) continue;
+            var l = s.get(StrawDollMoves.REMNANT_LINK.get());
+            out.add(l == null ? "blank" : l.name());
+        }
+        return out;
+    }
+
+    static java.util.List<String> livingAround(Minecraft mc) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (var e : mc.level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, mc.player.getBoundingBox().inflate(96))) {
+            if (e == mc.player) continue;
+            out.add(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()
+                    + String.format(java.util.Locale.ROOT, "@%.0f,%.0f,%.0f", e.getX(), e.getY(), e.getZ()));
+        }
+        return out;
+    }
+
+    static void setCinematicMode(String mode) {
+        try {
+            com.tylermessick.jjkcraft.config.JjkConfig.CINEMATIC_MODE.set(mode);
+        } catch (Throwable t) {
+            log("SMOKE could not set cinematic_mode " + mode + ": " + t);
+        }
     }
 
     static boolean hasRemnant(Minecraft mc) {

@@ -148,7 +148,8 @@ public final class StrawDollKinds {
         if (fr == null) return;
         Painter p = Painter.of(c);
         Vec3 tip = fr[0], d = fr[1].normalize(), back = d.scale(-1);
-        double len = SdFx.NAIL_LEN;
+        // the burst is laid along the nail that was there: its length rides in len (NAIL_LEN * nail_size)
+        double len = fx.len() > 0.05f ? fx.len() : SdFx.NAIL_LEN;
         Vec3 head = tip.subtract(d.scale(len)), mid = tip.subtract(d.scale(len * 0.5));
         int glow = glowOf(c.pal), hot = c.pal.light(), ink = c.pal.dark();
         float t = c.age;

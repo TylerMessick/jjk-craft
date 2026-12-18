@@ -10,7 +10,8 @@
   "client": [
     "WorldOpenFlowsMixin",
     "client.CameraMixin",
-    "client.LivingEntityRendererMixin"
+    "client.LivingEntityRendererMixin",
+    "client.PatchedItemInHandLayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

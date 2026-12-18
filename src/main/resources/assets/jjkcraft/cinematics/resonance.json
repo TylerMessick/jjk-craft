@@ -84,7 +84,8 @@
       ],
       "look": "target",
       "fov": 50,
-      "ease": "snap"
+      "ease": "snap",
+      "clear": true
     },
     {
       "t": 1.8,
@@ -96,7 +97,8 @@
       ],
       "look": "target",
       "fov": 44,
-      "ease": "in_out"
+      "ease": "in_out",
+      "clear": true
     }
   ],
   "post": [
