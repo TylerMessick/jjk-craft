@@ -443,7 +443,7 @@ const MOVES = {
 // ---- the Resonance cinematic: camera keys and grade, ported from assets/jjkcraft/cinematics/resonance.json
 const CINE = {cam: [[0, 'c', [-1.85, 1.5, 2.05], [-0.28, 1.15, 0.3], 34, 'snap'], [0.3, 'c', [-1.65, 1.48, 1.85], [-0.26, 1.17, 0.3], 32, 'in_out'],
   [0.4, 'c', [-1.6, 1.46, 1.8], [-0.26, 1.15, 0.3], 34, 'snap'], [0.85, 'c', [-1.45, 1.44, 1.68], [-0.26, 1.15, 0.3], 30, 'linear'],
-  [0.9, 't', [0.65, 0.4, -3.7], null, 50, 'snap'], [1.8, 't', [0.5, 0.32, -3.1], null, 44, 'in_out']]};
+  [0.9, 't', [0.6, 0.45, -3.6], null, 58, 'snap'], [1.8, 't', [0.45, 0.35, -3.0], null, 52, 'in_out']]};
 const loc = a => V(-a[0], a[1], a[2]); // caster faces +Z, its right is -X
 function cineCam(sec) {
   const K = CINE.cam; let i = 0; while (i + 1 < K.length && K[i + 1][0] <= sec) i++;

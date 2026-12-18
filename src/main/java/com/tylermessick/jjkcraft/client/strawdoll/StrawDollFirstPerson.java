@@ -180,7 +180,8 @@ public final class StrawDollFirstPerson {
                     FxCanvas.argb(0.75f * k, pal.light()));
         }
 
-        // the smear: the surface swept between fist and head over the last ticks of the blow
+        // the smear: a thin hot streak along the head's path over the last ticks of the blow (no flat swept sheet this
+        // close to the lens)
         double now = pl.level().getGameTime() + partial;
         if (SWING.isEmpty() || now - SWING.peekLast().t() > 1e-3) SWING.addLast(new Sample(now, head, grip));
         while (!SWING.isEmpty() && (now - SWING.peekFirst().t() > 3.0 || now < SWING.peekFirst().t())) SWING.pollFirst();
@@ -191,9 +192,6 @@ public final class StrawDollFirstPerson {
             if (prev != null) {
                 float a0 = Math.max(0f, 1f - (float) ((now - prev.t()) / span)), a1 = 1f - (float) ((now - sm.t()) / span);
                 if (a1 > 0 && prev.head().distanceToSqr(sm.head()) > 1e-5) {
-                    Vec3 g0 = prev.head().lerp(prev.grip(), 0.7), g1 = sm.head().lerp(sm.grip(), 0.7);
-                    p.quad(FxCanvas.Layer.GLOW, g0, prev.head(), sm.head(), g1, FxCanvas.argb(0f, glow), FxCanvas.argb(0.2f * a0, glow),
-                            FxCanvas.argb(0.2f * a1, glow), FxCanvas.argb(0f, glow));
                     p.ribbon(FxCanvas.Layer.HOT, prev.head(), sm.head(), 0.025 * a0, 0.025 * a1, FxCanvas.argb(0.55f * a0, pal.light()),
                             FxCanvas.argb(0.55f * a1, pal.light()));
                 }
