@@ -41,6 +41,7 @@ public final class SorcererData implements INBTSerializable<CompoundTag> {
     // transient (not saved): last values sent to the owner, so sync only fires on change
     public transient float sentCe = Float.NaN;
     public transient int sentHash;
+    public transient int sentTracked = Integer.MIN_VALUE;
 
     public boolean awakened() {
         return origin != Origin.NON_SORCERER;

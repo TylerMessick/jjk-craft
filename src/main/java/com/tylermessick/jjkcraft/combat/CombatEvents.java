@@ -38,8 +38,13 @@ public final class CombatEvents {
         if (!(e.getEntity() instanceof ServerPlayer sp)) return;
         SorcererData d = sp.getData(ModAttachments.SORCERER);
         Reinforcement.tick(sp, d);
-        long now = sp.level().getGameTime();
-        if (d.zoneUntil == now) Tracked.mark(sp); // The Zone just ended
+        // resend the visible state whenever it changed for any reason (Zone ending, /jjk reset, technique change)
+        var ts = Tracked.state(sp);
+        int key = ts.flags() * 31 + Float.floatToIntBits(ts.auraScale());
+        if (key != d.sentTracked) {
+            d.sentTracked = key;
+            Tracked.mark(sp);
+        }
     }
 
     /** True for a melee hit dealt directly by {@code src}'s attacker (vanilla or Epic Fight), never our own Black Flash. */

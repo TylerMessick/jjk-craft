@@ -163,12 +163,20 @@ public final class SmokeDriver {
         add(8, () -> shot("12_reinforced_first_person"));
         add(2, () -> attackDummy(mc));
         add(2, () -> com.tylermessick.jjkcraft.client.input.Keys.stampAttack());
+        // the cinematic starts when the server's answer arrives: judge it again 2 ticks later before failing
+        boolean[] bfSeen = new boolean[1];
         add(1, () -> {
-            boolean seen = com.tylermessick.jjkcraft.client.cinematic.CinematicDirector.active();
-            log(seen ? "SMOKE black flash cinematic playing" : "SMOKE FAIL black flash did not trigger");
+            bfSeen[0] = com.tylermessick.jjkcraft.client.cinematic.CinematicDirector.active();
+            if (bfSeen[0]) log("SMOKE black flash cinematic playing");
             shot("13_black_flash_t1");
         });
-        add(2, () -> shot("14_black_flash_t3"));
+        add(2, () -> {
+            if (!bfSeen[0]) {
+                boolean late = com.tylermessick.jjkcraft.client.cinematic.CinematicDirector.active();
+                log(late ? "SMOKE black flash cinematic playing (late start)" : "SMOKE FAIL black flash did not trigger");
+            }
+            shot("14_black_flash_t3");
+        });
         add(3, () -> shot("15_black_flash_t6"));
         add(4, () -> shot("16_black_flash_t10"));
         add(20, () -> shot("17_after_black_flash_zone"));
