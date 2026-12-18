@@ -1,0 +1,9 @@
+{
+  "id": "test/impact",
+  "length": 1.0,
+  "short": [0.2, 0.8],
+  "marks": { "impact": 0.5, "release": 1.0 },
+  "camera": [ { "t": 0.0, "anchor": "mid", "pos": [2.0, 0.3, 0.0], "look": "target", "fov": 50, "ease": "snap" } ],
+  "post": [],
+  "shake": []
+}

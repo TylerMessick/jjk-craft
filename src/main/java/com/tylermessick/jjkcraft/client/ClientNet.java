@@ -1,6 +1,11 @@
 package com.tylermessick.jjkcraft.client;
 
+import com.tylermessick.jjkcraft.client.cinematic.CinematicDirector;
+import com.tylermessick.jjkcraft.client.fx.ClientFx;
 import com.tylermessick.jjkcraft.core.ModAttachments;
+import com.tylermessick.jjkcraft.net.S2CCinematicEnd;
+import com.tylermessick.jjkcraft.net.S2CCinematicStart;
+import com.tylermessick.jjkcraft.net.S2CFxSpawn;
 import com.tylermessick.jjkcraft.net.SorcererSync;
 import com.tylermessick.jjkcraft.net.TrackedState;
 import net.minecraft.client.Minecraft;
@@ -28,5 +33,26 @@ public final class ClientNet {
 
     public static void onTracked(TrackedState p) {
         TRACKED.put(p.entityId(), p);
+    }
+
+    public static TrackedState tracked(int entityId) {
+        return TRACKED.get(entityId);
+    }
+
+    public static void onFx(S2CFxSpawn p) {
+        ClientFx.spawn(p);
+    }
+
+    public static void onCinematicStart(S2CCinematicStart p) {
+        CinematicDirector.start(p);
+    }
+
+    public static void onCinematicEnd(S2CCinematicEnd p) {
+        CinematicDirector.end(p);
+    }
+
+    public static void clear() {
+        TRACKED.clear();
+        maxCe = 0;
     }
 }

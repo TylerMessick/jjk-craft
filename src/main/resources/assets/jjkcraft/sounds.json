@@ -1,0 +1,53 @@
+{
+  "reinforce.on": {
+    "subtitle": "subtitles.jjkcraft.reinforce.on",
+    "sounds": [
+      "jjkcraft:reinforce/on"
+    ]
+  },
+  "reinforce.loop": {
+    "subtitle": "subtitles.jjkcraft.reinforce.loop",
+    "sounds": [
+      "jjkcraft:reinforce/loop"
+    ]
+  },
+  "reinforce.hit": {
+    "subtitle": "subtitles.jjkcraft.reinforce.hit",
+    "sounds": [
+      "jjkcraft:reinforce/hit"
+    ]
+  },
+  "black_flash.crack": {
+    "subtitle": "subtitles.jjkcraft.black_flash.crack",
+    "sounds": [
+      "jjkcraft:black_flash/crack"
+    ]
+  },
+  "black_flash.thunder": {
+    "subtitle": "subtitles.jjkcraft.black_flash.thunder",
+    "sounds": [
+      "jjkcraft:black_flash/thunder"
+    ]
+  },
+  "black_flash.tail": {
+    "subtitle": "subtitles.jjkcraft.black_flash.tail",
+    "sounds": [
+      "jjkcraft:black_flash/tail"
+    ]
+  },
+  "zone.enter": {
+    "subtitle": "subtitles.jjkcraft.zone.enter",
+    "sounds": [
+      "jjkcraft:zone/enter"
+    ]
+  },
+  "dummy.hit": {
+    "subtitle": "subtitles.jjkcraft.dummy.hit",
+    "sounds": [
+      "jjkcraft:dummy/hit"
+    ]
+  },
+  "voice.ce_reinforcement": {
+    "sounds": []
+  }
+}

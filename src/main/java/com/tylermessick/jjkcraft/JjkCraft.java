@@ -18,6 +18,10 @@ public final class JjkCraft {
 
     public JjkCraft(IEventBus modBus, ModContainer container) {
         ModAttachments.TYPES.register(modBus);
+        com.tylermessick.jjkcraft.combat.Sounds.REG.register(modBus);
+        com.tylermessick.jjkcraft.registry.ModRegistries.ENTITIES.register(modBus);
+        com.tylermessick.jjkcraft.registry.ModRegistries.ITEMS.register(modBus);
+        com.tylermessick.jjkcraft.registry.ModRegistries.TABS.register(modBus);
         container.registerConfig(ModConfig.Type.SERVER, JjkConfig.SERVER_SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, JjkConfig.CLIENT_SPEC);
         LOG.info("Jujutsu Craft loading");

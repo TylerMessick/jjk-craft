@@ -134,6 +134,20 @@ for tid, (p, t) in techs.items():
         if move in content['move'] and content['move'][move][1].get('technique') != tid:
             err(t and p, f'slot {slot} points at {move}, which belongs to another technique')
 
+# every sound a move names must exist in sounds.json
+SOUNDS = os.path.join(ROOT, 'assets', 'jjkcraft', 'sounds.json')
+sounds = load(SOUNDS) or {}
+for mid, (p, m) in content['move'].items():
+    for layer, sid in (m.get('sounds') or {}).items():
+        if isinstance(sid, str) and sid.startswith('jjkcraft:') and sid[9:] not in sounds:
+            err(p, f'sound {sid} ({layer}) missing from sounds.json')
+for k, v in sounds.items():
+    for f in v.get('sounds', []):
+        name = f if isinstance(f, str) else f.get('name')
+        ns, path = name.split(':', 1)
+        if ns == 'jjkcraft' and not os.path.exists(os.path.join(ROOT, 'assets', 'jjkcraft', 'sounds', path + '.ogg')):
+            err(SOUNDS, f'{k}: missing file sounds/{path}.ogg')
+
 # single-file tables
 grades = load(os.path.join(DATA, 'grades.json'))
 if grades is not None:

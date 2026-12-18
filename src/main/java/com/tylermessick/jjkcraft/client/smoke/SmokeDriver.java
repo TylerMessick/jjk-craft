@@ -140,11 +140,60 @@ public final class SmokeDriver {
         add(40, () -> shot("07_regen_in_combat"));
         add(8, () -> { cmd("jjk debug origin heavenly_restriction"); });
         add(8, () -> shot("08_heavenly_restriction_no_bar"));
+        // ---- M1 combat core: reinforcement aura, Black Flash cinematic, The Zone, dummy readout
+        add(10, () -> {
+            cmd("jjk reset");
+            cmd("jjk technique jjkcraft:limitless");
+            cmd("jjk debug grade 5");
+            cmd("jjk debug ce 100");
+            cmd("tp @s 0 -60 0 -90 4");
+            cmd("summon jjkcraft:training_dummy 2.6 -60 0 90 0");
+        });
+        add(30, () -> {
+            com.tylermessick.jjkcraft.client.input.Keys.forceReinforce = true;
+            CAST.add("ce_reinforcement");
+        });
+        add(10, () -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+        add(6, () -> shot("10_reinforced_aura_front"));
+        add(4, () -> shot("11_reinforced_aura_front_b"));
+        add(6, () -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+        add(8, () -> shot("12_reinforced_first_person"));
+        add(2, () -> attackDummy(mc));
+        add(2, () -> com.tylermessick.jjkcraft.client.input.Keys.stampAttack());
+        add(1, () -> {
+            boolean seen = com.tylermessick.jjkcraft.client.cinematic.CinematicDirector.active();
+            log(seen ? "SMOKE black flash cinematic playing" : "SMOKE FAIL black flash did not trigger");
+            shot("13_black_flash_t1");
+        });
+        add(2, () -> shot("14_black_flash_t3"));
+        add(3, () -> shot("15_black_flash_t6"));
+        add(4, () -> shot("16_black_flash_t10"));
+        add(20, () -> shot("17_after_black_flash_zone"));
+        add(30, () -> attackDummy(mc));
+        add(12, () -> com.tylermessick.jjkcraft.client.input.Keys.stampAttack());
+        add(6, () -> shot("18_late_readout"));
+        add(10, () -> {
+            com.tylermessick.jjkcraft.client.input.Keys.forceReinforce = false;
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+        });
+        add(10, () -> shot("19_zone_crackle_third_person"));
+        add(4, () -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
         add(8, () -> verifyMoves(mc));
         add(5, () -> {
             log("SMOKE OK");
             mc.stop();
         });
+    }
+
+    private static void attackDummy(Minecraft mc) {
+        var dummies = mc.level.getEntitiesOfClass(com.tylermessick.jjkcraft.entity.TrainingDummy.class, mc.player.getBoundingBox().inflate(8));
+        if (dummies.isEmpty()) {
+            log("SMOKE FAIL no training dummy to hit");
+            return;
+        }
+        mc.gameMode.attack(mc.player, dummies.get(0));
+        mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        log("SMOKE attack dummy");
     }
 
     /** CI rule: every move in the registry must be cast in the scene. Moves arrive in M2; until then the list is empty. */

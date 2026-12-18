@@ -1,6 +1,9 @@
 package com.tylermessick.jjkcraft.net;
 
 import com.tylermessick.jjkcraft.JjkCraft;
+import com.tylermessick.jjkcraft.combat.BlackFlash;
+import com.tylermessick.jjkcraft.combat.Reinforcement;
+import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -18,5 +21,17 @@ public final class Net {
                 (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.jjkcraft.client.ClientNet.onSync(p)));
         r.playToClient(TrackedState.TYPE, TrackedState.STREAM_CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.jjkcraft.client.ClientNet.onTracked(p)));
+        r.playToClient(S2CFxSpawn.TYPE, S2CFxSpawn.STREAM_CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.jjkcraft.client.ClientNet.onFx(p)));
+        r.playToClient(S2CCinematicStart.TYPE, S2CCinematicStart.STREAM_CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.jjkcraft.client.ClientNet.onCinematicStart(p)));
+        r.playToClient(S2CCinematicEnd.TYPE, S2CCinematicEnd.STREAM_CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.jjkcraft.client.ClientNet.onCinematicEnd(p)));
+        r.playToServer(C2SToggleState.TYPE, C2SToggleState.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp && p.state() == C2SToggleState.REINFORCE) Reinforcement.set(sp, p.on());
+        }));
+        r.playToServer(C2SAttackStamp.TYPE, C2SAttackStamp.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) BlackFlash.onAttackInput(sp, p.clientTick());
+        }));
     }
 }
