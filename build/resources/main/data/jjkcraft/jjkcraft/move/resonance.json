@@ -1,0 +1,40 @@
+{
+  "id": "resonance",
+  "technique": "straw_doll",
+  "slot": "c",
+  "unlock": {
+    "grade": 1,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 90,
+  "cooldown_t": 500,
+  "executor": "remote_curse",
+  "params": {
+    "needs": "remnant",
+    "damage": 16,
+    "range": 64,
+    "through_walls": true,
+    "consume": true,
+    "remnant_from_hits": true,
+    "remnant_fly_t": 10,
+    "prop_hold_t": 26,
+    "burst_t": 26,
+    "push": 0.25,
+    "burst_size": 0.8
+  },
+  "tags": [
+    "soul"
+  ],
+  "anim": {
+    "cast": "jjkcraft:resonance_strike"
+  },
+  "cinematic": "jjkcraft:resonance",
+  "vfx": "resonance",
+  "sounds": {
+    "cast": "jjkcraft:resonance.cast",
+    "travel": "jjkcraft:resonance.travel",
+    "impact": "jjkcraft:resonance.impact",
+    "voice": "jjkcraft:voice.resonance"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "id": "resonance",
+  "length": 1.8,
+  "short": [
+    0.25,
+    1.35
+  ],
+  "marks": {
+    "impact": 0.9,
+    "release": 1.8
+  },
+  "camera": [
+    {
+      "t": 0.0,
+      "anchor": "caster",
+      "pos": [
+        -1.85,
+        1.5,
+        2.05
+      ],
+      "look": [
+        -0.28,
+        1.15,
+        0.3
+      ],
+      "fov": 34,
+      "ease": "snap"
+    },
+    {
+      "t": 0.3,
+      "anchor": "caster",
+      "pos": [
+        -1.65,
+        1.48,
+        1.85
+      ],
+      "look": [
+        -0.26,
+        1.17,
+        0.3
+      ],
+      "fov": 32,
+      "ease": "in_out"
+    },
+    {
+      "t": 0.4,
+      "anchor": "caster",
+      "pos": [
+        -1.6,
+        1.46,
+        1.8
+      ],
+      "look": [
+        -0.26,
+        1.15,
+        0.3
+      ],
+      "fov": 34,
+      "ease": "snap"
+    },
+    {
+      "t": 0.85,
+      "anchor": "caster",
+      "pos": [
+        -1.45,
+        1.44,
+        1.68
+      ],
+      "look": [
+        -0.26,
+        1.15,
+        0.3
+      ],
+      "fov": 30,
+      "ease": "linear"
+    },
+    {
+      "t": 0.9,
+      "anchor": "target",
+      "pos": [
+        0.6,
+        0.45,
+        -3.6
+      ],
+      "look": "target",
+      "fov": 58,
+      "ease": "snap",
+      "clear": true
+    },
+    {
+      "t": 1.8,
+      "anchor": "target",
+      "pos": [
+        0.45,
+        0.35,
+        -3.0
+      ],
+      "look": "target",
+      "fov": 52,
+      "ease": "in_out",
+      "clear": true
+    }
+  ],
+  "post": [
+    {
+      "t": 0.0,
+      "letterbox": 0.12,
+      "saturation": 0.3,
+      "keep_hues": [
+        "#D3A15A",
+        "#B3202E"
+      ],
+      "vignette": 0.5
+    },
+    {
+      "t": 0.35,
+      "chromatic": 0.45,
+      "radial_blur": 0.3
+    },
+    {
+      "t": 0.55,
+      "chromatic": 0.08,
+      "radial_blur": 0.0
+    },
+    {
+      "t": 0.9,
+      "keep_hues": [
+        "#D3A15A"
+      ],
+      "invert_frames": 1,
+      "chromatic": 0.7,
+      "radial_blur": 0.45,
+      "saturation": 0.22
+    },
+    {
+      "t": 1.1,
+      "chromatic": 0.2,
+      "radial_blur": 0.1
+    },
+    {
+      "t": 1.65,
+      "letterbox": 0,
+      "saturation": 1,
+      "keep_hues": [],
+      "chromatic": 0,
+      "radial_blur": 0,
+      "vignette": 0
+    }
+  ],
+  "title": {
+    "t": 0.95,
+    "kanji": "共鳴",
+    "en": "Resonance",
+    "hold": 0.75,
+    "size": "small"
+  },
+  "vfx": [],
+  "sound": [
+    {
+      "t": 0.9,
+      "event": "jjkcraft:resonance.impact"
+    }
+  ],
+  "shake": [
+    {
+      "t": 0.35,
+      "trauma": 0.3,
+      "decay": 2.2
+    },
+    {
+      "t": 0.9,
+      "trauma": 0.55,
+      "decay": 1.6
+    }
+  ]
+}
