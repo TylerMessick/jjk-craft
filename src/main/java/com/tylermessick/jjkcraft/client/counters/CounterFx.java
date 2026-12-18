@@ -107,6 +107,14 @@ public final class CounterFx {
         e.getPoseStack().mulPose(e.getModelViewMatrix());
         Draw3.begin(e.getPoseStack().last().pose(), cam.getPosition());
         try {
+            List<SpellFx> mine = new ArrayList<>();
+            Map<Integer, Float> boost = new HashMap<>();
+            for (Entity en : mc.level.entitiesForRendering()) {
+                if (en instanceof SpellFx fx && isMine(fx.kind())) {
+                    mine.add(fx);
+                    if (fx.kind().equals("amp_null")) boost.merge(fx.followId(), Math.max(0f, 1f - (fx.tickCount + partial) / 12f), Math::max);
+                }
+            }
             for (Player pl : mc.level.players()) {
                 TrackedState ts = ClientNet.tracked(pl.getId());
                 int flags = ts == null ? 0 : ts.flags();
@@ -121,13 +129,10 @@ public final class CounterFx {
                 float sdAge = time - tr.sdAt;
                 if (sd || sdAge < 7) simpleDomain(mc, pl, partial, time, sd ? Math.min(1f, sdAge / 7f) : 1f, sd ? 1f : 1f - sdAge / 7f, sdAge);
                 float ampAge = time - tr.ampAt;
-                if (!fpSelf && !cine && (amp || ampAge < 6)) amplification(pl, partial, time, amp ? Draw3.ease(ampAge / 9f) : 1f, amp ? 1f : 1f - ampAge / 6f);
+                if (!fpSelf && !cine && (amp || ampAge < 6)) amplification(pl, partial, time, amp ? Draw3.ease(ampAge / 9f) : 1f, amp ? 1f : 1f - ampAge / 6f,
+                        boost.getOrDefault(pl.getId(), 0f));
                 float rctAge = time - tr.rctAt;
                 if (!fpSelf && !cine && (rct || rctAge < 8)) rctGlow(pl, partial, time, rct ? Draw3.ease(rctAge / 6f) : 1f - rctAge / 8f);
-            }
-            List<SpellFx> mine = new ArrayList<>();
-            for (Entity en : mc.level.entitiesForRendering()) {
-                if (en instanceof SpellFx fx && isMine(fx.kind())) mine.add(fx);
             }
             for (SpellFx fx : mine) CounterShapes.draw(mc, fx, partial, time, cam);
         } catch (Throwable t) {
@@ -207,6 +212,28 @@ public final class CounterFx {
             float r = R * (0.15f + 0.8f * ph);
             float al = (float) Math.sin(ph * Math.PI) * 0.22f * A;
             ring(g, feet, level, y0, r, 0.06f + 0.1f * ph, NS, L.GLOW, Draw3.argb(al, SD_MID), Draw3.argb(al * 0.4f, SD_LIGHT));
+        }
+        // 3b. a slow vortex inside the circle: three streaks of wind-like energy riding just over the ground,
+        // circling the user at different radii and heights, bright at the head and trailing off
+        for (int k = 0; k < 3; k++) {
+            double head = time * (0.05 + 0.012 * k) + k * 2.1;
+            float rad = R * (0.5f + 0.14f * k), lift = 0.1f + 0.1f * k;
+            double span = Math.toRadians(70 + 15 * k);
+            int n = 14;
+            List<Vec3> pts = new ArrayList<>();
+            float[] w = new float[n + 1];
+            int[] cl = new int[n + 1], ch = new int[n + 1];
+            for (int q = 0; q <= n; q++) {
+                float u = q / (float) n; // 0 tail .. 1 head
+                double a = head - span * (1 - u);
+                float rq = rad + 0.08f * Mth.sin(u * 3f + time * 0.1f);
+                pts.add(onGround(level, feet, y0, a, rq, lift * (0.6f + 0.4f * u)));
+                w[q] = 0.03f + 0.09f * u * (1 - 0.4f * u);
+                cl[q] = Draw3.argb(0.30f * u * A, SD_MID);
+                ch[q] = Draw3.argb(0.42f * u * u * A, SD_LIGHT);
+            }
+            Draw3.strip(L.GLOW, pts, scaleAll(w, 2.4f), cl);
+            Draw3.strip(L.HOT, pts, w, ch);
         }
         // 4. the crisp edge: a dark hairline just outside, a glow sheath, a bright core; brighter toward intruders
         for (int j = 0; j < NS; j++) {
@@ -319,6 +346,12 @@ public final class CounterFx {
     /** A rising tongue's alpha along it: fading in off the ground and out toward the tip. */
     private static float alphaUp(float u) {
         return Mth.clamp(u / 0.18f + 0.25f, 0f, 1f) * (1 - Draw3.smooth((u - 0.45f) / 0.55f));
+    }
+
+    private static float[] scaleAll(float[] w, float k) {
+        float[] o = new float[w.length];
+        for (int i = 0; i < w.length; i++) o[i] = w[i] * k;
+        return o;
     }
 
     private static float backOut(float t) {
@@ -595,9 +628,21 @@ public final class CounterFx {
         }
     }
 
+    /** The rim across the top of the head (the limb rims only run down its sides). */
+    static void crown(Seg s, float cap, float pad, float width, int c) {
+        Vec3 dir = s.b().subtract(s.a());
+        if (dir.lengthSqr() < 1e-8) return;
+        dir = dir.normalize();
+        Vec3 top = s.b().add(dir.scale(cap));
+        Vec3 side = dir.cross(Draw3.cam.subtract(top));
+        if (side.lengthSqr() < 1e-8) return;
+        side = side.normalize().scale(s.half() + pad);
+        Draw3.ribbon(L.HOT, top.subtract(side), top.add(side), width, width, c, c);
+    }
+
     // ================================================================ Domain Amplification
 
-    static void amplification(Player pl, float partial, float time, float coat, float alive) {
+    static void amplification(Player pl, float partial, float time, float coat, float alive, float boost) {
         if (alive <= 0) return;
         float A = Draw3.smooth(alive);
         double feet = pl.getPosition(partial).y, h = pl.getBbHeight();
@@ -616,18 +661,19 @@ public final class CounterFx {
                 float y = (float) ((p.y - feet) / h);
                 if (y > upTo) return 0;
                 float al = (1 - Draw3.smooth((across - 0.55f) / 0.45f)) * 0.42f * (0.8f + 0.2f * Mth.sin(y * 7f - time * 0.12f));
-                return Draw3.argb(al * A, AMP_HAZE);
+                return Draw3.argb(al * A * (1 + boost), AMP_HAZE);
             };
             Tint rim = (p, across) -> {
                 float y = (float) ((p.y - feet) / h);
                 if (y > upTo) return 0;
                 float pulse = 0.7f + 0.3f * Mth.sin(y * 9f - time * 0.3f);
-                return Draw3.argb((across > 0.99f ? 0f : 0.62f) * pulse * A, AMP_RIM);
+                return Draw3.argb((across > 0.99f ? 0f : 0.62f) * pulse * A * (1 + 1.2f * boost), AMP_RIM);
             };
             float cap = s.part().equals("head") ? 0.05f : 0.06f;
             wrap(L.GLOW, s, s.half() + 0.01f, s.half() + 0.2f, 0f, cap + 0.06f, false, haze);
             wrap(L.INK, s, s.half() * 0.5f, s.half() + 0.035f, s.depth() + 0.025f, cap, true, cover);
             wrap(L.HOT, s, s.half() + 0.028f, s.half() + 0.046f, 0f, cap, false, rim);
+            if (s.part().equals("head") && upTo > 1.0f) crown(s, cap, 0.037f, 0.018f, Draw3.argb(0.62f * A * (1 + 1.2f * boost), AMP_RIM));
         }
         // coating on: the leading edge glows where the film is still climbing
         if (coat < 1) {
@@ -664,6 +710,7 @@ public final class CounterFx {
             wrap(L.GLOW, s, s.half(), s.half() + 0.17f, 0f, 0.1f, false, halo);
             wrap(L.HOT, s, s.half() + 0.01f, s.half() + 0.03f, 0f, 0.06f, false, rim);
             wrap(L.HOT, s, 0.0f, s.half() + 0.02f, s.depth() + 0.03f, 0.04f, true, bands);
+            if (s.part().equals("head")) crown(s, 0.06f, 0.02f, 0.02f, Draw3.argb(0.42f * breathe * A, GOLD_LIGHT));
         }
         // seams of light closing at fixed places on the body: two lips meet, glint, fade; staggered
         Vec3 view = Draw3.cam;

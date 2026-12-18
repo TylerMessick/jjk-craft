@@ -129,7 +129,7 @@ final class CounterShapes {
         for (int k = 0; k < 3; k++) {
             float tk = Mth.clamp((age - k * 2.2f) / (life * 0.7f), 0f, 1f);
             if (tk <= 0 || tk >= 1) continue;
-            float r = 0.08f + 0.6f * Draw3.ease(tk);
+            float r = 0.1f + 0.75f * Draw3.ease(tk);
             float al = (1 - tk) * fade;
             int n = 26;
             for (int s = 0; s < n; s++) {
@@ -138,16 +138,17 @@ final class CounterShapes {
                 Vec3 p1 = contact.add(b.side.scale(Math.cos(a1) * r)).add(0, Math.sin(a1) * r, 0);
                 // keep the ring on the body's outline area
                 if (!onBody(b, p0) || !onBody(b, p1)) continue;
-                Draw3.ribbon(L.INK, p0, p1, 0.07f, 0.07f, Draw3.argb(0.55f * al, AMP_INK), Draw3.argb(0.55f * al, AMP_INK));
-                Draw3.ribbon(L.HOT, p0, p1, 0.016f, 0.016f, Draw3.argb(0.55f * al, AMP_RIM), Draw3.argb(0.55f * al, AMP_RIM));
+                Draw3.ribbon(L.GLOW, p0, p1, 0.16f, 0.16f, Draw3.argb(0.35f * al, AMP_HAZE), Draw3.argb(0.35f * al, AMP_HAZE));
+                Draw3.ribbon(L.INK, p0, p1, 0.09f, 0.09f, Draw3.argb(0.7f * al, AMP_INK), Draw3.argb(0.7f * al, AMP_INK));
+                Draw3.ribbon(L.HOT, p0, p1, 0.028f, 0.028f, Draw3.argb(0.75f * al, AMP_RIM), Draw3.argb(0.75f * al, AMP_RIM));
             }
         }
         // the flash at the contact: a dark core with a violet rim
         float flash = 1 - Draw3.smooth(age / 5f);
         if (flash > 0) {
-            Draw3.blob(L.GLOW, contact, 0.32f * (0.6f + 0.4f * flash), Draw3.argb(0.45f * flash, AMP_HAZE));
-            Draw3.blob(L.INK, contact, 0.14f, Draw3.argb(0.7f * flash, AMP_INK));
-            Draw3.blob(L.HOT, contact, 0.07f, Draw3.argb(0.6f * flash, AMP_RIM));
+            Draw3.blob(L.GLOW, contact, 0.5f * (0.6f + 0.4f * flash), Draw3.argb(0.6f * flash, AMP_HAZE));
+            Draw3.blob(L.INK, contact, 0.2f, Draw3.argb(0.8f * flash, AMP_INK));
+            Draw3.blob(L.HOT, contact, 0.11f, Draw3.argb(0.75f * flash, AMP_RIM));
         }
         // flakes of the nullified technique peeling off toward where it came from, dissolving
         for (int i = 0; i < 10; i++) {
@@ -296,28 +297,43 @@ final class CounterShapes {
         s1 = s1.normalize();
         Vec3 s2 = s1.cross(dn).normalize();
         boolean curse = fx.style() == 1;
-        int n = 24;
-        float amp = curse ? 0.05f : 0.12f;
+        int n = 28;
+        // a soft warm sheath along the whole stream, then two fine strands winding gently round its axis
+        java.util.List<Vec3> axis = new java.util.ArrayList<>();
+        float[] wGlow = new float[n + 1], wCore = new float[n + 1];
+        int[] cGlow = new int[n + 1], cCore = new int[n + 1];
+        for (int i = 0; i <= n; i++) {
+            float u = (float) i / n;
+            double env = Math.sin(u * Math.PI);
+            axis.add(hand.add(d.scale(u)).add(0, 0.05 * env, 0));
+            float run = 0.7f + 0.3f * Mth.sin(u * 14f - time * 0.6f);
+            wGlow[i] = 0.22f + 0.1f * (float) env;
+            wCore[i] = 0.05f + 0.02f * (float) env;
+            cGlow[i] = Draw3.argb(0.16f * run, GOLD);
+            cCore[i] = Draw3.argb((curse ? 0.75f : 0.55f) * run, GOLD_LIGHT);
+        }
+        Draw3.strip(L.GLOW, axis, wGlow, cGlow);
+        Draw3.strip(L.HOT, axis, wCore, cCore);
+        float amp = curse ? 0.04f : 0.075f;
         for (int strand = 0; strand < 2; strand++) {
-            Vec3 prev = null;
+            java.util.List<Vec3> pts = new java.util.ArrayList<>();
+            float[] w = new float[n + 1];
+            int[] c = new int[n + 1];
             for (int i = 0; i <= n; i++) {
                 float u = (float) i / n;
                 double env = Math.sin(u * Math.PI);
-                double ph = u * 9 - time * 0.35 + strand * Math.PI;
-                Vec3 p = hand.add(d.scale(u)).add(s1.scale(Math.cos(ph) * amp * env)).add(s2.scale(Math.sin(ph) * amp * env));
-                if (prev != null) {
-                    float w = 0.035f + 0.02f * (float) env;
-                    Draw3.ribbon(L.GLOW, prev, p, w * 3, w * 3, Draw3.argb(0.22f, GOLD), Draw3.argb(0.22f, GOLD));
-                    Draw3.ribbon(L.HOT, prev, p, w, w, Draw3.argb(curse ? 0.7f : 0.5f, GOLD_LIGHT), Draw3.argb(curse ? 0.7f : 0.5f, GOLD_LIGHT));
-                }
-                prev = p;
+                double ph = u * 7 - time * 0.3 + strand * Math.PI;
+                pts.add(axis.get(i).add(s1.scale(Math.cos(ph) * amp * env)).add(s2.scale(Math.sin(ph) * amp * env)));
+                w[i] = 0.018f;
+                c[i] = Draw3.argb(0.5f * (float) Math.min(1, env * 2), GOLD_LIGHT);
             }
+            Draw3.strip(L.HOT, pts, w, c);
         }
         // beads running along the stream
         for (int i = 0; i < 5; i++) {
             float u = Draw3.frac(time / 16f + i / 5f);
-            Vec3 p = hand.add(d.scale(u));
-            Draw3.blob(L.HOT, p, 0.07f, Draw3.argb(0.55f * (float) Math.sin(u * Math.PI), GOLD_LIGHT));
+            Vec3 p = hand.add(d.scale(u)).add(0, 0.05 * Math.sin(u * Math.PI), 0);
+            Draw3.blob(L.HOT, p, 0.06f, Draw3.argb(0.55f * (float) Math.sin(u * Math.PI), GOLD_LIGHT));
         }
         // the palm and the bloom where it lands
         Draw3.blob(L.GLOW, hand, 0.22f, Draw3.argb(0.35f, GOLD));

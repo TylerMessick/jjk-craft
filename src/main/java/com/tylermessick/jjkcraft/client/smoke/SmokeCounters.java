@@ -172,8 +172,9 @@ final class SmokeCounters {
         float[] h0 = new float[1];
         add(4, () -> { cmd("jjk debug ce 100"); cmd("jjk debug counter health 6"); });
         cam(mc, near34, chest);
-        add(2, () -> { h0[0] = mc.player.getHealth(); CounterKeys.force("h", true); });
-        add(14, () -> shot("72a_rct_front34"));
+        add(1, () -> { h0[0] = mc.player.getHealth(); CounterKeys.force("h", true); });
+        when(() -> rctShown(mc), 40, () -> log("SMOKE counters ok: RCT glow shown"), "RCT glow never showed");
+        add(8, () -> shot("72a_rct_front34"));
         uncam(mc);
         cam(mc, new Vec3(X - 0.2, Y + 1.5, Z + 3.0), chest);
         add(2, () -> shot("72b_rct_side"));
@@ -190,12 +191,10 @@ final class SmokeCounters {
         // fatigue lock
         add(6, () -> { cmd("jjk debug counter fatigue 59"); cmd("jjk debug counter health 6"); });
         cam(mc, near34, chest);
-        add(2, () -> CounterKeys.force("h", true));
-        add(36, () -> {
-            SorcererData d = data(mc);
-            check(d.rctLockUntil > mc.level.getGameTime(), "RCT locked at fatigue " + d.rctFatigue);
-            shot("72e_rct_lock");
-        });
+        add(1, () -> CounterKeys.force("h", true));
+        when(() -> data(mc).rctLockUntil > mc.level.getGameTime(), 70,
+                () -> { log("SMOKE counters ok: RCT locked at fatigue " + data(mc).rctFatigue); }, "RCT never locked");
+        add(4, () -> shot("72e_rct_lock"));
         add(2, () -> CounterKeys.force("h", false));
         uncam(mc);
         add(2, () -> mc.options.setCameraType(BACK));
@@ -278,6 +277,27 @@ final class SmokeCounters {
             cmd("tp @s 20 -60 0 -90 0");
             log("SMOKE counters: end");
         });
+    }
+
+    /** Runs {@code act} on the first tick (of {@code max}) that {@code cond} holds; logs a failure if it never does. */
+    static void when(java.util.function.BooleanSupplier cond, int max, Runnable act, String fail) {
+        boolean[] done = {false};
+        for (int k = 0; k < max; k++) {
+            add(1, () -> {
+                if (!done[0] && cond.getAsBoolean()) {
+                    done[0] = true;
+                    act.run();
+                }
+            });
+        }
+        add(0, () -> {
+            if (!done[0]) log("SMOKE FAIL counters: " + fail);
+        });
+    }
+
+    static boolean rctShown(Minecraft mc) {
+        var ts = com.tylermessick.jjkcraft.client.ClientNet.tracked(mc.player.getId());
+        return ts != null && (ts.flags() & com.tylermessick.jjkcraft.net.TrackedState.RCT) != 0;
     }
 
     static SorcererData data(Minecraft mc) {

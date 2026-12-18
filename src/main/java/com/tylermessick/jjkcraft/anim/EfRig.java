@@ -25,7 +25,7 @@ public final class EfRig {
     private static final String[][] JOINTS = {
             // joint, bone length along its local +Y
             {"Thigh_R", "0.375"}, {"Leg_R", "0.39"}, {"Thigh_L", "0.375"}, {"Leg_L", "0.39"},
-            {"Torso", "0.30"}, {"Chest", "0.40"}, {"Head", "0.50"},
+            {"Torso", "0.30"}, {"Chest", "0.40"}, {"Head", "0.45"},
             {"Arm_R", "0.30"}, {"Hand_R", "0.32"}, {"Arm_L", "0.30"}, {"Hand_L", "0.32"}};
 
     /** The body's bones this frame, or null. Order: legs (thigh, shin) R then L, torso, chest, head, arms R then L. */

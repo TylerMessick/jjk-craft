@@ -109,6 +109,26 @@ final class Draw3 {
         quad(l, a.subtract(sa), a.add(sa), b.add(sb), b.subtract(sb), ca, ca, cb, cb);
     }
 
+    /**
+     * A smooth camera-facing strip through {@code pts}: each point's side vector comes from the tangent there, so the
+     * strip bends without gaps or overlaps at its joints. Width and colour per point.
+     */
+    static void strip(L l, java.util.List<Vec3> pts, float[] widths, int[] colors) {
+        int n = pts.size();
+        if (n < 2) return;
+        Vec3[] lo = new Vec3[n], hi = new Vec3[n];
+        for (int i = 0; i < n; i++) {
+            Vec3 p = pts.get(i);
+            Vec3 t = pts.get(Math.min(n - 1, i + 1)).subtract(pts.get(Math.max(0, i - 1)));
+            Vec3 side = t.cross(p.subtract(cam));
+            if (side.lengthSqr() < 1e-12) side = new Vec3(0, 1, 0);
+            side = side.normalize().scale(widths[i] / 2);
+            lo[i] = p.subtract(side);
+            hi[i] = p.add(side);
+        }
+        for (int i = 0; i + 1 < n; i++) quad(l, lo[i], hi[i], hi[i + 1], lo[i + 1], colors[i], colors[i], colors[i + 1], colors[i + 1]);
+    }
+
     /** A soft camera-facing diamond-ish blob (two crossed strips) of half size {@code half}. */
     static void blob(L l, Vec3 at, float half, int c) {
         Vec3 view = at.subtract(cam);
