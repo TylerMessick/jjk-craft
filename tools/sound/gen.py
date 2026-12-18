@@ -435,6 +435,77 @@ M['hammer_slam/impact'] = norm(tame(fadeout(sat(x, 2.2), 0.3)), 0.85)
 
 S.update(M)
 
+# ======================================================================== M3 counters (any technique)
+# Simple Domain: a crisp "draw" of a barrier (a clean blade-like shimmer over a soft low hum), a calm loop, a short
+# fold-in, and the reflex: a fast steel-like cut with a glassy ring. Amplification: dark, close, muffled (the film):
+# a low inhale-like swell, a near-silent pressure loop, a release, and the nullify (something snuffed out against it).
+# RCT: warm and bright without being shrill: a rising warm chord, a breathing shimmer loop, a soft end, the cleanse
+# sweep, the reset (a clear bell lift) and the fatigue lock (a dull burnt crackle and a dropping tone).
+C = {}
+moveseed('simple_domain')
+n = int(SR * 0.9)
+x = sweep_bp(noise(0.9), 900, 5200) * penv(0.9, [(0, 0), (0.05, 1), (0.25, 0.35), (0.9, 0)]) * 0.55
+x += ring(1180, 0.9, (1, 2.01, 2.99), (0.5, 0.3, 0.18), (0.5, 0.25, 0.12)) * 0.35
+x += sine(expsweep(90, 60, 0.9), 0.9) * penv(0.9, [(0, 0), (0.08, 1), (0.9, 0)]) * 0.6
+C['simple_domain/on'] = norm(tame(fadeout(x, 0.2)), 0.8)
+L = 2.0; tt = t(L + 0.3)
+hum = np.sin(2 * np.pi * 82 * tt) * 0.4 + np.sin(2 * np.pi * 164 * tt + 0.7) * 0.15
+air = bp(noise(L + 0.3), 1800, 5200) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.5 * tt)) * 0.18
+C['simple_domain/loop'] = norm(loopify(tame(hum + air), L), 0.45)
+x = sweep_bp(noise(0.45), 4200, 700) * penv(0.45, [(0, 0), (0.03, 1), (0.45, 0)]) * 0.6
+x += sine(expsweep(120, 55, 0.45), 0.45) * penv(0.45, [(0, 0.6), (0.45, 0)]) * 0.6
+C['simple_domain/off'] = norm(tame(x), 0.7)
+x = burst(0.5, 0.025, 2500, 9000, 0.0005, 7) * 1.2
+x += sweep_bp(noise(0.5), 6000, 1500) * penv(0.5, [(0, 1), (0.08, 0.3), (0.5, 0)]) * 0.5
+x += ring(2240, 0.5, (1, 1.51, 2.37), (0.18, 0.1, 0.06), (0.6, 0.3, 0.2), 0.003) * 0.45
+x += thump(0.5, 140, 60, 0.05) * 0.5
+C['simple_domain/react'] = norm(tame(sat(x, 1.6), 9000), 0.85)
+
+moveseed('domain_amplification')
+x = lp(noise(1.0), 380) * penv(1.0, [(0, 0), (0.55, 1), (0.75, 0.6), (1.0, 0)]) * 1.0
+x += sine(expsweep(48, 70, 1.0), 1.0) * penv(1.0, [(0, 0), (0.6, 1), (1.0, 0)]) * 0.7
+x += bp(noise(1.0), 120, 600) * penv(1.0, [(0, 0), (0.7, 0.5), (1.0, 0)]) * 0.4
+C['domain_amplification/on'] = norm(tame(fadeout(x, 0.15), 3000), 0.8)
+L = 2.0; tt = t(L + 0.3)
+press = lp(noise(L + 0.3), 160) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.5 * tt)) + np.sin(2 * np.pi * 41 * tt) * 0.25
+C['domain_amplification/loop'] = norm(loopify(press, L), 0.42)
+x = lp(noise(0.5), 600) * penv(0.5, [(0, 0.8), (0.05, 1), (0.5, 0)]) + sine(expsweep(70, 40, 0.5), 0.5) * penv(0.5, [(0, 0.7), (0.5, 0)]) * 0.5
+C['domain_amplification/off'] = norm(tame(x, 3000), 0.7)
+x = lp(noise(0.55), 900) * env(int(SR * 0.55), 0.001, 0.06, 5) * 1.2
+x += sweep_bp(noise(0.55), 2600, 300) * penv(0.55, [(0, 1), (0.25, 0.3), (0.55, 0)]) * 0.6
+x += thump(0.55, 80, 36, 0.09) * 0.9
+x += crackle(0.55, 120) * env(int(SR * 0.55), 0, 0.12, 4) * 0.25
+C['domain_amplification/nullify'] = norm(tame(sat(x, 1.8), 4500), 0.85)
+
+moveseed('rct_heal')
+def warm_chord(sec, roots, rise=1.08):
+    y = np.zeros(int(SR * sec))
+    for i, r in enumerate(roots):
+        f = expsweep(r, r * rise, sec, 1.2) * (1 + 0.004 * np.sin(2 * np.pi * (4.2 + 0.3 * i) * t(sec)))
+        y += harm(f, 8, 1.5, [(900, 300, 1.0), (1900, 500, 0.4)])
+    return y
+x = warm_chord(1.1, [220, 277.2, 329.6]) * penv(1.1, [(0, 0), (0.35, 1), (1.1, 0)])
+x += bp(noise(1.1), 2500, 6500) * penv(1.1, [(0, 0), (0.4, 0.25), (1.1, 0)]) * 0.5
+C['rct_heal/on'] = norm(tame(x, 7000), 0.75)
+L = 2.0; tt = t(L + 0.3)
+sh = warm_chord(L + 0.3, [220, 329.6], 1.0) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.5 * tt))
+sh += bp(noise(L + 0.3), 3000, 7000) * (0.5 + 0.5 * np.sin(2 * np.pi * 1.0 * tt)) * 0.25
+C['rct_heal/loop'] = norm(loopify(tame(sh, 7000), L), 0.4)
+x = warm_chord(0.7, [329.6, 220], 0.94) * penv(0.7, [(0, 0.8), (0.7, 0)])
+C['rct_heal/off'] = norm(tame(x, 6000), 0.6)
+x = sweep_bp(noise(0.8), 500, 5000) * penv(0.8, [(0, 0), (0.45, 1), (0.8, 0)]) * 0.7
+x += warm_chord(0.8, [261.6, 392, 523.2], 1.12) * penv(0.8, [(0, 0), (0.5, 1), (0.8, 0)]) * 0.6
+x += ticks(0.8, 40, 0.004, 1500, 6000) * penv(0.8, [(0, 0), (0.5, 0.6), (0.8, 0)])
+C['rct_heal/cleanse'] = norm(tame(x, 7500), 0.8)
+x = ring(880, 1.4, (1, 2.0, 3.0, 4.2), (0.9, 0.5, 0.3, 0.15), (0.7, 0.35, 0.2, 0.1)) * 0.6
+x += warm_chord(1.4, [440, 554.4, 659.2], 1.05) * penv(1.4, [(0, 0), (0.2, 1), (1.4, 0)]) * 0.5
+C['rct_heal/reset'] = norm(tame(x, 7500), 0.75)
+x = crackle(1.0, 220, 0.006) * penv(1.0, [(0, 1), (1.0, 0)]) * 0.6
+x += lp(noise(1.0), 500) * penv(1.0, [(0, 0.9), (1.0, 0)]) * 0.5
+x += harm(expsweep(330, 150, 1.0, 0.7), 6, 1.2) * penv(1.0, [(0, 0.8), (1.0, 0)]) * 0.4
+C['rct_heal/lock'] = norm(tame(sat(x, 1.4), 5000), 0.75)
+S.update(C)
+
 os.makedirs(os.path.join(OUT, 'sounds'), exist_ok=True)
 def decoded(f): return subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-f', 's16le', '-'], capture_output=True, check=True).stdout
 for name, x in S.items():
@@ -475,6 +546,12 @@ for mv in MOVE_IDS:
     for layer in ('cast', 'travel', 'impact'):
         k = f'{mv}.{layer}'; sj[k] = {'subtitle': f'subtitles.jjkcraft.{k}', 'sounds': [f'jjkcraft:{mv}/{layer}']}
 for mv in MOVE_IDS:
+    sj[f'voice.{mv}'] = {'sounds': []}
+# M3 counters: on / loop / off and their own reaction layers, plus empty voice slots
+for name in C:
+    mv, layer = name.split('/')
+    k = f'{mv}.{layer}'; sj[k] = {'subtitle': f'subtitles.jjkcraft.{k}', 'sounds': [f'jjkcraft:{name}']}
+for mv in ('simple_domain', 'domain_amplification', 'rct_heal'):
     sj[f'voice.{mv}'] = {'sounds': []}
 assert all(f'{mv}/{l}' in S for mv in MOVE_IDS for l in ('cast', 'travel', 'impact'))
 json.dump(sj, open(os.path.join(OUT, 'sounds.json'), 'w'), indent=2)

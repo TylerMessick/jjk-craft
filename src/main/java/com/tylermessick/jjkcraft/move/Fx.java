@@ -230,6 +230,7 @@ public final class Fx {
 
     /** Holds {@code e} in place for {@code t} ticks (no walking, no jumping; it can still turn and attack). */
     public static void root(LivingEntity e, int t) {
+        if (com.tylermessick.jjkcraft.domain.Counters.nullifies(e)) return; // Domain Amplification
         long until = e.level().getGameTime() + t;
         ROOTED.merge(e, until, Math::max);
         rootMod(e, true);
@@ -273,6 +274,7 @@ public final class Fx {
 
     /** Adds velocity pulling {@code e} toward {@code to}; strength is blocks per tick added. */
     public static void pull(Entity e, Vec3 to, double strength) {
+        if (com.tylermessick.jjkcraft.domain.Counters.nullifies(e)) return; // Domain Amplification
         Vec3 d = to.subtract(e.position().add(0, e.getBbHeight() / 2, 0));
         if (d.lengthSqr() < 1e-4) return;
         e.setDeltaMovement(e.getDeltaMovement().add(d.normalize().scale(strength)));
@@ -281,6 +283,7 @@ public final class Fx {
 
     /** Adds velocity along {@code dir} (normalized) times {@code strength}, with a small lift so it carries. */
     public static void knock(Entity e, Vec3 dir, double strength) {
+        if (com.tylermessick.jjkcraft.domain.Counters.nullifies(e)) return; // Domain Amplification
         if (e instanceof LivingEntity le) {
             double res = le.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
             strength *= Math.max(0, 1 - res);
@@ -302,6 +305,7 @@ public final class Fx {
 
     /** Applies a mob effect for {@code t} ticks at amplifier {@code amp} (0 = level I). */
     public static void effect(LivingEntity e, Holder<MobEffect> effect, int t, int amp) {
+        if (com.tylermessick.jjkcraft.domain.Counters.nullifies(e)) return; // Domain Amplification
         e.addEffect(new MobEffectInstance(effect, t, amp));
     }
 

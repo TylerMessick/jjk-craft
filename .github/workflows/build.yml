@@ -28,6 +28,8 @@ jobs:
           cat ci-info.txt
       - name: Validate data
         run: python3 tools/validate.py
+      - name: Required GameTests present
+        run: python3 tools/check_required_tests.py
       - name: Build and unit tests
         run: |
           chmod +x gradlew

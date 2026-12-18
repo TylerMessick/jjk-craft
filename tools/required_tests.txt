@@ -1,0 +1,7 @@
+# GameTests the Build spec names (section 10 / 11). CI fails if any of these is missing or not a @GameTest.
+# One Class.method per line; owners append their own.
+# M3 counters
+CounterTests.simpleDomainBlocksSureHit
+CounterTests.hrImmune
+CounterTests.amplificationBlocksSureHit
+RctTests.fatigueLocksAt60

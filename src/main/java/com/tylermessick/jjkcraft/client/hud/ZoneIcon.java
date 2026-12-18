@@ -36,8 +36,13 @@ public final class ZoneIcon implements LayeredDraw.Layer {
                 int hh = 2 + (int) (3 * (0.5f + 0.5f * Mth.sin(t * 0.5f + i * 1.3f)));
                 g.fill(x + i, y + 8 - hh, x + i + 1, y + 8, i == 3 ? 0xFF9DB4FF : 0xFF3A5BFF);
             }
+            x += 11;
             drew = true;
         }
+        // M3 counters: Simple Domain, Amplification, RCT fatigue
+        int after = com.tylermessick.jjkcraft.client.counters.CounterHud.draw(g, mc, d, x, y, now,
+                mc.gui.getGuiTicks() + delta.getGameTimeDeltaPartialTick(true));
+        if (after != x) drew = true;
         if (drew) mc.gui.rightHeight += 10;
     }
 

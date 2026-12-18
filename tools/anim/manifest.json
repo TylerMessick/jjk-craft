@@ -118,5 +118,57 @@
       "recovery_end": 14
     },
     "loop": false
+  },
+  "simple_domain_stance": {
+    "length_ticks": 40,
+    "layer": "upper",
+    "phases": {
+      "loop": 40
+    },
+    "loop": true
+  },
+  "amplification_stance": {
+    "length_ticks": 40,
+    "layer": "upper",
+    "phases": {
+      "loop": 40
+    },
+    "loop": true
+  },
+  "rct_heal": {
+    "length_ticks": 36,
+    "layer": "upper",
+    "phases": {
+      "loop": 36
+    },
+    "loop": true
+  },
+  "rct_output": {
+    "length_ticks": 30,
+    "layer": "upper",
+    "phases": {
+      "loop": 30
+    },
+    "loop": true
+  },
+  "rct_cleanse": {
+    "length_ticks": 14,
+    "layer": "upper",
+    "phases": {
+      "antic": 5,
+      "contact": 7,
+      "recovery_end": 14
+    },
+    "loop": false
+  },
+  "rct_reset": {
+    "length_ticks": 16,
+    "layer": "upper",
+    "phases": {
+      "antic": 5,
+      "contact": 8,
+      "recovery_end": 16
+    },
+    "loop": false
   }
 }

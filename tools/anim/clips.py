@@ -215,4 +215,64 @@ CLIPS = {
           chest=S(0, 0, 0), torso=S(0, 0, 0), head=S(0, 0, 0), root=R(off=(0, 0, 0)),
           leg_r=L((0.125, 0, 0)), leg_l=L((-0.125, 0, 0))),
     ]),
+    # ------------------------------------------------------------------ M3 counters (any technique)
+    # Simple Domain stance (loop, 40t breath): Miwa's draw-ready stance over the slow walk. Chest low and turned,
+    # right hand across the body at the left hip (where the grip would be), left hand on the "scabbard" at the hip,
+    # head level and looking out over the field.
+    'simple_domain_stance': dict(layer='upper', length=40, loop=True, phases={'loop': 40}, keys=[
+        K(0, arm_r=A((0.04, 0.24, -0.15), pole=(0.9, -0.2, -0.7), roll=-40),
+          arm_l=A((-0.33, 0.10, -0.27), pole=(-0.6, -0.6, -1.0), roll=30),
+          chest=S(yaw=-26, lean=14), torso=S(yaw=-8, lean=6), head=S(yaw=24, lean=-16)),
+        K(20, 'inout', arm_r=A((0.05, 0.25, -0.13)), arm_l=A((-0.33, 0.11, -0.26)),
+          chest=S(yaw=-25, lean=12), torso=S(yaw=-8, lean=5), head=S(yaw=23, lean=-14)),
+        K(40, 'inout', arm_r=A((0.04, 0.24, -0.15)), arm_l=A((-0.33, 0.10, -0.27)),
+          chest=S(yaw=-26, lean=14), torso=S(yaw=-8, lean=6), head=S(yaw=24, lean=-16)),
+    ]),
+    # Domain Amplification stance (loop, 40t): squared up, fists low and a hand off the hips, elbows out a little;
+    # the chest lifts and settles with the breath.
+    'amplification_stance': dict(layer='upper', length=40, loop=True, phases={'loop': 40}, keys=[
+        K(0, arm_r=A((0.47, 0.10, -0.24), pole=(1.0, -0.6, -0.4), roll=-15),
+          arm_l=A((-0.47, 0.10, -0.24), pole=(-1.0, -0.6, -0.4), roll=-15),
+          chest=S(lean=3), torso=S(lean=1), head=S(lean=-4)),
+        K(20, 'inout', arm_r=A((0.48, 0.11, -0.22)), arm_l=A((-0.48, 0.11, -0.22)), chest=S(lean=1), head=S(lean=-3)),
+        K(40, 'inout', arm_r=A((0.47, 0.10, -0.24)), arm_l=A((-0.47, 0.10, -0.24)), chest=S(lean=3), head=S(lean=-4)),
+    ]),
+    # RCT self heal (loop, 36t): left palm flat over the heart, right hand pressed to the ribs, head bowed,
+    # slow deep breaths.
+    'rct_heal': dict(layer='upper', length=36, loop=True, phases={'loop': 36}, keys=[
+        K(0, arm_l=A((-0.06, 0.24, 0.02), pole=(-1.0, -0.3, -0.6), roll=60),
+          arm_r=A((0.18, 0.22, -0.18), pole=(1.0, -0.3, -0.7), roll=-50),
+          chest=S(lean=7), torso=S(lean=3), head=S(lean=14)),
+        K(18, 'inout', arm_l=A((-0.06, 0.25, 0.04)), arm_r=A((0.18, 0.23, -0.16)),
+          chest=S(lean=4), torso=S(lean=2), head=S(lean=10)),
+        K(36, 'inout', arm_l=A((-0.06, 0.24, 0.02)), arm_r=A((0.18, 0.22, -0.18)),
+          chest=S(lean=7), torso=S(lean=3), head=S(lean=14)),
+    ]),
+    # Output RCT (loop, 30t): right arm reaching out, palm open toward the ally; left hand over the heart.
+    'rct_output': dict(layer='upper', length=30, loop=True, frames={'r': 'body'}, phases={'loop': 30}, keys=[
+        K(0, arm_r=A((0.06, 0.53, -0.08), pole=(0.8, -0.2, -1.0), roll=-90, frame='reach'),
+          arm_l=A((-0.06, 0.24, 0.02), pole=(-1.0, -0.3, -0.6), roll=60),
+          chest=S(yaw=-6, lean=4), head=S(yaw=4, lean=-2)),
+        K(15, 'inout', arm_r=A((0.06, 0.55, -0.06), frame='reach'), chest=S(yaw=-6, lean=3)),
+        K(30, 'inout', arm_r=A((0.06, 0.53, -0.08), frame='reach'), chest=S(yaw=-6, lean=4)),
+    ]),
+    # Cleanse (12t): both hands rise up the front of the body to the chest, then flick out and down (contact 7).
+    'rct_cleanse': dict(layer='upper', length=14, phases={'antic': 5, 'contact': 7, 'recovery_end': 14}, keys=[
+        K(0),
+        K(5, 'inout', arm_r=A((0.10, 0.24, 0.04), pole=(1.0, -0.4, -0.6), roll=40),
+          arm_l=A((-0.10, 0.24, 0.04), pole=(-1.0, -0.4, -0.6), roll=40), chest=S(lean=-4), head=S(lean=-6)),
+        K(7, 'snap', arm_r=A((0.56, 0.16, -0.24), pole=(0.6, -1.0, -0.4), roll=-30),
+          arm_l=A((-0.56, 0.16, -0.24), pole=(-0.6, -1.0, -0.4), roll=-30), chest=S(lean=6), head=S(lean=4)),
+        K(9, 'back', arm_r=A((0.54, 0.14, -0.26)), arm_l=A((-0.54, 0.14, -0.26))),
+        K(14, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), arm_l=A(REST_L, pole=POLE_L, roll=0),
+          chest=S(0, 0, 0), head=S(0, 0, 0)),
+    ]),
+    # Burnout reset (16t): two fingers to the temple, head tips back as the technique comes back (contact 8).
+    'rct_reset': dict(layer='upper', length=16, phases={'antic': 5, 'contact': 8, 'recovery_end': 16}, keys=[
+        K(0),
+        K(5, 'inout', arm_r=A((0.16, 0.16, 0.50), pole=(1.0, -0.2, -0.6), roll=-40), chest=S(lean=4), head=S(lean=8, side=6)),
+        K(8, 'snap', arm_r=A((0.18, 0.14, 0.53)), chest=S(lean=-5), head=S(lean=-12, side=4)),
+        K(11, 'out', chest=S(lean=-3), head=S(lean=-8, side=2)),
+        K(16, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), chest=S(0, 0, 0), head=S(0, 0, 0)),
+    ]),
 }
