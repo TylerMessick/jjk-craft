@@ -40,6 +40,7 @@ jobs:
             git fetch -q --depth 1 origin classpath && OLD=$(git show FETCH_HEAD:hash.txt 2>/dev/null || true)
           fi
           if [ "$OLD" = "$HASH" ]; then echo "classpath unchanged"; exit 0; fi
+          if [ "$GITHUB_REF_NAME" != "main" ]; then echo "classpath published from main only"; exit 0; fi
           rm -rf /tmp/cp && mkdir -p /tmp/cp/jars
           while read -r f; do
             [ -f "$f" ] || continue
@@ -62,24 +63,26 @@ jobs:
           cp -r build/reports /tmp/bl/reports 2>/dev/null || true
           cp run-gametest/logs/latest.log /tmp/bl/gametest-latest.log 2>/dev/null || true
           git config user.name ci && git config user.email ci@users.noreply.github.com
-          git checkout --orphan build-log
+          SUF=""; [ "$GITHUB_REF_NAME" != "main" ] && SUF="-$GITHUB_REF_NAME"
+          git checkout --orphan "build-log$SUF"
           git rm -rfq --cached . >/dev/null
           git clean -fdxq -e build -e run-gametest
           cp -r /tmp/bl/* .
           git add -f -A
           git commit -qm "build log ${GITHUB_SHA}"
-          git push -f origin build-log
+          git push -f origin "build-log$SUF"
       - name: Publish jar and logs to the 'jar' branch
         run: |
           mkdir -p /tmp/out && cp build/libs/*.jar /tmp/out/ && cp build.log gametest.log ci-info.txt /tmp/out/ 2>/dev/null || true
           git config user.name ci && git config user.email ci@users.noreply.github.com
-          git checkout --orphan jar
+          SUF=""; [ "$GITHUB_REF_NAME" != "main" ] && SUF="-$GITHUB_REF_NAME"
+          git checkout --orphan "jar$SUF"
           git rm -rfq --cached . >/dev/null
           git clean -fdxq -e build
           cp /tmp/out/* .
           git add -f *.jar *.log ci-info.txt
           git commit -qm "jar ${GITHUB_SHA}"
-          git push -f origin jar
+          git push -f origin "jar$SUF"
   smoke:
     needs: build
     runs-on: ubuntu-latest
@@ -126,13 +129,14 @@ jobs:
           fi
           if ls /tmp/logs/screenshots/*.png >/dev/null 2>&1; then montage /tmp/logs/screenshots/*.png -tile 3x -geometry 640x360+4+4 -title "${GITHUB_SHA::8}" /tmp/logs/montage.png || true; fi
           git config user.name ci && git config user.email ci@users.noreply.github.com
-          git checkout --orphan smoke-log
+          SUF=""; [ "$GITHUB_REF_NAME" != "main" ] && SUF="-$GITHUB_REF_NAME"
+          git checkout --orphan "smoke-log$SUF"
           git rm -rfq --cached . >/dev/null
           git clean -fdxq
           cp -r /tmp/logs/* .
           git add -f -A
           git commit -qm "smoke logs ${GITHUB_SHA}"
-          git push -f origin smoke-log
+          git push -f origin "smoke-log$SUF"
       - name: Fail on smoke problems
         if: steps.check.outcome == 'failure'
         run: exit 1

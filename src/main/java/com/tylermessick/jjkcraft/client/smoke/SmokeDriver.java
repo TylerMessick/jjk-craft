@@ -101,19 +101,19 @@ public final class SmokeDriver {
                 new TitleScreen());
     }
 
-    private static void cmd(String c) {
+    static void cmd(String c) {
         Minecraft mc = Minecraft.getInstance();
         mc.player.connection.sendCommand(c);
     }
 
-    private static void shot(String name) {
+    static void shot(String name) {
         Minecraft mc = Minecraft.getInstance();
         mc.gui.getChat().clearMessages(false);
         Screenshot.grab(mc.gameDirectory, "smoke_" + name + ".png", mc.getMainRenderTarget(), m -> {});
         log("SMOKE shot " + name);
     }
 
-    private static void add(int wait, Runnable r) {
+    static void add(int wait, Runnable r) {
         STEPS.add(new Step(wait, r));
     }
 
@@ -191,7 +191,7 @@ public final class SmokeDriver {
 
     // ---------------------------------------------------------------- M2: cast pipeline, technique bar, hand signs
 
-    private static final CameraType FP = CameraType.FIRST_PERSON, BACK = CameraType.THIRD_PERSON_BACK, FRONT = CameraType.THIRD_PERSON_FRONT;
+    static final CameraType FP = CameraType.FIRST_PERSON, BACK = CameraType.THIRD_PERSON_BACK, FRONT = CameraType.THIRD_PERSON_FRONT;
 
     private static void m2Scene(Minecraft mc) {
         add(10, () -> {
@@ -205,52 +205,9 @@ public final class SmokeDriver {
             cmd("tp @s 20 -60 0 -90 0");
             mc.options.setCameraType(FP);
         });
-        add(20, () -> shot("40_techbar_limitless_ready"));
-        cast(mc, "41_infinity_on", "z", 2, "infinity", FP, 14);
-        cast(mc, "42_blue_tap", "x", 2, "blue", FP, 14);
-        add(4, () -> cmd("jjk debug cooldowns"));
-        cast(mc, "43_blue_hold", "x", 14, "blue", BACK, 14);
-        cast(mc, "44_red_charge", "c", 20, "red", BACK, 14);
-        cast(mc, "45_maximum_blue", "v", 2, "maximum_blue", BACK, 14);
-        cast(mc, "46_hollow_purple_sign_3p_front", "b", 2, "hollow_purple", FRONT, 12);
-        add(4, () -> { cmd("jjk debug cooldowns"); cmd("jjk debug ce 100"); });
-        cast(mc, "47_hollow_purple_sign_fp", "b", 2, "hollow_purple", FP, 10);
-        add(4, () -> cmd("jjk debug ce 60"));
-        add(6, () -> shot("48_techbar_cooldowns"));
-        rejected(mc, "49_fizzle_on_cooldown", "b", "COOLDOWN");
-        cast(mc, "50_infinity_off", "z", 2, null, FP, 8);
-        add(2, () -> {
-            if (com.tylermessick.jjkcraft.client.cast.CastClient.toggleOn("infinity")) log("SMOKE FAIL infinity still on after toggling off");
-        });
-
-        add(10, () -> {
-            cmd("jjk technique jjkcraft:ten_shadows");
-            cmd("jjk debug ce 100");
-            cmd("tp @s 20 -60 0 -90 0");
-        });
-        add(10, () -> shot("51_techbar_ten_shadows"));
-        cast(mc, "52_divine_dogs_sign_fp", "z", 2, "divine_dogs", FP, 10);
-        cast(mc, "53_nue_sign_3p_back", "x", 2, "nue", BACK, 10);
-        cast(mc, "54_toad_sign_3p_front", "c", 2, "toad", FRONT, 10);
-        cast(mc, "55_max_elephant_sign_fp", "v", 2, "max_elephant", FP, 10);
-        cast(mc, "56_rabbit_escape_hold_sign_3p_front", "v", 12, "rabbit_escape", FRONT, 14);
-        add(2, () -> {
-            if (!com.tylermessick.jjkcraft.client.cast.CastClient.lastHold) log("SMOKE FAIL rabbit escape was not sent as a hold");
-        });
-        cast(mc, "57_shadow_travel_on", "b", 2, "shadow_travel", FP, 14);
-        cast(mc, "58_shadow_travel_off", "b", 2, null, FP, 8);
-
-        add(10, () -> {
-            cmd("jjk technique jjkcraft:straw_doll");
-            cmd("jjk debug ce 100");
-            cmd("tp @s 20 -60 0 -55 22"); // 35 degrees off the +X axis, looking down onto the slope
-        });
-        add(10, () -> shot("60_techbar_straw_doll"));
-        cast(mc, "61_nail_volley_angled", "z", 2, "nail_volley", FP, 14);
-        cast(mc, "62_hairpin_angled", "x", 2, "hairpin", BACK, 14);
-        cast(mc, "63_resonance", "c", 2, "resonance", FRONT, 14);
-        cast(mc, "64_hammer_slam_angled", "v", 2, "hammer_slam", BACK, 14);
-
+        SmokeLimitless.scene(mc);
+        SmokeTenShadows.scene(mc);
+        SmokeStrawDoll.scene(mc);
         add(10, () -> {
             mc.options.setCameraType(FP);
             cmd("tp @s 20 -60 0 -90 0");
@@ -265,7 +222,7 @@ public final class SmokeDriver {
     }
 
     /** Holds a technique key for {@code hold} ticks (a tap is 2), screenshots {@code shotAt} ticks after the press, 36 ticks in all. */
-    private static void cast(Minecraft mc, String name, String slot, int hold, String expect, CameraType cam, int shotAt) {
+    static void cast(Minecraft mc, String name, String slot, int hold, String expect, CameraType cam, int shotAt) {
         int[] before = new int[1];
         add(2, () -> mc.options.setCameraType(cam));
         add(Math.min(hold, shotAt), () -> {
@@ -282,7 +239,7 @@ public final class SmokeDriver {
         }
     }
 
-    private static void checkCast(String expect, int before) {
+    static void checkCast(String expect, int before) {
         if (expect == null) return;
         String last = com.tylermessick.jjkcraft.client.cast.CastClient.lastStarted;
         if (com.tylermessick.jjkcraft.client.cast.CastClient.startedCount <= before || !expect.equals(last)) {
@@ -293,7 +250,7 @@ public final class SmokeDriver {
     }
 
     /** Taps a slot that must be refused (e.g. on cooldown) and screenshots the fizzle. */
-    private static void rejected(Minecraft mc, String name, String slot, String reason) {
+    static void rejected(Minecraft mc, String name, String slot, String reason) {
         int[] before = new int[1];
         add(2, () -> {
             before[0] = com.tylermessick.jjkcraft.client.cast.CastClient.REJECTED.size();
@@ -333,7 +290,7 @@ public final class SmokeDriver {
         log("SMOKE moves registered=" + moves.size() + " cast=" + CAST.size() + " missing=" + missing);
     }
 
-    private static void log(String s) {
+    static void log(String s) {
         JjkCraft.LOG.info(s);
         try {
             Path p = Minecraft.getInstance().gameDirectory.toPath().resolve("smoke.log");
@@ -343,7 +300,7 @@ public final class SmokeDriver {
     }
 
     /** Turn the player in place (head and body) so the aura is seen at an angle. */
-    private static void turn(Minecraft mc, float deg) {
+    static void turn(Minecraft mc, float deg) {
         if (mc.player == null) return;
         float y = mc.player.getYRot() + deg;
         mc.player.setYRot(y);
