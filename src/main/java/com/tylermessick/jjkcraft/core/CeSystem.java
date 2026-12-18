@@ -20,7 +20,7 @@ public final class CeSystem {
             return;
         }
         Grade g = GameData.grade(d.gradeIndex);
-        boolean inDomainNotOwner = false; // domains land in M3
+        boolean inDomainNotOwner = com.tylermessick.jjkcraft.domain.DomainManager.inDomainNotOwner(p);
         float regen = CeMath.regenPerTick(g.regen(), d.inCombat(now), d.inZone(now), inDomainNotOwner);
         d.ce = Math.min(g.maxCe(), d.ce + regen);
         if (d.ce < 0) d.ce = 0;

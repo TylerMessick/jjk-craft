@@ -364,5 +364,62 @@
   },
   "voice.hammer_slam": {
     "sounds": []
+  },
+  "domain.cast": {
+    "subtitle": "subtitles.jjkcraft.domain.cast",
+    "sounds": [
+      "jjkcraft:domain/cast"
+    ]
+  },
+  "domain.barrier_close": {
+    "subtitle": "subtitles.jjkcraft.domain.barrier_close",
+    "sounds": [
+      "jjkcraft:domain/barrier_close"
+    ]
+  },
+  "domain.barrier_hit": {
+    "subtitle": "subtitles.jjkcraft.domain.barrier_hit",
+    "sounds": [
+      "jjkcraft:domain/barrier_hit"
+    ]
+  },
+  "domain.barrier_break": {
+    "subtitle": "subtitles.jjkcraft.domain.barrier_break",
+    "sounds": [
+      "jjkcraft:domain/barrier_break"
+    ]
+  },
+  "domain.collapse": {
+    "subtitle": "subtitles.jjkcraft.domain.collapse",
+    "sounds": [
+      "jjkcraft:domain/collapse"
+    ]
+  },
+  "clash.beat": {
+    "subtitle": "subtitles.jjkcraft.clash.beat",
+    "sounds": [
+      "jjkcraft:domain/clash_beat"
+    ]
+  },
+  "clash.clean": {
+    "subtitle": "subtitles.jjkcraft.clash.clean",
+    "sounds": [
+      "jjkcraft:domain/clash_clean"
+    ]
+  },
+  "clash.miss": {
+    "subtitle": "subtitles.jjkcraft.clash.miss",
+    "sounds": [
+      "jjkcraft:domain/clash_miss"
+    ]
+  },
+  "clash.end": {
+    "subtitle": "subtitles.jjkcraft.clash.end",
+    "sounds": [
+      "jjkcraft:domain/clash_end"
+    ]
+  },
+  "voice.domain_expansion": {
+    "sounds": []
   }
 }
