@@ -14,7 +14,10 @@
     "mark": "embedded_nail",
     "damage": 6,
     "range": 20,
-    "blast_radius": 2
+    "blast_radius": 2,
+    "prime_t": 2,
+    "ripple_bpt": 6,
+    "push": 0.35
   },
   "tags": [],
   "anim": {

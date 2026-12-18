@@ -148,5 +148,15 @@
   "death.attack.jjkcraft.technique": "%1$s was struck down by %2$s's cursed technique",
   "death.attack.jjkcraft.technique.player": "%1$s was struck down by %2$s's cursed technique",
   "death.attack.jjkcraft.technique_soul": "%1$s had their soul struck by %2$s",
-  "death.attack.jjkcraft.technique_soul.player": "%1$s had their soul struck by %2$s"
+  "death.attack.jjkcraft.technique_soul.player": "%1$s had their soul struck by %2$s",
+  "item.jjkcraft.straw_doll_hammer": "Cursed Hammer",
+  "item.jjkcraft.straw_doll": "Straw Doll",
+  "item.jjkcraft.remnant": "Remnant",
+  "item.jjkcraft.remnant.of": "Remnant of %s",
+  "item.jjkcraft.remnant.blank": "A scrap of nothing in particular",
+  "item.jjkcraft.remnant.hint": "Resonance nails this to the straw doll",
+  "jjkcraft.cast.reject.needs": "Missing what this move needs",
+  "jjkcraft.straw_doll.no_remnant": "Resonance needs a Remnant: hit your target first",
+  "jjkcraft.straw_doll.remnant_out_of_reach": "No Remnant's owner is within reach",
+  "jjkcraft.straw_doll.no_nails": "No embedded nails within reach"
 }

@@ -16,9 +16,17 @@
     "range": 32,
     "speed": 2.2,
     "spread_deg": 5,
-    "gravity": 0.02,
+    "gravity": 0.01,
     "embeds": true,
-    "bounce": 0
+    "bounce": 0,
+    "lateral_gap": 0.2,
+    "strike_forward": 0.85,
+    "strike_right": 0.22,
+    "strike_down": 0.2,
+    "nail_size": 1.0,
+    "push": 0.12,
+    "mark_life_t": 600,
+    "max_marks": 24
   },
   "tags": [
     "projectile"

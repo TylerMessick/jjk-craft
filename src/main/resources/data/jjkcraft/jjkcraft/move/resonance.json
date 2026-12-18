@@ -14,7 +14,13 @@
     "needs": "remnant",
     "damage": 16,
     "range": 64,
-    "through_walls": true
+    "through_walls": true,
+    "consume": true,
+    "remnant_from_hits": true,
+    "remnant_fly_t": 10,
+    "prop_hold_t": 26,
+    "burst_t": 26,
+    "push": 0.25
   },
   "tags": [
     "soul"
