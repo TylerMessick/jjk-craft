@@ -219,6 +219,7 @@ public final class SmokeDriver {
         SmokeCounters.scene(mc);
         SmokeDomains.scene(mc);
         SmokeDomainContent.scene(mc);
+        SmokeCursesHigh.scene(mc);
         add(10, () -> {
             mc.options.setCameraType(FP);
             cmd("tp @s 20 -60 0 -90 0");

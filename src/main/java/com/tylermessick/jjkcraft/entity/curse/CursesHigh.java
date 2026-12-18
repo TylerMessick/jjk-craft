@@ -5,5 +5,6 @@ public final class CursesHigh {
     private CursesHigh() {}
 
     static void register() {
+        com.tylermessick.jjkcraft.entity.curse.high.HighCurses.register();
     }
 }

@@ -1,0 +1,49 @@
+{
+  "id": "orchard_widow",
+  "grade": 4,
+  "hp": 140,
+  "armor": 6,
+  "speed": 0.2,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 76,
+    "ne_max": 90,
+    "weight": 6,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "orchard_widow",
+  "attacks": [
+    {
+      "id": "fruit",
+      "damage": 5,
+      "reach": 12,
+      "cooldown_t": 70,
+      "anim": "attack_fruit"
+    },
+    {
+      "id": "roots",
+      "damage": 7,
+      "reach": 10,
+      "cooldown_t": 90,
+      "anim": "attack_roots"
+    },
+    {
+      "id": "grieve",
+      "damage": 0,
+      "reach": 4,
+      "cooldown_t": 400,
+      "anim": "grieve"
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g1",
+      "chance": 1.0
+    }
+  ],
+  "model": "jjkcraft:orchard_widow"
+}
