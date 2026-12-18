@@ -1,0 +1,1160 @@
+[18Dec2026 08:16:30.473] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.268, --assetIndex, 17, --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --width, 1280, --height, 720]
+[18Dec2026 08:16:30.475] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[18Dec2026 08:16:30.476] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[18Dec2026 08:16:30.552] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[18Dec2026 08:16:30.786] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[18Dec2026 08:16:31.017] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.5
+[18Dec2026 08:16:32.037] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.5 got version 4.5
+[18Dec2026 08:16:32.086] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%23126!/ Service=ModLauncher Env=CLIENT
+[18Dec2026 08:16:32.154] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 22.1.2, 256 bits) GL version 4.5 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1, Mesa
+[18Dec2026 08:16:32.327] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[18Dec2026 08:16:32.329] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Epic Fight 21.17.3.1 (epicfight)
+		GeckoLib 4 4.9.6 (geckolib)
+		Jujutsu Craft 0.2.0 (jjkcraft)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.268 (neoforge)
+[18Dec2026 08:16:32.775] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[18Dec2026 08:16:32.777] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[18Dec2026 08:16:32.784] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.268, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --assetIndex, 17, --width, 1280, --height, 720]
+[18Dec2026 08:16:32.833] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[18Dec2026 08:16:32.835] [main/WARN] [mixin/]: Reference map 'epicfight.mixins.refmap.json' for epicfight.mixins.json could not be read. If this is a development environment you can ignore this message
+[18Dec2026 08:16:33.334] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[18Dec2026 08:16:34.321] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 229 Datafixer optimizations took 197 milliseconds
+[18Dec2026 08:16:38.327] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18Dec2026 08:16:38.329] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18Dec2026 08:16:38.331] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[18Dec2026 08:16:38.332] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[18Dec2026 08:16:38.333] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18Dec2026 08:16:38.442] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/jjk-craft/jjk-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23177!/assets/.mcassetsroot' uses unexpected schema
+[18Dec2026 08:16:38.443] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/jjk-craft/jjk-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23177!/data/.mcassetsroot' uses unexpected schema
+[18Dec2026 08:16:38.464] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[18Dec2026 08:16:38.474] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[18Dec2026 08:16:38.560] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.3+5
+[18Dec2026 08:16:38.851] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[18Dec2026 08:16:39.020] [modloading-worker-0/INFO] [epicfight/]: Loaded mod compatibility module: GeckolibCompat
+[18Dec2026 08:16:39.080] [modloading-worker-0/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: Jujutsu Craft loading
+[18Dec2026 08:16:39.374] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:combo_attacks
+[18Dec2026 08:16:39.375] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:guard
+[18Dec2026 08:16:39.375] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:impact_guard
+[18Dec2026 08:16:39.375] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:last_active, epicfight:penalty_restore_counter, epicfight:parry_motion_counter, epicfight:penalty] for epicfight:parrying
+[18Dec2026 08:16:39.375] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks, epicfight:tick_record, epicfight:resisting_damage_type] for epicfight:adaptive_skin
+[18Dec2026 08:16:39.375] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[18Dec2026 08:16:39.375] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks, epicfight:entity_id] for epicfight:bonebreaker
+[18Dec2026 08:16:39.376] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record, epicfight:entity_id] for epicfight:vengeance
+[18Dec2026 08:16:39.376] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall, epicfight:fall_distance] for epicfight:meteor_slam
+[18Dec2026 08:16:39.376] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks] for epicfight:revelation
+[18Dec2026 08:16:39.376] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[18Dec2026 08:16:39.376] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:jump_key_pressed_last_tick, epicfight:jump_count, epicfight:slam_protect_next_fall] for epicfight:phantom_ascent
+[18Dec2026 08:16:39.376] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[18Dec2026 08:16:39.376] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu
+[18Dec2026 08:16:39.376] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[18Dec2026 08:16:39.376] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
+[18Dec2026 08:16:39.377] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[18Dec2026 08:16:39.400] [modloading-sync-worker/WARN] [net.neoforged.neoforge.common.ModConfigSpec/CORE]: Configuration LoadedConfig[config=SynchronizedConfig{DataHolder:{access_token=, refresh_token=, provider=NULL, ingame=SynchronizedConfig{DataHolder:{show_target_indicator=true, health_bar_show_option=HURT, show_epicfight_attributes=true, target_outline_color=0.0, mine_block_guide_option=CROSSHAIR, enable_target_entity_guide=true, blood_effects=true, use_compute_shader=false, use_persistent_buffer=false, ground_slams=true, max_hit_projectiles=30, first_person_model=true, enable_player_vanilla_model=true, enable_cosmetics=true, enable_pov_action=true, long_press_count=2, camera_auto_switch=false, key_conflict_resolve_scope=INTERACTION, preference_work=ADAPTIVE, camera_perspective_toggle_mode=VANILLA, combat_preferred_items=[], mining_preferred_items=[], camera=SynchronizedConfig{DataHolder:{camera_mode=ON_AIMING, horizontal_location=-5, vertical_location=0, zoom=3, lock_on_quick_shift=true, lock_on_range=20}}, ui=SynchronizedConfig{DataHolder:{stamina_bar_x=120, stamina_bar_y=10, stamina_bar_x_base=RIGHT, stamina_bar_y_base=BOTTOM, weapon_innate_x=42, weapon_innate_y=48, weapon_innate_x_base=RIGHT, weapon_innate_y_base=BOTTOM, passives_x=70, passives_y=36, passives_x_base=RIGHT, passives_y_base=BOTTOM, passives_align_direction=HORIZONTAL, charging_bar_x=-119, charging_bar_y=60, charging_bar_x_base=CENTER, charging_bar_y_base=CENTER}}}}}}, path=/home/runner/work/jjk-craft/jjk-craft/run-smoke/config/epicfight-client.toml, modConfig=net.neoforged.fml.config.ModConfig@14591174] is not correct. Correcting
+[18Dec2026 08:16:39.401] [modloading-sync-worker/WARN] [net.neoforged.neoforge.common.ModConfigSpec/CORE]: Incorrect key ingame.camera.zoom was corrected from 3 to its default, 6. 
+[18Dec2026 08:16:39.404] [modloading-sync-worker/INFO] [epicfight/]: Epic Fight web server connection helper: Initialize
+[18Dec2026 08:16:39.421] [modloading-sync-worker/INFO] [epicfight/]: Created temporary lib configNativeFile at: /home/runner/work/jjk-craft/jjk-craft/run-smoke/config/epicfight/native/ServerCommunicationHelper.so
+[18Dec2026 08:16:39.422] [modloading-sync-worker/INFO] [epicfight/]: Epic Fight web server connection helper: supported
+[18Dec2026 08:16:39.899] [Render thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [jjkcraft]
+[18Dec2026 08:16:40.111] [Render thread/ERROR] [com.mojang.text2speech.Narrator/]: Error while loading the narrator
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:69) ~[text2speech-1.17.9.jar%23110!/:?]
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?]
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:21) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:609) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:214) ~[neoforge-21.1.268.jar%23177!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+libflite.so: cannot open shared object file: No such file or directory
+libflite.so: cannot open shared object file: No such file or directory
+Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/jjk-craft/jjk-craft/build/classes/java/main:/home/runner/work/jjk-craft/jjk-craft/build/resources/main:/home/runner/work/jjk-craft/jjk-craft/build/moddev/artifacts/neoforge-21.1.268.jar:/home/runner/work/jjk-craft/jjk-craft/build/moddev/artifacts/neoforge-21.1.268-client-extra-aka-minecraft-resources.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/DevLaunch/1.0.2/2e0e9a67793d5bfdedee4f9ea00934dbf3f2e22d/DevLaunch-1.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/software.bernie.geckolib/geckolib-neoforge-1.21.1/4.9.6/56a92ca535021e7ebcc55c51617500d708416ca0/geckolib-neoforge-1.21.1-4.9.6.jar:/home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/epic-fight/21.17.3.1-mc1.21.1-neoforge/fb199b7bbea2fc402da28ab586e73f47e32f8fc0/epic-fight-21.17.3.1-mc1.21.1-neoforge.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/4.0.45/dc7a8b1370054dd0e2d70c1db4ddf4092793c115/earlydisplay-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/4.0.45/4a0968c2ec6234d58e0a9ed97acafc08cc8f33b5/loader-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.accesstransformers/at-modlauncher/10.0.1/5aba50202aceead086bc09fbc2751c9f05cb4890/at-modlauncher-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/accesstransformers/10.0.1/fd83b5725f76eae9115e9355fa1c456a6a441400/accesstransformers-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/bus/8.0.5/5b2d33285ab5d1554e9798ad98c40d6ea3868bd5/bus-8.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/coremods/7.0.3/9147e6f638b4272b3bd5fc8f92ad37802512c6c/coremods-7.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/modlauncher/11.0.5/b8f0d49294f733fdb6173931b263553e943dc950/modlauncher-11.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/mergetool/2.0.0/52fe1949be64e3303aabaaa21e315f551db9c9f4/mergetool-2.0.0-api.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/toml/3.8.3/90b2fd6efcb4a7d5b9810cf78f9d824994d717f2/toml-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/core/3.8.3/b442a95f09e349927f5a945ecb594455870fcf4f/core-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarSelector/0.4.1/fb3cc7a58af22ad2880adb98af6d518128c47dae/JarJarSelector-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarMetadata/0.4.1/f8da03683dc81694556dc3e177c5e3bb77ae6fcb/JarJarMetadata-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.8.5/4433f50c07debefaed0553bd0068f4f48d449313/maven-artifact-3.8.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.jodah/typetools/0.6.3/a01aaa6ddaea9ec07ec4f209487b7a46a526283a/typetools-0.6.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecrell/terminalconsoleappender/1.3.0/b562e9bb61235c9520e26282cdee71f8f802d1fc/terminalconsoleappender-1.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.openjdk.nashorn/nashorn-core/15.4/f67f5ffaa5f5130cf6fb9b133da00c7df3b532a5/nashorn-core-15.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/bootstraplauncher/2.0.2/1a2d076cbc33b0520cbacd591224427b2a20047d/bootstraplauncher-2.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/securejarhandler/3.0.8/c0ef95cecd8699a0449053ac7d9c160748d902cd/securejarhandler-3.0.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.10.1/4229e4c55fd8e01c23f9fe9884075cc628aacc50/asm-commons-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.10.1/7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15/asm-util-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.10.1/8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b/asm-analysis-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.10.1/e244332a17564c1d1572449399a842de35881be2/asm-tree-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.10.1/ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236/asm-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarFileSystems/0.4.1/78f59f89defcd032ed788b151ca6a0d40ace796a/JarJarFileSystems-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.22.1/d7e6693c2606cb7e7335047d7bb96dec52db5665/log4j-slf4j2-impl-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.22.1/7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4/log4j-core-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.22.1/bea6fede6328fabafd7e68363161a7ea6605abd1/log4j-api-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.13.1/17125bae1d965624e265ef49552f6465a2bfa307/antlr4-runtime-4.13.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/srgutils/0.4.15/ca408b131759478f164e010fae0d73997e125fb5/srgutils-0.4.15.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.codehaus.plexus/plexus-utils/3.3.0/cf43b5391de623b36fe066a21127baef82c64022/plexus-utils-3.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-reader/3.20.0/8f15415b022a25b473e8e16c28ae913186ffb9c4/jline-reader-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.machinezoo.noexception/noexception/1.7.1/b65330c98e38a1f915fa54a6e5eca496505e3f0a/noexception-1.7.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.14.0/28934d48aed814f11e4c584da55c49fa7032b31b/jna-platform-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.26.0/659feffdd12280201c8aacb8f7be94f9a883c824/commons-compress-1.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-terminal/3.20.0/d0ddcc708ddf527a3454c941b7b9225cc83a15ff/jline-terminal-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/b421526c5f297295adef1c886e5246c39d4ac629/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.33.0/de2b60b62da487644fc11f734e73c8b0b431238f/checker-qual-3.33.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.18.0/89b684257096f548fa39a7df9fdaa409d4d4df91/error_prone_annotations-2.18.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/2.8/c85270e307e7b822f1086b93689124b89768e273/j2objc-annotations-2.8.jar)
+	at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:325) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+	at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+	at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?]
+	... 23 more
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:213) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:21) ~[neoforge-21.1.268.jar%23177!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:609) ~[neoforge-21.1.268.jar%23177!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:214) ~[neoforge-21.1.268.jar%23177!/:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?]
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:226) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:21) ~[neoforge-21.1.268.jar%23177!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:609) ~[neoforge-21.1.268.jar%23177!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:214) ~[neoforge-21.1.268.jar%23177!/:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?]
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/jjk-craft/jjk-craft/build/classes/java/main:/home/runner/work/jjk-craft/jjk-craft/build/resources/main:/home/runner/work/jjk-craft/jjk-craft/build/moddev/artifacts/neoforge-21.1.268.jar:/home/runner/work/jjk-craft/jjk-craft/build/moddev/artifacts/neoforge-21.1.268-client-extra-aka-minecraft-resources.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/DevLaunch/1.0.2/2e0e9a67793d5bfdedee4f9ea00934dbf3f2e22d/DevLaunch-1.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/software.bernie.geckolib/geckolib-neoforge-1.21.1/4.9.6/56a92ca535021e7ebcc55c51617500d708416ca0/geckolib-neoforge-1.21.1-4.9.6.jar:/home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/epic-fight/21.17.3.1-mc1.21.1-neoforge/fb199b7bbea2fc402da28ab586e73f47e32f8fc0/epic-fight-21.17.3.1-mc1.21.1-neoforge.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/4.0.45/dc7a8b1370054dd0e2d70c1db4ddf4092793c115/earlydisplay-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/4.0.45/4a0968c2ec6234d58e0a9ed97acafc08cc8f33b5/loader-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.accesstransformers/at-modlauncher/10.0.1/5aba50202aceead086bc09fbc2751c9f05cb4890/at-modlauncher-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/accesstransformers/10.0.1/fd83b5725f76eae9115e9355fa1c456a6a441400/accesstransformers-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/bus/8.0.5/5b2d33285ab5d1554e9798ad98c40d6ea3868bd5/bus-8.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/coremods/7.0.3/9147e6f638b4272b3bd5fc8f92ad37802512c6c/coremods-7.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/modlauncher/11.0.5/b8f0d49294f733fdb6173931b263553e943dc950/modlauncher-11.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/mergetool/2.0.0/52fe1949be64e3303aabaaa21e315f551db9c9f4/mergetool-2.0.0-api.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/toml/3.8.3/90b2fd6efcb4a7d5b9810cf78f9d824994d717f2/toml-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/core/3.8.3/b442a95f09e349927f5a945ecb594455870fcf4f/core-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarSelector/0.4.1/fb3cc7a58af22ad2880adb98af6d518128c47dae/JarJarSelector-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarMetadata/0.4.1/f8da03683dc81694556dc3e177c5e3bb77ae6fcb/JarJarMetadata-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.8.5/4433f50c07debefaed0553bd0068f4f48d449313/maven-artifact-3.8.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.jodah/typetools/0.6.3/a01aaa6ddaea9ec07ec4f209487b7a46a526283a/typetools-0.6.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecrell/terminalconsoleappender/1.3.0/b562e9bb61235c9520e26282cdee71f8f802d1fc/terminalconsoleappender-1.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.openjdk.nashorn/nashorn-core/15.4/f67f5ffaa5f5130cf6fb9b133da00c7df3b532a5/nashorn-core-15.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/bootstraplauncher/2.0.2/1a2d076cbc33b0520cbacd591224427b2a20047d/bootstraplauncher-2.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/securejarhandler/3.0.8/c0ef95cecd8699a0449053ac7d9c160748d902cd/securejarhandler-3.0.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.10.1/4229e4c55fd8e01c23f9fe9884075cc628aacc50/asm-commons-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.10.1/7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15/asm-util-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.10.1/8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b/asm-analysis-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.10.1/e244332a17564c1d1572449399a842de35881be2/asm-tree-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.10.1/ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236/asm-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarFileSystems/0.4.1/78f59f89defcd032ed788b151ca6a0d40ace796a/JarJarFileSystems-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.22.1/d7e6693c2606cb7e7335047d7bb96dec52db5665/log4j-slf4j2-impl-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.22.1/7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4/log4j-core-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.22.1/bea6fede6328fabafd7e68363161a7ea6605abd1/log4j-api-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.13.1/17125bae1d965624e265ef49552f6465a2bfa307/antlr4-runtime-4.13.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/srgutils/0.4.15/ca408b131759478f164e010fae0d73997e125fb5/srgutils-0.4.15.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.codehaus.plexus/plexus-utils/3.3.0/cf43b5391de623b36fe066a21127baef82c64022/plexus-utils-3.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-reader/3.20.0/8f15415b022a25b473e8e16c28ae913186ffb9c4/jline-reader-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.machinezoo.noexception/noexception/1.7.1/b65330c98e38a1f915fa54a6e5eca496505e3f0a/noexception-1.7.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.14.0/28934d48aed814f11e4c584da55c49fa7032b31b/jna-platform-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.26.0/659feffdd12280201c8aacb8f7be94f9a883c824/commons-compress-1.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-terminal/3.20.0/d0ddcc708ddf527a3454c941b7b9225cc83a15ff/jline-terminal-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/b421526c5f297295adef1c886e5246c39d4ac629/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.33.0/de2b60b62da487644fc11f734e73c8b0b431238f/checker-qual-3.33.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.18.0/89b684257096f548fa39a7df9fdaa409d4d4df91/error_prone_annotations-2.18.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/2.8/c85270e307e7b822f1086b93689124b89768e273/j2objc-annotations-2.8.jar)
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.extractFromResourcePath(Native.java:1141) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:297) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:21) ~[neoforge-21.1.268.jar%23177!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:609) ~[neoforge-21.1.268.jar%23177!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:214) ~[neoforge-21.1.268.jar%23177!/:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?]
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+[18Dec2026 08:16:40.140] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources, mod/geckolib, mod/epicfight, mod/jjkcraft, mod/neoforge
+[18Dec2026 08:16:40.365] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.1.05.hex, loading
+[18Dec2026 08:16:40.579] [Render thread/WARN] [epicfight/]: [Computer Shader Acceleration] OpenGL Version: 4.5 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+[18Dec2026 08:16:40.579] [Render thread/WARN] [epicfight/]: [Computer Shader Acceleration] Compute Shader: Supported
+[18Dec2026 08:16:40.716] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-15.1.05.hex, loading
+[18Dec2026 08:16:40.839] [Worker-Main-1/WARN] [net.minecraft.client.renderer.texture.SpriteLoader/]: Texture epicfight:item/wooden_tachi with size 30x30 limits mip level from 4 to 1
+[18Dec2026 08:16:42.283] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='sfx.slam_light', args=[]} for sound event: epicfight:sfx.slam_light
+[18Dec2026 08:16:42.283] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.adrenaline', args=[]} for sound event: epicfight:skill.adrenaline
+[18Dec2026 08:16:42.287] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.endurance', args=[]} for sound event: epicfight:skill.endurance
+[18Dec2026 08:16:42.287] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.adaptive_skin_increase', args=[]} for sound event: epicfight:skill.adaptive_skin_increase
+[18Dec2026 08:16:42.287] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.stamina_pillager_death', args=[]} for sound event: epicfight:skill.stamina_pillager_death
+[18Dec2026 08:16:42.288] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='ui.hover', args=[]} for sound event: epicfight:ui.hover
+[18Dec2026 08:16:42.288] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.swordmaster', args=[]} for sound event: epicfight:skill.swordmaster
+[18Dec2026 08:16:42.291] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.vengeance', args=[]} for sound event: epicfight:skill.vengeance
+[18Dec2026 08:16:42.291] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.emergency_escape', args=[]} for sound event: epicfight:skill.emergency_escape
+[18Dec2026 08:16:42.291] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.technician', args=[]} for sound event: epicfight:skill.technician
+[18Dec2026 08:16:42.291] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.catharsis', args=[]} for sound event: epicfight:skill.catharsis
+[18Dec2026 08:16:42.292] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='entity.hit.old_fall', args=[]} for sound event: epicfight:entity.hit.old_fall
+[18Dec2026 08:16:42.292] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='sfx.slam_heavy', args=[]} for sound event: epicfight:sfx.slam_heavy
+[18Dec2026 08:16:42.292] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.adaptive_skin_decrease', args=[]} for sound event: epicfight:skill.adaptive_skin_decrease
+[18Dec2026 08:16:42.292] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='entity.wither.wither_spell_armor', args=[]} for sound event: epicfight:entity.wither.wither_spell_armor
+[18Dec2026 08:16:42.292] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.hypervitality', args=[]} for sound event: epicfight:skill.hypervitality
+[18Dec2026 08:16:42.296] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[18Dec2026 08:16:42.296] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[18Dec2026 08:16:42.297] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: epicfight:sfx.no_sound
+[18Dec2026 08:16:42.351] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:302) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.init(Library.java:154) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:107) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:99) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:128) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:42) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[neoforge-21.1.268.jar%23177!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1155) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[neoforge-21.1.268.jar%23177!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+[18Dec2026 08:16:42.462] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[18Dec2026 08:16:42.475] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[18Dec2026 08:16:42.475] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[18Dec2026 08:16:42.476] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[18Dec2026 08:16:42.477] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[18Dec2026 08:16:42.480] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[18Dec2026 08:16:42.481] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[18Dec2026 08:16:42.481] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[18Dec2026 08:16:42.482] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[18Dec2026 08:16:42.540] [Render thread/ERROR] [epicfight/]: Can't load layer file minecraft:animated_layers/player/waveycapes.json for entity.minecraft.player: dev.tr7zw.waveycapes.renderlayers.CustomCapeRenderLayer (This is develop-only message and neglectable if the resource is not belong to you)
+[18Dec2026 08:16:42.541] [Render thread/ERROR] [epicfight/]: Can't load layer file minecraft:animated_layers/player/waveycapes.json for entity.minecraft.player: dev.tr7zw.waveycapes.renderlayers.CustomCapeRenderLayer (This is develop-only message and neglectable if the resource is not belong to you)
+[18Dec2026 08:16:42.547] [Render thread/ERROR] [epicfight/]: Can't load layer file minecraft:animated_layers/player/waveycapes.json for entity.minecraft.player: dev.tr7zw.waveycapes.renderlayers.CustomCapeRenderLayer (This is develop-only message and neglectable if the resource is not belong to you)
+[18Dec2026 08:16:42.554] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x1024x0 minecraft:textures/atlas/particles.png-atlas
+[18Dec2026 08:16:42.559] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[18Dec2026 08:16:42.560] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[18Dec2026 08:16:42.560] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[18Dec2026 08:16:42.561] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[18Dec2026 08:16:42.622] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[18Dec2026 08:16:43.056] [Render thread/INFO] [net.neoforged.neoforge.client.entity.animation.json.AnimationLoader/]: Loaded 0 entity animations
+[18Dec2026 08:16:43.599] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE begin
+[18Dec2026 08:16:44.225] [Worker-Main-3/INFO] [epicfight/]: Generated conditional modifier: epicfight:bokken/generated/modifier/ochs
+[18Dec2026 08:16:44.226] [Worker-Main-3/INFO] [epicfight/]: Generated moveset modifier: epicfight:bokken/generated/modifier/ochs
+[18Dec2026 08:16:44.281] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1321 recipes
+[18Dec2026 08:16:44.394] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1430 advancements
+[18Dec2026 08:16:44.409] [Render thread/WARN] [epicfight/]: Skill epicfight:air_slash doesn't exist in the registry.
+[18Dec2026 08:16:44.409] [Render thread/INFO] [epicfight/]: Pulling epicfight:greatsword from register
+[18Dec2026 08:16:44.410] [Render thread/INFO] [epicfight/]: Pulling epicfight:tachi from register
+[18Dec2026 08:16:44.410] [Render thread/INFO] [epicfight/]: Pulling epicfight:armor from register
+[18Dec2026 08:16:44.410] [Render thread/INFO] [epicfight/]: Pulling epicfight:hoe from register
+[18Dec2026 08:16:44.410] [Render thread/INFO] [epicfight/]: Pulling epicfight:trident from register
+[18Dec2026 08:16:44.410] [Render thread/INFO] [epicfight/]: Pulling epicfight:fist from register
+[18Dec2026 08:16:44.411] [Render thread/INFO] [epicfight/]: Pulling epicfight:spear from register
+[18Dec2026 08:16:44.411] [Render thread/INFO] [epicfight/]: Pulling epicfight:pickaxe from register
+[18Dec2026 08:16:44.411] [Render thread/INFO] [epicfight/]: Pulling epicfight:crossbow from register
+[18Dec2026 08:16:44.411] [Render thread/INFO] [epicfight/]: Pulling epicfight:sword from register
+[18Dec2026 08:16:44.411] [Render thread/INFO] [epicfight/]: Pulling epicfight:uchigatana from register
+[18Dec2026 08:16:44.411] [Render thread/INFO] [epicfight/]: Pulling epicfight:map from register
+[18Dec2026 08:16:44.411] [Render thread/INFO] [epicfight/]: Pulling epicfight:bow from register
+[18Dec2026 08:16:44.411] [Render thread/INFO] [epicfight/]: Pulling epicfight:bokken from register
+[18Dec2026 08:16:44.411] [Render thread/INFO] [epicfight/]: Pulling epicfight:longsword from register
+[18Dec2026 08:16:44.411] [Render thread/INFO] [epicfight/]: Pulling epicfight:shovel from register
+[18Dec2026 08:16:44.411] [Render thread/INFO] [epicfight/]: Pulling epicfight:axe from register
+[18Dec2026 08:16:44.411] [Render thread/INFO] [epicfight/]: Pulling epicfight:shield from register
+[18Dec2026 08:16:44.412] [Render thread/INFO] [epicfight/]: Pulling epicfight:dagger from register
+[18Dec2026 08:16:44.442] [Render thread/WARN] [epicfight/]: Error while deserializing datapack for minecraft:wooden_sword: No value present
+[18Dec2026 08:16:44.976] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.21.1
+[18Dec2026 08:16:44.976] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[18Dec2026 08:16:45.608] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[18Dec2026 08:16:45.780] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[18Dec2026 08:16:45.802] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 12, from 10
+[18Dec2026 08:16:45.802] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 12, from 0
+[18Dec2026 08:16:46.034] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[18Dec2026 08:16:46.036] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 3 ms
+[18Dec2026 08:16:46.639] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:bfd5bd93] logged in with entity id 1 at (-7.5, -60.0, -1.5)
+[18Dec2026 08:16:46.707] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev joined the game
+[18Dec2026 08:16:47.232] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[18Dec2026 08:16:48.398] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE in world
+[18Dec2026 08:16:48.454] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Gamerule doDaylightCycle is now set to: false]
+[18Dec2026 08:16:48.455] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the time to 13000]
+[18Dec2026 08:16:48.455] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the weather to clear]
+[18Dec2026 08:16:48.456] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.500000, -60.000000, 0.500000]
+[18Dec2026 08:16:48.516] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gamerule doDaylightCycle is now set to: false
+[18Dec2026 08:16:48.520] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the time to 13000
+[18Dec2026 08:16:48.521] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the weather to clear
+[18Dec2026 08:16:48.521] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.500000, -60.000000, 0.500000
+[18Dec2026 08:16:51.118] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 00_before_awakening
+[18Dec2026 08:16:52.178] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: Dev awakened: origin=SORCERER technique=jjkcraft:ratio
+[18Dec2026 08:16:52.195] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your cursed energy awakens. Origin: Sorcerer. Innate technique: Ratio.
+[18Dec2026 08:16:52.569] [ForkJoinPool.commonPool-worker-3/ERROR] [epicfight/]: Failed at connecting Epic Fight web server: java.net.ConnectException
+[18Dec2026 08:16:53.715] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 01_awakened
+[18Dec2026 08:16:55.760] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Cleared titles for Dev]
+[18Dec2026 08:16:55.785] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Cleared titles for Dev
+[18Dec2026 08:16:55.785] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev: Sorcerer, technique Ratio, Grade 4, CE 100/100
+[18Dec2026 08:16:56.300] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:16:56.326] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:16:56.327] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Grade set to Grade 4.
+[18Dec2026 08:16:56.848] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 02_full_grade4
+[18Dec2026 08:16:57.764] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 03_half
+[18Dec2026 08:16:58.654] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 04_low_flicker_a
+[18Dec2026 08:16:58.900] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 05_low_flicker_b
+[18Dec2026 08:16:59.172] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Grade set to Special Grade.
+[18Dec2026 08:16:59.619] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 06_full_special
+[18Dec2026 08:17:00.518] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 07_regen_in_combat
+[18Dec2026 08:17:03.008] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 08_heavenly_restriction_no_bar
+[18Dec2026 08:17:03.453] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev is a non-sorcerer again.]
+[18Dec2026 08:17:03.453] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:17:03.454] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.500000, -60.000000, 0.500000]
+[18Dec2026 08:17:03.468] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Training Dummy]
+[18Dec2026 08:17:03.480] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev is a non-sorcerer again.
+[18Dec2026 08:17:03.481] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:17:03.481] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Grade set to Special Grade.
+[18Dec2026 08:17:03.481] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.500000, -60.000000, 0.500000
+[18Dec2026 08:17:03.482] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Training Dummy
+[18Dec2026 08:17:06.133] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 10_reinforced_aura_front
+[18Dec2026 08:17:06.618] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 11_reinforced_aura_front_b
+[18Dec2026 08:17:07.388] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 12_reinforced_first_person
+[18Dec2026 08:17:07.798] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE attack dummy
+[18Dec2026 08:17:08.067] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: Cinematic post chain loaded
+[18Dec2026 08:17:08.156] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE black flash cinematic playing
+[18Dec2026 08:17:08.157] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 13_black_flash_t1
+[18Dec2026 08:17:08.282] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 14_black_flash_t3
+[18Dec2026 08:17:08.353] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 15_black_flash_t6
+[18Dec2026 08:17:08.569] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 16_black_flash_t10
+[18Dec2026 08:17:08.833] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 17_after_black_flash_zone
+[18Dec2026 08:17:09.854] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE attack dummy
+[18Dec2026 08:17:12.067] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 18_late_readout
+[18Dec2026 08:17:12.953] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 19_zone_crackle_third_person
+[18Dec2026 08:17:13.766] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev is a non-sorcerer again.]
+[18Dec2026 08:17:13.767] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:17:13.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 21 block(s)]
+[18Dec2026 08:17:13.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 42 block(s)]
+[18Dec2026 08:17:13.781] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 63 block(s)]
+[18Dec2026 08:17:13.783] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 84 block(s)]
+[18Dec2026 08:17:13.785] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 105 block(s)]
+[18Dec2026 08:17:13.786] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Training Dummy]
+[18Dec2026 08:17:13.796] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.500000, -60.000000, 0.500000]
+[18Dec2026 08:17:13.848] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev is a non-sorcerer again.
+[18Dec2026 08:17:13.849] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:17:13.849] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Grade set to Special Grade.
+[18Dec2026 08:17:13.851] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 21 block(s)
+[18Dec2026 08:17:13.851] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 42 block(s)
+[18Dec2026 08:17:13.851] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 63 block(s)
+[18Dec2026 08:17:13.853] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 84 block(s)
+[18Dec2026 08:17:13.853] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 105 block(s)
+[18Dec2026 08:17:13.853] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Training Dummy
+[18Dec2026 08:17:13.859] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.500000, -60.000000, 0.500000
+[18Dec2026 08:17:14.317] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 40_techbar_limitless_ready
+[18Dec2026 08:17:15.360] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: The difficulty has been set to Easy]
+[18Dec2026 08:17:15.360] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Gamerule doMobSpawning is now set to: false]
+[18Dec2026 08:17:15.362] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.000000, -60.000000, 0.000000]
+[18Dec2026 08:17:15.390] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The difficulty has been set to Easy
+[18Dec2026 08:17:15.391] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gamerule doMobSpawning is now set to: false
+[18Dec2026 08:17:15.391] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.000000, -60.000000, 0.000000
+[18Dec2026 08:17:15.965] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast z (limitless)
+[18Dec2026 08:17:16.373] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 41a_infinity_on_shimmer
+[18Dec2026 08:17:16.556] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok infinity
+[18Dec2026 08:17:16.559] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Arrow]
+[18Dec2026 08:17:16.560] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Arrow]
+[18Dec2026 08:17:16.560] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Arrow]
+[18Dec2026 08:17:16.587] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Arrow
+[18Dec2026 08:17:16.588] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Arrow
+[18Dec2026 08:17:16.588] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Arrow
+[18Dec2026 08:17:16.773] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 41_infinity_arrows_hang
+[18Dec2026 08:17:17.517] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Husk]
+[18Dec2026 08:17:17.549] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Husk
+[18Dec2026 08:17:17.764] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 41b_infinity_husk_fist_stops
+[18Dec2026 08:17:19.364] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 41c_infinity_front
+[18Dec2026 08:17:19.823] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Killed Husk]
+[18Dec2026 08:17:19.852] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed Husk
+[18Dec2026 08:17:19.958] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 21.500000, -60.000000, -4.000000]
+[18Dec2026 08:17:19.989] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 21.500000, -60.000000, -4.000000
+[18Dec2026 08:17:20.459] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast x (limitless)
+[18Dec2026 08:17:20.955] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 42_blue_tap_blink_slope
+[18Dec2026 08:17:21.252] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 42b_blue_tap_landed
+[18Dec2026 08:17:21.573] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok blue
+[18Dec2026 08:17:21.574] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE blue blink landed at 28.1 -58.0 -0.2
+[18Dec2026 08:17:21.800] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.000000, -60.000000, 0.000000]
+[18Dec2026 08:17:21.803] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Pig]
+[18Dec2026 08:17:21.805] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Sheep]
+[18Dec2026 08:17:21.807] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Husk]
+[18Dec2026 08:17:21.828] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.000000, -60.000000, 0.000000
+[18Dec2026 08:17:21.829] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Pig
+[18Dec2026 08:17:21.830] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Sheep
+[18Dec2026 08:17:21.831] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Husk
+[18Dec2026 08:17:22.045] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE blue hold facing yaw 55.0 pitch 0.0 look -0.82 -0.00 0.57 at 20.0 -60.0 0.0
+[18Dec2026 08:17:22.410] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast x (limitless)
+[18Dec2026 08:17:23.457] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 43_blue_hold_pull
+[18Dec2026 08:17:23.702] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 38 advancements
+[18Dec2026 08:17:24.322] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 43b_blue_hold_debris
+[18Dec2026 08:17:25.089] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has made the advancement [Monster Hunter]
+[18Dec2026 08:17:25.108] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [Monster Hunter]
+[18Dec2026 08:17:25.141] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 41 advancements
+[18Dec2026 08:17:25.356] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok blue
+[18Dec2026 08:17:25.357] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 43c_blue_hold_collapse
+[18Dec2026 08:17:25.924] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[18Dec2026 08:17:26.961] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.000000, -60.000000, 0.000000]
+[18Dec2026 08:17:26.988] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.000000, -60.000000, 0.000000
+[18Dec2026 08:17:27.454] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast c (limitless)
+[18Dec2026 08:17:27.910] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 44a_red_charge
+[18Dec2026 08:17:28.249] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 44b_red_charge_glint
+[18Dec2026 08:17:28.407] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE red fired, shape 127
+[18Dec2026 08:17:28.446] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 44c_red_fire
+[18Dec2026 08:17:28.518] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 44cc_red_burst
+[18Dec2026 08:17:28.603] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 44cd_red_shock_front
+[18Dec2026 08:17:28.746] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 44ce_red_dust_wave
+[18Dec2026 08:17:29.217] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 44d_red_impact
+[18Dec2026 08:17:30.394] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok red
+[18Dec2026 08:17:30.395] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 44e_red_aftermath
+[18Dec2026 08:17:30.947] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.000000, -60.000000, 0.000000]
+[18Dec2026 08:17:30.979] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.000000, -60.000000, 0.000000
+[18Dec2026 08:17:31.445] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast c (limitless)
+[18Dec2026 08:17:32.603] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE red fired, shape 173
+[18Dec2026 08:17:32.604] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 45_red_angled_slope
+[18Dec2026 08:17:32.727] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 45a_red_slope_splash
+[18Dec2026 08:17:32.861] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 45ab_red_slope_dust
+[18Dec2026 08:17:33.508] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 45b_red_angled_aftermath
+[18Dec2026 08:17:34.312] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok red
+[18Dec2026 08:17:34.469] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.000000, -60.000000, 0.000000]
+[18Dec2026 08:17:34.496] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.000000, -60.000000, 0.000000
+[18Dec2026 08:17:34.947] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast c (limitless)
+[18Dec2026 08:17:36.107] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE red fired, shape 210
+[18Dec2026 08:17:36.108] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 45c_red_first_person
+[18Dec2026 08:17:36.700] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok red
+[18Dec2026 08:17:37.567] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 4.500000, -60.000000, 4.500000]
+[18Dec2026 08:17:37.595] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 4.500000, -60.000000, 4.500000
+[18Dec2026 08:17:38.062] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast c (limitless)
+[18Dec2026 08:17:39.225] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE red fired, shape 237
+[18Dec2026 08:17:39.226] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 45d_red_from_20_blocks
+[18Dec2026 08:17:39.362] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 45e_red_from_20_blocks_late
+[18Dec2026 08:17:40.417] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok red
+[18Dec2026 08:17:40.562] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.000000, -60.000000, 0.000000]
+[18Dec2026 08:17:40.565] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Pig]
+[18Dec2026 08:17:40.566] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Sheep]
+[18Dec2026 08:17:40.567] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Cow]
+[18Dec2026 08:17:40.569] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Husk]
+[18Dec2026 08:17:40.569] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Husk]
+[18Dec2026 08:17:40.594] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.000000, -60.000000, 0.000000
+[18Dec2026 08:17:40.596] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Pig
+[18Dec2026 08:17:40.596] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Sheep
+[18Dec2026 08:17:40.596] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Cow
+[18Dec2026 08:17:40.597] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Husk
+[18Dec2026 08:17:40.598] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Husk
+[18Dec2026 08:17:40.805] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE maximum blue angled facing yaw 125.0 pitch 4.0 look -0.82 -0.07 -0.57 at 20.0 -60.0 0.0
+[18Dec2026 08:17:41.159] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast v (limitless)
+[18Dec2026 08:17:42.323] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok maximum_blue
+[18Dec2026 08:17:42.324] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 46b_maximum_blue_column
+[18Dec2026 08:17:43.700] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 46c_maximum_blue_column_angle
+[18Dec2026 08:17:46.150] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 46e_maximum_blue_after
+[18Dec2026 08:17:48.005] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Killed 4 entities]
+[18Dec2026 08:17:48.006] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Killed Sheep]
+[18Dec2026 08:17:48.007] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Killed 16 entities]
+[18Dec2026 08:17:48.009] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 143 block(s)]
+[18Dec2026 08:17:48.010] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 143 block(s)]
+[18Dec2026 08:17:48.012] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 234 block(s)]
+[18Dec2026 08:17:48.013] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 117 block(s)]
+[18Dec2026 08:17:48.014] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 182 block(s)]
+[18Dec2026 08:17:48.015] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 91 block(s)]
+[18Dec2026 08:17:48.016] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 130 block(s)]
+[18Dec2026 08:17:48.017] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 65 block(s)]
+[18Dec2026 08:17:48.017] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 78 block(s)]
+[18Dec2026 08:17:48.018] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 39 block(s)]
+[18Dec2026 08:17:48.043] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[18Dec2026 08:17:48.044] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed 4 entities
+[18Dec2026 08:17:48.045] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed Sheep
+[18Dec2026 08:17:48.045] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[18Dec2026 08:17:48.045] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed 16 entities
+[18Dec2026 08:17:48.045] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 143 block(s)
+[18Dec2026 08:17:48.045] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 143 block(s)
+[18Dec2026 08:17:48.045] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 234 block(s)
+[18Dec2026 08:17:48.045] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 117 block(s)
+[18Dec2026 08:17:48.045] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 182 block(s)
+[18Dec2026 08:17:48.045] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 91 block(s)
+[18Dec2026 08:17:48.046] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 130 block(s)
+[18Dec2026 08:17:48.046] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 65 block(s)
+[18Dec2026 08:17:48.046] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 78 block(s)
+[18Dec2026 08:17:48.046] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 39 block(s)
+[18Dec2026 08:17:48.255] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported 2 entities to 40.500000, -60.000000, 1.500000]
+[18Dec2026 08:17:48.255] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 21.000000, -60.000000, 1.000000]
+[18Dec2026 08:17:48.279] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported 2 entities to 40.500000, -60.000000, 1.500000
+[18Dec2026 08:17:48.279] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 21.000000, -60.000000, 1.000000
+[18Dec2026 08:17:48.498] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE maximum blue slope facing yaw 55.0 pitch -5.0 look -0.82 0.09 0.57 at 21.0 -60.0 1.0
+[18Dec2026 08:17:48.869] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast v (limitless)
+[18Dec2026 08:17:50.550] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok maximum_blue
+[18Dec2026 08:17:50.551] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 46f_maximum_blue_slope_lift
+[18Dec2026 08:17:50.712] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 46g_maximum_blue_slope_column
+[18Dec2026 08:17:52.294] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[18Dec2026 08:17:52.410] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 360 block(s)]
+[18Dec2026 08:17:52.411] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 162 block(s)]
+[18Dec2026 08:17:52.415] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Husk]
+[18Dec2026 08:17:52.416] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Husk]
+[18Dec2026 08:17:52.416] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.000000, -60.000000, -2.000000]
+[18Dec2026 08:17:52.448] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 360 block(s)
+[18Dec2026 08:17:52.448] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 162 block(s)
+[18Dec2026 08:17:52.450] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Husk
+[18Dec2026 08:17:52.451] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Husk
+[18Dec2026 08:17:52.451] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.000000, -60.000000, -2.000000
+[18Dec2026 08:18:08.153] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast b (limitless)
+[18Dec2026 08:18:08.534] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE hollow purple cinematic playing
+[18Dec2026 08:18:08.669] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47a_purple_blue_left
+[18Dec2026 08:18:09.008] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47b_purple_red_right
+[18Dec2026 08:18:09.320] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47c_purple_orbit_title
+[18Dec2026 08:18:09.721] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47d_purple_fusion
+[18Dec2026 08:18:09.812] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47e_purple_closeup
+[18Dec2026 08:18:09.966] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47f_purple_launch_wide
+[18Dec2026 08:18:10.559] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47g_purple_tearing
+[18Dec2026 08:18:11.208] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok hollow_purple
+[18Dec2026 08:18:11.212] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47h_purple_wide_tunnel
+[18Dec2026 08:18:11.656] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47i_purple_full_end
+[18Dec2026 08:18:12.516] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47j_purple_aftermath_back
+[18Dec2026 08:18:13.397] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47k_purple_aftermath_front
+[18Dec2026 08:18:13.755] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 1015 block(s)]
+[18Dec2026 08:18:13.758] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 1015 block(s)]
+[18Dec2026 08:18:13.764] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 1914 block(s)]
+[18Dec2026 08:18:13.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 957 block(s)]
+[18Dec2026 08:18:13.785] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 1798 block(s)]
+[18Dec2026 08:18:13.791] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 899 block(s)]
+[18Dec2026 08:18:13.803] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 1682 block(s)]
+[18Dec2026 08:18:13.805] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 1015 block(s)
+[18Dec2026 08:18:13.805] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 1015 block(s)
+[18Dec2026 08:18:13.805] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 1914 block(s)
+[18Dec2026 08:18:13.806] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 957 block(s)
+[18Dec2026 08:18:13.806] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 841 block(s)]
+[18Dec2026 08:18:13.806] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 1798 block(s)
+[18Dec2026 08:18:13.810] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 899 block(s)
+[18Dec2026 08:18:13.810] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 1682 block(s)
+[18Dec2026 08:18:13.810] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 841 block(s)
+[18Dec2026 08:18:13.832] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 1566 block(s)]
+[18Dec2026 08:18:13.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 783 block(s)]
+[18Dec2026 08:18:13.850] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 1450 block(s)]
+[18Dec2026 08:18:13.859] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 725 block(s)]
+[18Dec2026 08:18:13.861] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 14.000000, -60.000000, -3.000000]
+[18Dec2026 08:18:13.873] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 1566 block(s)
+[18Dec2026 08:18:13.874] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 783 block(s)
+[18Dec2026 08:18:13.874] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 1450 block(s)
+[18Dec2026 08:18:13.877] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 725 block(s)
+[18Dec2026 08:18:13.877] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 14.000000, -60.000000, -3.000000
+[18Dec2026 08:18:14.009] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE hollow purple angled facing yaw 145.0 pitch 0.0 look -0.57 -0.00 -0.82 at 14.0 -60.0 -3.0
+[18Dec2026 08:18:14.354] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast b (limitless)
+[18Dec2026 08:18:15.351] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47l_purple_short_orbit
+[18Dec2026 08:18:15.922] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok hollow_purple
+[18Dec2026 08:18:15.923] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47m_purple_short_wide
+[18Dec2026 08:18:16.567] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47n_purple_short_released
+[18Dec2026 08:18:17.421] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 14.000000, -60.000000, -3.000000]
+[18Dec2026 08:18:17.456] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 14.000000, -60.000000, -3.000000
+[18Dec2026 08:18:19.312] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast b (limitless)
+[18Dec2026 08:18:20.927] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47o_purple_sign_front
+[18Dec2026 08:18:21.032] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok hollow_purple
+[18Dec2026 08:18:22.562] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 14.000000, -60.000000, -3.000000]
+[18Dec2026 08:18:22.585] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 14.000000, -60.000000, -3.000000
+[18Dec2026 08:18:24.461] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast b (limitless)
+[18Dec2026 08:18:26.058] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 47p_purple_sign_first_person
+[18Dec2026 08:18:26.148] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok hollow_purple
+[18Dec2026 08:18:28.117] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 48_techbar_cooldowns
+[18Dec2026 08:18:28.750] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 49_fizzle_on_cooldown
+[18Dec2026 08:18:28.751] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE refused ok b:hollow_purple:COOLDOWN
+[18Dec2026 08:18:29.954] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast z hold 2t
+[18Dec2026 08:18:30.460] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 50_infinity_off
+[18Dec2026 08:18:32.064] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Killed Rotten Flesh]
+[18Dec2026 08:18:32.065] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 139 block(s)]
+[18Dec2026 08:18:32.066] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 287 block(s)]
+[18Dec2026 08:18:32.068] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 47 block(s)]
+[18Dec2026 08:18:32.071] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 1320 block(s)]
+[18Dec2026 08:18:32.072] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 440 block(s)]
+[18Dec2026 08:18:32.094] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 4461 block(s)]
+[18Dec2026 08:18:32.118] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 357 block(s)]
+[18Dec2026 08:18:32.122] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 557 block(s)]
+[18Dec2026 08:18:32.123] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 1 block(s)]
+[18Dec2026 08:18:32.123] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 67 block(s)]
+[18Dec2026 08:18:32.124] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 8 block(s)]
+[18Dec2026 08:18:32.124] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 14 block(s)]
+[18Dec2026 08:18:32.124] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 20 block(s)]
+[18Dec2026 08:18:32.125] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 26 block(s)]
+[18Dec2026 08:18:32.125] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 6 block(s)]
+[18Dec2026 08:18:32.125] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[18Dec2026 08:18:32.126] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Killed 2 entities]
+[18Dec2026 08:18:32.126] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[18Dec2026 08:18:32.127] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Training Dummy]
+[18Dec2026 08:18:32.127] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: The difficulty has been set to Peaceful]
+[18Dec2026 08:18:32.127] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Gamerule doMobSpawning is now set to: true]
+[18Dec2026 08:18:32.129] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[18Dec2026 08:18:32.130] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[18Dec2026 08:18:32.130] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[18Dec2026 08:18:32.130] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed Rotten Flesh
+[18Dec2026 08:18:32.130] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 139 block(s)
+[18Dec2026 08:18:32.130] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 287 block(s)
+[18Dec2026 08:18:32.130] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 47 block(s)
+[18Dec2026 08:18:32.130] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 1320 block(s)
+[18Dec2026 08:18:32.130] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 440 block(s)
+[18Dec2026 08:18:32.130] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 4461 block(s)
+[18Dec2026 08:18:32.148] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 357 block(s)
+[18Dec2026 08:18:32.148] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 557 block(s)
+[18Dec2026 08:18:32.148] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 1 block(s)
+[18Dec2026 08:18:32.148] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 67 block(s)
+[18Dec2026 08:18:32.148] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No blocks were filled
+[18Dec2026 08:18:32.149] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No blocks were filled
+[18Dec2026 08:18:32.149] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 8 block(s)
+[18Dec2026 08:18:32.149] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 14 block(s)
+[18Dec2026 08:18:32.149] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 20 block(s)
+[18Dec2026 08:18:32.149] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 26 block(s)
+[18Dec2026 08:18:32.149] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 6 block(s)
+[18Dec2026 08:18:32.149] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed 2 entities
+[18Dec2026 08:18:32.150] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Training Dummy
+[18Dec2026 08:18:32.150] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The difficulty has been set to Peaceful
+[18Dec2026 08:18:32.150] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gamerule doMobSpawning is now set to: true
+[18Dec2026 08:18:32.326] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Ten Shadows.]
+[18Dec2026 08:18:32.327] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.500000, -60.000000, 0.500000]
+[18Dec2026 08:18:32.364] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Ten Shadows.
+[18Dec2026 08:18:32.365] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Grade set to Semi-Grade 1.
+[18Dec2026 08:18:32.365] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.500000, -60.000000, 0.500000
+[18Dec2026 08:18:32.858] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 51_techbar_ten_shadows
+[18Dec2026 08:18:33.402] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: The difficulty has been set to Easy]
+[18Dec2026 08:18:33.402] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Gamerule doMobSpawning is now set to: false]
+[18Dec2026 08:18:33.403] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the time to 6000]
+[18Dec2026 08:18:33.405] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Applied effect Resistance to Dev]
+[18Dec2026 08:18:33.407] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.000000, -60.000000, 40.000000]
+[18Dec2026 08:18:33.411] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Husk]
+[18Dec2026 08:18:33.411] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Husk]
+[18Dec2026 08:18:33.428] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The difficulty has been set to Easy
+[18Dec2026 08:18:33.429] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gamerule doMobSpawning is now set to: false
+[18Dec2026 08:18:33.429] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the time to 6000
+[18Dec2026 08:18:33.429] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Applied effect Resistance to Dev
+[18Dec2026 08:18:33.429] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.000000, -60.000000, 40.000000
+[18Dec2026 08:18:33.430] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Husk
+[18Dec2026 08:18:33.430] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Husk
+[18Dec2026 08:18:33.968] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Applied effect Slowness to 2 targets]
+[18Dec2026 08:18:33.994] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Applied effect Slowness to 2 targets
+[18Dec2026 08:18:34.603] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast z hold 2t -> divine_dogs
+[18Dec2026 08:18:34.962] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 52a_dogs_pools_flow
+[18Dec2026 08:18:35.721] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok divine_dogs
+[18Dec2026 08:18:35.868] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 52c_dogs_out
+[18Dec2026 08:18:35.870] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.000000, -60.000000, 40.000000]
+[18Dec2026 08:18:35.900] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.000000, -60.000000, 40.000000
+[18Dec2026 08:18:36.114] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 4.500000, -60.000000, 40.000000]
+[18Dec2026 08:18:36.140] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 4.500000, -60.000000, 40.000000
+[18Dec2026 08:18:36.608] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 52d_dogs_flank
+[18Dec2026 08:18:36.710] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE dog bite seen (bite mark 652, age 2, tick 32)
+[18Dec2026 08:18:36.711] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 52e_dogs_bite
+[18Dec2026 08:18:42.221] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:18:42.222] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Ten Shadows.]
+[18Dec2026 08:18:42.223] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.000000, -60.000000, 40.000000]
+[18Dec2026 08:18:42.228] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to 7.370000, -60.000000, 34.840000]
+[18Dec2026 08:18:42.229] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to -34.000000, -60.000000, 40.000000]
+[18Dec2026 08:18:42.253] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:18:42.253] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Ten Shadows.
+[18Dec2026 08:18:42.253] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.000000, -60.000000, 40.000000
+[18Dec2026 08:18:42.253] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to 7.370000, -60.000000, 34.840000
+[18Dec2026 08:18:42.253] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to -34.000000, -60.000000, 40.000000
+[18Dec2026 08:18:42.553] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast z hold 2t -> divine_dogs
+[18Dec2026 08:18:43.565] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 52g_dogs_sign_dog
+[18Dec2026 08:18:43.956] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 7.540000, -60.000000, 42.050000]
+[18Dec2026 08:18:43.981] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 7.540000, -60.000000, 42.050000
+[18Dec2026 08:18:44.154] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 52h_dogs_angled_run
+[18Dec2026 08:18:44.457] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok divine_dogs
+[18Dec2026 08:18:44.746] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE dog bite seen (bite mark 680, age 2, tick 23)
+[18Dec2026 08:18:44.747] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 52i_dogs_angled_bite
+[18Dec2026 08:18:51.705] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to 10.000000, -60.000000, 43.000000]
+[18Dec2026 08:18:51.730] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to 10.000000, -60.000000, 43.000000
+[18Dec2026 08:18:51.811] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Killed Divine Dog]
+[18Dec2026 08:18:51.835] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed Divine Dog
+[18Dec2026 08:18:52.049] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:18:52.049] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Ten Shadows.]
+[18Dec2026 08:18:52.051] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.000000, -60.000000, 40.000000]
+[18Dec2026 08:18:52.075] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:18:52.075] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Ten Shadows.
+[18Dec2026 08:18:52.075] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.000000, -60.000000, 40.000000
+[18Dec2026 08:18:52.404] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast z hold 12t -> divine_dogs
+[18Dec2026 08:18:52.956] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 7.500000, -60.000000, 34.500000]
+[18Dec2026 08:18:52.976] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 7.500000, -60.000000, 34.500000
+[18Dec2026 08:18:53.122] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 53a_totality_pool
+[18Dec2026 08:18:54.006] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok divine_dogs
+[18Dec2026 08:18:54.256] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 53c_totality_out
+[18Dec2026 08:18:54.673] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:18:54.674] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Ten Shadows.]
+[18Dec2026 08:18:54.676] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.000000, -60.000000, 40.000000]
+[18Dec2026 08:18:54.676] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to 9.000000, -60.000000, 40.000000]
+[18Dec2026 08:18:54.704] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:18:54.705] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Ten Shadows.
+[18Dec2026 08:18:54.705] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.000000, -60.000000, 40.000000
+[18Dec2026 08:18:54.705] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to 9.000000, -60.000000, 40.000000
+[18Dec2026 08:18:55.016] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast x hold 2t -> nue
+[18Dec2026 08:18:55.455] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 54a_nue_rising
+[18Dec2026 08:18:56.119] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok nue
+[18Dec2026 08:18:56.206] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 54b_nue_out
+[18Dec2026 08:18:56.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 4.000000, -60.000000, 32.000000]
+[18Dec2026 08:18:56.389] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 4.000000, -60.000000, 32.000000
+[18Dec2026 08:18:56.800] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 54c_nue_dive
+[18Dec2026 08:18:57.313] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 54e_nue_strike
+[18Dec2026 08:18:58.001] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:18:58.002] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Ten Shadows.]
+[18Dec2026 08:18:58.002] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.000000, -60.000000, 40.000000]
+[18Dec2026 08:18:58.003] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to 6.890000, -60.000000, 45.790000]
+[18Dec2026 08:18:58.003] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to -34.000000, -60.000000, 40.000000]
+[18Dec2026 08:18:58.028] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:18:58.028] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Ten Shadows.
+[18Dec2026 08:18:58.029] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.000000, -60.000000, 40.000000
+[18Dec2026 08:18:58.029] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to 6.890000, -60.000000, 45.790000
+[18Dec2026 08:18:58.029] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to -34.000000, -60.000000, 40.000000
+[18Dec2026 08:18:58.355] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast x hold 2t -> nue
+[18Dec2026 08:18:59.353] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 54g_nue_sign_bird
+[18Dec2026 08:19:00.260] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok nue
+[18Dec2026 08:19:00.457] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 54h_nue_angled_out
+[18Dec2026 08:19:00.567] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 8.210000, -60.000000, 36.440000]
+[18Dec2026 08:19:00.590] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 8.210000, -60.000000, 36.440000
+[18Dec2026 08:19:00.662] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE nue takeoff: mode 2, ahead 8.3, right 0.1, up 0.7, facing -55 (look -50)
+[18Dec2026 08:19:00.663] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 54i_nue_angled_dive
+[18Dec2026 08:19:00.867] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 54j_nue_angled_strike
+[18Dec2026 08:19:01.266] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE nue t30: mode 3, ahead 9.9, right -0.1, up 10.1, facing -56 (look -50)
+[18Dec2026 08:19:01.851] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE nue t36: mode 1, ahead 9.4, right -1.5, up 12.7, facing -149 (look -50)
+[18Dec2026 08:19:04.915] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to 10.000000, -60.000000, 43.000000]
+[18Dec2026 08:19:04.940] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to 10.000000, -60.000000, 43.000000
+[18Dec2026 08:19:04.997] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:19:04.997] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Ten Shadows.]
+[18Dec2026 08:19:04.999] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.000000, -60.000000, 34.000000]
+[18Dec2026 08:19:05.023] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:19:05.023] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Ten Shadows.
+[18Dec2026 08:19:05.023] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.000000, -60.000000, 34.000000
+[18Dec2026 08:19:05.365] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast x hold 12t -> nue
+[18Dec2026 08:19:06.900] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok nue
+[18Dec2026 08:19:07.178] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 55b_nue_carry_grab
+[18Dec2026 08:19:08.158] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 55c_nue_carry_flight
+[18Dec2026 08:19:08.256] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE nue carry pose: riding=true epicFightModel=false vanillaHangPoseCalls=31
+[18Dec2026 08:19:08.799] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 55d_nue_carry_front
+[18Dec2026 08:19:09.515] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE nue carry released
+[18Dec2026 08:19:09.653] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 55e_nue_release_slow_fall
+[18Dec2026 08:19:10.614] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:19:10.615] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Ten Shadows.]
+[18Dec2026 08:19:10.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.000000, -60.000000, 40.000000]
+[18Dec2026 08:19:10.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to 9.000000, -60.000000, 39.500000]
+[18Dec2026 08:19:10.641] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:19:10.642] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Ten Shadows.
+[18Dec2026 08:19:10.642] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.000000, -60.000000, 40.000000
+[18Dec2026 08:19:10.642] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to 9.000000, -60.000000, 39.500000
+[18Dec2026 08:19:10.960] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast c hold 2t -> toad
+[18Dec2026 08:19:11.516] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 56a_toad_rising
+[18Dec2026 08:19:12.045] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok toad
+[18Dec2026 08:19:12.207] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 56b_toad_tongue_out
+[18Dec2026 08:19:12.352] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 4.000000, -60.000000, 35.500000]
+[18Dec2026 08:19:12.374] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 4.000000, -60.000000, 35.500000
+[18Dec2026 08:19:12.599] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 56c_toad_reel
+[18Dec2026 08:19:13.266] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 56d_toad_bound
+[18Dec2026 08:19:16.106] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 56f_toad_sinks
+[18Dec2026 08:19:16.518] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:19:16.519] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Ten Shadows.]
+[18Dec2026 08:19:16.522] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.000000, -60.000000, 40.000000]
+[18Dec2026 08:19:16.522] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to 7.370000, -60.000000, 45.160000]
+[18Dec2026 08:19:16.523] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to -34.000000, -60.000000, 40.000000]
+[18Dec2026 08:19:16.549] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:19:16.549] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Ten Shadows.
+[18Dec2026 08:19:16.549] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.000000, -60.000000, 40.000000
+[18Dec2026 08:19:16.549] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to 7.370000, -60.000000, 45.160000
+[18Dec2026 08:19:16.549] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to -34.000000, -60.000000, 40.000000
+[18Dec2026 08:19:16.867] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast c hold 2t -> toad
+[18Dec2026 08:19:17.663] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 56g_toad_sign_toad
+[18Dec2026 08:19:18.167] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to -0.160000, -60.000000, 47.210000]
+[18Dec2026 08:19:18.190] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to -0.160000, -60.000000, 47.210000
+[18Dec2026 08:19:18.251] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 56h_toad_angled_lash
+[18Dec2026 08:19:18.761] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok toad
+[18Dec2026 08:19:20.752] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 56i_toad_angled_bound
+[18Dec2026 08:19:21.122] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to 10.000000, -60.000000, 43.000000]
+[18Dec2026 08:19:21.149] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to 10.000000, -60.000000, 43.000000
+[18Dec2026 08:19:21.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:19:21.205] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Ten Shadows.]
+[18Dec2026 08:19:21.205] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.000000, -60.000000, 36.000000]
+[18Dec2026 08:19:21.205] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to 8.660000, -60.000000, 41.000000]
+[18Dec2026 08:19:21.235] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:19:21.235] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Ten Shadows.
+[18Dec2026 08:19:21.235] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.000000, -60.000000, 36.000000
+[18Dec2026 08:19:21.235] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to 8.660000, -60.000000, 41.000000
+[18Dec2026 08:19:21.571] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast v hold 2t -> max_elephant
+[18Dec2026 08:19:22.116] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 57a_elephant_pool_rising
+[18Dec2026 08:19:22.656] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok max_elephant
+[18Dec2026 08:19:23.004] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 57b_elephant_out
+[18Dec2026 08:19:23.256] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to -0.100000, -60.000000, 45.180000]
+[18Dec2026 08:19:23.277] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to -0.100000, -60.000000, 45.180000
+[18Dec2026 08:19:23.755] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 57c_elephant_stomp
+[18Dec2026 08:19:24.448] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 57d_elephant_spray
+[18Dec2026 08:19:25.115] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 57e_flood_start
+[18Dec2026 08:19:25.561] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 57f_flood_wave
+[18Dec2026 08:19:27.011] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 57h_flood_drains
+[18Dec2026 08:19:27.699] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:19:27.700] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Ten Shadows.]
+[18Dec2026 08:19:27.700] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 19.500000, -60.000000, 0.500000]
+[18Dec2026 08:19:27.725] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:19:27.726] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Ten Shadows.
+[18Dec2026 08:19:27.726] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 19.500000, -60.000000, 0.500000
+[18Dec2026 08:19:28.052] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast v hold 2t -> max_elephant
+[18Dec2026 08:19:29.066] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 58e_elephant_sign_palms_thumb
+[18Dec2026 08:19:29.946] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok max_elephant
+[18Dec2026 08:19:30.756] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 58a_elephant_slope
+[18Dec2026 08:19:31.150] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Changed the block at 24, -57, -7]
+[18Dec2026 08:19:31.174] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Changed the block at 24, -57, -7
+[18Dec2026 08:19:31.303] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 24.000000, -56.000000, -7.000000]
+[18Dec2026 08:19:31.342] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 24.000000, -56.000000, -7.000000
+[18Dec2026 08:19:32.950] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 58b_flood_slope
+[18Dec2026 08:19:34.006] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 58d_flood_slope_drain
+[18Dec2026 08:19:34.364] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 19.000000, -60.000000, 0.000000]
+[18Dec2026 08:19:34.394] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 19.000000, -60.000000, 0.000000
+[18Dec2026 08:19:34.461] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Changed the block at 24, -57, -7]
+[18Dec2026 08:19:34.489] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Changed the block at 24, -57, -7
+[18Dec2026 08:19:34.667] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:19:34.668] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Ten Shadows.]
+[18Dec2026 08:19:34.668] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 22.500000, -60.000000, 4.500000]
+[18Dec2026 08:19:34.669] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to 29.500000, -57.000000, 4.500000]
+[18Dec2026 08:19:34.694] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:19:34.694] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Ten Shadows.
+[18Dec2026 08:19:34.694] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 22.500000, -60.000000, 4.500000
+[18Dec2026 08:19:34.694] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to 29.500000, -57.000000, 4.500000
+[18Dec2026 08:19:35.013] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast c hold 2t -> toad
+[18Dec2026 08:19:35.659] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 27.500000, -59.000000, -3.500000]
+[18Dec2026 08:19:35.680] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 27.500000, -59.000000, -3.500000
+[18Dec2026 08:19:36.251] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 56j_toad_slope_lash
+[18Dec2026 08:19:36.462] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok toad
+[18Dec2026 08:19:37.451] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 56k_toad_slope_reel
+[18Dec2026 08:19:38.849] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:19:38.849] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Ten Shadows.]
+[18Dec2026 08:19:38.850] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.000000, -60.000000, 40.000000]
+[18Dec2026 08:19:38.851] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Removed effect Slowness from 2 targets]
+[18Dec2026 08:19:38.852] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to 7.000000, -60.000000, 42.000000]
+[18Dec2026 08:19:38.856] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Husk]
+[18Dec2026 08:19:38.887] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:19:38.888] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Ten Shadows.
+[18Dec2026 08:19:38.888] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.000000, -60.000000, 40.000000
+[18Dec2026 08:19:38.888] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Removed effect Slowness from 2 targets
+[18Dec2026 08:19:38.888] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to 7.000000, -60.000000, 42.000000
+[18Dec2026 08:19:38.889] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Husk
+[18Dec2026 08:19:39.206] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast v hold 12t -> rabbit_escape
+[18Dec2026 08:19:39.701] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 59a_rabbits_burst
+[18Dec2026 08:19:40.805] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok rabbit_escape
+[18Dec2026 08:19:41.356] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 59c_rabbits_decoys
+[18Dec2026 08:19:41.905] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.000000, -60.000000, 40.000000]
+[18Dec2026 08:19:41.934] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.000000, -60.000000, 40.000000
+[18Dec2026 08:19:42.753] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 59d_rabbits_swirl
+[18Dec2026 08:19:43.921] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 59e_rabbits_sink
+[18Dec2026 08:19:44.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:19:44.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Ten Shadows.]
+[18Dec2026 08:19:44.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.000000, -60.000000, 40.000000]
+[18Dec2026 08:19:44.369] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to 4.910000, -60.000000, 36.560000]
+[18Dec2026 08:19:44.369] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Husk to -34.000000, -60.000000, 40.000000]
+[18Dec2026 08:19:44.401] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:19:44.401] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Ten Shadows.
+[18Dec2026 08:19:44.401] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.000000, -60.000000, 40.000000
+[18Dec2026 08:19:44.402] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to 4.910000, -60.000000, 36.560000
+[18Dec2026 08:19:44.402] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Husk to -34.000000, -60.000000, 40.000000
+[18Dec2026 08:19:44.402] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Target doesn't have the requested effect
+[18Dec2026 08:19:44.712] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast v hold 12t -> rabbit_escape
+[18Dec2026 08:19:45.799] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 59f_rabbits_sign_prayer
+[18Dec2026 08:19:47.020] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 59g_rabbits_angled_burst
+[18Dec2026 08:19:47.602] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok rabbit_escape
+[18Dec2026 08:19:48.413] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 59h_rabbits_angled_swirl
+[18Dec2026 08:19:49.253] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported 3 entities to 0.500000, -200.000000, 0.500000]
+[18Dec2026 08:19:49.260] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Removed 1 item(s) from player Dev]
+[18Dec2026 08:19:49.261] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:19:49.261] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Ten Shadows.]
+[18Dec2026 08:19:49.290] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported 3 entities to 0.500000, -200.000000, 0.500000
+[18Dec2026 08:19:49.290] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[18Dec2026 08:19:49.290] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Removed 1 item(s) from player Dev
+[18Dec2026 08:19:49.290] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:19:49.290] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Ten Shadows.
+[18Dec2026 08:19:49.508] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.000000, -60.000000, 40.000000]
+[18Dec2026 08:19:49.532] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.000000, -60.000000, 40.000000
+[18Dec2026 08:19:49.849] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast b hold 2t
+[18Dec2026 08:19:50.616] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 5a_st_refused_daylight
+[18Dec2026 08:19:50.759] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE refused ok b:shadow_travel:LOCKED (daylight)
+[18Dec2026 08:19:51.016] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the time to 18000]
+[18Dec2026 08:19:51.016] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Applied effect Night Vision to Dev]
+[18Dec2026 08:19:51.018] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Showing new actionbar title for Dev]
+[18Dec2026 08:19:51.044] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the time to 18000
+[18Dec2026 08:19:51.044] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Applied effect Night Vision to Dev
+[18Dec2026 08:19:51.044] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Showing new actionbar title for Dev
+[18Dec2026 08:19:53.155] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast b hold 2t -> shadow_travel
+[18Dec2026 08:19:53.517] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 5b_st_sinking
+[18Dec2026 08:19:54.256] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok shadow_travel
+[18Dec2026 08:19:54.257] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 5d_st_under_pool
+[18Dec2026 08:19:55.168] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 5e_st_travel_wake
+[18Dec2026 08:19:55.665] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 5f_st_fp_vignette
+[18Dec2026 08:19:55.952] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast b hold 2t
+[18Dec2026 08:19:56.248] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 5g_st_rise
+[18Dec2026 08:19:56.621] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 5h_st_risen
+[18Dec2026 08:19:56.996] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:19:56.996] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Ten Shadows.]
+[18Dec2026 08:19:56.996] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 23.500000, -60.000000, 5.500000]
+[18Dec2026 08:19:57.020] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:19:57.021] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Ten Shadows.
+[18Dec2026 08:19:57.021] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 23.500000, -60.000000, 5.500000
+[18Dec2026 08:19:57.352] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast b hold 2t -> shadow_travel
+[18Dec2026 08:19:58.500] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok shadow_travel
+[18Dec2026 08:19:58.909] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 5i_st_slope_up
+[18Dec2026 08:19:59.612] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 30.807820, -55.000000, 5.500000]
+[18Dec2026 08:19:59.638] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 30.807820, -55.000000, 5.500000
+[18Dec2026 08:20:00.208] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 5j_st_slope_down
+[18Dec2026 08:20:00.859] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shadow travel slope: up to y -55.00, back down to y -59.15
+[18Dec2026 08:20:00.962] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast b hold 2t
+[18Dec2026 08:20:01.603] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported 3 entities to 0.500000, -200.000000, 0.500000]
+[18Dec2026 08:20:01.605] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Removed every effect from Dev]
+[18Dec2026 08:20:01.605] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the time to 13000]
+[18Dec2026 08:20:01.605] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: The difficulty has been set to Peaceful]
+[18Dec2026 08:20:01.606] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.500000, -60.000000, 0.500000]
+[18Dec2026 08:20:01.624] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported 3 entities to 0.500000, -200.000000, 0.500000
+[18Dec2026 08:20:01.624] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[18Dec2026 08:20:01.624] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No items were found on player Dev
+[18Dec2026 08:20:01.624] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Removed every effect from Dev
+[18Dec2026 08:20:01.624] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the time to 13000
+[18Dec2026 08:20:01.624] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The difficulty has been set to Peaceful
+[18Dec2026 08:20:01.624] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Grade set to Special Grade.
+[18Dec2026 08:20:01.625] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.500000, -60.000000, 0.500000
+[18Dec2026 08:20:01.851] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE straw doll: living things in the scene before the section: [chicken@-33,-60,36, chicken@-8,-60,46, chicken@-13,-60,71, chicken@2,-60,70, training_dummy@25,-60,2]
+[18Dec2026 08:20:01.854] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported 16 entities to 0.500000, -250.000000, 0.500000]
+[18Dec2026 08:20:01.855] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Killed 12 entities]
+[18Dec2026 08:20:01.857] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Killed Training Dummy]
+[18Dec2026 08:20:01.858] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Training Dummy]
+[18Dec2026 08:20:01.881] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported 16 entities to 0.500000, -250.000000, 0.500000
+[18Dec2026 08:20:01.881] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[18Dec2026 08:20:01.881] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed 12 entities
+[18Dec2026 08:20:01.881] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No items were found on player Dev
+[18Dec2026 08:20:01.881] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No blocks were filled
+[18Dec2026 08:20:01.881] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No blocks were filled
+[18Dec2026 08:20:01.881] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No blocks were filled
+[18Dec2026 08:20:01.881] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No blocks were filled
+[18Dec2026 08:20:01.881] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No blocks were filled
+[18Dec2026 08:20:01.881] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No blocks were filled
+[18Dec2026 08:20:01.882] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No blocks were filled
+[18Dec2026 08:20:01.882] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed Training Dummy
+[18Dec2026 08:20:01.882] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Training Dummy
+[18Dec2026 08:20:01.997] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev is a non-sorcerer again.]
+[18Dec2026 08:20:01.997] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the time to 6000]
+[18Dec2026 08:20:01.997] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Straw Doll.]
+[18Dec2026 08:20:01.997] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.500000, -60.000000, 0.500000]
+[18Dec2026 08:20:02.024] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev is a non-sorcerer again.
+[18Dec2026 08:20:02.024] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the time to 6000
+[18Dec2026 08:20:02.024] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Straw Doll.
+[18Dec2026 08:20:02.025] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Grade set to Special Grade.
+[18Dec2026 08:20:02.025] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.500000, -60.000000, 0.500000
+[18Dec2026 08:20:02.562] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 60_techbar_straw_doll
+[18Dec2026 08:20:03.106] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 6.500000, -60.000000, -14.500000]
+[18Dec2026 08:20:03.129] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 6.500000, -60.000000, -14.500000
+[18Dec2026 08:20:03.506] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast z -> nail_volley (angled)
+[18Dec2026 08:20:03.798] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 61a_volley_strike_angled
+[18Dec2026 08:20:03.800] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 61a_volley_strike_angled at +3t, nails flying 0, embedded 3
+[18Dec2026 08:20:03.904] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 61b_volley_in_flight_angled
+[18Dec2026 08:20:03.905] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 61b_volley_in_flight_angled at +4t, nails flying 0, embedded 3
+[18Dec2026 08:20:04.118] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 61c_volley_landing_angled
+[18Dec2026 08:20:04.118] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 61c_volley_landing_angled at +6t, nails flying 0, embedded 3
+[18Dec2026 08:20:07.619] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE volley angled: nails in flight at +2t; nails landed at +5t; stage 5
+[18Dec2026 08:20:07.619] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok nail_volley
+[18Dec2026 08:20:07.715] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 13.000000, -60.000000, -12.000000]
+[18Dec2026 08:20:07.748] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 13.000000, -60.000000, -12.000000
+[18Dec2026 08:20:07.959] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 61d_volley_embedded_side_18
+[18Dec2026 08:20:08.454] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 22.500000, -60.000000, -3.500000]
+[18Dec2026 08:20:08.478] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 22.500000, -60.000000, -3.500000
+[18Dec2026 08:20:08.854] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast z -> nail_volley (side)
+[18Dec2026 08:20:09.059] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 6.000000, -60.000000, -21.000000]
+[18Dec2026 08:20:09.085] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 6.000000, -60.000000, -21.000000
+[18Dec2026 08:20:09.352] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 61e_volley_flight_side_17
+[18Dec2026 08:20:09.352] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 61e_volley_flight_side_17 at +5t, nails flying 3, embedded 3
+[18Dec2026 08:20:09.546] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 61f_volley_flight_side_17b
+[18Dec2026 08:20:09.547] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 61f_volley_flight_side_17b at +7t, nails flying 3, embedded 3
+[18Dec2026 08:20:12.956] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE volley side: nails in flight at +2t; stage 6
+[18Dec2026 08:20:12.956] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok nail_volley
+[18Dec2026 08:20:13.196] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.500000, -60.000000, 0.500000]
+[18Dec2026 08:20:13.221] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.500000, -60.000000, 0.500000
+[18Dec2026 08:20:13.617] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast z -> nail_volley
+[18Dec2026 08:20:13.957] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 62a_volley_into_dummy
+[18Dec2026 08:20:14.218] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 62b_remnant_flies_back
+[18Dec2026 08:20:16.018] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok nail_volley
+[18Dec2026 08:20:16.150] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE remnant taken from the dummy
+[18Dec2026 08:20:16.308] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.500000, -60.000000, -2.500000]
+[18Dec2026 08:20:16.333] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.500000, -60.000000, -2.500000
+[18Dec2026 08:20:16.545] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 63a_embedded_marks_side
+[18Dec2026 08:20:17.167] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast x -> hairpin
+[18Dec2026 08:20:17.521] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 63b_hairpin_snap_primed
+[18Dec2026 08:20:17.664] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 63c_hairpin_burst
+[18Dec2026 08:20:17.811] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 63d_hairpin_ripple
+[18Dec2026 08:20:18.001] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 63e_hairpin_shards
+[18Dec2026 08:20:19.667] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok hairpin
+[18Dec2026 08:20:19.798] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE remnants carried before Resonance: [Training Dummy]
+[18Dec2026 08:20:19.799] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 24 block(s)]
+[18Dec2026 08:20:19.800] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 17.500000, -60.000000, 0.500000]
+[18Dec2026 08:20:19.824] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 24 block(s)
+[18Dec2026 08:20:19.825] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 17.500000, -60.000000, 0.500000
+[18Dec2026 08:20:20.551] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast c -> resonance (resonance)
+[18Dec2026 08:20:20.674] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE resonance: cinematic resonance starts at 0.07 s, FULL
+[18Dec2026 08:20:20.769] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 64a_resonance_doll
+[18Dec2026 08:20:20.769] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 64a_resonance_doll at 0.17 s (+2t)
+[18Dec2026 08:20:21.060] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 64b_resonance_hammer_down
+[18Dec2026 08:20:21.060] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 64b_resonance_hammer_down at 0.47 s (+5t)
+[18Dec2026 08:20:21.350] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 64d_resonance_doll_glow
+[18Dec2026 08:20:21.351] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 64d_resonance_doll_glow at 0.77 s (+8t)
+[18Dec2026 08:20:21.655] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 64e_resonance_cut_target
+[18Dec2026 08:20:21.655] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 64e_resonance_cut_target at 1.07 s (+11t)
+[18Dec2026 08:20:21.771] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 64f_resonance_light_nail
+[18Dec2026 08:20:21.771] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 64f_resonance_light_nail at 1.17 s (+12t)
+[18Dec2026 08:20:22.054] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 64g_resonance_title
+[18Dec2026 08:20:22.054] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 64g_resonance_title at 1.47 s (+15t)
+[18Dec2026 08:20:27.656] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok resonance
+[18Dec2026 08:20:27.755] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE resonance cut camera: resonance turn -70 scale 1.0
+[18Dec2026 08:20:27.861] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE hand positions in the body frame {right, up, forward}: left (-0.30489420890808105, 1.0106871873140335, 0.216688871383667) right (0.3200189173221588, 1.027453973889351, -0.16398954391479492)
+[18Dec2026 08:20:27.970] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE remnant spent by Resonance
+[18Dec2026 08:20:27.971] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Successfully filled 24 block(s)]
+[18Dec2026 08:20:27.997] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Successfully filled 24 block(s)
+[18Dec2026 08:20:28.796] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 64h_resonance_needs_remnant
+[18Dec2026 08:20:28.797] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE refused ok c:resonance:NEEDS
+[18Dec2026 08:20:29.858] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.500000, -60.000000, 0.500000]
+[18Dec2026 08:20:29.888] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.500000, -60.000000, 0.500000
+[18Dec2026 08:20:30.105] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast z -> nail_volley (Remnant for the SHORT Resonance)
+[18Dec2026 08:20:30.700] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE remnant taken again for the SHORT Resonance
+[18Dec2026 08:20:34.059] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 17.500000, -60.000000, 0.500000]
+[18Dec2026 08:20:34.083] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 17.500000, -60.000000, 0.500000
+[18Dec2026 08:20:34.818] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast c -> resonance (resonance_short)
+[18Dec2026 08:20:34.913] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE resonance_short: cinematic resonance starts at 0.30 s, SHORT
+[18Dec2026 08:20:35.127] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 64i_resonance_short_doll
+[18Dec2026 08:20:35.128] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 64i_resonance_short_doll at 0.50 s (+3t)
+[18Dec2026 08:20:35.811] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 64j_resonance_short_title
+[18Dec2026 08:20:35.811] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 64j_resonance_short_title at 1.20 s (+10t)
+[18Dec2026 08:20:41.899] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok resonance
+[18Dec2026 08:20:42.008] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE remnant spent by the SHORT Resonance
+[18Dec2026 08:20:42.567] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.500000, -60.000000, 0.500000]
+[18Dec2026 08:20:42.624] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.500000, -60.000000, 0.500000
+[18Dec2026 08:20:42.945] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast z -> nail_volley
+[18Dec2026 08:20:43.164] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 66a_fp_volley_nails_up
+[18Dec2026 08:20:43.247] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 66b_fp_volley_toss
+[18Dec2026 08:20:43.368] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 66c_fp_volley_strike
+[18Dec2026 08:20:43.553] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 66d_fp_volley_away
+[18Dec2026 08:20:45.484] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok nail_volley
+[18Dec2026 08:20:45.597] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE first-person props drawn 14 frames
+[18Dec2026 08:20:46.150] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast x -> hairpin
+[18Dec2026 08:20:46.397] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 66e_fp_hairpin_gather
+[18Dec2026 08:20:46.552] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 66f_fp_hairpin_snap
+[18Dec2026 08:20:46.754] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 66g_fp_hairpin_burst
+[18Dec2026 08:20:48.625] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok hairpin
+[18Dec2026 08:20:48.749] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE remnants carried before first-person Resonance: [Training Dummy]
+[18Dec2026 08:20:49.153] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast c -> resonance
+[18Dec2026 08:20:49.378] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 66h_fp_resonance_doll
+[18Dec2026 08:20:49.378] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 66h_fp_resonance_doll in cinematic resonance handL (-0.30485376715660095, 1.0105053931474686, 0.21694350242614746) handR (0.31997552514076233, 1.0275750905275345, -0.16372108459472656)
+[18Dec2026 08:20:49.628] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 66j_fp_resonance_drive
+[18Dec2026 08:20:49.628] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 66j_fp_resonance_drive in cinematic resonance handL (-0.30485376715660095, 1.0105053931474686, 0.21694350242614746) handR (0.31997552514076233, 1.0275750905275345, -0.16372108459472656)
+[18Dec2026 08:20:49.795] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 66k_fp_resonance_struck
+[18Dec2026 08:20:49.795] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 66k_fp_resonance_struck in cinematic resonance handL (-0.30485376715660095, 1.0105053931474686, 0.21694350242614746) handR (0.31997552514076233, 1.0275750905275345, -0.16372108459472656)
+[18Dec2026 08:20:50.035] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 66l_fp_resonance_after
+[18Dec2026 08:20:50.035] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 66l_fp_resonance_after in cinematic resonance handL (-0.30485376715660095, 1.0105053931474686, 0.21694350242614746) handR (0.31997552514076233, 1.0275750905275345, -0.16372108459472656)
+[18Dec2026 08:20:51.645] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok resonance
+[18Dec2026 08:20:52.066] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.500000, -60.000000, 0.500000]
+[18Dec2026 08:20:52.116] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Villager]
+[18Dec2026 08:20:52.121] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.500000, -60.000000, 0.500000
+[18Dec2026 08:20:52.123] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Villager
+[18Dec2026 08:20:52.127] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Applied effect Slowness to Villager]
+[18Dec2026 08:20:52.211] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Applied effect Slowness to Villager
+[18Dec2026 08:20:52.350] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Villager to 22.500000, -60.000000, 1.500000]
+[18Dec2026 08:20:52.406] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Villager to 22.500000, -60.000000, 1.500000
+[18Dec2026 08:20:52.795] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast v -> hammer_slam
+[18Dec2026 08:20:53.060] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 65a_hammer_windup_angled
+[18Dec2026 08:20:53.277] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 65b_hammer_swing_angled
+[18Dec2026 08:20:53.399] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 65c_hammer_impact_angled
+[18Dec2026 08:20:53.670] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 65d_hammer_launch_angled
+[18Dec2026 08:20:53.912] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 65e_hammer_airborne_angled
+[18Dec2026 08:20:55.371] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok hammer_slam
+[18Dec2026 08:20:55.526] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.500000, -60.000000, 0.500000]
+[18Dec2026 08:20:55.526] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Villager to 22.500000, -60.000000, 1.500000]
+[18Dec2026 08:20:55.564] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.500000, -60.000000, 0.500000
+[18Dec2026 08:20:55.564] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Villager to 22.500000, -60.000000, 1.500000
+[18Dec2026 08:20:57.568] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast v -> hammer_slam
+[18Dec2026 08:20:57.848] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 65f_hammer_windup_front
+[18Dec2026 08:20:58.062] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 65g_hammer_impact_front
+[18Dec2026 08:20:59.947] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok hammer_slam
+[18Dec2026 08:21:00.105] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.500000, -60.000000, 0.500000]
+[18Dec2026 08:21:00.106] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Villager to 21.800000, -60.000000, 0.400000]
+[18Dec2026 08:21:00.131] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.500000, -60.000000, 0.500000
+[18Dec2026 08:21:00.131] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Villager to 21.800000, -60.000000, 0.400000
+[18Dec2026 08:21:02.164] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast v -> hammer_slam
+[18Dec2026 08:21:02.427] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 65h_fp_hammer_windup
+[18Dec2026 08:21:02.618] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 65i_fp_hammer_swing
+[18Dec2026 08:21:02.768] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 65j_fp_hammer_impact
+[18Dec2026 08:21:02.949] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 65k_fp_hammer_launch
+[18Dec2026 08:21:04.670] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok hammer_slam
+[18Dec2026 08:21:04.824] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 27.500000, -59.000000, 0.500000]
+[18Dec2026 08:21:04.824] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Villager to 28.500000, -58.000000, 1.200000]
+[18Dec2026 08:21:04.825] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Applied effect Slowness to Villager]
+[18Dec2026 08:21:04.868] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 27.500000, -59.000000, 0.500000
+[18Dec2026 08:21:04.869] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Villager to 28.500000, -58.000000, 1.200000
+[18Dec2026 08:21:04.869] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Applied effect Slowness to Villager
+[18Dec2026 08:21:06.349] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Villager to 28.500000, -58.000000, 1.200000]
+[18Dec2026 08:21:06.376] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Villager to 28.500000, -58.000000, 1.200000
+[18Dec2026 08:21:06.865] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast v -> hammer_slam (slope)
+[18Dec2026 08:21:07.552] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 65l_hammer_impact_slope
+[18Dec2026 08:21:07.647] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 65m_hammer_launch_slope
+[18Dec2026 08:21:07.648] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE 65m_hammer_launch_slope at +8t, villager 0.81 above its step
+[18Dec2026 08:21:10.952] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE cast ok hammer_slam
+[18Dec2026 08:21:11.051] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Villager to 0.500000, -250.000000, 0.500000]
+[18Dec2026 08:21:11.052] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the time to 13000]
+[18Dec2026 08:21:11.079] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Villager to 0.500000, -250.000000, 0.500000
+[18Dec2026 08:21:11.079] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the time to 13000
+[18Dec2026 08:21:11.396] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 20.500000, -60.000000, 0.500000]
+[18Dec2026 08:21:11.396] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Dev now holds Limitless.]
+[18Dec2026 08:21:11.420] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 20.500000, -60.000000, 0.500000
+[18Dec2026 08:21:11.421] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev now holds Limitless.
+[18Dec2026 08:21:11.421] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Grade set to Grade 4.
+[18Dec2026 08:21:11.584] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/1124, l='ServerLevel[jjk_smoke]', x=0.50, y=-253.35, z=0.50] died, message: 'Villager didn't want to live in the same world as Dev'
+[18Dec2026 08:21:11.604] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/1124, l='ClientLevel', x=0.50, y=-251.59, z=0.50] died, message: 'Villager died'
+[18Dec2026 08:21:11.956] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 65_techbar_locked_grade4
+[18Dec2026 08:21:12.543] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Grade set to Special Grade.
+[18Dec2026 08:21:12.863] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE shot 66_techbar_burnout
+[18Dec2026 08:21:13.653] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE moves registered=16 cast=16 missing=0
+[18Dec2026 08:21:14.111] [Render thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: SMOKE OK
+[18Dec2026 08:21:14.136] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[18Dec2026 08:21:14.141] [Render thread/ERROR] [epicfight/]: Can't load layer file minecraft:animated_layers/player/waveycapes.json for entity.minecraft.player: dev.tr7zw.waveycapes.renderlayers.CustomCapeRenderLayer (This is develop-only message and neglectable if the resource is not belong to you)
+[18Dec2026 08:21:14.184] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[18Dec2026 08:21:14.184] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
+[18Dec2026 08:21:14.214] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[18Dec2026 08:21:14.234] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[18Dec2026 08:21:14.234] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[18Dec2026 08:21:14.234] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[18Dec2026 08:21:14.623] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[jjk_smoke]'/minecraft:overworld
+[18Dec2026 08:21:14.745] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[jjk_smoke]'/minecraft:the_end
+[18Dec2026 08:21:14.754] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[jjk_smoke]'/minecraft:the_nether
+[18Dec2026 08:21:14.760] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (jjk_smoke): All chunks are saved
+[18Dec2026 08:21:14.760] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[18Dec2026 08:21:14.760] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[18Dec2026 08:21:14.760] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[18Dec2026 08:21:14.908] [Render thread/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:combo_attacks
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:guard
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:impact_guard
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:last_active, epicfight:penalty_restore_counter, epicfight:parry_motion_counter, epicfight:penalty] for epicfight:parrying
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:stacks, epicfight:tick_record, epicfight:resisting_damage_type] for epicfight:adaptive_skin
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:stacks, epicfight:entity_id] for epicfight:bonebreaker
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:tick_record, epicfight:entity_id] for epicfight:vengeance
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall, epicfight:fall_distance] for epicfight:meteor_slam
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:stacks] for epicfight:revelation
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:jump_key_pressed_last_tick, epicfight:jump_count, epicfight:slam_protect_next_fall] for epicfight:phantom_ascent
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
+[18Dec2026 08:21:14.909] [Render thread/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu_passive
