@@ -4,6 +4,8 @@ import com.tylermessick.jjkcraft.client.cast.CastClient;
 import com.tylermessick.jjkcraft.client.cast.CastKeys;
 import com.tylermessick.jjkcraft.client.cinematic.CinematicDirector;
 import com.tylermessick.jjkcraft.client.strawdoll.StrawDollProps;
+import com.tylermessick.jjkcraft.entity.SpellFx;
+import com.tylermessick.jjkcraft.move.strawdoll.SdFx;
 import com.tylermessick.jjkcraft.move.strawdoll.StrawDollMoves;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
@@ -13,9 +15,11 @@ import static com.tylermessick.jjkcraft.client.smoke.SmokeDriver.*;
 
 /**
  * Straw Doll section of the CI smoke scene: Nail Volley at an angle onto the slope (the strike, nails in flight, nails
- * bitten into stone), a second volley into the dummy (embedded nails, the Remnant flying back), Hairpin from the side
- * (primed nails, the ripple of bursts), Resonance through a wall (every cinematic beat), the refusal without a
- * Remnant, and Hammer Slam on a villager at an angle (wind-up, smear, impact frame, launch).
+ * bitten into stone, the marks from the side at 18 blocks) and along open ground seen from 17 blocks to the side, a
+ * volley into the dummy (embedded nails, the Remnant flying back), Hairpin from the side (primed nails, the ripple of
+ * bursts), Resonance through a wall (every cinematic beat, the title), the refusal without a Remnant, Resonance again
+ * inside the repeat window (SHORT), first person, and Hammer Slam on a villager at an angle, from the front, in first
+ * person and up the slope.
  */
 final class SmokeStrawDoll {
     private SmokeStrawDoll() {}
@@ -33,6 +37,8 @@ final class SmokeStrawDoll {
             // the ground in front of the slope whole again (an earlier section leaves a pit by the start point)
             cmd("fill 10 -63 -12 26 -62 12 minecraft:dirt replace minecraft:air");
             cmd("fill 10 -61 -12 26 -61 12 minecraft:grass_block replace minecraft:air");
+            // the stepped slope whole again (the Limitless casts into it can leave holes)
+            for (int i = 0; i < 5; i++) cmd("fill " + (27 + i) + " -60 -8 " + (27 + i) + " " + (-60 + i) + " 12 minecraft:stone_bricks");
             // exactly one dummy, where this section expects it
             cmd("kill @e[type=jjkcraft:training_dummy]");
             cmd("summon jjkcraft:training_dummy 24 -60 1 {Rotation:[90.0f,0.0f]}");
@@ -49,19 +55,37 @@ final class SmokeStrawDoll {
         });
         add(10, () -> shot("60_techbar_straw_doll"));
 
-        // Nail Volley, 35 degrees off +X onto the stepped slope
-        add(4, () -> cmd("tp @s 20 -60 0 -55 9"));
-        multi(mc, "z", "nail_volley", BACK, new int[]{4, 6, 9, 20},
-                "61a_volley_strike_angled", "61b_volley_in_flight_angled", "61c_volley_landing_angled", "61d_volley_embedded_slope");
+        // Nail Volley, 35 degrees off +X onto the stepped slope from 14 blocks out. The shots follow the nails
+        // themselves (not fixed ticks): the strike from behind, then the view turns 30 degrees so the flight is not
+        // hidden behind the caster, the bite into the slope, and the embedded nails seen from the side at 18 blocks.
+        add(4, () -> { cmd("jjk debug cooldowns"); cmd("tp @s 15 -60 -9 -55 3"); });
+        volley(mc, "angled", (st, mc2) -> {
+            switch (st.stage) {
+                case 0 -> { if (nailCount(mc2, true) > 0) st.next("nails in flight"); }
+                case 1 -> { st.shot("61a_volley_strike_angled"); st.next(null); }
+                case 2 -> { SmokeDriver.turn(mc2, 30); st.next(null); }
+                case 3 -> { st.shot("61b_volley_in_flight_angled"); st.next(null); }
+                case 4 -> { if (nailCount(mc2, false) > st.embeddedBefore) st.next("nails landed"); }
+                case 5 -> { st.shot("61c_volley_landing_angled"); st.next(null); }
+                default -> {}
+            }
+        }, "61a_volley_strike_angled", "61b_volley_in_flight_angled", "61c_volley_landing_angled");
+        add(4, () -> view(mc, 13, -60, -12, 27, -59.3, -0.6));
+        add(6, () -> shot("61d_volley_embedded_side_18"));
+        add(2, () -> unview(mc));
 
-        // the same volley seen from the side: the view turns away once the nails are off, so their flight crosses the frame
-        add(4, () -> { cmd("jjk debug cooldowns"); cmd("tp @s 20 -60 -4 90 -3"); });
-        add(2, () -> mc.options.setCameraType(BACK));
-        add(7, () -> { CastKeys.force("z", true); log("SMOKE cast z -> nail_volley (side view)"); });
-        add(1, () -> { CastKeys.force("z", false); SmokeDriver.turn(mc, -38); });
-        add(2, () -> shot("61e_volley_flight_side"));
-        add(2, () -> shot("61f_volley_flight_side_b"));
-        add(26, () -> shot("61g_volley_flight_side_c"));
+        // a volley along open ground seen from the side: once the nails are off the camera steps 17 blocks to the
+        // side of their path, so they cross the frame at 15 to 20 blocks
+        add(4, () -> { cmd("jjk debug cooldowns"); cmd("tp @s 22 -60 -4 90 -2"); });
+        volley(mc, "side", (st, mc2) -> {
+            switch (st.stage) {
+                case 0 -> { if (nailCount(mc2, true) > 0) { st.next("nails in flight"); view(mc2, 6, -60, -21, 6, -58.6, -4); } }
+                case 4 -> { st.shot("61e_volley_flight_side_17"); st.next(null); }
+                case 7 -> { st.shot("61f_volley_flight_side_17b"); st.next(null); }
+                default -> { if (st.stage < 8) st.next(null); }
+            }
+        }, "61e_volley_flight_side_17", "61f_volley_flight_side_17b");
+        add(2, () -> unview(mc));
 
         // a second volley into the dummy: nails stick in its body and a Remnant tears off and flies back
         add(4, () -> { cmd("jjk debug cooldowns"); cmd("tp @s 20 -60 0 -90 3"); });
@@ -85,9 +109,9 @@ final class SmokeStrawDoll {
             cmd("tp @s 17.5 -60 0.5 -90 2");
         });
         add(6, () -> {});
-        multi(mc, "c", "resonance", BACK, new int[]{3, 7, 9, 13, 20, 24, 30},
-                "64a_resonance_doll", "64b_resonance_hammer_down", "64c_resonance_strike", "64d_resonance_doll_glow",
-                "64e_resonance_cut_target", "64f_resonance_light_nail", "64g_resonance_title");
+        // shots on the cinematic's own clock (seconds into the timeline), so a slow CI client cannot miss the beats
+        cine(mc, "resonance", new float[]{0.15f, 0.42f, 0.7f, 1.0f, 1.15f, 1.45f}, "64a_resonance_doll", "64b_resonance_hammer_down",
+                "64d_resonance_doll_glow", "64e_resonance_cut_target", "64f_resonance_light_nail", "64g_resonance_title");
         add(1, () -> log("SMOKE resonance cut camera: " + CinematicDirector.lastClear));
         add(1, () -> log("SMOKE hand positions in the body frame {right, up, forward}: left " + StrawDollProps.debugHandL + " right " + StrawDollProps.debugHandR));
         add(10, () -> {
@@ -97,6 +121,21 @@ final class SmokeStrawDoll {
             cmd("jjk debug cooldowns");
         });
         rejected(mc, "64h_resonance_needs_remnant", "c", "NEEDS");
+
+        // Resonance again inside the 900 t repeat window: CinematicLock plays SHORT (0.25 to 1.35 s). A fresh Remnant
+        // first, from a volley into the dummy (no shots).
+        add(4, () -> { cmd("jjk debug cooldowns"); cmd("jjk debug ce 100"); cmd("tp @s 20 -60 0 -90 3"); mc.options.setCameraType(BACK); });
+        add(2, () -> { CastKeys.force("z", true); log("SMOKE cast z -> nail_volley (Remnant for the SHORT Resonance)"); });
+        add(2, () -> CastKeys.force("z", false));
+        add(30, () -> log(hasRemnant(mc) ? "SMOKE remnant taken again for the SHORT Resonance" : "SMOKE FAIL no Remnant for the SHORT Resonance"));
+        add(4, () -> {
+            cmd("jjk debug cooldowns");
+            cmd("jjk debug ce 100");
+            cmd("tp @s 17.5 -60 0.5 -90 2");
+        });
+        add(6, () -> {});
+        cine(mc, "resonance_short", new float[]{0.5f, 1.15f}, "64i_resonance_short_doll", "64j_resonance_short_title");
+        add(10, () -> log(hasRemnant(mc) ? "SMOKE FAIL the Remnant was not spent by the SHORT Resonance" : "SMOKE remnant spent by the SHORT Resonance"));
 
         // first person: the hammer meets the tossed nails, the snap, the doll and the nail (cinematic off so the camera
         // stays in the eyes), all against the dummy
@@ -112,8 +151,8 @@ final class SmokeStrawDoll {
             log("SMOKE remnants carried before first-person Resonance: " + remnantNames(mc));
             setCinematicMode("off");
         });
-        multi(mc, "c", "resonance", FP, new int[]{2, 4, 6, 8, 12}, "66h_fp_resonance_doll", "66i_fp_resonance_raise",
-                "66j_fp_resonance_drive", "66k_fp_resonance_struck", "66l_fp_resonance_after");
+        multi(mc, "c", "resonance", FP, new int[]{2, 6, 8, 12}, "66h_fp_resonance_doll", "66j_fp_resonance_drive",
+                "66k_fp_resonance_struck", "66l_fp_resonance_after");
         add(4, () -> setCinematicMode("full"));
 
         // Hammer Slam on a sturdy villager 37 degrees off the look line: wind-up, smear, impact frame, launch, trail.
@@ -137,6 +176,16 @@ final class SmokeStrawDoll {
         add(6, () -> {});
         multi(mc, "v", "hammer_slam", FP, new int[]{3, 6, 8, 11}, "65h_fp_hammer_windup", "65i_fp_hammer_swing",
                 "65j_fp_hammer_impact", "65k_fp_hammer_launch");
+        // Hammer Slam on the stepped slope: caster on the first step, the villager a step higher
+        add(30, () -> {
+            cmd("jjk debug cooldowns");
+            cmd("jjk debug ce 100");
+            cmd("tp @s 27.5 -59 0.5 -75 2");
+            cmd("tp @e[type=minecraft:villager] 28.9 -58 1.3 90 0");
+            cmd("effect give @e[type=minecraft:villager] minecraft:slowness 30 255 true");
+        });
+        add(6, () -> cmd("tp @e[type=minecraft:villager] 28.9 -58 1.3 90 0"));
+        multi(mc, "v", "hammer_slam", BACK, new int[]{8, 13}, "65l_hammer_impact_slope", "65m_hammer_launch_slope");
         add(6, () -> {
             cmd("tp @e[type=minecraft:villager] 0 -250 0");
             cmd("time set 13000");
@@ -176,6 +225,131 @@ final class SmokeStrawDoll {
     static boolean hasRemnant(Minecraft mc) {
         for (ItemStack s : mc.player.getInventory().items) if (s.is(StrawDollMoves.REMNANT.get())) return true;
         return false;
+    }
+
+    // ---------------------------------------------------------------- event-driven shots
+
+    /** State of one {@link #volley}: the step machine's stage, ticks since the press, and what was shot. */
+    static final class VState {
+        int stage, ticks, embeddedBefore;
+        final StringBuilder notes = new StringBuilder();
+        final java.util.Set<String> taken = new java.util.HashSet<>();
+
+        void next(String note) {
+            stage++;
+            if (note != null) notes.append(note).append(" at +").append(ticks).append("t; ");
+        }
+
+        void shot(String name) {
+            SmokeDriver.shot(name);
+            taken.add(name);
+            Minecraft mc = Minecraft.getInstance();
+            log("SMOKE " + name + " at +" + ticks + "t, nails flying " + nailCount(mc, true) + ", embedded " + nailCount(mc, false));
+        }
+    }
+
+    interface VStep {
+        void run(VState st, Minecraft mc);
+    }
+
+    /**
+     * Taps Nail Volley, then runs {@code step} every tick for 40 ticks so the shots follow the nails themselves (a slow
+     * CI client cannot keep fixed tick offsets in step with the server). Any name not shot by then is shot late and
+     * logged, so the file always exists.
+     */
+    static void volley(Minecraft mc, String label, VStep step, String... names) {
+        VState st = new VState();
+        int[] before = new int[1];
+        add(2, () -> mc.options.setCameraType(BACK));
+        add(1, () -> {
+            before[0] = CastClient.startedCount;
+            st.embeddedBefore = nailCount(mc, false);
+            CastKeys.force("z", true);
+            log("SMOKE cast z -> nail_volley (" + label + ")");
+        });
+        for (int i = 0; i < 40; i++) {
+            int tick = i + 1;
+            add(1, () -> {
+                st.ticks = tick;
+                if (tick == 2) CastKeys.force("z", false);
+                step.run(st, mc);
+            });
+        }
+        add(1, () -> {
+            for (String n : names) if (!st.taken.contains(n)) { SmokeDriver.shot(n); log("SMOKE " + n + " taken late: the nails were not seen at that beat"); }
+            log("SMOKE volley " + label + ": " + st.notes + "stage " + st.stage);
+            checkCast("nail_volley", before[0]);
+        });
+    }
+
+    /** Straw Doll nails in the client world: flying, or embedded (in a block or a body). */
+    static int nailCount(Minecraft mc, boolean flying) {
+        int n = 0;
+        for (net.minecraft.world.entity.Entity e : mc.level.entitiesForRendering()) {
+            if (!(e instanceof SpellFx fx) || !SdFx.NAIL.equals(fx.kind())) continue;
+            boolean fl = (fx.style() & (SdFx.NAIL_IN_ENTITY | SdFx.NAIL_IN_BLOCK)) == 0;
+            if (fl == flying) n++;
+        }
+        return n;
+    }
+
+    /** A side-on look: the camera player steps to (x, y, z) in first person with the HUD hidden, looking at (tx, ty, tz). */
+    static void view(Minecraft mc, double x, double y, double z, double tx, double ty, double tz) {
+        double dx = tx - x, dy = ty - (y + 1.62), dz = tz - z;
+        float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+        float pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
+        cmd(String.format(java.util.Locale.ROOT, "tp @s %.2f %.2f %.2f %.1f %.1f", x, y, z, yaw, pitch));
+        mc.options.setCameraType(FP);
+        mc.options.hideGui = true;
+    }
+
+    static void unview(Minecraft mc) {
+        mc.options.hideGui = false;
+        mc.options.setCameraType(BACK);
+    }
+
+    /**
+     * Taps Resonance and, for up to 70 ticks, takes each shot once the cinematic's own clock (seconds into the full
+     * timeline) passes its time. Logs where the clock started: 0 is FULL, 0.25 is SHORT. A label ending in "short"
+     * must play SHORT.
+     */
+    static void cine(Minecraft mc, String label, float[] at, String... names) {
+        int[] before = new int[1], next = new int[1];
+        float[] first = {-1};
+        add(2, () -> mc.options.setCameraType(BACK));
+        add(1, () -> {
+            before[0] = CastClient.startedCount;
+            CastKeys.force("c", true);
+            log("SMOKE cast c -> resonance (" + label + ")");
+        });
+        for (int i = 0; i < 70; i++) {
+            int tick = i + 1;
+            add(1, () -> {
+                if (tick == 2) CastKeys.force("c", false);
+                if (!CinematicDirector.active() || next[0] >= at.length) return;
+                float t = CinematicDirector.time(0);
+                if (first[0] < 0) {
+                    first[0] = t;
+                    boolean full = t < 0.15f;
+                    log(String.format(java.util.Locale.ROOT, "SMOKE %s: cinematic %s starts at %.2f s, %s", label,
+                            CinematicDirector.data().id(), t, full ? "FULL" : "SHORT"));
+                    if (label.endsWith("short") && full) log("SMOKE FAIL " + label + " played FULL inside the repeat window");
+                }
+                if (t >= at[next[0]]) {
+                    shot(names[next[0]]);
+                    log(String.format(java.util.Locale.ROOT, "SMOKE %s at %.2f s (+%dt)", names[next[0]], t, tick));
+                    next[0]++;
+                }
+            });
+        }
+        add(1, () -> {
+            if (first[0] < 0) log("SMOKE FAIL " + label + ": no cinematic seen");
+            for (; next[0] < at.length; next[0]++) {
+                shot(names[next[0]]);
+                log("SMOKE " + names[next[0]] + " taken after the cinematic ended");
+            }
+            checkCast("resonance", before[0]);
+        });
     }
 
     /** Taps {@code slot} (2 ticks) and takes a screenshot at each tick in {@code at} counted from the press; 44 ticks in all. */
