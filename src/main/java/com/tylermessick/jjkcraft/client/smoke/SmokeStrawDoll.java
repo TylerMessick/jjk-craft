@@ -126,7 +126,12 @@ final class SmokeStrawDoll {
         add(4, () -> { cmd("jjk debug cooldowns"); cmd("jjk debug ce 100"); cmd("tp @s 20 -60 0 -90 3"); mc.options.setCameraType(BACK); });
         add(2, () -> { CastKeys.force("z", true); log("SMOKE cast z -> nail_volley (Remnant for the SHORT Resonance)"); });
         add(2, () -> CastKeys.force("z", false));
-        add(30, () -> log(hasRemnant(mc) ? "SMOKE remnant taken again for the SHORT Resonance" : "SMOKE FAIL no Remnant for the SHORT Resonance"));
+        // the Remnant arrives once a nail lands and the item syncs: poll for it instead of judging at a fixed tick
+        boolean[] got = new boolean[1];
+        for (int i = 0; i < 12; i++) add(5, () -> {
+            if (!got[0] && hasRemnant(mc)) { got[0] = true; log("SMOKE remnant taken again for the SHORT Resonance"); }
+        });
+        add(0, () -> { if (!got[0]) log("SMOKE FAIL no Remnant for the SHORT Resonance"); });
         add(4, () -> {
             cmd("jjk debug cooldowns");
             cmd("jjk debug ce 100");
