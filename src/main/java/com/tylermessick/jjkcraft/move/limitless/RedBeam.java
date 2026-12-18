@@ -83,13 +83,14 @@ final class RedBeam implements MoveExecutor {
         TerrainChange.Mode mode = TerrainChange.Mode.config();
         Set<BlockPos> blast = new LinkedHashSet<>();
         Vec3 end = origin.add(dir.scale(length));
-        double r2 = radius * radius;
+        double r2 = radius * radius, firstSolid = -1;
         outer:
         for (double s = 0.5; s <= length; s += 0.5) {
             Vec3 q = origin.add(dir.scale(s));
             BlockPos core = BlockPos.containing(q);
             BlockState cs = level.getBlockState(core);
             if (!cs.getCollisionShape(level, core).isEmpty()) {
+                if (firstSolid < 0) firstSolid = s;
                 float h = cs.getDestroySpeed(level, core);
                 if (h < 0 || h > hard || mode == TerrainChange.Mode.OFF || blast.size() >= budget
                         || !TerrainChange.changeable(level, core, cs, c, hard)) {
@@ -126,15 +127,24 @@ final class RedBeam implements MoveExecutor {
             }
         }
 
-        // the shape: beam, conical shock along the path, burst where it ends
-        ctx.fx("red_beam").at(origin).dir(dir).len((float) beamLen).size(radius).life(26).spawn();
+        // where it first hits: the nearest body on the line or the first solid block (broken or not), so the explosion is
+        // drawn where it can be seen rather than inside the hole it blasts
+        List<LivingEntity> struck = Fx.line(level, origin, end, radius + 0.3, c);
+        double hitAt = firstSolid < 0 ? beamLen : Math.min(beamLen, firstSolid);
+        for (LivingEntity t : struck) {
+            double along = t.getBoundingBox().getCenter().subtract(origin).dot(dir) - t.getBbWidth() * 0.5;
+            if (along > 0.5 && along < hitAt) hitAt = along;
+        }
+
+        // the shape: the blast cone, the core down the line, the explosion where it first hits
+        ctx.fx("red_beam").at(origin).dir(dir).len((float) beamLen).size(radius).target(origin.add(dir.scale(hitAt))).life(34).spawn();
         ctx.sound("travel", origin, 1.2f, 1f);
-        ctx.sound("impact", end, 1.5f, 0.9f);
+        ctx.sound("impact", origin.add(dir.scale(hitAt)), 1.5f, 0.9f);
 
         // hits: damage now, a hitstop, then the shove along the beam
         Vec3 d = dir;
         double speed = kb * 0.091; // horizontal blocks/tick that carries about kb blocks through the air
-        for (LivingEntity t : Fx.line(level, origin, end, radius + 0.3, c)) {
+        for (LivingEntity t : struck) {
             float dealt = ctx.hit(t, damage);
             if (dealt <= 0 && !t.isAlive()) continue;
             Freeze.hold(t, level.getGameTime() + hitstop, Freeze.Kind.HITSTOP);
