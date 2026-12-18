@@ -14,7 +14,8 @@
     "client.ItemInHandLayerMixin",
     "client.LevelRendererMixin",
     "client.LivingEntityRendererMixin",
-    "client.PatchedItemInHandLayerMixin"
+    "client.PatchedItemInHandLayerMixin",
+    "client.ReceivingLevelScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1
