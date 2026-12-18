@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0 (M2)",
+  "version": "0.3.0 (M3)",
   "technique_milestone": {
     "limitless": "M2",
     "ten_shadows": "M2",
@@ -36,8 +36,8 @@
     {
       "id": "M3",
       "name": "Domains",
-      "done": false,
-      "note": "Domain dimension, barrier, sure-hit, clash, Simple Domain, RCT"
+      "done": true,
+      "note": "Unlimited Void and Chimera Shadow Garden, barrier, sure-hit, burnout, Domain Clash, Simple Domain, Domain Amplification, Reverse Cursed Technique"
     },
     {
       "id": "M4",

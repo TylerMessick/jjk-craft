@@ -175,6 +175,35 @@ combat = f"""<h2 id="combat">Combat core</h2>
 <p>Each Black Flash adds 30 s, up to 90 s. In the Zone your output is x1.25, CE regen keeps running in combat and the Black Flash window is one tick wider. Red static crackles around you.</p></article>
 <article class="tech" style="--d:#2a1a0c;--m:#a8763e;--l:#e7c48a;--a:#fff"><header><h3>Training Dummy</h3></header>
 <p>Place it from the Jujutsu Craft tab. It never dies, shows the damage of every hit, marks Black Flashes, and tells you how many ticks late a missed one was. Sneak and use it to pick it up.</p></article></div>"""
+# ---- Domains (M3): every domain file, then the universal domain-era skills from their move files and lang
+doms = []
+for n in sorted(os.listdir(os.path.join(DATA, 'domain'))):
+    if n.endswith('.json'):
+        doms.append(json.load(open(os.path.join(DATA, 'domain', n), encoding='utf-8')))
+SURE = {'freeze_info': 'Information overload: players are frozen 4 s, then free 1 s, again and again; mobs stay frozen. The caster takes no damage from anyone it froze.',
+        'free_summons': 'No sure-hit. The floor turns to shadow: shikigami summon free and come doubled, and Shadow Travel reaches anywhere in range.'}
+dom_cards = []
+for d in doms:
+    t = techs.get(d['technique'], {})
+    p = t.get('palette', {'dark': '#05061A', 'mid': '#3A5BFF', 'light': '#9DB4FF', 'accent': '#DCE6FF'})
+    kind = {'closed': 'Closed: a barrier and its own space', 'open': 'Open: no barrier', 'incomplete': 'Incomplete: no barrier, spreads over the ground'}[d['type']]
+    bar = f"<tr><td>Barrier</td><td>{d['barrier_hp']['inside']:g} HP from inside, {d['barrier_hp']['outside']:g} from outside</td></tr>" if d['type'] == 'closed' else ''
+    dom_cards.append(f"""<article class='tech' style='--d:{e(p['dark'])};--m:{e(p['mid'])};--l:{e(p['light'])};--a:{e(p['accent'])}'>
+<header><h3>{e(LANG.get('domain.jjkcraft.' + d['id'], d['id']))}</h3></header>
+<p class='odds'>{e(LANG.get('technique.jjkcraft.' + d['technique'], d['technique']))} · {e(kind)}</p>
+<p>{e(SURE.get(d['sure_hit']['executor'], d['sure_hit']['executor']))}</p>
+<div class='scroll'><table><tbody><tr><td>Cost</td><td>{d['ce']:g} CE</td></tr><tr><td>Refinement</td><td>{d['base_refinement']} + grade bonus + mastery</td></tr>{bar}</tbody></table></div></article>""")
+skill_cards = []
+for mid, col in (('domain_expansion', ('#05061A', '#7a5cff', '#c9bcff', '#fff')), ('simple_domain', ('#06121f', '#5fb7ff', '#cfe9ff', '#fff')),
+                 ('domain_amplification', ('#0d0820', '#5b3fa8', '#c5b6f0', '#fff')), ('rct_heal', ('#1f1406', '#ffc35a', '#ffebc0', '#fff'))):
+    if mid not in mdata: continue
+    skill_cards.append(f"""<article class='tech' style='--d:{col[0]};--m:{col[1]};--l:{col[2]};--a:{col[3]}'><header><h3>{e(mname(mid))}</h3></header>
+<p>{e(LANG.get('move.jjkcraft.' + mid + '.desc', ''))}</p></article>""")
+domains = f"""<h2 id="domains">Domains</h2>
+<p>Hold G to expand your technique's domain (Grade 1 and up, with the domain's CE and no burnout). Everyone in range is pulled inside; the sure-hit lands every second on anyone without a counter. It lasts 20 s plus 1 s per 50 CE left after the cast, and when it ends everyone returns to where they stood and your technique burns out (45 s, 20 s at Special). Cast within 6 s of another domain in range and the two clash: tap G on each beat, every clean beat pushes the bar by your Refinement, first to the edge wins and the loser burns out.</p>
+<div class="grid">{''.join(dom_cards)}</div>
+<h4>Counters and healing</h4>
+<div class="grid">{''.join(skill_cards)}</div>"""
 miles = ''.join(f"<li class='{'done' if m['done'] else ''}'><b>{e(m['id'])}</b> {e(m['name'])}<span>{e(m['note'])}</span></li>" for m in SHIPPED['milestones'])
 
 page = f"""<!DOCTYPE html>
@@ -203,12 +232,13 @@ ol{{list-style:none;padding:0;display:grid;gap:8px}}li{{background:var(--panel);
 nav{{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}}nav a{{color:var(--ink)}}
 </style></head><body>
 <div class="top"><div class="w"><h1>Jujutsu Craft codex</h1><p>Every innate technique, what each key does, what it costs and when you unlock it. Built from the mod's own data files, version {e(SHIPPED['version'])}.</p>
-<nav><a href="#techniques">Techniques</a><a href="#combat">Combat</a><a href="#grades">Grades</a><a href="#milestones">Milestones</a></nav></div></div>
+<nav><a href="#techniques">Techniques</a><a href="#combat">Combat</a><a href="#domains">Domains</a><a href="#grades">Grades</a><a href="#milestones">Milestones</a></nav></div></div>
 <main class="w">
 <h2 id="techniques">Innate techniques</h2>
 <p>Awakening rolls your origin first: Sorcerer {origins['sorcerer'] * 100:.0f}%, Heavenly Restriction {origins['heavenly_restriction'] * 100:.0f}%, Vessel {origins['vessel'] * 100:.0f}%. Sorcerers then roll a technique by weight; with unique techniques on, a held technique is skipped. Moves list damage in HP before Output.</p>
 <div class="grid">{''.join(cards)}</div>
 {combat}
+{domains}
 <h2 id="grades">Grades</h2><div class="scroll"><table><thead><tr><th>Grade</th><th>Max CE</th><th>Output</th><th>Control</th><th>Regen</th><th>Bonus HP</th><th>Exam</th></tr></thead><tbody>{grade_rows}</tbody></table></div>
 <p>Heavenly Restriction: no cursed energy, +{origins['hr_damage'] * 100:.0f}% damage, +{origins['hr_speed'] * 100:.0f}% speed, +{origins['hr_armor']:g} armor, immune to sure-hit.</p>
 <h2 id="milestones">Milestones</h2><ol>{miles}</ol>
