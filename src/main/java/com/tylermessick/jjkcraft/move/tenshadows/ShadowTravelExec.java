@@ -28,6 +28,9 @@ import java.util.List;
  */
 public final class ShadowTravelExec implements MoveExecutor {
     private static final ResourceLocation SPEED = JjkCraft.id("shadow_travel_speed");
+    private static final ResourceLocation STEP = JjkCraft.id("shadow_travel_step");
+    /** Extra step height while under: a shadow flows up a full block (0.6 + 0.5) instead of stopping at each riser. */
+    private static final double STEP_ADD = 0.5;
     /** The sink clip's length: after it the caster is under. */
     static final int SINK_T = 12;
     /** Player walking speed in blocks per tick at the base movement attribute (0.1). */
@@ -89,6 +92,11 @@ public final class ShadowTravelExec implements MoveExecutor {
             double mult = ctx.f("speed") / WALK_BPT - 1;
             s.addTransientModifier(new AttributeModifier(SPEED, mult, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
+        AttributeInstance step = p.getAttribute(Attributes.STEP_HEIGHT);
+        if (step != null) {
+            step.removeModifier(STEP);
+            step.addTransientModifier(new AttributeModifier(STEP, STEP_ADD, AttributeModifier.Operation.ADD_VALUE));
+        }
         for (Mob m : ctx.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(32), m -> m.getTarget() == p)) {
             if (!(m instanceof Warden)) m.setTarget(null);
         }
@@ -102,6 +110,8 @@ public final class ShadowTravelExec implements MoveExecutor {
         if (!p.hasEffect(MobEffects.INVISIBILITY)) p.setInvisible(false);
         AttributeInstance s = p.getAttribute(Attributes.MOVEMENT_SPEED);
         if (s != null) s.removeModifier(SPEED);
+        AttributeInstance step = p.getAttribute(Attributes.STEP_HEIGHT);
+        if (step != null) step.removeModifier(STEP);
         if (pool != null) {
             pool.discard();
             pool = null;

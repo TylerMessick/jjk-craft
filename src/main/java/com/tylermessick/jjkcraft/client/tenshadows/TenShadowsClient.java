@@ -98,19 +98,31 @@ public final class TenShadowsClient {
             mc.gui.setOverlayMessage(Component.translatableWithFallback("hint.jjkcraft.nue_carry", "W to fly  \u00b7  sneak to let go"), false);
         }
 
+        /** First person while hanging: the hands are up on the talons, out of view, so no arm or held item is drawn. */
+        @SubscribeEvent(priority = EventPriority.HIGH)
+        static void emptyHands(net.neoforged.neoforge.client.event.RenderHandEvent e) {
+            if (hangingFromNue(Minecraft.getInstance().player)) e.setCanceled(true);
+        }
+
         @SubscribeEvent(priority = EventPriority.HIGHEST)
         static void hide(RenderLivingEvent.Pre<?, ?> e) {
             if (e.getEntity() instanceof Player p && submerged(p)) e.setCanceled(true);
         }
     }
 
-    /** Pose while hanging from the Nue (HumanoidModelMixin; with Epic Fight the rider is handed to the vanilla model by
-     *  TsEpicFight): both arms straight up on the talons, the legs swinging slowly against each other (40-tick cycle). */
+    /** True while {@code e} hangs from a Nue's talons: its hands are on the talons, so nothing is drawn in them
+     *  (ItemInHandLayerMixin; first person: {@link Game#emptyHands}). */
+    public static boolean hangingFromNue(Entity e) {
+        return e != null && e.getVehicle() instanceof Nue;
+    }
+
     /** How often the vanilla hanging pose was applied (smoke diagnostics). */
     public static int hangPoseCalls;
 
+    /** Pose while hanging from the Nue (HumanoidModelMixin; with Epic Fight the rider is handed to the vanilla model by
+     *  TsEpicFight): both arms straight up on the talons, the legs swinging slowly against each other (40-tick cycle). */
     public static void hangPose(net.minecraft.client.model.HumanoidModel<?> m, net.minecraft.world.entity.LivingEntity e, float age) {
-        if (!(e.getVehicle() instanceof Nue)) return;
+        if (!hangingFromNue(e)) return;
         hangPoseCalls++;
         float sw = net.minecraft.util.Mth.sin(age * (float) Math.PI / 20f);
         m.rightArm.xRot = (float) -Math.PI + 0.06f * sw;

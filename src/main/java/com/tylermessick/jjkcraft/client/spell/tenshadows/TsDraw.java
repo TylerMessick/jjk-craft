@@ -67,6 +67,26 @@ final class TsDraw {
     enum Pass { RIM, INK }
 
     /** One irregular ink blob, rim glow pass or ink pass, every vertex on the ground. */
+    /** Set while a shape that follows a moving body (Shadow Travel's pool) is drawn: see {@link #ground}. */
+    private static boolean follow;
+
+    /**
+     * A point snapped onto the ground. Fixed shapes use the canvas's per-column cache. A shape that follows a body up and
+     * down steps samples per block level of the body instead (the shared cache keeps the height a column was first
+     * sampled from, which can be a level below), searches from 2.5 above so a pool reaching two steps up finds the upper
+     * tread, and takes the highest ground within 0.15, so where it crosses a riser it pours over the edge just in front
+     * of the riser instead of cutting into the step.
+     */
+    static Vec3 ground(FxCanvas c, Vec3 off, float lift) {
+        if (!follow) return c.onGround(off, lift);
+        int key = (1 << 23) | ((Mth.floor(c.world.y + off.y) & 0x7F) << 16) | (c.fx.getId() & 0xFFFF);
+        double wx = c.world.x + off.x, wz = c.world.z + off.z, ny = c.world.y + off.y + 1.0;
+        float g = -Float.MAX_VALUE;
+        for (int i = 0; i < 4; i++)
+            g = Math.max(g, com.tylermessick.jjkcraft.client.spell.Terrain.groundY(key, wx + (i < 2 ? -0.15 : 0.15), wz + ((i & 1) == 0 ? -0.15 : 0.15), ny));
+        return new Vec3(off.x, g - c.world.y + lift, off.z);
+    }
+
     static void blobShape(FxCanvas c, Vec3 ctr, double r, int seed, double grow, double stretchAng, double stretch, Pass pass, float alpha, int segs) {
         Pal pal = c.pal;
         double[][] rings;
@@ -87,7 +107,7 @@ final class TsDraw {
         for (int i = 0; i <= segs; i++) {
             double th = i / (double) segs * 6.2832, m = blob(th, seed, c.age, grow, stretchAng, stretch) * r;
             double cx = Math.cos(th) * m, cz = Math.sin(th) * m;
-            for (int k = 0; k < fr.length; k++) pts[k][i] = c.onGround(ctr.add(cx * fr[k], 0, cz * fr[k]), lift);
+            for (int k = 0; k < fr.length; k++) pts[k][i] = ground(c, ctr.add(cx * fr[k], 0, cz * fr[k]), lift);
         }
         for (int k = 0; k < rings.length; k++) {
             for (int i = 0; i < segs; i++) c.quad(l, pts[k][i], pts[k][i + 1], pts[k + 1][i + 1], pts[k + 1][i], cols[k]);
@@ -146,7 +166,7 @@ final class TsDraw {
             Vec3 prev = null;
             for (int j = 0; j <= 6; j++) {
                 double th = a0 + span * j / 6, m = blob(th, seed, a, grow, dirAng, stretch) * r * f;
-                Vec3 q = c.onGround(v(Math.cos(th) * m, 0, Math.sin(th) * m), 0.04f);
+                Vec3 q = ground(c, v(Math.cos(th) * m, 0, Math.sin(th) * m), 0.04f);
                 int col = argb((float) (0.18 * alpha * Math.sin(j / 6.0 * Math.PI + 0.3)), light);
                 if (prev != null) c.ribbon(Layer.HOT, prev, q, 0.05f, 0.05f, col, col);
                 prev = q;
@@ -160,7 +180,7 @@ final class TsDraw {
             Vec3 prev = null;
             for (int j = 0; j <= 40; j++) {
                 double th = j / 40.0 * 6.2832, m = blob(th, seed, a, grow, dirAng, stretch) * r * f;
-                Vec3 q = c.onGround(v(Math.cos(th) * m, 0, Math.sin(th) * m), 0.045f);
+                Vec3 q = ground(c, v(Math.cos(th) * m, 0, Math.sin(th) * m), 0.045f);
                 if (prev != null) c.ribbon(Layer.HOT, prev, q, 0.04f, 0.04f, col, col);
                 prev = q;
             }
@@ -409,16 +429,32 @@ final class TsDraw {
         float wallK = 1 - clamp((a - tt) / 8.0, 0, 1);
         if (wallK > 0 && s > 0.2) {
             double Hc = (2.0 - 0.7 * clamp(a / tt, 0, 1)) * wallK;
-            int[] cols = {argb(0.78f, Pal.lerp(WATER_DEEP, WATER_MID, 0.6f)), argb(0.75f, Pal.lerp(WATER_MID, WATER_FOAM, 0.3f)), argb(0.88f, WATER_FOAM), argb(0.8f, WATER_FOAM)};
+            // the wall's profile, foot to curl tip, in 8 bands: deep water up the face, paling to aqua at the crest, then
+            // the curl thins into foam that fades out toward a ragged tip (no solid white lip)
+            int aqua = Pal.lerp(WATER_MID, WATER_FOAM, 0.45f), froth = Pal.lerp(WATER_MID, WATER_FOAM, 0.78f);
+            int[] cols = {argb(0.78f, Pal.lerp(WATER_DEEP, WATER_MID, 0.6f)), argb(0.75f, Pal.lerp(WATER_MID, WATER_FOAM, 0.2f)),
+                    argb(0.72f, aqua), argb(0.66f, aqua), argb(0.56f, froth), argb(0.46f, froth), argb(0.3f, WATER_FOAM), argb(0.12f, WATER_FOAM)};
             for (int i = 0; i < NV; i++) {
                 Vec3[][] prof = new Vec3[2][];
                 for (int j = 0; j < 2; j++) {
                     double vv = -hw + 2 * hw * (i + j) / NV;
-                    double e = fl.edge(vv), hh = Hc * e + 0.1, ph = Math.sin(vv * 1.3 + a * 0.5) * 0.1, f = s - fl.bend(vv);
-                    prof[j] = new Vec3[]{fl.at(f - 0.6, vv, fl.depth(f - 0.6, vv)), fl.at(f + 0.1, vv, hh * 0.5), fl.at(f - 0.05 + ph, vv, hh),
-                            fl.at(f + 0.45 + ph, vv, hh * 0.95), fl.at(f + 0.7 + ph, vv, hh * 0.6)};
+                    prof[j] = wallProfile(fl, vv, Hc, a);
                 }
-                for (int k = 0; k < 4; k++) c.quad(Layer.GLOW, prof[0][k], prof[1][k], prof[1][k + 1], prof[0][k + 1], cols[k]);
+                for (int k = 0; k < cols.length; k++) c.quad(Layer.GLOW, prof[0][k], prof[1][k], prof[1][k + 1], prof[0][k + 1], cols[k]);
+            }
+            // foam clumps tumbling along the crest and lace running down the face
+            for (int i = 0; i < 44; i++) {
+                double vv = (hash(i, 31) * 2 - 1) * hw * 0.95, e = fl.edge(vv), f = s - fl.bend(vv), ph = Math.sin(vv * 1.3 + a * 0.5) * 0.1;
+                double u = f + 0.02 + 0.5 * hash(i, 32) + ph, h = Hc * e * (0.8 + 0.22 * hash(i, 33)) + 0.1 + 0.05 * Math.sin(a * 0.7 + i);
+                float al = (float) ((0.45 + 0.35 * hash(i, 35)) * wallK * e);
+                c.billboard(Layer.GLOW, fl.at(u, vv, h), (float) (0.07 + 0.1 * hash(i, 34)), (float) (i * 37 + a * 6),
+                        argb(al, Pal.lerp(froth, WATER_FOAM, (float) hash(i, 36))));
+            }
+            for (int i = 0; i < 12; i++) {
+                double vv = (hash(i, 41) * 2 - 1) * hw * 0.9, e = fl.edge(vv), f = s - fl.bend(vv), ph = Math.sin(vv * 1.3 + a * 0.5) * 0.1;
+                double hh = Hc * e + 0.1;
+                Vec3 top = fl.at(f - 0.03 + ph, vv, hh * 0.93), low = fl.at(f + 0.08, vv, hh * (0.35 + 0.25 * hash(i, 42)));
+                c.ribbon(Layer.GLOW, top, low, 0.07f, 0.03f, argb(0.3f * wallK, WATER_FOAM), argb(0f, WATER_FOAM));
             }
             for (int i = 0; i < 26; i++) {
                 double vv = (hash(i, 7) * 2 - 1) * hw * 0.95, ph = (a * 0.9 + hash(i, 9) * 8) % 8, e = fl.edge(vv);
@@ -443,11 +479,23 @@ final class TsDraw {
                 Vec3 p = t0.scale(1 - u).add(end.scale(u)).add(0, 0.6 * Math.sin(u * Math.PI), 0).add(F.scale(0.8 * Math.sin(u * Math.PI)));
                 if (prev != null) {
                     c.ribbon(Layer.GLOW, prev, p, (float) (0.7 + 0.8 * u), (float) (0.7 + 0.8 * (u + 0.1)), argb(0.72f * k, WATER_MID), argb(0.72f * k, WATER_MID));
-                    c.ribbon(Layer.GLOW, prev, p, (float) (0.3 + 0.3 * u), (float) (0.3 + 0.3 * u), argb(0.8f * k, WATER_FOAM), argb(0.8f * k, WATER_FOAM));
+                    int core = Pal.lerp(WATER_MID, WATER_FOAM, 0.7f);
+                    c.ribbon(Layer.GLOW, prev, p, (float) (0.3 + 0.3 * u), (float) (0.3 + 0.3 * u), argb(0.6f * k, core), argb(0.6f * k, core));
                 }
                 prev = p;
             }
         }
+    }
+
+    /** One column of the flood's wall at {@code vv} across it: 9 points from the foot up the face to the crest and out
+     *  along the curl, whose tip length and crest height vary smoothly across the wall so the lip is ragged. */
+    private static Vec3[] wallProfile(Flood fl, double vv, double Hc, float a) {
+        double e = fl.edge(vv), hh = Hc * e + 0.1, ph = Math.sin(vv * 1.3 + a * 0.5) * 0.1, f = fl.s() - fl.bend(vv);
+        double crest = hh * (0.94 + 0.06 * Math.sin(vv * 5.1 + a * 0.5));
+        double tip = 0.45 + 0.55 * (0.5 + 0.25 * Math.sin(vv * 3.1 + a * 0.35) + 0.25 * Math.sin(vv * 7.3 - a * 0.6));
+        Vec3 p0 = fl.at(f - 0.6, vv, fl.depth(f - 0.6, vv)), p1 = fl.at(f + 0.1, vv, hh * 0.5), p2 = fl.at(f - 0.05 + ph, vv, crest);
+        Vec3 p3 = fl.at(f + 0.45 + ph, vv, crest * 0.95), p4 = fl.at(f + 0.45 + 0.25 * tip + ph, vv, crest * (0.95 - 0.35 * tip));
+        return new Vec3[]{p0, p1, p1.lerp(p2, 0.5), p2, p2.lerp(p3, 1 / 3.0), p2.lerp(p3, 2 / 3.0), p3, p3.lerp(p4, 0.5), p4};
     }
 
     /** The flood's bed: ground height (relative to the shape) on a grid along the path (u, every BED_DU) and across it
@@ -576,6 +624,15 @@ final class TsDraw {
 
     /** st_pool: the shadow the caster travels in, with a wake of ink behind it; ink climbs the body while sinking. */
     static void stPool(SpellFx fx, FxCanvas c) {
+        follow = true;
+        try {
+            stPoolDraw(fx, c);
+        } finally {
+            follow = false;
+        }
+    }
+
+    private static void stPoolDraw(SpellFx fx, FxCanvas c) {
         float a = c.age, R = c.size();
         int seed = c.style();
         Entity e = fx.follow();
@@ -587,7 +644,7 @@ final class TsDraw {
         for (int i = 1; i < hp.size(); i++) {
             Vec3 p = hp.get(i).subtract(c.world);
             double k = i / (double) hp.size();
-            wake.add(new W(v(p.x, 0, p.z), R * 0.7 * (1 - k * 0.85), seed + i));
+            wake.add(new W(p, R * 0.7 * (1 - k * 0.85), seed + i)); // keeps the height it was left at (steps)
         }
         Vec3 vel = hp.size() > 2 ? c.world.subtract(hp.get(2)) : Vec3.ZERO;
         double ang = Math.atan2(vel.z, vel.x), st = Math.min(0.45, vel.length() * 0.6);
@@ -601,7 +658,7 @@ final class TsDraw {
             float up = smooth(a / 5) * (1 - smooth((a - 7) / 7));
             for (int i = 0; i < 7; i++) {
                 double th = i / 7.0 * 6.2832 + 0.4 * hash(seed, i);
-                Vec3 b = c.onGround(v(Math.cos(th) * 0.36, 0, Math.sin(th) * 0.3), 0.02f);
+                Vec3 b = ground(c, v(Math.cos(th) * 0.36, 0, Math.sin(th) * 0.3), 0.02f);
                 double h = e.getBbHeight() * (0.5 + 0.4 * hash(seed, 9 + i)) * up;
                 if (h > 0.05) c.ribbon(Layer.INK, b, b.add(-Math.cos(th) * 0.12, h, -Math.sin(th) * 0.1), 0.2f, 0.02f, argb(0.92f, INK_DEEP), argb(0.85f, c.pal.dark()));
             }
@@ -610,6 +667,15 @@ final class TsDraw {
 
     /** st_rise: coming back up: the ink pours off the body into a pool that closes. */
     static void stRise(SpellFx fx, FxCanvas c) {
+        follow = true;
+        try {
+            stRiseDraw(fx, c);
+        } finally {
+            follow = false;
+        }
+    }
+
+    private static void stRiseDraw(SpellFx fx, FxCanvas c) {
         float a = c.age, R = c.size();
         int seed = c.style(), life = Math.max(8, fx.life());
         Entity e = fx.follow();
@@ -622,7 +688,7 @@ final class TsDraw {
         float down = smooth(a / 9);
         for (int i = 0; i < 9; i++) {
             double th = i / 9.0 * 6.2832 + 0.4 * hash(seed, i), top = e.getBbHeight() * (0.95 - 0.15 * hash(seed, 20 + i)) * (1 - down);
-            Vec3 b = c.onGround(v(Math.cos(th) * 0.38, 0, Math.sin(th) * 0.3), 0.02f);
+            Vec3 b = ground(c, v(Math.cos(th) * 0.38, 0, Math.sin(th) * 0.3), 0.02f);
             if (top > 0.05) c.ribbon(Layer.INK, b.add(0, top, 0), b, 0.05f, 0.22f, argb(0.85f, c.pal.dark()), argb(0.92f, INK_DEEP));
             double dt = a - 3 - hash(seed, 40 + i) * 4;
             if (dt > 0 && dt < 8) c.billboard(Layer.INK, b.add(0.1 * Math.cos(th), Math.max(0.05, e.getBbHeight() * 0.6 - 0.04 * dt * dt), 0.1 * Math.sin(th)), 0.05f, 45, argb(0.9f, INK_DEEP));
