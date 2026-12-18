@@ -1,0 +1,37 @@
+{
+  "id": "infinity",
+  "technique": "limitless",
+  "slot": "z",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "toggle",
+  "ce_per_s": 6,
+  "cooldown_t": 0,
+  "executor": "infinity_field",
+  "params": {
+    "stop_radius": 1,
+    "bypass": [
+      "amplification",
+      "sure_hit",
+      "inverted_spear",
+      "black_flash",
+      "soul"
+    ]
+  },
+  "tags": [
+    "toggle",
+    "state"
+  ],
+  "anim": {
+    "cast": "jjkcraft:cast_infinity"
+  },
+  "vfx": "infinity",
+  "sounds": {
+    "cast": "jjkcraft:infinity.cast",
+    "travel": "jjkcraft:infinity.travel",
+    "impact": "jjkcraft:infinity.impact",
+    "voice": "jjkcraft:voice.infinity"
+  }
+}

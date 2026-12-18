@@ -1,0 +1,38 @@
+{
+  "id": "hollow_purple",
+  "technique": "limitless",
+  "slot": "b",
+  "unlock": {
+    "grade": 4,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 300,
+  "cooldown_t": 1800,
+  "executor": "beam",
+  "params": {
+    "damage": 40,
+    "length": 60,
+    "radius": 3,
+    "erase_blocks": true,
+    "pierce": -1,
+    "speed": 3
+  },
+  "tags": [
+    "maximum",
+    "terrain_breaking",
+    "ignores_infinity"
+  ],
+  "anim": {
+    "cast": "jjkcraft:hollow_purple",
+    "hand_sign": "cross_fingers"
+  },
+  "cinematic": "jjkcraft:hollow_purple",
+  "vfx": "hollow_purple",
+  "sounds": {
+    "cast": "jjkcraft:hollow_purple.cast",
+    "travel": "jjkcraft:hollow_purple.travel",
+    "impact": "jjkcraft:hollow_purple.impact",
+    "voice": "jjkcraft:voice.hollow_purple"
+  }
+}

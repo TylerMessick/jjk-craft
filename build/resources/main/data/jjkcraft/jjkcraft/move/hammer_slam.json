@@ -1,0 +1,31 @@
+{
+  "id": "hammer_slam",
+  "technique": "straw_doll",
+  "slot": "v",
+  "unlock": {
+    "grade": 2,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 30,
+  "cooldown_t": 120,
+  "executor": "melee_launch",
+  "params": {
+    "damage": 10,
+    "reach": 3,
+    "launch": 4
+  },
+  "tags": [
+    "melee"
+  ],
+  "anim": {
+    "cast": "jjkcraft:hammer_slam"
+  },
+  "vfx": "hammer_slam",
+  "sounds": {
+    "cast": "jjkcraft:hammer_slam.cast",
+    "travel": "jjkcraft:hammer_slam.travel",
+    "impact": "jjkcraft:hammer_slam.impact",
+    "voice": "jjkcraft:voice.hammer_slam"
+  }
+}

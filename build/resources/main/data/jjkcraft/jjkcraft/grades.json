@@ -1,0 +1,64 @@
+{
+  "grades": [
+    {
+      "id": "grade_4",
+      "max_ce": 100,
+      "output": 1.0,
+      "control": 0.0,
+      "regen": 2,
+      "bonus_hp": 0,
+      "xp_next": 1000,
+      "exam": "none"
+    },
+    {
+      "id": "grade_3",
+      "max_ce": 180,
+      "output": 1.15,
+      "control": 0.08,
+      "regen": 3,
+      "bonus_hp": 5,
+      "xp_next": 3000,
+      "exam": "none"
+    },
+    {
+      "id": "grade_2",
+      "max_ce": 300,
+      "output": 1.35,
+      "control": 0.16,
+      "regen": 5,
+      "bonus_hp": 10,
+      "xp_next": 7000,
+      "exam": "exam_g2"
+    },
+    {
+      "id": "semi_1",
+      "max_ce": 450,
+      "output": 1.6,
+      "control": 0.25,
+      "regen": 7,
+      "bonus_hp": 15,
+      "xp_next": 15000,
+      "exam": "exam_semi1"
+    },
+    {
+      "id": "grade_1",
+      "max_ce": 650,
+      "output": 1.9,
+      "control": 0.35,
+      "regen": 9,
+      "bonus_hp": 20,
+      "xp_next": 30000,
+      "exam": "exam_g1"
+    },
+    {
+      "id": "special",
+      "max_ce": 1000,
+      "output": 2.2,
+      "control": 0.45,
+      "regen": 12,
+      "bonus_hp": 25,
+      "xp_next": 0,
+      "exam": "exam_special"
+    }
+  ]
+}

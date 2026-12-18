@@ -1,0 +1,19 @@
+{
+  "id": "ratio",
+  "rarity": "common",
+  "roll_weight": 14,
+  "palette": {
+    "dark": "#1E1B16",
+    "mid": "#C9A227",
+    "light": "#F5E6B0",
+    "accent": "#E04A2A"
+  },
+  "slots": {
+    "z": "ratio_mark",
+    "x": "overtime",
+    "c": "collapse",
+    "v": "cleaver_rush"
+  },
+  "passives": [],
+  "simple_domain_grade": 1
+}

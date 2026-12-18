@@ -1,0 +1,20 @@
+{
+  "id": "cursed_speech",
+  "rarity": "rare",
+  "roll_weight": 6,
+  "palette": {
+    "dark": "#101820",
+    "mid": "#2F6F6A",
+    "light": "#BDEBE4",
+    "accent": "#E0C060"
+  },
+  "slots": {
+    "z": "dont_move",
+    "x": "blast_away",
+    "c": "get_crushed",
+    "v": "sleep",
+    "b": "explode"
+  },
+  "passives": [],
+  "simple_domain_grade": 1
+}

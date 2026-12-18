@@ -1,0 +1,39 @@
+{
+  "id": "nue",
+  "technique": "ten_shadows",
+  "slot": "x",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap|hold",
+  "ce": 60,
+  "cooldown_t": 500,
+  "executor": "summon",
+  "params": {
+    "entity": "jjkcraft:nue",
+    "count": 1,
+    "hp": 40,
+    "range": 30,
+    "tap": "lightning_dive",
+    "dive_damage": 10,
+    "stun_t": 20,
+    "hold": "carry_flight",
+    "carry_t": 300
+  },
+  "tags": [
+    "summon",
+    "shikigami"
+  ],
+  "anim": {
+    "cast": "jjkcraft:sign_summon",
+    "hand_sign": "bird"
+  },
+  "vfx": "nue",
+  "sounds": {
+    "cast": "jjkcraft:nue.cast",
+    "travel": "jjkcraft:nue.travel",
+    "impact": "jjkcraft:nue.impact",
+    "voice": "jjkcraft:voice.nue"
+  }
+}
