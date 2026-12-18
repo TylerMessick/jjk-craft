@@ -221,6 +221,7 @@ public final class SmokeDriver {
         SmokeDomainContent.scene(mc);
         SmokeCursesLow.scene(mc);
         SmokeCursesHigh.scene(mc);
+        SmokeProgression.scene(mc);
         SmokeHub.scene(mc);
         SmokeWorld.scene(mc);
         add(10, () -> {

@@ -23,6 +23,7 @@ SECTIONS = [  # (key, label, first digits, technique id in the move data)
     ('domain-core', 'Domain core', '', None),
     ('curses-low', 'Curses G4-G3', '', None),
     ('curses-high', 'Curses G2-Special', '', None),
+    ('progression', 'Progression', '', None),
 ]
 OTHER = ('other', 'Other', '', None)
 
@@ -35,6 +36,8 @@ def section_of_shot(name):
         return next(s for s in SECTIONS if s[0] == 'domain-core')
     if '_hub_' in os.path.basename(name):
         return next(s for s in SECTIONS if s[0] == 'hub')
+    if re.match(r'^(?:smoke_)?pg_', os.path.basename(name)):
+        return next(s for s in SECTIONS if s[0] == 'progression')
     if re.match(r'^(?:smoke_)?8h_', os.path.basename(name)):
         return next(s for s in SECTIONS if s[0] == 'curses-high')
     if re.match(r'^(?:smoke_)?cl_', os.path.basename(name)):
