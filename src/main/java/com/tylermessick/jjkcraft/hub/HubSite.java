@@ -144,6 +144,48 @@ public final class HubSite extends SavedData {
         JjkCraft.LOG.info("Tokyo Jujutsu High placed at {} in {} ms", o, System.currentTimeMillis() - t0);
     }
 
+    /**
+     * Puts back any training dummy missing from the training ground (dummies can be /killed), and the examiner if it is
+     * gone. Runs every minute while the ground is loaded, and from /jjk hub restock.
+     */
+    public int restock(ServerLevel level) {
+        if (!placed) return 0;
+        JsonObject lay = layout(level.getServer());
+        int n = 0;
+        if (lay.has("dummies")) {
+            for (JsonElement el : lay.getAsJsonArray("dummies")) {
+                JsonArray a = el.getAsJsonArray();
+                BlockPos p = origin.offset(a.get(0).getAsInt(), a.get(1).getAsInt(), a.get(2).getAsInt());
+                if (!level.isLoaded(p)) continue;
+                var box = new net.minecraft.world.phys.AABB(p).inflate(0.8, 1, 0.8);
+                if (!level.getEntitiesOfClass(com.tylermessick.jjkcraft.entity.TrainingDummy.class, box).isEmpty()) continue;
+                var d = com.tylermessick.jjkcraft.registry.ModRegistries.TRAINING_DUMMY.get().create(level);
+                if (d == null) continue;
+                float yaw = a.get(3).getAsFloat();
+                d.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, yaw, 0);
+                d.setYHeadRot(yaw);
+                d.setYBodyRot(yaw);
+                d.setPersistenceRequired();
+                level.addFreshEntity(d);
+                n++;
+            }
+        }
+        BlockPos home = marker("examiner");
+        if (level.isLoaded(home) && level.getEntitiesOfClass(ExaminerEntity.class, new net.minecraft.world.phys.AABB(home).inflate(48)).isEmpty()) {
+            spawnExaminer(level);
+            n++;
+        }
+        return n;
+    }
+
+    @SubscribeEvent
+    static void onServerTick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) {
+        MinecraftServer server = e.getServer();
+        if (server.getTickCount() % 1200 != 600 || server instanceof net.minecraft.gametest.framework.GameTestServer) return;
+        HubSite s = get(server);
+        if (s.placed) s.restock(server.overworld());
+    }
+
     void spawnExaminer(ServerLevel level) {
         BlockPos home = marker("examiner");
         for (ExaminerEntity e : level.getEntitiesOfClass(ExaminerEntity.class, new net.minecraft.world.phys.AABB(home).inflate(40))) e.discard();

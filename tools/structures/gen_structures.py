@@ -377,9 +377,11 @@ def dorms():
     for z in (32, 33, 34): g.set(x0 - 1, 1, z, 'stone_brick_stairs', facing='east', half='bottom', shape='straight')
     roof_gable(x0 - 2, x1 + 2, z0 - 2, z1 + 2, 12, along='z')
 dorms()
-DORM_BED = (83, 0, 47)   # stand beside the south-west ground-floor bed
+DORM_BED = (83, 2, 47)   # stand beside the south-west ground-floor bed
 
 # ------------------------------------------------------------------ training ground (south-west)
+DUMMIES = []
+
 def training():
     for x in range(8, 39):
         for z in range(54, 89):
@@ -407,6 +409,7 @@ def training():
     for i, x in enumerate(range(12, 36, 5)):
         for z, yaw in ((66, 0.0), (76, 180.0)):
             g.entity(x + 0.5, 0, z + 0.5, {'id': 'jjkcraft:training_dummy', 'Rotation': [yaw, 0.0], 'PersistenceRequired': True})
+            DUMMIES.append([x, 0, z, int(yaw)])
 training()
 
 # ------------------------------------------------------------------ forge room (south-east): the room only, the Cursed Forge is M5
@@ -481,7 +484,7 @@ for name in ['grounds'] + order:
     print(f'hub/{name}: {n} blocks, size {size}, offset {pieces[-1]["offset"]}')
 # entities only belong to the training ground box: export put them in by box; grounds (box None) must not repeat them
 layout = {
-    'size_x': SX, 'size_z': SZ, 'foundation': D, 'pieces': pieces,
+    'size_x': SX, 'size_z': SZ, 'foundation': D, 'pieces': pieces, 'dummies': DUMMIES,
     'markers': {
         'board': [BOARD[0], 0, BOARD[2] + 1], 'gate_view': [AX, 0, SZ - 3], 'arena_center': [AC[0], 0, AC[1]],
         'examiner': [AC[0], 0, AC[1] - 8], 'arena_start': [AC[0], 0, AC[1] + 7], 'arena_exit': [AC[0], 0, AC[1] + 16],

@@ -35,6 +35,7 @@ public final class HubCommand {
         d.register(Commands.literal("jjk").then(Commands.literal("hub").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("place").executes(c -> place(c, null))
                         .then(Commands.literal("here").executes(c -> place(c, BlockPos.containing(c.getSource().getPosition())))))
+                .then(Commands.literal("restock").executes(c -> HubSite.get(c.getSource().getServer()).restock(c.getSource().getServer().overworld())))
                 .then(Commands.literal("tp").then(Commands.argument("marker", StringArgumentType.word()).executes(HubCommand::tp)))
                 .then(Commands.literal("board").executes(c -> { Missions.open(c.getSource().getPlayerOrException()); return 1; }))
                 .then(Commands.literal("mission")

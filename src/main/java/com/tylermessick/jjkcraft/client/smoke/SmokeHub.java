@@ -92,6 +92,7 @@ final class SmokeHub {
         add(4, () -> cmd("tp @s ~-70 ~6 ~-44 -118 27"));
         add(60, () -> shot("80c_hub_above_west"));
         add(4, () -> { cmd("jjk hub tp training"); cmd("tp @s ~ ~ ~ 0 8"); });
+        add(20, () -> cmd("jjk hub restock"));   // earlier sections /kill every training dummy that is loaded
         add(50, () -> shot("80d_hub_training_ground"));
         add(4, () -> { cmd("jjk hub tp dorm_bed"); cmd("tp @s ~2 ~ ~ 90 15"); });
         add(40, () -> shot("80e_hub_dorm_room"));
@@ -137,11 +138,10 @@ final class SmokeHub {
         add(20, () -> {
             cmd("jjk debug grade 1");
             cmd("jjk hub xp 3000");
-            cmd("give @s minecraft:netherite_sword");
-            cmd("effect give @s minecraft:strength 600 2 true");
+            cmd("give @s minecraft:iron_sword");
             cmd("jjk hub tp arena_start");
         });
-        add(30, () -> { cmd("jjk hub exam"); mc.options.setCameraType(BACK); });
+        add(30, () -> { cmd("jjk hub exam"); mc.options.setCameraType(FP); });
         add(14, () -> shot("82a_hub_exam_bow"));
         add(26, () -> shot("82b_hub_exam_engage"));
         for (int k = 0; k < 4; k++) {
@@ -149,10 +149,10 @@ final class SmokeHub {
         }
         add(6, () -> shot("82c_hub_exam_fight"));
         add(16, () -> attackExaminer(mc));
-        add(10, () -> mc.options.setCameraType(FRONT));
-        add(8, () -> shot("82d_hub_exam_fight_front"));
+        add(10, () -> { mc.options.setCameraType(BACK); SmokeDriver.turn(mc, 35); });
+        add(8, () -> shot("82d_hub_exam_fight_side"));
         add(4, () -> cmd("damage @e[type=jjkcraft:examiner,limit=1,sort=nearest] 400 minecraft:player_attack by @s"));
-        add(12, () -> { mc.options.setCameraType(BACK); shot("82e_hub_exam_yield"); });
+        add(12, () -> { mc.options.setCameraType(FP); faceExaminer(mc); shot("82e_hub_exam_yield"); });
         add(20, () -> {
             shot("82f_hub_promoted");
             int g = grade(mc);
@@ -162,10 +162,10 @@ final class SmokeHub {
         add(10, () -> {
             cmd("clear @s");
             cmd("time set 18000");
-            cmd("place template jjkcraft:detention/exterior -237 -60 20");
+            cmd("tp @s -220 -52 64 180 12");   // load the site first: /place template needs it loaded
             mc.options.setCameraType(FP);
         });
-        add(30, () -> cmd("tp @s -220 -52 64 180 12"));
+        add(60, () -> cmd("place template jjkcraft:detention/exterior -237 -60 20"));
         add(70, () -> shot("83a_hub_detention_outside"));
         add(4, () -> cmd("tp @s -220.5 -59 43.5 180 0"));
         add(30, () -> shot("83b_hub_detention_veil"));
@@ -241,6 +241,11 @@ final class SmokeHub {
     private static FingerBearer bearer(Minecraft mc) {
         for (FingerBearer b : mc.level.getEntitiesOfClass(FingerBearer.class, mc.player.getBoundingBox().inflate(48))) return b;
         return null;
+    }
+
+    private static void faceExaminer(Minecraft mc) {
+        var list = mc.level.getEntitiesOfClass(ExaminerEntity.class, mc.player.getBoundingBox().inflate(24));
+        if (!list.isEmpty()) mc.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, list.get(0).getEyePosition());
     }
 
     private static void attackExaminer(Minecraft mc) {
