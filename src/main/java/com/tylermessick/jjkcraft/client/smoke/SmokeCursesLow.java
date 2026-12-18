@@ -135,13 +135,16 @@ final class SmokeCursesLow {
             case "hospital_hand" -> tl.at(t0, () -> cmd(String.format(Locale.ROOT, "fill %.0f %.0f %.0f %.0f %.0f %.0f minecraft:stone_bricks",
                     x - 2, Y, z - 3, x + 2, Y + 2, z - 3)));   // a wall 1 thick between it and the player
             case "stair_crawler" -> tl.at(t0, () -> cmd(String.format(Locale.ROOT, "fill %.0f %.0f %.0f %.0f %.0f %.0f minecraft:stone_bricks",
-                    x - 3, Y, z - 2, x + 3, Y + 2, z - 2)));   // a wall 3 high in its way
+                    x - 1, Y, z - 5, x + 1, Y + 2, z - 3)));   // a pillar 3 high: the player waits on top, it has to climb
             default -> {}
         }
         final int fight = t0 + 2;
         tl.at(fight, () -> {
             // facing the curse (yaw 0 looks along +z); Bus Stop Mother is watched first, then turned from
-            cmd(String.format(Locale.ROOT, "tp @s %.2f %.2f %.2f %.1f %.1f", ax, Y, az, 0f, s.hover() > 1.5 ? -12f : 10f));
+            if ("stair_crawler".equals(id))   // on the pillar, looking down its face at the curse coming up it
+                cmd(String.format(Locale.ROOT, "tp @s %.2f %.2f %.2f %.1f %.1f", x, Y + 3, z - 4.3, 0f, 55f));
+            else
+                cmd(String.format(Locale.ROOT, "tp @s %.2f %.2f %.2f %.1f %.1f", ax, Y, az, 0f, s.hover() > 1.5 ? -12f : 10f));
             mc.options.hideGui = true;
             mc.options.setCameraType(FP);
             cmd("execute as " + sel(id, x, z) + " run data merge entity @s {NoAI:0b}");
@@ -223,6 +226,7 @@ final class SmokeCursesLow {
         // ---- death from the 3/4 view (taken where the curse now stands)
         final int dd = d0;
         tl.at(dd, () -> {
+            cmd(String.format(Locale.ROOT, "fill %.0f %.0f %.0f %.0f %.0f %.0f minecraft:air", x - 6, Y, z - 8, x + 6, Y + 5, z + 6));
             cmd("effect clear @s");
             cmd("effect give @s minecraft:resistance infinite 3 true");
             cmd("execute as " + sel(id, x, z) + " run data merge entity @s {NoAI:1b}");
@@ -246,8 +250,9 @@ final class SmokeCursesLow {
         });
         tl.shot(dd + 14, "cl_" + nn + "d_" + id + "_death");
         tl.at(dd + 60, () -> {
-            CurseEntity c = find(mc, id, x, z);
-            boolean gone = c == null || c.isRemoved();
+            var srv = mc.getSingleplayerServer();
+            boolean gone = srv == null || srv.submit(() -> srv.overworld().getEntitiesOfClass(CurseEntity.class,
+                    new AABB(x - 16, Y - 4, z - 16, x + 16, Y + 12, z + 16), c -> c.curseId().equals(id) && !c.isRemoved()).isEmpty()).join();
             if (dying[0] && gone) log("SMOKE curse ok " + id + " died");
             else log("SMOKE FAIL curse " + id + " did not die (dying " + dying[0] + ", removed " + gone + ")");
             mc.options.hideGui = false;
@@ -258,8 +263,10 @@ final class SmokeCursesLow {
     /** Why an attack never landed: the server-side curse's target, gap, walls in between, state and NoAI. */
     static void diagnose(Minecraft mc, String id, double x, double z) {
         var srv = mc.getSingleplayerServer();
-        if (srv == null) return;
-        var lvl = srv.overworld();
+        if (srv != null) srv.submit(() -> diagnoseOnServer(srv.overworld(), id, x, z)).join();
+    }
+
+    private static void diagnoseOnServer(net.minecraft.server.level.ServerLevel lvl, String id, double x, double z) {
         for (CurseEntity c : lvl.getEntitiesOfClass(CurseEntity.class, new AABB(x - 16, Y - 4, z - 16, x + 16, Y + 12, z + 16))) {
             if (!c.curseId().equals(id)) continue;
             var t = c.getTarget();
