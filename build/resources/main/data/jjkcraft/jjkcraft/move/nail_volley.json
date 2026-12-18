@@ -1,0 +1,44 @@
+{
+  "id": "nail_volley",
+  "technique": "straw_doll",
+  "slot": "z",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 15,
+  "cooldown_t": 30,
+  "executor": "projectile",
+  "params": {
+    "count": 3,
+    "damage": 4,
+    "range": 32,
+    "speed": 2.2,
+    "spread_deg": 5,
+    "gravity": 0.01,
+    "embeds": true,
+    "bounce": 0,
+    "lateral_gap": 0.2,
+    "strike_forward": 0.85,
+    "strike_right": 0.22,
+    "strike_down": 0.2,
+    "nail_size": 1.2,
+    "push": 0.12,
+    "mark_life_t": 600,
+    "max_marks": 24
+  },
+  "tags": [
+    "projectile"
+  ],
+  "anim": {
+    "cast": "jjkcraft:nail_throw"
+  },
+  "vfx": "nail_volley",
+  "sounds": {
+    "cast": "jjkcraft:nail_volley.cast",
+    "travel": "jjkcraft:nail_volley.travel",
+    "impact": "jjkcraft:nail_volley.impact",
+    "voice": "jjkcraft:voice.nail_volley"
+  }
+}

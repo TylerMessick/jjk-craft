@@ -1,0 +1,115 @@
+{
+ "size_x": 104,
+ "size_z": 100,
+ "foundation": 3,
+ "pieces": [
+  {
+   "template": "grounds",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "template": "gate",
+   "offset": [
+    45,
+    2,
+    95
+   ]
+  },
+  {
+   "template": "main_hall",
+   "offset": [
+    36,
+    2,
+    8
+   ]
+  },
+  {
+   "template": "exam_arena",
+   "offset": [
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "template": "dorms",
+   "offset": [
+    78,
+    2,
+    11
+   ]
+  },
+  {
+   "template": "training_ground",
+   "offset": [
+    7,
+    2,
+    53
+   ]
+  },
+  {
+   "template": "forge_room",
+   "offset": [
+    75,
+    2,
+    61
+   ]
+  }
+ ],
+ "markers": {
+  "board": [
+   52,
+   0,
+   36
+  ],
+  "gate_view": [
+   52,
+   0,
+   97
+  ],
+  "arena_center": [
+   18,
+   0,
+   22
+  ],
+  "examiner": [
+   18,
+   0,
+   14
+  ],
+  "arena_start": [
+   18,
+   0,
+   29
+  ],
+  "arena_exit": [
+   18,
+   0,
+   38
+  ],
+  "dorm_bed": [
+   83,
+   0,
+   47
+  ],
+  "forge": [
+   88,
+   0,
+   70
+  ],
+  "training": [
+   24,
+   0,
+   71
+  ],
+  "hall": [
+   52,
+   2,
+   20
+  ]
+ }
+}

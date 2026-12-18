@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {"source": "finger_bearer", "count": 3},
+    {"source": "rootmaw", "count": 1},
+    {"source": "tidewyrm", "count": 2},
+    {"source": "cindercrown", "count": 1},
+    {"source": "patchwork", "count": 1},
+    {"source": "detention_vault", "count": 3},
+    {"source": "shibuya", "count": 4},
+    {"source": "night_parade", "count": 2},
+    {"source": "culling_game", "count": 1},
+    {"source": "special_wanderer", "count": 2}
+  ]
+}
