@@ -76,7 +76,7 @@ public final class CounterFx {
     /** When each tracked state last switched, per entity, for the open and close animations. */
     private static final class Trans {
         boolean sd, amp, rct;
-        float sdAt = -100, ampAt = -100, rctAt = -100;
+        float sdAt = -100, ampAt = -100, rctAt = -100, rctSeen = -100;
     }
 
     private static final Map<Integer, Trans> TRANS = new HashMap<>();
@@ -119,8 +119,10 @@ public final class CounterFx {
                 TrackedState ts = ClientNet.tracked(pl.getId());
                 int flags = ts == null ? 0 : ts.flags();
                 Trans tr = TRANS.computeIfAbsent(pl.getId(), k -> new Trans());
-                boolean sd = (flags & TrackedState.SIMPLE_DOMAIN) != 0, amp = (flags & TrackedState.AMPLIFICATION) != 0,
-                        rct = (flags & TrackedState.RCT) != 0;
+                boolean sd = (flags & TrackedState.SIMPLE_DOMAIN) != 0, amp = (flags & TrackedState.AMPLIFICATION) != 0;
+                // the server's healing flag can flicker between heal ticks: hold it on for half a second after it was last seen
+                if ((flags & TrackedState.RCT) != 0) tr.rctSeen = time;
+                boolean rct = time - tr.rctSeen < 10;
                 if (sd != tr.sd) { tr.sd = sd; tr.sdAt = time; }
                 if (amp != tr.amp) { tr.amp = amp; tr.ampAt = time; }
                 if (rct != tr.rct) { tr.rct = rct; tr.rctAt = time; }
