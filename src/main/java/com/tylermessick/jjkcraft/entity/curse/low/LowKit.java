@@ -161,8 +161,18 @@ public final class LowKit {
      */
     public static void goal(CurseEntity e, int priority, net.minecraft.world.entity.ai.goal.Goal g) {
         Class<?> k = g.getClass();
-        e.goalSelector.removeAllGoals(x -> x.getClass() == k);
+        drop(e, x -> x.getClass() == k);
         e.goalSelector.addGoal(priority, g);
+    }
+
+    /**
+     * Removes goals the way GoalSelector.removeGoal does, stopping any that is running first (removeAllGoals only
+     * drops them from the set, so a running one keeps its MOVE/LOOK flags locked and the mob never moves again).
+     */
+    public static void drop(CurseEntity e, java.util.function.Predicate<net.minecraft.world.entity.ai.goal.Goal> which) {
+        java.util.List<net.minecraft.world.entity.ai.goal.Goal> gone = new java.util.ArrayList<>();
+        for (var w : e.goalSelector.getAvailableGoals()) if (which.test(w.getGoal())) gone.add(w.getGoal());
+        gone.forEach(e.goalSelector::removeGoal);
     }
 
     public static long now(CurseEntity e) {

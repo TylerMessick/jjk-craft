@@ -27,7 +27,7 @@ public final class DrainEye {
         CurseBehaviors.register("drain_gaze", new CurseBehavior() {
             @Override
             public void goals(CurseEntity e) {
-                e.goalSelector.removeAllGoals(g -> g instanceof RandomStrollGoal);
+                LowKit.drop(e, g -> g instanceof RandomStrollGoal);
                 var kb = e.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
                 if (kb != null) kb.setBaseValue(1.0);
                 LowKit.goal(e, 2, new Stare(e));

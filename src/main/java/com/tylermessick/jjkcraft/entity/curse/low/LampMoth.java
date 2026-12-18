@@ -26,7 +26,7 @@ public final class LampMoth {
         CurseBehaviors.register("lamp_dive", new CurseBehavior() {
             @Override
             public void goals(CurseEntity e) {
-                e.goalSelector.removeAllGoals(g -> g instanceof RandomStrollGoal);
+                LowKit.drop(e, g -> g instanceof RandomStrollGoal);
                 e.setNoGravity(true);
                 LowKit.goal(e, 2, new Dive(e));
             }
