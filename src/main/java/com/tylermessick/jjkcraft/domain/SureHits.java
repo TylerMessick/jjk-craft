@@ -21,6 +21,7 @@ public final class SureHits {
 
     /** Called once from common setup. The domain content agent adds its executors here. */
     public static void init() {
+        com.tylermessick.jjkcraft.domain.content.DomainContent.init();
     }
 
 }

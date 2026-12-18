@@ -73,6 +73,14 @@ public final class CastPipeline {
     /** CE refunded on an interrupt (section 5). */
     public static final float INTERRUPT_REFUND = 0.5f;
 
+    /**
+     * Domain hooks (M3 domain content): a move cast for free (no CE, no cooldown, no toggle drain), e.g. Ten Shadows
+     * summons inside the caster's own Chimera Shadow Garden; and a player who cannot act at all (Unlimited Void's
+     * information overload), refused like a cinematic lock.
+     */
+    public static java.util.function.BiPredicate<ServerPlayer, MoveDef> FREE = (pl, mv) -> false;
+    public static java.util.function.Predicate<ServerPlayer> STUNNED = pl -> false;
+
     static final class Cast {
         final String slot;
         final MoveDef move;
@@ -167,11 +175,12 @@ public final class CastPipeline {
         }
 
         // spend, cooldown, broadcast
-        float cost = Moves.cost(d, m);
+        boolean free = FREE.test(p, m);
+        float cost = free ? 0f : Moves.cost(d, m);
         d.ce = Math.max(0f, d.ce - cost);
         ctx.spent = cost;
-        if (m.cost().hpCost() > 0) p.setHealth(Math.max(1f, p.getHealth() - m.cost().hpCost()));
-        if (m.cooldownT() > 0) d.cooldowns.put(key, now + m.cooldownT());
+        if (m.cost().hpCost() > 0 && !free) p.setHealth(Math.max(1f, p.getHealth() - m.cost().hpCost()));
+        if (m.cooldownT() > 0 && !free) d.cooldowns.put(key, now + m.cooldownT());
         Cast c = new Cast(slot, m, exec, ctx);
         st.cast = c;
         announce(p, m, ctx, false);
@@ -197,10 +206,11 @@ public final class CastPipeline {
         if (!Moves.owns(p.registryAccess(), d, m)) return Reject.NOT_OWNED;
         if (!Moves.unlocked(d, m)) return Reject.LOCKED;
         if (d.burnedOut(now) && !m.tags().contains("tool")) return Reject.BURNOUT;
-        if (Freeze.isLocked(p) || CinematicLock.isActive(p)) return Reject.CINEMATIC;
+        if (Freeze.isLocked(p) || CinematicLock.isActive(p) || STUNNED.test(p)) return Reject.CINEMATIC;
+        boolean free = FREE.test(p, m);
         Long ready = d.cooldowns.get(Moves.key(m));
-        if (ready != null && ready > now) return Reject.COOLDOWN;
-        float need = m.isToggle() ? Moves.drainPerTick(m) : Moves.cost(d, m);
+        if (ready != null && ready > now && !free) return Reject.COOLDOWN;
+        float need = free ? 0f : m.isToggle() ? Moves.drainPerTick(m) : Moves.cost(d, m);
         if (d.ce < need || (m.isToggle() && d.ce <= 0)) return Reject.LOW_CE;
         if (m.cost().hpCost() > 0 && p.getHealth() <= m.cost().hpCost()) return Reject.LOW_HP;
         if (d.simpleDomainOn || d.amplificationOn) return Reject.STATE;
@@ -301,12 +311,12 @@ public final class CastPipeline {
         if (!st.toggles.isEmpty()) {
             boolean synced = false;
             for (Cast t : new ArrayList<>(st.toggles.values())) {
-                float drain = Moves.drainPerTick(t.move);
+                float drain = FREE.test(p, t.move) ? 0f : Moves.drainPerTick(t.move);
                 if (d.burnedOut(now) && !t.move.tags().contains("tool")) {
                     endToggle(p, st, t, MoveExecutor.StopReason.OUT_OF_CE, S2CCastEnd.OUT_OF_CE);
                     continue;
                 }
-                if (d.ce < drain || d.ce <= 0) {
+                if (drain > 0 && (d.ce < drain || d.ce <= 0)) {
                     d.ce = 0;
                     endToggle(p, st, t, MoveExecutor.StopReason.OUT_OF_CE, S2CCastEnd.OUT_OF_CE);
                     synced = true;

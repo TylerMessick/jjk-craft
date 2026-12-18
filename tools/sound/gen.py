@@ -433,12 +433,88 @@ x += ring(380, 1.5, (1, 2.4, 3.9), (0.25, 0.12, 0.07), (0.6, 0.3, 0.15)) + crack
 x += place(np.zeros(n), sum(burst(0.1, 0.02, 300, 2000) * 0.4 for _ in range(1)), 0.05) + lp(noise(1.5), 160) * env(n, 0.01, 0.5, 2.5) * 0.6
 M['hammer_slam/impact'] = norm(tame(fadeout(sat(x, 2.2), 0.3)), 0.85)
 
+# --------------------------------------------------------------- Domains (M3 domain content): Unlimited Void, Chimera Shadow Garden, barrier
+moveseed('domain_unlimited_void')
+# cast: a slow breath in, held, out, then silence with the faintest sub beginning to rise under it
+n = int(SR * 1.7); x = np.zeros(n)
+inhale = bp(noise(0.55), 500, 2600) * penv(0.55, [(0, 0), (0.4, 0.5), (0.55, 0)])
+exhale = bp(noise(0.5), 300, 1800) * penv(0.5, [(0, 0), (0.05, 0.4), (0.5, 0)])
+x = place(x, inhale, 0.0); x = place(x, exhale, 0.62)
+x += sine(expsweep(28, 40, 1.7), 1.7) * penv(1.7, [(0, 0), (1.2, 0), (1.7, 0.35)])
+M['domain/uv_cast'] = norm(tame(x, 6000), 0.55)
+# swell: the barrier closes and the void opens; a sub pressure wave blooming into an airy original choir pad
+L = 2.6; n = int(SR * L)
+sub = sine(expsweep(32, 55, L, 0.6), L) * penv(L, [(0, 0), (0.25, 1), (1.6, 0.6), (L, 0)])
+pad_ = choir(L, (110, 164.8, 220, 277.2), rise=1.06) * penv(L, [(0, 0), (0.5, 0.2), (1.2, 0.8), (L, 0)])
+air = bp(noise(L), 2500, 7000) * penv(L, [(0, 0), (0.6, 0.15), (L, 0)])
+M['domain/uv_swell'] = norm(tame(fadeout(sub * 0.9 + pad_ * 0.5 + air * 0.4, 0.5), 7000), 0.85)
+# chime: a glassy inharmonic bell with a shimmer of high partials, as the eyes open
+n = int(SR * 1.8)
+x = ring(1318, 1.8, (1, 2.76, 5.4, 8.9), (1.4, 0.8, 0.4, 0.2), (1, 0.45, 0.25, 0.12), detune=0.002)
+x += ring(1975, 1.8, (1, 2.1), (1.0, 0.5), (0.3, 0.15)) * 0.6
+x += bp(noise(1.8), 5000, 8000) * env(n, 0.002, 0.4, 3) * 0.08
+M['domain/uv_chime'] = norm(tame(x, 8000), 0.6)
+# ambience: the void's pad, slow and wide: a drone, a breathing choir and distant shimmer (seamless 6 s)
+L = 6.0; tt = t(L + 0.6)
+drone = sum(a * np.sin(2 * np.pi * f * tt + ph) for f, a, ph in ((55, 0.5, 0), (82.4, 0.3, 1.1), (110.3, 0.2, 2.0)))
+voices = choir(L + 0.6, (220, 277.2, 329.6, 440), rise=1.0, vib=3.0) * (0.6 + 0.4 * np.sin(2 * np.pi * tt / (L / 2)))
+shimmer = bp(noise(L + 0.6), 4000, 7500) * (0.5 + 0.5 * np.sin(2 * np.pi * tt / L * 3)) * 0.1
+M['domain/uv_ambience'] = norm(loopify(tame(drone * 0.5 + voices * 0.35 + shimmer, 6500), L), 0.45)
+# sure-hit pulse: a rush of information pouring in: rising streaming noise, digital ticks, a high glint
+L = 1.0; n = int(SR * L)
+rush = sweep_bp(noise(L), 400, 4500) * penv(L, [(0, 0), (0.55, 1), (0.8, 0.4), (L, 0)])
+x = rush * 0.8 + ticks(L, 260, 0.003, 1500, 6000) * penv(L, [(0, 0.2), (0.6, 1), (L, 0)]) * 0.6
+x += ring(2637, L, (1, 2.2), (0.3, 0.2), (0.3, 0.15)) * penv(L, [(0, 0), (0.5, 0), (0.55, 1), (L, 1)])
+M['domain/uv_pulse'] = norm(tame(fadeout(x, 0.2), 8000), 0.7)
+
+moveseed('domain_chimera_shadow_garden')
+# cast: shadow welling up under the hands, a low growl of the shikigami beneath
+L = 1.5
+x = ink_rise(L, 0.9) + growl(L, 52, 0.6) * penv(L, [(0, 0), (0.8, 0.25), (L, 0)]) * 0.5
+M['domain/csg_cast'] = norm(tame(fadeout(x, 0.25), 5000), 0.75)
+# swell: the ink floods outward over the ground; a dark low choir under it and drips falling into it
+L = 2.2; n = int(SR * L)
+flood = lp(noise(L), 700) * penv(L, [(0, 0), (0.3, 1), (1.4, 0.5), (L, 0)]) + bp(noise(L), 120, 400) * penv(L, [(0, 0), (0.4, 0.8), (L, 0)])
+dark = choir(L, (65.4, 98, 130.8), rise=0.97, vib=2.5) * penv(L, [(0, 0), (0.5, 0.6), (L, 0)])
+drips = bubbles(L, 18, 200, 900, 0.04) * penv(L, [(0, 0), (0.6, 1), (L, 0.5)])
+M['domain/csg_swell'] = norm(tame(fadeout(flood * 0.8 + dark * 0.5 + drips * 0.6, 0.4), 5000), 0.8)
+# ambience: slow drips, a low liquid hum and the odd ripple (seamless 5 s)
+L = 5.0; tt = t(L + 0.6)
+hum = (np.sin(2 * np.pi * 46 * tt) * 0.4 + lp(noise(L + 0.6), 180) * 0.5) * (0.7 + 0.3 * np.sin(2 * np.pi * tt / L))
+drips = bubbles(L + 0.6, 3.5, 250, 1100, 0.05) * 0.8
+M['domain/csg_ambience'] = norm(loopify(tame(hum + drips, 4500), L), 0.4)
+# pulse: one slow swell of the ink floor
+L = 0.9
+x = lp(noise(L), 400) * penv(L, [(0, 0), (0.35, 1), (L, 0)]) + sine(expsweep(70, 50, L), L) * penv(L, [(0, 0), (0.3, 0.4), (L, 0)])
+M['domain/csg_pulse'] = norm(tame(x, 3000), 0.5)
+
+moveseed('domain_barrier')
+# close: ink rushing up from the ground and over, sealing with a deep hollow thump
+L = 1.4; n = int(SR * L)
+rushup = sweep_bp(noise(L), 150, 1600) * penv(L, [(0, 0), (0.9, 1), (1.05, 0.3), (L, 0)])
+gloop = bubbles(L, 30, 80, 400, 0.06) * penv(L, [(0, 0.3), (0.9, 1), (L, 0)])
+seal = place(np.zeros(n), thump(0.45, 80, 30, 0.2, 0.002) * 1.3 + lp(noise(0.45), 300) * env(int(SR * 0.45), 0.002, 0.15, 3) * 0.6, 0.95)
+M['domain/barrier_close'] = norm(tame(rushup * 0.8 + gloop * 0.5 + seal, 6000), 0.85)
+# crack: a hard glassy snap with a short ring
+L = 0.7; n = int(SR * L)
+x = burst(L, 0.02, 1500, 7000) * 1.2 + crackle(L, 500, 0.002) * env(n, 0, 0.2, 4) * 0.8
+x += ring(1700, L, (1, 2.4, 4.1), (0.25, 0.15, 0.08), (0.5, 0.3, 0.2)) + thump(L, 120, 60, 0.06) * 0.5
+M['domain/barrier_crack'] = norm(tame(sat(x, 1.8), 8000), 0.8)
+# shatter: the shell breaks everywhere: a burst, a shower of glassy shards falling, ink spraying, a rumble under it
+L = 2.4; n = int(SR * L); x = np.zeros(n)
+x += burst(L, 0.08, 400, 7000) * 1.3 + thump(L, 90, 30, 0.35, 0.002) * 1.3
+for k in range(26):
+    at = 0.03 + rng.random() * 1.4
+    x = place(x, ring(1200 + rng.random() * 2600, 0.5, (1, 2.3), (0.15, 0.08), (0.4, 0.2)) * (0.5 + rng.random() * 0.5), at)
+x += lp(noise(L), 160) * env(n, 0.02, 0.9, 2) * 0.8 + bubbles(L, 26, 150, 700, 0.04) * penv(L, [(0, 0), (0.2, 1), (L, 0)]) * 0.5
+M['domain/barrier_shatter'] = norm(tame(fadeout(sat(x, 1.6), 0.5), 8000), 0.88)
+
 S.update(M)
 
 os.makedirs(os.path.join(OUT, 'sounds'), exist_ok=True)
 def decoded(f): return subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-f', 's16le', '-'], capture_output=True, check=True).stdout
 for name, x in S.items():
-    x = x if name in M and name.endswith('/travel') else pad(x, 0.02)  # loops stay seamless, one-shots get a short tail
+    x = x if name in M and (name.endswith('/travel') or name.endswith('_ambience')) else pad(x, 0.02)  # loops stay seamless, one-shots get a short tail
     dst = os.path.join(OUT, 'sounds', name + '.ogg')
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
@@ -477,5 +553,11 @@ for mv in MOVE_IDS:
 for mv in MOVE_IDS:
     sj[f'voice.{mv}'] = {'sounds': []}
 assert all(f'{mv}/{l}' in S for mv in MOVE_IDS for l in ('cast', 'travel', 'impact'))
+# domains (M3 domain content): expansion casts and swells, interior ambience loops, sure-hit pulses, the barrier; empty voice slots
+for k in ['uv_cast', 'uv_swell', 'uv_chime', 'uv_ambience', 'uv_pulse', 'csg_cast', 'csg_swell', 'csg_ambience', 'csg_pulse',
+          'barrier_close', 'barrier_crack', 'barrier_shatter']:
+    sj[f'domain.{k}'] = {'subtitle': f'subtitles.jjkcraft.domain.{k}', 'sounds': [f'jjkcraft:domain/{k}']}
+for v in ['domain_unlimited_void', 'domain_chimera_shadow_garden']:
+    sj[f'voice.{v}'] = {'sounds': []}
 json.dump(sj, open(os.path.join(OUT, 'sounds.json'), 'w'), indent=2)
 print('sounds:', ', '.join(S))

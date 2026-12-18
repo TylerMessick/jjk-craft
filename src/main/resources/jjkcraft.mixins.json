@@ -12,6 +12,7 @@
     "client.CameraMixin",
     "client.HumanoidModelMixin",
     "client.ItemInHandLayerMixin",
+    "client.LevelRendererMixin",
     "client.LivingEntityRendererMixin",
     "client.PatchedItemInHandLayerMixin"
   ],

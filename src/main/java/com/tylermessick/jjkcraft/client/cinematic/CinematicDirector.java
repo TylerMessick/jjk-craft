@@ -33,6 +33,9 @@ public final class CinematicDirector {
     static CinematicData data;
     static Entity caster;
     static final List<Entity> participants = new ArrayList<>();
+    /** Ids of the caster and participants, to find them again after a dimension change (domain teleport). */
+    static int casterId = -1;
+    static final List<Integer> participantIds = new ArrayList<>();
     static boolean shortMode, takeover;
     static long startTick;
     static float startPartial;
@@ -60,6 +63,9 @@ public final class CinematicDirector {
         data = d;
         caster = c;
         participants.clear();
+        casterId = p.caster();
+        participantIds.clear();
+        participantIds.addAll(p.participants());
         for (int id : p.participants()) {
             Entity e = mc.level.getEntity(id);
             if (e != null) participants.add(e);
@@ -88,13 +94,56 @@ public final class CinematicDirector {
         if (takeover) blendFrames = 4;
         data = null;
         caster = null;
+        casterId = -1;
         participants.clear();
+        participantIds.clear();
         takeover = false;
         PostFx.reset();
     }
 
     public static boolean active() {
         return data != null;
+    }
+
+    /** Entity id of the running cinematic's caster, or -1. */
+    public static int casterId() {
+        return data == null ? -1 : casterId;
+    }
+
+    /** The running cinematic's caster as this client sees it now (null when none or not loaded). */
+    public static Entity caster() {
+        refresh();
+        return data == null ? null : caster;
+    }
+
+    public static boolean shortMode() {
+        return shortMode;
+    }
+
+    /**
+     * After a dimension change (a domain moves everyone into its instance mid-cinematic) the entities held are gone:
+     * look the caster and participants up again by id in the current level so the camera follows them there.
+     */
+    static void refresh() {
+        Minecraft mc = Minecraft.getInstance();
+        if (data == null || mc.level == null) return;
+        if (caster == null || caster.isRemoved() || caster.level() != mc.level) {
+            Entity c = mc.level.getEntity(casterId);
+            if (c != null) caster = c;
+        }
+        boolean stale = false;
+        for (Entity e : participants) if (e.isRemoved() || e.level() != mc.level) stale = true;
+        if (stale || participants.size() < participantIds.size()) {
+            List<Entity> now = new ArrayList<>();
+            for (int id : participantIds) {
+                Entity e = mc.level.getEntity(id);
+                if (e != null) now.add(e);
+            }
+            if (!now.isEmpty()) {
+                participants.clear();
+                participants.addAll(now);
+            }
+        }
     }
 
     /** True while the local player is a participant whose input is locked. */
@@ -121,6 +170,7 @@ public final class CinematicDirector {
     /** Called every client tick: timed sounds, shake, end-of-range fallback. */
     public static void tick() {
         if (data == null) return;
+        refresh();
         float t = time(0);
         float end = shortMode ? data.shortEnd() : data.length();
         if (t > end + 0.5f) {
@@ -153,6 +203,7 @@ public final class CinematicDirector {
     public static double[] camera(float partial, Vec3 playerEye, float playerYaw, float playerPitch, float playerFov) {
         float[] sh = Shake.sample(Minecraft.getInstance().level == null ? 0 : Minecraft.getInstance().level.getGameTime() + partial);
         if (locked()) {
+            refresh();
             double[] cam = evalCamera(time(partial), partial);
             if (cam == null) return null;
             lastCamPos = new Vec3(cam[0], cam[1], cam[2]);

@@ -46,6 +46,12 @@ public final class TenShadowsMoves {
         Hit.addBlocker(h -> h.attacker() instanceof Player p && ShadowTravel.submerged(p));
     }
 
+    /**
+     * How many of each shikigami one summon brings up for this caster (Chimera Shadow Garden: 2 while inside). Set by the
+     * domain content; Rabbit Escape's swarm and a Nue that carries the caster are never doubled.
+     */
+    public static java.util.function.ToIntFunction<net.minecraft.world.entity.LivingEntity> SUMMON_COPIES = c -> 1;
+
     public static ShadowData data(Player p) {
         return p.getData(DATA);
     }

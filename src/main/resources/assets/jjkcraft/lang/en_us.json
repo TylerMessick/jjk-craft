@@ -181,5 +181,19 @@
   "key.jjkcraft.domain": "Domain Expansion (hold)",
   "key.jjkcraft.simple_domain": "Simple Domain (Alt: Domain Amplification)",
   "key.jjkcraft.rct": "Reverse Cursed Technique (hold; tap to cleanse; Alt to clear burnout)",
-  "entity.jjkcraft.domain_barrier": "Domain Barrier"
+  "entity.jjkcraft.domain_barrier": "Domain Barrier",
+  "domain.jjkcraft.unlimited_void.desc": "Closed domain. Everyone inside is buried in infinite information: players freeze for 4 s, then 1 s free, over and over; mobs freeze for the whole domain. Nothing you have frozen can hurt you.",
+  "domain.jjkcraft.chimera_shadow_garden.desc": "Incomplete domain, no barrier: the ground in range turns to liquid shadow. While you stand in it your shikigami come for free and two of each, and Shadow Travel works anywhere, whatever the light.",
+  "subtitles.jjkcraft.domain.uv_cast": "A slow breath",
+  "subtitles.jjkcraft.domain.uv_swell": "Unlimited Void opens",
+  "subtitles.jjkcraft.domain.uv_chime": "Eyes open",
+  "subtitles.jjkcraft.domain.uv_ambience": "The void hums",
+  "subtitles.jjkcraft.domain.uv_pulse": "Information floods in",
+  "subtitles.jjkcraft.domain.csg_cast": "Shadow wells up",
+  "subtitles.jjkcraft.domain.csg_swell": "Chimera Shadow Garden spreads",
+  "subtitles.jjkcraft.domain.csg_ambience": "Shadow drips",
+  "subtitles.jjkcraft.domain.csg_pulse": "The shadow floor swells",
+  "subtitles.jjkcraft.domain.barrier_close": "Domain barrier closes",
+  "subtitles.jjkcraft.domain.barrier_crack": "Domain barrier cracks",
+  "subtitles.jjkcraft.domain.barrier_shatter": "Domain barrier shatters"
 }

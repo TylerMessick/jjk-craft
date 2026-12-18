@@ -2,7 +2,7 @@
 """Smoke-scene sections, shared by tools/check_smoke.py (per-section summary) and the CI montage step.
 
 A screenshot belongs to a section by the first digit of its number prefix (smoke_<NN...>_<name>.png):
-0x/1x M0-M1, 4x Limitless, 5x Ten Shadows, 6x Straw Doll; anything else is "other".
+0x/1x M0-M1, 4x Limitless, 5x Ten Shadows, 6x Straw Doll, 9x domain content; anything else is "other".
 
   python3 tools/smoke_sections.py montage <screenshots dir> <out dir> [title]
 writes montage-<section>.jpg per section (ImageMagick montage, JPEG quality 80, 480x270 tiles labelled
@@ -14,6 +14,7 @@ SECTIONS = [  # (key, label, first digits, technique id in the move data)
     ('limitless', 'Limitless', '4', 'limitless'),
     ('ten-shadows', 'Ten Shadows', '5', 'ten_shadows'),
     ('straw-doll', 'Straw Doll', '6', 'straw_doll'),
+    ('domain-content', 'Domain content', '9', None),
 ]
 OTHER = ('other', 'Other', '', None)
 
