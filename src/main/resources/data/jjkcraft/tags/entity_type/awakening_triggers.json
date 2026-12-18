@@ -1,17 +1,11 @@
 {
+  "replace": true,
   "values": [
-    "minecraft:zombie",
-    "minecraft:husk",
-    "minecraft:drowned",
-    "minecraft:zombie_villager",
-    "minecraft:skeleton",
-    "minecraft:stray",
-    "minecraft:spider",
-    "minecraft:cave_spider",
-    "minecraft:creeper",
-    "minecraft:witch",
-    "minecraft:slime",
-    "minecraft:phantom",
-    "minecraft:silverfish"
+    "jjkcraft:fly_head",
+    "jjkcraft:crawling_mouth",
+    "jjkcraft:grass_lurker",
+    "jjkcraft:jar_head",
+    "jjkcraft:lamp_moth",
+    "jjkcraft:drain_eye"
   ]
 }
