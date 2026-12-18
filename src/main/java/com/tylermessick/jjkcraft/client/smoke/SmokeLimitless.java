@@ -193,7 +193,7 @@ final class SmokeLimitless {
         add(4, () -> face(mc, -99, 0));
         add(21, () -> { redMark(mc); down("c"); });
         add(0, () -> up("c"));
-        redShots(mc, 24, () -> {}, 5, "45d_red_from_20_blocks", 9, "45e_red_from_20_blocks_late");
+        redShots(mc, 24, () -> turn(mc, 14), 5, "45d_red_from_20_blocks", 9, "45e_red_from_20_blocks_late"); // turned so it shows beside the player
         add(2, () -> expect("red"));
 
         // ---- Maximum Blue among mobs at an angle (yaw 125, 35 degrees off west toward north): the well lands 12 blocks
