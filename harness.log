@@ -1,0 +1,12 @@
+[twoclient 16:08:06] building launch scripts
+wrote /home/runner/work/jjk-craft/jjk-craft/build/twoclient/twoServer.sh (2 jvm args, 99 classpath entries)
+wrote /home/runner/work/jjk-craft/jjk-craft/build/twoclient/twoClientA.sh (2 jvm args, 99 classpath entries)
+wrote /home/runner/work/jjk-craft/jjk-craft/build/twoclient/twoClientB.sh (2 jvm args, 99 classpath entries)
+[twoclient 16:08:31] starting server
+[twoclient 16:08:49] server up: Done (0.875s)
+[twoclient 16:08:49] starting client A
+[twoclient 16:09:04] starting client B
+[twoclient 16:10:27] client A ended (exit 0)
+[twoclient 16:10:27] client B ended (exit 0)
+[twoclient 16:10:27] stopping server
+[twoclient 16:10:27] done
