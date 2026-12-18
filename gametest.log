@@ -1,0 +1,605 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :generateModMetadata UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 131 artifacts from /home/runner/work/jjk-craft/jjk-craft/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/c1feca4b523888876f22164a64feb377e463085f/17.json
+
+> Task :writeGameTestServerLegacyClasspath
+> Task :prepareGameTestServerRun
+
+> Task :runGameTestServer
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[03:31:09] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430]
+[03:31:09] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[03:31:09] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[03:31:09] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[03:31:09] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[03:31:10] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[03:31:10] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Epic Fight 21.17.3.1 (epicfight)
+		GeckoLib 4 4.9.6 (geckolib)
+		Jujutsu Craft 0.1.0 (jjkcraft)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.268 (neoforge)
+[03:31:10] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[03:31:10] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[03:31:10] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[03:31:10] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[03:31:10] [main/WARN] [mixin/]: Reference map 'epicfight.mixins.refmap.json' for epicfight.mixins.json could not be read. If this is a development environment you can ignore this message
+[03:31:12] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[03:31:17] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[03:31:17] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[03:31:17] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[03:31:17] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[03:31:17] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[03:31:17] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[03:31:17] [modloading-worker-0/INFO] [co.ty.jj.JjkCraft/]: Jujutsu Craft loading
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:combo_attacks
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:guard
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:impact_guard
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:last_active, epicfight:parry_motion_counter, epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:parrying
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks, epicfight:resisting_damage_type, epicfight:tick_record] for epicfight:adaptive_skin
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks, epicfight:entity_id] for epicfight:bonebreaker
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:entity_id, epicfight:tick_record] for epicfight:vengeance
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall, epicfight:fall_distance] for epicfight:meteor_slam
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks] for epicfight:revelation
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall, epicfight:jump_key_pressed_last_tick, epicfight:jump_count] for epicfight:phantom_ascent
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
+[03:31:18] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[03:31:18] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+java.nio.file.NoSuchFileException: server.properties
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261) ~[?:?] {}
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380) ~[?:?] {}
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432) ~[?:?] {}
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:420) ~[?:?] {}
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.Settings.loadFromFile(Settings.java:38) ~[neoforge-21.1.268.jar%23125!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:132) ~[neoforge-21.1.268.jar%23125!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:12) ~[neoforge-21.1.268.jar%23125!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:125) ~[neoforge-21.1.268.jar%23125!/:?] {re:classloading}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.serverService(CommonLaunchHandler.java:128) ~[loader-4.0.45.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeServerDevLaunchHandler.runService(NeoForgeServerDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+[03:31:18] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[03:31:18] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/jjk-craft/jjk-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[03:31:18] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/jjk-craft/jjk-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[03:31:18] [main/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [jjkcraft]
+[03:31:19] [Worker-Main-3/INFO] [epicfight/]: Generated conditional modifier: epicfight:bokken/generated/modifier/ochs
+[03:31:19] [Worker-Main-3/INFO] [epicfight/]: Generated moveset modifier: epicfight:bokken/generated/modifier/ochs
+[03:31:19] [main/INFO] [minecraft/RecipeManager]: Loaded 1322 recipes
+[03:31:19] [main/INFO] [minecraft/AdvancementTree]: Loaded 1431 advancements
+[03:31:19] [main/WARN] [epicfight/]: Skill epicfight:air_slash doesn't exist in the registry.
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:shield from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:trident from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:bokken from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:fist from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:pickaxe from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:crossbow from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:spear from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:hoe from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:dagger from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:greatsword from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:tachi from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:axe from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:armor from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:bow from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:shovel from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:longsword from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:map from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:sword from register
+[03:31:19] [main/INFO] [epicfight/]: Pulling epicfight:uchigatana from register
+[03:31:19] [main/WARN] [epicfight/]: Error while deserializing datapack for minecraft:wooden_sword: No value present
+[03:31:20] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[03:31:20] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[03:31:21] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 279 ms
+[03:31:21] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[03:31:21] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[03:31:21] [Server thread/INFO] [minecraft/GameTestServer]: 19 tests are now running at position 5381057, -59, -9958415!
+[03:31:21] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (19 tests)...
+[03:31:21] [Server thread/INFO] [minecraft/GameTestServer]: [                   ]
+java.lang.ClassCastException: class net.minecraft.gametest.framework.GameTestHelper$1 cannot be cast to class net.minecraft.server.level.ServerPlayer (net.minecraft.gametest.framework.GameTestHelper$1 and net.minecraft.server.level.ServerPlayer are in module minecraft@1.21.1 of loader 'TRANSFORMER' @5b22b970)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerVanillaEntityPatches$0(CommonEntityPatchProvider.java:49)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerEntityPatchUnsafe$4(CommonEntityPatchProvider.java:121)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.getCapability(CommonEntityPatchProvider.java:154)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.AttachmentEntityPatchProvider.<init>(AttachmentEntityPatchProvider.java:24)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.AttachmentHolder.getData(AttachmentHolder.java:78)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.IAttachmentHolder.getData(IAttachmentHolder.java:47)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.EpicFightCapabilities.getUnparameterizedEntityPatch(EpicFightCapabilities.java:145)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.api.event.impl.VanillaEntityEventHooks.onConstruct(VanillaEntityEventHooks.java:71)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityConstructing(NeoForgeEntityEvent.java:20)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.<init>(Entity.java:272)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.<init>(LivingEntity.java:267)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.player.Player.<init>(Player.java:203)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper$1.<init>(GameTestHelper.java:275)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.makeMockPlayer(GameTestHelper.java:275)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.CeTests.regenCapsAtMaxAndSkipsHeavenlyRestriction(CeTests.java:66)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:22)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42)
+	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.lang.ClassCastException: class net.minecraft.gametest.framework.GameTestHelper$1 cannot be cast to class net.minecraft.server.level.ServerPlayer (net.minecraft.gametest.framework.GameTestHelper$1 and net.minecraft.server.level.ServerPlayer are in module minecraft@1.21.1 of loader 'TRANSFORMER' @5b22b970)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerVanillaEntityPatches$0(CommonEntityPatchProvider.java:49)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerEntityPatchUnsafe$4(CommonEntityPatchProvider.java:121)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.getCapability(CommonEntityPatchProvider.java:154)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.AttachmentEntityPatchProvider.<init>(AttachmentEntityPatchProvider.java:24)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.AttachmentHolder.getData(AttachmentHolder.java:78)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.IAttachmentHolder.getData(IAttachmentHolder.java:47)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.EpicFightCapabilities.getUnparameterizedEntityPatch(EpicFightCapabilities.java:145)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.api.event.impl.VanillaEntityEventHooks.onConstruct(VanillaEntityEventHooks.java:71)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityConstructing(NeoForgeEntityEvent.java:20)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.<init>(Entity.java:272)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.<init>(LivingEntity.java:267)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.player.Player.<init>(Player.java:203)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper$1.<init>(GameTestHelper.java:275)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.makeMockPlayer(GameTestHelper.java:275)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.CinematicTests.pvpForcesShort(CinematicTests.java:53)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:22)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42)
+	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.lang.ClassCastException: class net.minecraft.gametest.framework.GameTestHelper$1 cannot be cast to class net.minecraft.server.level.ServerPlayer (net.minecraft.gametest.framework.GameTestHelper$1 and net.minecraft.server.level.ServerPlayer are in module minecraft@1.21.1 of loader 'TRANSFORMER' @5b22b970)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerVanillaEntityPatches$0(CommonEntityPatchProvider.java:49)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerEntityPatchUnsafe$4(CommonEntityPatchProvider.java:121)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.getCapability(CommonEntityPatchProvider.java:154)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.AttachmentEntityPatchProvider.<init>(AttachmentEntityPatchProvider.java:24)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.AttachmentHolder.getData(AttachmentHolder.java:78)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.IAttachmentHolder.getData(IAttachmentHolder.java:47)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.EpicFightCapabilities.getUnparameterizedEntityPatch(EpicFightCapabilities.java:145)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.api.event.impl.VanillaEntityEventHooks.onConstruct(VanillaEntityEventHooks.java:71)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityConstructing(NeoForgeEntityEvent.java:20)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.<init>(Entity.java:272)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.<init>(LivingEntity.java:267)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.player.Player.<init>(Player.java:203)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper$1.<init>(GameTestHelper.java:275)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.makeMockPlayer(GameTestHelper.java:275)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.CinematicTests.pvpForcesShort(CinematicTests.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:22)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42)
+	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.lang.ClassCastException: class net.minecraft.gametest.framework.GameTestHelper$1 cannot be cast to class net.minecraft.server.level.ServerPlayer (net.minecraft.gametest.framework.GameTestHelper$1 and net.minecraft.server.level.ServerPlayer are in module minecraft@1.21.1 of loader 'TRANSFORMER' @5b22b970)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerVanillaEntityPatches$0(CommonEntityPatchProvider.java:49)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerEntityPatchUnsafe$4(CommonEntityPatchProvider.java:121)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.getCapability(CommonEntityPatchProvider.java:154)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.AttachmentEntityPatchProvider.<init>(AttachmentEntityPatchProvider.java:24)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.AttachmentHolder.getData(AttachmentHolder.java:78)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.IAttachmentHolder.getData(IAttachmentHolder.java:47)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.EpicFightCapabilities.getUnparameterizedEntityPatch(EpicFightCapabilities.java:145)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.api.event.impl.VanillaEntityEventHooks.onConstruct(VanillaEntityEventHooks.java:71)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityConstructing(NeoForgeEntityEvent.java:20)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.<init>(Entity.java:272)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.<init>(LivingEntity.java:267)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.player.Player.<init>(Player.java:203)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper$1.<init>(GameTestHelper.java:275)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.makeMockPlayer(GameTestHelper.java:275)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.BlackFlashTests.g4Window(BlackFlashTests.java:23)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.BlackFlashTests.hitsInsideWindow(BlackFlashTests.java:32)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:22)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42)
+	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.lang.ClassCastException: class net.minecraft.gametest.framework.GameTestHelper$1 cannot be cast to class net.minecraft.server.level.ServerPlayer (net.minecraft.gametest.framework.GameTestHelper$1 and net.minecraft.server.level.ServerPlayer are in module minecraft@1.21.1 of loader 'TRANSFORMER' @5b22b970)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerVanillaEntityPatches$0(CommonEntityPatchProvider.java:49)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerEntityPatchUnsafe$4(CommonEntityPatchProvider.java:121)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.getCapability(CommonEntityPatchProvider.java:154)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.AttachmentEntityPatchProvider.<init>(AttachmentEntityPatchProvider.java:24)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.AttachmentHolder.getData(AttachmentHolder.java:78)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.IAttachmentHolder.getData(IAttachmentHolder.java:47)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.EpicFightCapabilities.getUnparameterizedEntityPatch(EpicFightCapabilities.java:145)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.api.event.impl.VanillaEntityEventHooks.onConstruct(VanillaEntityEventHooks.java:71)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityConstructing(NeoForgeEntityEvent.java:20)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.<init>(Entity.java:272)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.<init>(LivingEntity.java:267)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.player.Player.<init>(Player.java:203)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper$1.<init>(GameTestHelper.java:275)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.makeMockPlayer(GameTestHelper.java:275)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.ZoneTests.zoneKeepsRegenInCombat(ZoneTests.java:37)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:22)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42)
+	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.lang.ClassCastException: class net.minecraft.gametest.framework.GameTestHelper$1 cannot be cast to class net.minecraft.server.level.ServerPlayer (net.minecraft.gametest.framework.GameTestHelper$1 and net.minecraft.server.level.ServerPlayer are in module minecraft@1.21.1 of loader 'TRANSFORMER' @5b22b970)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerVanillaEntityPatches$0(CommonEntityPatchProvider.java:49)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerEntityPatchUnsafe$4(CommonEntityPatchProvider.java:121)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.getCapability(CommonEntityPatchProvider.java:154)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.AttachmentEntityPatchProvider.<init>(AttachmentEntityPatchProvider.java:24)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.AttachmentHolder.getData(AttachmentHolder.java:78)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.IAttachmentHolder.getData(IAttachmentHolder.java:47)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.EpicFightCapabilities.getUnparameterizedEntityPatch(EpicFightCapabilities.java:145)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.api.event.impl.VanillaEntityEventHooks.onConstruct(VanillaEntityEventHooks.java:71)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityConstructing(NeoForgeEntityEvent.java:20)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.<init>(Entity.java:272)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.<init>(LivingEntity.java:267)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.player.Player.<init>(Player.java:203)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper$1.<init>(GameTestHelper.java:275)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.makeMockPlayer(GameTestHelper.java:275)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.CeTests.spendRefusesWhenShort(CeTests.java:79)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:22)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42)
+	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.lang.ClassCastException: class net.minecraft.gametest.framework.GameTestHelper$1 cannot be cast to class net.minecraft.server.level.ServerPlayer (net.minecraft.gametest.framework.GameTestHelper$1 and net.minecraft.server.level.ServerPlayer are in module minecraft@1.21.1 of loader 'TRANSFORMER' @5b22b970)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerVanillaEntityPatches$0(CommonEntityPatchProvider.java:49)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerEntityPatchUnsafe$4(CommonEntityPatchProvider.java:121)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.getCapability(CommonEntityPatchProvider.java:154)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.AttachmentEntityPatchProvider.<init>(AttachmentEntityPatchProvider.java:24)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.AttachmentHolder.getData(AttachmentHolder.java:78)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.IAttachmentHolder.getData(IAttachmentHolder.java:47)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.EpicFightCapabilities.getUnparameterizedEntityPatch(EpicFightCapabilities.java:145)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.api.event.impl.VanillaEntityEventHooks.onConstruct(VanillaEntityEventHooks.java:71)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityConstructing(NeoForgeEntityEvent.java:20)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.<init>(Entity.java:272)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.<init>(LivingEntity.java:267)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.player.Player.<init>(Player.java:203)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper$1.<init>(GameTestHelper.java:275)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.makeMockPlayer(GameTestHelper.java:275)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.BlackFlashTests.g4Window(BlackFlashTests.java:23)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.BlackFlashTests.pingCompensation(BlackFlashTests.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:22)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42)
+	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.lang.ClassCastException: class net.minecraft.gametest.framework.GameTestHelper$1 cannot be cast to class net.minecraft.server.level.ServerPlayer (net.minecraft.gametest.framework.GameTestHelper$1 and net.minecraft.server.level.ServerPlayer are in module minecraft@1.21.1 of loader 'TRANSFORMER' @5b22b970)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerVanillaEntityPatches$0(CommonEntityPatchProvider.java:49)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerEntityPatchUnsafe$4(CommonEntityPatchProvider.java:121)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.getCapability(CommonEntityPatchProvider.java:154)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.AttachmentEntityPatchProvider.<init>(AttachmentEntityPatchProvider.java:24)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.AttachmentHolder.getData(AttachmentHolder.java:78)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.IAttachmentHolder.getData(IAttachmentHolder.java:47)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.EpicFightCapabilities.getUnparameterizedEntityPatch(EpicFightCapabilities.java:145)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.api.event.impl.VanillaEntityEventHooks.onConstruct(VanillaEntityEventHooks.java:71)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityConstructing(NeoForgeEntityEvent.java:20)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.<init>(Entity.java:272)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.<init>(LivingEntity.java:267)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.player.Player.<init>(Player.java:203)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper$1.<init>(GameTestHelper.java:275)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.makeMockPlayer(GameTestHelper.java:275)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.CinematicTests.lockAppliesDamageAtImpactMark(CinematicTests.java:30)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:22)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42)
+	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.lang.ClassCastException: class net.minecraft.gametest.framework.GameTestHelper$1 cannot be cast to class net.minecraft.server.level.ServerPlayer (net.minecraft.gametest.framework.GameTestHelper$1 and net.minecraft.server.level.ServerPlayer are in module minecraft@1.21.1 of loader 'TRANSFORMER' @5b22b970)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerVanillaEntityPatches$0(CommonEntityPatchProvider.java:49)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerEntityPatchUnsafe$4(CommonEntityPatchProvider.java:121)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.getCapability(CommonEntityPatchProvider.java:154)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.AttachmentEntityPatchProvider.<init>(AttachmentEntityPatchProvider.java:24)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.AttachmentHolder.getData(AttachmentHolder.java:78)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.IAttachmentHolder.getData(IAttachmentHolder.java:47)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.EpicFightCapabilities.getUnparameterizedEntityPatch(EpicFightCapabilities.java:145)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.api.event.impl.VanillaEntityEventHooks.onConstruct(VanillaEntityEventHooks.java:71)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityConstructing(NeoForgeEntityEvent.java:20)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.<init>(Entity.java:272)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.<init>(LivingEntity.java:267)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.player.Player.<init>(Player.java:203)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper$1.<init>(GameTestHelper.java:275)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.makeMockPlayer(GameTestHelper.java:275)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.CeTests.regenOutOfCombat(CeTests.java:34)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:22)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42)
+	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.lang.ClassCastException: class net.minecraft.gametest.framework.GameTestHelper$1 cannot be cast to class net.minecraft.server.level.ServerPlayer (net.minecraft.gametest.framework.GameTestHelper$1 and net.minecraft.server.level.ServerPlayer are in module minecraft@1.21.1 of loader 'TRANSFORMER' @5b22b970)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerVanillaEntityPatches$0(CommonEntityPatchProvider.java:49)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerEntityPatchUnsafe$4(CommonEntityPatchProvider.java:121)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.getCapability(CommonEntityPatchProvider.java:154)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.AttachmentEntityPatchProvider.<init>(AttachmentEntityPatchProvider.java:24)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.AttachmentHolder.getData(AttachmentHolder.java:78)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.IAttachmentHolder.getData(IAttachmentHolder.java:47)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.EpicFightCapabilities.getUnparameterizedEntityPatch(EpicFightCapabilities.java:145)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.api.event.impl.VanillaEntityEventHooks.onConstruct(VanillaEntityEventHooks.java:71)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityConstructing(NeoForgeEntityEvent.java:20)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.<init>(Entity.java:272)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.<init>(LivingEntity.java:267)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.player.Player.<init>(Player.java:203)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper$1.<init>(GameTestHelper.java:275)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.makeMockPlayer(GameTestHelper.java:275)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.BlackFlashTests.g4Window(BlackFlashTests.java:23)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.BlackFlashTests.missesOutsideWindow(BlackFlashTests.java:42)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:22)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42)
+	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.lang.ClassCastException: class net.minecraft.gametest.framework.GameTestHelper$1 cannot be cast to class net.minecraft.server.level.ServerPlayer (net.minecraft.gametest.framework.GameTestHelper$1 and net.minecraft.server.level.ServerPlayer are in module minecraft@1.21.1 of loader 'TRANSFORMER' @5b22b970)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerVanillaEntityPatches$0(CommonEntityPatchProvider.java:49)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerEntityPatchUnsafe$4(CommonEntityPatchProvider.java:121)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.getCapability(CommonEntityPatchProvider.java:154)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.AttachmentEntityPatchProvider.<init>(AttachmentEntityPatchProvider.java:24)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.AttachmentHolder.getData(AttachmentHolder.java:78)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.IAttachmentHolder.getData(IAttachmentHolder.java:47)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.EpicFightCapabilities.getUnparameterizedEntityPatch(EpicFightCapabilities.java:145)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.api.event.impl.VanillaEntityEventHooks.onConstruct(VanillaEntityEventHooks.java:71)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityConstructing(NeoForgeEntityEvent.java:20)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.<init>(Entity.java:272)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.<init>(LivingEntity.java:267)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.player.Player.<init>(Player.java:203)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper$1.<init>(GameTestHelper.java:275)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.makeMockPlayer(GameTestHelper.java:275)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.BlackFlashTests.missesOutsideWindow(BlackFlashTests.java:47)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:22)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42)
+	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.lang.ClassCastException: class net.minecraft.gametest.framework.GameTestHelper$1 cannot be cast to class net.minecraft.server.level.ServerPlayer (net.minecraft.gametest.framework.GameTestHelper$1 and net.minecraft.server.level.ServerPlayer are in module minecraft@1.21.1 of loader 'TRANSFORMER' @5b22b970)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerVanillaEntityPatches$0(CommonEntityPatchProvider.java:49)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerEntityPatchUnsafe$4(CommonEntityPatchProvider.java:121)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.getCapability(CommonEntityPatchProvider.java:154)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.AttachmentEntityPatchProvider.<init>(AttachmentEntityPatchProvider.java:24)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.AttachmentHolder.getData(AttachmentHolder.java:78)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.IAttachmentHolder.getData(IAttachmentHolder.java:47)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.EpicFightCapabilities.getUnparameterizedEntityPatch(EpicFightCapabilities.java:145)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.api.event.impl.VanillaEntityEventHooks.onConstruct(VanillaEntityEventHooks.java:71)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityConstructing(NeoForgeEntityEvent.java:20)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.<init>(Entity.java:272)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.<init>(LivingEntity.java:267)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.player.Player.<init>(Player.java:203)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper$1.<init>(GameTestHelper.java:275)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.makeMockPlayer(GameTestHelper.java:275)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.CeTests.dataRoundTripsThroughNbt(CeTests.java:90)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:22)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42)
+	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.lang.ClassCastException: class net.minecraft.gametest.framework.GameTestHelper$1 cannot be cast to class net.minecraft.server.level.ServerPlayer (net.minecraft.gametest.framework.GameTestHelper$1 and net.minecraft.server.level.ServerPlayer are in module minecraft@1.21.1 of loader 'TRANSFORMER' @5b22b970)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerVanillaEntityPatches$0(CommonEntityPatchProvider.java:49)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.lambda$registerEntityPatchUnsafe$4(CommonEntityPatchProvider.java:121)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.getCapability(CommonEntityPatchProvider.java:154)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.provider.AttachmentEntityPatchProvider.<init>(AttachmentEntityPatchProvider.java:24)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.AttachmentHolder.getData(AttachmentHolder.java:78)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.attachment.IAttachmentHolder.getData(IAttachmentHolder.java:47)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.EpicFightCapabilities.getUnparameterizedEntityPatch(EpicFightCapabilities.java:145)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.api.event.impl.VanillaEntityEventHooks.onConstruct(VanillaEntityEventHooks.java:71)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityConstructing(NeoForgeEntityEvent.java:20)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.<init>(Entity.java:272)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.<init>(LivingEntity.java:267)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.player.Player.<init>(Player.java:203)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper$1.<init>(GameTestHelper.java:275)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.makeMockPlayer(GameTestHelper.java:275)
+	at TRANSFORMER/jjkcraft@0.1.0/com.tylermessick.jjkcraft.test.CeTests.regenHalvedInCombat(CeTests.java:45)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:22)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42)
+	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[03:31:21] [Server thread/INFO] [co.ty.jj.JjkCraft/]: [placeholder executor] pull_field for move blue (caster jjk-test-limitless, charge 0t, hold=false)
+[03:31:21] [Server thread/INFO] [co.ty.jj.JjkCraft/]: [placeholder executor] pull_field for move blue (caster jjk-test-limitless, charge 0t, hold=false)
+[03:31:22] [Server thread/INFO] [minecraft/GameTestServer]: [+++++_++_++++++++++]
+[03:31:22] [Server thread/INFO] [minecraft/GameTestServer]: [+++++_++_++++++++++]
+[03:31:22] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++]
+[03:31:22] [Server thread/INFO] [minecraft/GameTestServer]: ========= 19 GAME TESTS COMPLETE IN 862.3 ms ======================
+[03:31:22] [Server thread/INFO] [minecraft/GameTestServer]: All 19 required tests passed :)
+[03:31:22] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[03:31:22] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[03:31:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[03:31:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[03:31:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[03:31:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[03:31:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[03:31:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[03:31:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[03:31:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[03:31:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[03:31:23] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797564664614.json
+
+BUILD SUCCESSFUL in 22s
+8 actionable tasks: 4 executed, 4 up-to-date
