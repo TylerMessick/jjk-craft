@@ -214,10 +214,14 @@ public final class CounterFx {
             float b0 = edgeBoost(inside, a0, time), b1 = edgeBoost(inside, a1, time);
             float pulse0 = 0.85f + 0.15f * Mth.sin((float) (a0 * 3 + time * 0.15f));
             float pulse1 = 0.85f + 0.15f * Mth.sin((float) (a1 * 3 + time * 0.15f));
-            Vec3 o0 = g[NR + 1][j], o1 = g[NR + 1][j + 1];
             Vec3 e0 = g[NR][j], e1 = g[NR][j + 1];
-            Vec3 h0 = outward(e0, feet, 0.11), h1 = outward(e1, feet, 0.11);
-            Draw3.quad(L.INK, o0, o1, h1, h0, Draw3.argb(0.55f * A, SD_INK), Draw3.argb(0.55f * A, SD_INK),
+            // dark hairline just outside the bright core: what makes the edge read crisp on grass, sand or snow
+            Vec3 o0 = outward(e0, feet, 0.03), o1 = outward(e1, feet, 0.03);
+            Vec3 m0 = outward(e0, feet, 0.065), m1 = outward(e1, feet, 0.065);
+            Vec3 h0 = outward(e0, feet, 0.14), h1 = outward(e1, feet, 0.14);
+            Draw3.quad(L.INK, o0, o1, m1, m0, Draw3.argb(0.25f * A, SD_INK), Draw3.argb(0.25f * A, SD_INK),
+                    Draw3.argb(0.6f * A, SD_INK), Draw3.argb(0.6f * A, SD_INK));
+            Draw3.quad(L.INK, m0, m1, h1, h0, Draw3.argb(0.6f * A, SD_INK), Draw3.argb(0.6f * A, SD_INK),
                     Draw3.argb(0.0f, SD_INK), Draw3.argb(0.0f, SD_INK));
             Vec3 i0 = outward(e0, feet, -0.32), i1 = outward(e1, feet, -0.32);
             Draw3.quad(L.GLOW, i0, i1, e1, e0, Draw3.argb(0, SD_MID), Draw3.argb(0, SD_MID),

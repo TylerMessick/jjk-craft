@@ -54,7 +54,8 @@ public final class CounterTests {
         @Override
         public void apply(DomainView d, LivingEntity occupant, Map<String, JsonElement> params) {
             hit.add(occupant);
-            Hit.strike(d.owner(), null, occupant, 4f, List.of(Hit.SURE_HIT, Hit.RAW));
+            // no attacker entity: a hit "caused by" the golem would be scaled to 0 by the test server's difficulty
+            Hit.strike(null, null, occupant, 4f, List.of(Hit.SURE_HIT, Hit.RAW));
         }
     }
 
