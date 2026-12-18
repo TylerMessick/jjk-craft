@@ -365,7 +365,7 @@ final class TsDraw {
         float drain = clamp((a - tt) / (double) Math.max(1, life - tt), 0, 1), depthK = 1 - smooth(drain);
         double hw = W / 2.0 * (1 + 0.15 * drain);
         Vec3 F = c.fwd(), Rt = c.right();
-        Flood fl = new Flood(c, F, Rt, hw, s, depthK, a);
+        Flood fl = new Flood(c, F, Rt, hw, s, depthK, a, climb(c, F, Ltot + 3));
         int NV = 12;
         double du = 0.5;
         if (s > 0.1) for (int i = 0; i < NV; i++) {
@@ -423,11 +423,32 @@ final class TsDraw {
     }
 
     /** The flood's frame: along the path (u), across it (v), the water's depth over the ground. */
-    private record Flood(FxCanvas c, Vec3 f, Vec3 r, double hw, double s, float depthK, float age) {
+    /** Ground height along the path every half block, found step by step so the water climbs any stair it meets: the
+     *  terrain lookup only searches down from 1.5 above the height it is given, so each sample starts from the last. */
+    static double[] climb(FxCanvas c, Vec3 f, double len) {
+        int n = (int) Math.ceil(Math.max(1, len) / 0.5) + 1;
+        double[] h = new double[n];
+        double y = 0;
+        for (int k = 0; k < n; k++) {
+            Vec3 off = f.scale(k * 0.5).add(0, y, 0);
+            y += c.groundDy(off);
+            h[k] = y;
+        }
+        return h;
+    }
+
+    private record Flood(FxCanvas c, Vec3 f, Vec3 r, double hw, double s, float depthK, float age, double[] hu) {
+        double base(double u) {
+            double k = Mth.clamp(u / 0.5, 0, hu.length - 1);
+            int i = (int) Math.floor(k);
+            int j = Math.min(hu.length - 1, i + 1);
+            return Mth.lerp(k - i, hu[i], hu[j]);
+        }
+
         double edge(double v) { return Math.sqrt(Mth.clamp((hw - Math.abs(v)) / 0.9, 0, 1)); }
         double bend(double v) { return 0.6 * (v / hw) * (v / hw) * Math.min(1, s / 3); }
         double depth(double u, double v) { return (0.16 + 0.62 * Math.exp(-Math.max(0, s - bend(v) - u) / 1.4)) * edge(v) * depthK + 0.03; }
-        Vec3 at(double u, double v, double lift) { return c.onGround(f.scale(u).add(r.scale(v)), (float) lift); }
+        Vec3 at(double u, double v, double lift) { return c.onGround(f.scale(u).add(r.scale(v)).add(0, base(u), 0), (float) lift); }
         Vec3 surf(double u, double v) { return at(u, v, depth(u, v) + 0.05 * Math.sin(u * 2.3 - age * 0.6 + v * 1.7) * depthK); }
     }
 
