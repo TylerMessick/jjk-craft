@@ -409,16 +409,32 @@ final class TsDraw {
         float wallK = 1 - clamp((a - tt) / 8.0, 0, 1);
         if (wallK > 0 && s > 0.2) {
             double Hc = (2.0 - 0.7 * clamp(a / tt, 0, 1)) * wallK;
-            int[] cols = {argb(0.78f, Pal.lerp(WATER_DEEP, WATER_MID, 0.6f)), argb(0.75f, Pal.lerp(WATER_MID, WATER_FOAM, 0.3f)), argb(0.88f, WATER_FOAM), argb(0.8f, WATER_FOAM)};
+            // the wall's profile, foot to curl tip, in 8 bands: deep water up the face, paling to aqua at the crest, then
+            // the curl thins into foam that fades out toward a ragged tip (no solid white lip)
+            int aqua = Pal.lerp(WATER_MID, WATER_FOAM, 0.45f), froth = Pal.lerp(WATER_MID, WATER_FOAM, 0.78f);
+            int[] cols = {argb(0.78f, Pal.lerp(WATER_DEEP, WATER_MID, 0.6f)), argb(0.75f, Pal.lerp(WATER_MID, WATER_FOAM, 0.2f)),
+                    argb(0.72f, aqua), argb(0.66f, aqua), argb(0.56f, froth), argb(0.46f, froth), argb(0.3f, WATER_FOAM), argb(0.12f, WATER_FOAM)};
             for (int i = 0; i < NV; i++) {
                 Vec3[][] prof = new Vec3[2][];
                 for (int j = 0; j < 2; j++) {
                     double vv = -hw + 2 * hw * (i + j) / NV;
-                    double e = fl.edge(vv), hh = Hc * e + 0.1, ph = Math.sin(vv * 1.3 + a * 0.5) * 0.1, f = s - fl.bend(vv);
-                    prof[j] = new Vec3[]{fl.at(f - 0.6, vv, fl.depth(f - 0.6, vv)), fl.at(f + 0.1, vv, hh * 0.5), fl.at(f - 0.05 + ph, vv, hh),
-                            fl.at(f + 0.45 + ph, vv, hh * 0.95), fl.at(f + 0.7 + ph, vv, hh * 0.6)};
+                    prof[j] = wallProfile(fl, vv, Hc, a);
                 }
-                for (int k = 0; k < 4; k++) c.quad(Layer.GLOW, prof[0][k], prof[1][k], prof[1][k + 1], prof[0][k + 1], cols[k]);
+                for (int k = 0; k < cols.length; k++) c.quad(Layer.GLOW, prof[0][k], prof[1][k], prof[1][k + 1], prof[0][k + 1], cols[k]);
+            }
+            // foam clumps tumbling along the crest and lace running down the face
+            for (int i = 0; i < 36; i++) {
+                double vv = (hash(i, 31) * 2 - 1) * hw * 0.95, e = fl.edge(vv), f = s - fl.bend(vv), ph = Math.sin(vv * 1.3 + a * 0.5) * 0.1;
+                double u = f + 0.02 + 0.5 * hash(i, 32) + ph, h = Hc * e * (0.8 + 0.22 * hash(i, 33)) + 0.1 + 0.05 * Math.sin(a * 0.7 + i);
+                float al = (float) ((0.3 + 0.3 * hash(i, 35)) * wallK * e);
+                c.billboard(Layer.GLOW, fl.at(u, vv, h), (float) (0.06 + 0.09 * hash(i, 34)), (float) (i * 37 + a * 6),
+                        argb(al, Pal.lerp(froth, WATER_FOAM, (float) hash(i, 36))));
+            }
+            for (int i = 0; i < 12; i++) {
+                double vv = (hash(i, 41) * 2 - 1) * hw * 0.9, e = fl.edge(vv), f = s - fl.bend(vv), ph = Math.sin(vv * 1.3 + a * 0.5) * 0.1;
+                double hh = Hc * e + 0.1;
+                Vec3 top = fl.at(f - 0.03 + ph, vv, hh * 0.93), low = fl.at(f + 0.08, vv, hh * (0.35 + 0.25 * hash(i, 42)));
+                c.ribbon(Layer.GLOW, top, low, 0.07f, 0.03f, argb(0.3f * wallK, WATER_FOAM), argb(0f, WATER_FOAM));
             }
             for (int i = 0; i < 26; i++) {
                 double vv = (hash(i, 7) * 2 - 1) * hw * 0.95, ph = (a * 0.9 + hash(i, 9) * 8) % 8, e = fl.edge(vv);
@@ -448,6 +464,17 @@ final class TsDraw {
                 prev = p;
             }
         }
+    }
+
+    /** One column of the flood's wall at {@code vv} across it: 9 points from the foot up the face to the crest and out
+     *  along the curl, whose tip length and crest height vary smoothly across the wall so the lip is ragged. */
+    private static Vec3[] wallProfile(Flood fl, double vv, double Hc, float a) {
+        double e = fl.edge(vv), hh = Hc * e + 0.1, ph = Math.sin(vv * 1.3 + a * 0.5) * 0.1, f = fl.s() - fl.bend(vv);
+        double crest = hh * (0.94 + 0.06 * Math.sin(vv * 5.1 + a * 0.5));
+        double tip = 0.45 + 0.55 * (0.5 + 0.25 * Math.sin(vv * 3.1 + a * 0.35) + 0.25 * Math.sin(vv * 7.3 - a * 0.6));
+        Vec3 p0 = fl.at(f - 0.6, vv, fl.depth(f - 0.6, vv)), p1 = fl.at(f + 0.1, vv, hh * 0.5), p2 = fl.at(f - 0.05 + ph, vv, crest);
+        Vec3 p3 = fl.at(f + 0.45 + ph, vv, crest * 0.95), p4 = fl.at(f + 0.45 + 0.25 * tip + ph, vv, crest * (0.95 - 0.35 * tip));
+        return new Vec3[]{p0, p1, p1.lerp(p2, 0.5), p2, p2.lerp(p3, 1 / 3.0), p2.lerp(p3, 2 / 3.0), p3, p3.lerp(p4, 0.5), p4};
     }
 
     /** The flood's bed: ground height (relative to the shape) on a grid along the path (u, every BED_DU) and across it

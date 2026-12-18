@@ -11,6 +11,7 @@
     "WorldOpenFlowsMixin",
     "client.CameraMixin",
     "client.HumanoidModelMixin",
+    "client.ItemInHandLayerMixin",
     "client.LivingEntityRendererMixin",
     "client.PatchedItemInHandLayerMixin"
   ],

@@ -95,6 +95,11 @@ public class Nue extends Shikigami {
     @Override
     protected void onActive() {
         mode(carryCast ? M_APPROACH : M_TAKEOFF);
+        // the takeoff climbs to the hover point on the summoner's side of the line to the target (or along the look it was
+        // cast with), so the first dive comes along that line; circle 0 would put it east of the summoner whatever the look
+        LivingEntity o = owner();
+        Vec3 aim = castTarget != null && o != null ? castTarget.position().subtract(o.position()) : Vec3.directionFromRotation(0, getYRot());
+        if (aim.horizontalDistanceSqr() > 1e-4) circle = (float) Math.atan2(aim.z, aim.x);
         if (level() instanceof ServerLevel sl) {
             arcs = SpellFx.create(sl, "nue_arc", "ten_shadows", position());
             arcs.setFollow(this).setLife(0).setSize(1.3f).setStyle(getId());
