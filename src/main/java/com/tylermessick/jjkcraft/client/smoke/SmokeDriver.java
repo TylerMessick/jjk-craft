@@ -147,7 +147,7 @@ public final class SmokeDriver {
             cmd("jjk debug grade 5");
             cmd("jjk debug ce 100");
             cmd("tp @s 0 -60 0 -90 4");
-            cmd("summon jjkcraft:training_dummy 2.6 -60 0 90 0");
+            cmd("summon jjkcraft:training_dummy 2.6 -60 0 {Rotation:[90.0f,0.0f]}");
         });
         add(30, () -> {
             com.tylermessick.jjkcraft.client.input.Keys.forceReinforce = true;
