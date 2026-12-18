@@ -20,7 +20,8 @@
     "remnant_fly_t": 10,
     "prop_hold_t": 26,
     "burst_t": 26,
-    "push": 0.25
+    "push": 0.25,
+    "burst_size": 0.8
   },
   "tags": [
     "soul"

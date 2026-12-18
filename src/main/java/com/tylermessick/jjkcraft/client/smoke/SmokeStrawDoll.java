@@ -21,6 +21,8 @@ final class SmokeStrawDoll {
 
     static void scene(Minecraft mc) {
         add(10, () -> {
+            cmd("jjk reset");
+            cmd("time set 6000");
             cmd("jjk technique jjkcraft:straw_doll");
             cmd("jjk debug grade 5");
             cmd("jjk debug ce 100");
@@ -41,7 +43,7 @@ final class SmokeStrawDoll {
         add(2, () -> log(hasRemnant(mc) ? "SMOKE remnant taken from the dummy" : "SMOKE FAIL no Remnant after nails hit the dummy"));
 
         // the marks from the side, then Hairpin: primed, the ripple of bursts, the shards
-        add(4, () -> { cmd("jjk debug cooldowns"); cmd("tp @s 21.5 -60 -5.5 -25 12"); });
+        add(4, () -> { cmd("jjk debug cooldowns"); cmd("tp @s 22 -60 -3.5 -22 14"); });
         add(8, () -> shot("63a_embedded_marks_side"));
         multi(mc, "x", "hairpin", BACK, new int[]{5, 7, 9, 12},
                 "63b_hairpin_snap_primed", "63c_hairpin_burst", "63d_hairpin_ripple", "63e_hairpin_shards");
@@ -81,6 +83,7 @@ final class SmokeStrawDoll {
         multi(mc, "v", "hammer_slam", FRONT, new int[]{4, 7}, "65f_hammer_windup_front", "65g_hammer_impact_front");
         add(6, () -> {
             cmd("kill @e[type=minecraft:villager]");
+            cmd("time set 13000");
             cmd("jjk debug cooldowns");
             mc.options.setCameraType(FP);
         });

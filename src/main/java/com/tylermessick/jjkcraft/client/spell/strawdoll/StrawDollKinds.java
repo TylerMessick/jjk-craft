@@ -148,11 +148,11 @@ public final class StrawDollKinds {
         if (fr == null) return;
         Painter p = Painter.of(c);
         Vec3 tip = fr[0], d = fr[1].normalize(), back = d.scale(-1);
-        double len = SdFx.NAIL_LEN * fx.size();
+        double len = SdFx.NAIL_LEN;
         Vec3 head = tip.subtract(d.scale(len)), mid = tip.subtract(d.scale(len * 0.5));
         int glow = glowOf(c.pal), hot = c.pal.light(), ink = c.pal.dark();
         float t = c.age;
-        float e = ease(t / 2.2f), f = 1f - Mth.clamp((t - 3f) / 9f, 0f, 1f);
+        float e = ease(t / 2.2f) * fx.size(), f = 1f - Mth.clamp((t - 3f) / 9f, 0f, 1f);
         Vec3[] b = Painter.basis(d);
         // the spine: out of the head along the nail, and on through the point
         p.thorn(head, back, 1.9 * e, 0.12 * (0.4 + 0.6 * f), 45, glow, hot, ink, f);

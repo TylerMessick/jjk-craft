@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jujutsu Craft M2: Straw Doll</title>
+<meta name="claude:search" content="A 3D preview of the Straw Doll technique for a Jujutsu Kaisen inspired Minecraft mod: Nail Volley, Hairpin, Resonance with its cinematic, and Hammer Slam. Scrub each move's timeline tick by tick and read its beats.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d0b09;--ink:#efe8dc;--dim:#a39a8c;--gold:#d3a15a;--line:#2b2620}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1{font-weight:300;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 8px}
+h2{font-weight:500;font-size:22px;margin:36px 0 12px}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 64px}
+p{max-width:72ch;color:var(--dim);margin:0 0 12px}
+#stage{position:relative;width:100%;aspect-ratio:16/9;max-height:72vh;background:#000;border-radius:6px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%}
+#bars{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+button{font:500 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:#191510;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1108}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#scrub{width:100%;accent-color:var(--gold);height:44px}
+#tick{font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px;margin-left:8px}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.sw div{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--dim)}
+.sw span{width:72px;height:40px;border-radius:4px;border:1px solid var(--line)}
+.beats{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.beats li{display:grid;grid-template-columns:7em 1fr;gap:12px;border-top:1px solid var(--line);padding:8px 0}
+.beats b{color:var(--gold);font-weight:500;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+figure{margin:0}figure img{width:100%;border-radius:6px;display:block;image-rendering:pixelated}
+figcaption{font-size:14px;color:var(--dim);margin-top:6px}
+.art{display:flex;gap:16px;flex-wrap:wrap}.art img{width:128px;height:128px;image-rendering:pixelated;background:#1d1914;border-radius:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Straw Doll: hammer and nails</h1>
+<p>Milestone 2 of Jujutsu Craft. A cursed hammer, iron nails charged with straw-gold cursed energy, and a straw doll for cursing at a distance. Every effect is authored along the nail, the swing or the body it belongs to. This page replays each move with the same shapes, timings and cinematic beats the mod uses.</p>
+<div id="stage"><canvas id="c"></canvas></div>
+<input id="scrub" type="range" min="0" max="40" step="0.05" value="0" aria-label="Timeline in ticks">
+<div id="bars">
+  <button data-move="volley" aria-pressed="true">Z Nail Volley</button>
+  <button data-move="hairpin" aria-pressed="false">X Hairpin</button>
+  <button data-move="resonance" aria-pressed="false">C Resonance</button>
+  <button data-move="slam" aria-pressed="false">V Hammer Slam</button>
+  <button id="play" aria-pressed="true">Pause</button>
+  <span id="tick"></span>
+</div>
+<h2 id="mname">Nail Volley</h2>
+<ul class="beats" id="beats"></ul>
+<h2>Palette</h2>
+<div class="sw">
+  <div><span style="background:#2A1A0E"></span>dark #2A1A0E ink</div>
+  <div><span style="background:#B07A3A"></span>mid #B07A3A</div>
+  <div><span style="background:#D8A858"></span>glow (mid to light)</div>
+  <div><span style="background:#F0D9A0"></span>light #F0D9A0 hot core</div>
+  <div><span style="background:#C8C8D0"></span>accent #C8C8D0 nail steel</div>
+  <div><span style="background:#5E5E6C"></span>steel dark</div>
+</div>
+<h2>New art</h2>
+<div class="art"><img src="m2-straw-doll/hammer.png" alt="Hammer texture sheet"><img src="m2-straw-doll/doll.png" alt="Straw doll texture sheet"><img src="m2-straw-doll/remnant.png" alt="Remnant item"><img src="m2-straw-doll/title.png" alt="共鳴 title card" style="width:256px"></div>
+<h2>In game (CI smoke run)</h2>
+<div class="grid" id="shots"></div>
+</main>
+<script>window.SHOTS = [];</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+{
+const T = THREE, cv = document.getElementById('c');
+const R = new T.WebGLRenderer({canvas: cv, antialias: true});
+R.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new T.Scene();
+const SKY = 0x2a3346;
+scene.background = new T.Color(SKY);
+scene.fog = new T.Fog(SKY, 22, 46);
+const cam = new T.PerspectiveCamera(60, 16 / 9, 0.05, 120);
+scene.add(new T.HemisphereLight(0xc9d4ef, 0x3a3024, 0.75));
+const sun = new T.DirectionalLight(0xfff0dc, 0.6); sun.position.set(-4, 9, -3); scene.add(sun);
+const loader = new T.TextureLoader();
+const V = (x, y, z) => new T.Vector3(x, y, z);
+const lam = c => new T.MeshLambertMaterial({color: c});
+const box = (w, h, d, x, y, z, m, g) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; };
+
+// ---- world: grass floor, a stepped stone slope to the right, a training dummy ahead
+{
+  const g = new T.Group();
+  const top = lam(0x5d8f45), side = lam(0x7a5838), stone = lam(0x8a8a86), stoneTop = lam(0x9c9c98);
+  for (let x = -10; x <= 10; x++) for (let z = -6; z <= 16; z++) {
+    const m = new T.Mesh(new T.BoxGeometry(1, 1, 1), [side, side, ((x * 7 + z * 13) & 3) ? top : lam(0x67a04d), side, side, side]);
+    m.position.set(x, -0.5, z); g.add(m);
+  }
+  for (let i = 0; i < 4; i++) for (let z = 2; z <= 12; z++) for (let y = 0; y <= i; y++) {
+    const m = new T.Mesh(new T.BoxGeometry(1, 1, 1), [stone, stone, stoneTop, stone, stone, stone]);
+    m.position.set(-4 - i, y + 0.5, z); g.add(m);
+  }
+  scene.add(g);
+}
+const wall = new T.Group();
+for (let x = -2; x <= 2; x++) for (let y = 0; y < 3; y++) box(1, 1, 1, x, y + 0.5, 5, lam(0x7d7a74), wall);
+scene.add(wall);
+
+function dummyModel() {
+  const g = new T.Group(), straw = lam(0xc99a52), wood = lam(0x6b4a2a), cloth = lam(0xd8d2c4), tal = lam(0xe6dcc0);
+  box(0.12, 0.85, 0.12, 0, 0.42, 0, wood, g);
+  box(0.62, 0.75, 0.38, 0, 1.2, 0, straw, g);
+  box(0.82, 0.18, 0.18, 0, 1.45, 0, wood, g);
+  box(0.5, 0.5, 0.5, 0, 1.85, 0, cloth, g);
+  box(0.25, 0.36, 0.01, 0, 1.25, -0.2, tal, g);
+  return g;
+}
+const dummy = dummyModel(); dummy.position.set(0, 0, 7); scene.add(dummy);
+const far = dummyModel(); far.position.set(0, 0, 11); scene.add(far);
+
+// an original faceless sorcerer: dark uniform, brown hair; arms pivot at the shoulders
+const player = new T.Group(); scene.add(player);
+const uni = lam(0x1f2230), skin = lam(0xc99a76), hair = lam(0x5a3420);
+box(0.25, 0.75, 0.25, -0.125, 0.375, 0, uni, player); box(0.25, 0.75, 0.25, 0.125, 0.375, 0, uni, player);
+const torso = new T.Group(); torso.position.set(0, 0.75, 0); player.add(torso);
+box(0.5, 0.75, 0.25, 0, 0.375, 0, uni, torso);
+box(0.5, 0.5, 0.5, 0, 1.0, 0, skin, torso); box(0.54, 0.18, 0.54, 0, 1.22, 0, hair, torso); box(0.54, 0.3, 0.12, 0, 1.08, -0.22, hair, torso);
+function arm(x) { const a = new T.Group(); a.position.set(x, 0.65, 0); torso.add(a); box(0.25, 0.75, 0.25, 0, -0.3, 0, uni, a); box(0.24, 0.1, 0.24, 0, -0.62, 0, skin, a); return a; }
+const armR = arm(-0.375), armL = arm(0.375);   // facing +Z, the right hand is on -X
+// hammer in the right fist: ash handle out of the fist, iron head across it (gen_straw_doll.py proportions)
+const hammer = new T.Group(); hammer.position.set(0, -0.68, 0.02); armR.add(hammer);
+box(0.07, 0.07, 0.62, 0, 0, 0.2, lam(0x8a5a30), hammer);
+box(0.1, 0.1, 0.26, 0, 0, -0.02, lam(0x3e2614), hammer);
+const head = box(0.11, 0.42, 0.13, 0, 0.04, 0.5, lam(0x9a9aa8), hammer);
+box(0.16, 0.1, 0.16, 0, -0.2, 0.5, lam(0xc8c8d0), hammer);
+// the doll
+const doll = new T.Group(); scene.add(doll);
+{ const s = lam(0xd3a15a), c = lam(0x8e1c26);
+  box(0.1, 0.24, 0.1, -0.055, 0.12, 0, s, doll); box(0.1, 0.24, 0.1, 0.055, 0.12, 0, s, doll);
+  box(0.2, 0.2, 0.11, 0, 0.34, 0, s, doll); box(0.21, 0.04, 0.12, 0, 0.27, 0, c, doll);
+  box(0.5, 0.07, 0.07, 0, 0.4, 0, s, doll); box(0.18, 0.16, 0.11, 0, 0.53, 0, s, doll); box(0.12, 0.04, 0.08, 0, 0.45, 0, c, doll); }
+doll.scale.setScalar(0.95);
+// a sturdy villager-ish target for the slam (original, plain robe)
+const tgt = new T.Group(); scene.add(tgt);
+{ const robe = lam(0x6e5c48), sk = lam(0xb98a68); box(0.5, 1.2, 0.4, 0, 0.6, 0, robe, tgt); box(0.5, 0.55, 0.5, 0, 1.5, 0, sk, tgt); box(0.55, 0.12, 0.55, 0, 1.82, 0, lam(0x3b2a1c), tgt); }
+
+// ---- dynamic fx buffers: ink (alpha), glow (alpha), hot (additive)
+function dyn(material, order) {
+  const g = new T.BufferGeometry(), N = 90000;
+  g.setAttribute('position', new T.BufferAttribute(new Float32Array(N * 3), 3));
+  g.setAttribute('color', new T.BufferAttribute(new Float32Array(N * 4), 4));
+  const m = new T.Mesh(g, material); m.frustumCulled = false; m.renderOrder = order; scene.add(m);
+  return {g, pos: g.attributes.position.array, col: g.attributes.color.array, n: 0, N};
+}
+const mat = add => new T.MeshBasicMaterial({vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide, blending: add ? T.AdditiveBlending : T.NormalBlending});
+const INK = dyn(mat(false), 10), GLOW = dyn(mat(false), 11), HOT = dyn(mat(true), 12);
+const hex = (h, a) => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255, a];
+const HOTMAX = 0.82;
+function vtx(b, p, c) {
+  if (b.n >= b.N) return;
+  let [r, g, bl, a] = c;
+  if (b === HOT) { const mx = Math.max(r, g, bl); if (mx > HOTMAX) { r *= HOTMAX / mx; g *= HOTMAX / mx; bl *= HOTMAX / mx; } a = Math.min(a, 0.8); }
+  b.pos.set([p.x, p.y, p.z], b.n * 3); b.col.set([r, g, bl, a], b.n * 4); b.n++;
+}
+function quad(b, p0, p1, p2, p3, c0, c1 = c0, c2 = c0, c3 = c0) { vtx(b, p0, c0); vtx(b, p1, c1); vtx(b, p2, c2); vtx(b, p0, c0); vtx(b, p2, c2); vtx(b, p3, c3); }
+function tri(b, p0, p1, p2, c0, c1, c2) { vtx(b, p0, c0); vtx(b, p1, c1); vtx(b, p2, c2); }
+const PAL = {dark: 0x2A1A0E, mid: 0xB07A3A, light: 0xF0D9A0, accent: 0xC8C8D0, glow: 0xD8A858, steelD: 0x5E5E6C};
+const facing = (center, n) => n.dot(cam.position.clone().sub(center)) > 0;
+function basis(d) { const ref = Math.abs(d.y) < 0.9 ? V(0, 1, 0) : V(1, 0, 0); const a = d.clone().cross(ref).normalize(); return [a, d.clone().cross(a).normalize()]; }
+function tilt(v, to, deg) { const r = deg * Math.PI / 180; return v.clone().multiplyScalar(Math.cos(r)).add(to.clone().multiplyScalar(Math.sin(r))).normalize(); }
+const ease = t => { t = Math.min(1, Math.max(0, t)); return 1 - (1 - t) ** 3; };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+function spike(b, base, dir, len, hw, roll, cB, cT, hull) {
+  if (len <= 1e-3 || hw <= 1e-4) return;
+  const d = dir.clone().normalize(), [b0, b1] = basis(d), r = roll * Math.PI / 180;
+  const a = b0.clone().multiplyScalar(Math.cos(r)).add(b1.clone().multiplyScalar(Math.sin(r))), bb = d.clone().cross(a);
+  const tip = base.clone().add(d.clone().multiplyScalar(len));
+  const c = [a, bb, a.clone().negate(), bb.clone().negate()].map(v => base.clone().add(v.multiplyScalar(hw)));
+  for (let i = 0; i < 4; i++) {
+    const p = c[i], q = c[(i + 1) % 4], n = q.clone().sub(p).cross(tip.clone().sub(p)), mid = p.clone().add(q).add(tip).multiplyScalar(1 / 3);
+    if (facing(mid, n) === hull) continue;
+    tri(b, p, q, tip, cB, cB, cT);
+  }
+}
+function thorn(base, dir, len, hw, roll, a) {
+  if (a <= 0.01) return;
+  const d = dir.clone().normalize();
+  spike(INK, base.clone().sub(d.clone().multiplyScalar(hw * 0.6)), d, len + hw * 1.4, hw * 1.45, roll, hex(PAL.dark, 0.85 * a), hex(PAL.dark, 0.6 * a), true);
+  spike(GLOW, base, d, len, hw, roll, hex(PAL.glow, 0.9 * a), hex(PAL.glow, 0.7 * a), false);
+  spike(HOT, base, d, len * 0.86, hw * 0.45, roll, hex(PAL.light, 0.85 * a), hex(PAL.light, 0.3 * a), false);
+}
+function diamond(b, at, dir, half, hw, c) { spike(b, at, dir, half, hw, 45, c, [c[0], c[1], c[2], 0], false); spike(b, at, dir.clone().negate(), half, hw, 45, c, [c[0], c[1], c[2], 0], false); }
+function shade(h, k) { return [((h >> 16) & 255) / 255 * k, ((h >> 8) & 255) / 255 * k, (h & 255) / 255 * k]; }
+function prism(b, a, e, hw, col, alpha) {
+  const dn = e.clone().sub(a).normalize(), [b0, b1] = basis(dn), side = [b0, b1, b0.clone().negate(), b1.clone().negate()];
+  const toEye = cam.position.clone().normalize();
+  const lit = n => { const k = 0.52 + 0.38 * (n.y * 0.5 + 0.5) + 0.18 * Math.max(0, n.dot(toEye)); return [...shade(col, k), alpha]; };
+  for (let i = 0; i < 4; i++) {
+    const n = side[i], t = side[(i + 1) % 4], o = n.clone().multiplyScalar(hw), tt = t.clone().multiplyScalar(hw);
+    const mid = a.clone().add(e).multiplyScalar(0.5).add(o);
+    if (!facing(mid, n)) continue;
+    quad(b, a.clone().add(o).sub(tt), a.clone().add(o).add(tt), e.clone().add(o).add(tt), e.clone().add(o).sub(tt), lit(n));
+  }
+  for (const [at, n] of [[a, dn.clone().negate()], [e, dn]]) {
+    if (!facing(at, n)) continue;
+    const x = b0.clone().multiplyScalar(hw), y = b1.clone().multiplyScalar(hw);
+    quad(b, at.clone().sub(x).sub(y), at.clone().add(x).sub(y), at.clone().add(x).add(y), at.clone().sub(x).add(y), lit(n));
+  }
+}
+function ribbon(b, a, e, wa, wb, ca, cb = ca) {
+  const dir = e.clone().sub(a), mid = a.clone().add(e).multiplyScalar(0.5), side = dir.cross(cam.position.clone().sub(mid));
+  if (side.lengthSq() < 1e-10) return; side.normalize();
+  const sa = side.clone().multiplyScalar(wa / 2), sb = side.clone().multiplyScalar(wb / 2);
+  quad(b, a.clone().sub(sa), a.clone().add(sa), e.clone().add(sb), e.clone().sub(sb), ca, ca, cb, cb);
+}
+function camAxes() { const m = cam.matrixWorld.elements; return [V(-m[0], -m[1], -m[2]), V(m[4], m[5], m[6])]; }
+function star(b, at, len, thick, roll, c) {
+  const [L, U] = camAxes(), r = roll * Math.PI / 180;
+  const x = L.clone().multiplyScalar(Math.cos(r)).add(U.clone().multiplyScalar(Math.sin(r))), y = U.clone().multiplyScalar(Math.cos(r)).sub(L.clone().multiplyScalar(Math.sin(r)));
+  for (const [arm, sd] of [[x, y], [y, x], [x.clone().negate(), y], [y.clone().negate(), x]])
+    tri(b, at.clone().add(sd.clone().multiplyScalar(thick)), at.clone().sub(sd.clone().multiplyScalar(thick)), at.clone().add(arm.clone().multiplyScalar(len)), c, c, [c[0], c[1], c[2], 0]);
+}
+function glowQ(at, r, c) { const [L, U] = camAxes(); let prev = null; for (let i = 0; i <= 12; i++) { const a = i * Math.PI / 6, rim = at.clone().add(L.clone().multiplyScalar(Math.cos(a) * r)).add(U.clone().multiplyScalar(Math.sin(a) * r)); if (prev) tri(GLOW, at, prev, rim, c, [c[0], c[1], c[2], 0], [c[0], c[1], c[2], 0]); prev = rim; } }
+const NAIL_LEN = 0.62;
+function nail(tip, d, len, scale, alpha = 1) {
+  const dn = d.clone().normalize(), hw = 0.028 * scale, point = 0.13 * len, hd = 0.035 * scale;
+  const pb = tip.clone().sub(dn.clone().multiplyScalar(point)), headAt = tip.clone().sub(dn.clone().multiplyScalar(len - hd));
+  spike(GLOW, pb, dn, point, hw, 45, hex(0xb4b4bc, alpha), hex(0xd8d8de, alpha), false);
+  prism(GLOW, pb, headAt, hw, PAL.accent, alpha);
+  prism(GLOW, headAt, headAt.clone().sub(dn.clone().multiplyScalar(hd)), 0.075 * scale, PAL.steelD, alpha);
+}
+
+// ---- shapes, ported from StrawDollKinds.java
+function nailFx(tip, d, mode, age, speed = 0, life = 0) {
+  const len = NAIL_LEN, head = tip.clone().sub(d.clone().multiplyScalar(len));
+  if (mode === 'fly') {
+    const trail = Math.min(3, 0.4 + speed * 1.15), end = head.clone().sub(d.clone().multiplyScalar(trail));
+    ribbon(GLOW, tip.clone().add(d.clone().multiplyScalar(0.05)), head, 0.17, 0.22, hex(PAL.glow, 0.42), hex(PAL.glow, 0.35));
+    ribbon(GLOW, head, end, 0.22, 0, hex(PAL.mid, 0.32), hex(PAL.mid, 0));
+    ribbon(HOT, head, end.clone().add(d.clone().multiplyScalar(trail * 0.3)), 0.07, 0, hex(PAL.light, 0.7), hex(PAL.light, 0));
+    const side = basis(d)[0].multiplyScalar(0.1);
+    for (const s of [-1, 1]) { const a = head.clone().add(side.clone().multiplyScalar(s)).sub(d.clone().multiplyScalar(0.15)); ribbon(HOT, a, a.clone().sub(d.clone().multiplyScalar(trail * 0.65)), 0.025, 0, hex(PAL.light, 0.45), hex(PAL.light, 0)); }
+  } else {
+    const primed = mode === 'primed', pulse = 0.5 + 0.5 * Math.sin(age * 0.32), a = primed ? 0.85 : 0.16 + 0.14 * pulse;
+    ribbon(primed ? HOT : GLOW, tip, head.clone().sub(d.clone().multiplyScalar(0.04)), primed ? 0.2 : 0.11, primed ? 0.26 : 0.15, hex(primed ? PAL.light : PAL.glow, a), hex(PAL.glow, a * 0.8));
+    star(HOT, head.clone().sub(d.clone().multiplyScalar(0.04)), primed ? 0.34 : 0.1 + 0.05 * pulse, 0.02, 45 + age * (primed ? 9 : 1), hex(PAL.light, primed ? 0.8 : 0.4));
+    if (primed) glowQ(tip.clone().sub(d.clone().multiplyScalar(len * 0.5)), 0.42, hex(PAL.glow, 0.28));
+  }
+  nail(tip, d, len, 1);
+}
+function launchFx(o, d, t, life = 8) {
+  const e = ease(t / 1.6), f = 1 - clamp((t - 1.5) / (life - 1.5), 0, 1);
+  let right = d.clone().cross(V(0, 1, 0)); right = right.lengthSq() < 1e-6 ? V(-1, 0, 0) : right.normalize();
+  const up = right.clone().cross(d).normalize();
+  for (const k of [-1, 0, 1]) thorn(o.clone().add(right.clone().multiplyScalar(k * 0.2)), tilt(d, right, k * 6), (k === 0 ? 1.4 : 1.05) * e, 0.05, 45, f);
+  if (t < 4) { const g = 1 - t / 4; for (const s of [up, up.clone().negate(), right, right.clone().negate()]) thorn(o, tilt(s, d.clone().negate(), 25), 0.42 * g, 0.04, 45, g);
+    star(HOT, o, 0.6 * g + 0.1, 0.05, 45, hex(PAL.light, 0.85 * g)); diamond(HOT, o, d, 0.35, 0.1 * g, hex(PAL.light, 0.8 * g)); }
+}
+function biteFx(o, d, t) {
+  const e = ease(t / 1.6), f = 1 - clamp((t - 1.5) / 4.5, 0, 1), [b0, b1] = basis(d);
+  for (let i = 0; i < 4; i++) { const a = (i * 90 + 20) * Math.PI / 180; thorn(o, tilt(d, b0.clone().multiplyScalar(Math.cos(a)).add(b1.clone().multiplyScalar(Math.sin(a))), 58), 0.38 * e, 0.03, 45, f); }
+  if (t < 2) star(HOT, o, 0.3, 0.03, 20, hex(PAL.light, 0.8));
+}
+function hairpinFx(tip, d, t, S = 1) {
+  const back = d.clone().negate(), head = tip.clone().sub(d.clone().multiplyScalar(NAIL_LEN)), mid = tip.clone().sub(d.clone().multiplyScalar(NAIL_LEN / 2));
+  const e = ease(t / 2.2) * S, f = 1 - clamp((t - 3) / 9, 0, 1), [b0, b1] = basis(d), w = 0.4 + 0.6 * f;
+  thorn(head, back, 1.9 * e, 0.12 * w, 45, f);
+  thorn(tip.clone().sub(d.clone().multiplyScalar(0.1)), d, 0.85 * e, 0.09 * w, 45, f);
+  for (let i = 0; i < 6; i++) {
+    const a = (i * 60 + 15) * Math.PI / 180, rad = b0.clone().multiplyScalar(Math.cos(a)).add(b1.clone().multiplyScalar(Math.sin(a)));
+    thorn(head, tilt(back, rad, 42), (i % 2 === 0 ? 1.2 : 0.75) * e, 0.075 * w, 45 + i * 15, f);
+    const a2 = (i * 60 + 45) * Math.PI / 180, rad2 = b0.clone().multiplyScalar(Math.cos(a2)).add(b1.clone().multiplyScalar(Math.sin(a2)));
+    thorn(mid, tilt(back, rad2, 78), 0.5 * e, 0.05 * w, 45, f * 0.9);
+  }
+  if (t < 4) { const g = 1 - t / 4; diamond(HOT, mid, d, 0.6 * g + 0.15, 0.17 * g, hex(PAL.light, 0.85 * g)); star(HOT, mid, 0.9 * g + 0.2, 0.06, 45, hex(PAL.light, 0.8 * g)); glowQ(mid, 0.9 * g + 0.2, hex(PAL.glow, 0.3 * g)); }
+  const s = Math.pow(clamp(t / 12, 0, 1), 0.6);
+  for (let i = 0; i < 4; i++) {
+    const a = (i * 90 + 30) * Math.PI / 180, rad = b0.clone().multiplyScalar(Math.cos(a)).add(b1.clone().multiplyScalar(Math.sin(a)));
+    const at = mid.clone().add(tilt(back, rad, 64).multiplyScalar(0.2 + 1.3 * s)).add(V(0, -0.03 * t * t * 0.25, 0));
+    prism(GLOW, at, at.clone().add(tilt(d, rad, 30 + t * 25).multiplyScalar(0.13)), 0.018, PAL.accent, f);
+  }
+}
+function slamFx(o, d, t, s = 1) {
+  const flat = V(d.x, 0, d.z).normalize(), up = V(0, 1, 0), right = flat.clone().cross(up).normalize();
+  const e = ease(t / 2), f = 1 - clamp((t - 3) / 9, 0, 1), oo = o.clone().add(V(0, 0.1 * t, 0));
+  [-50, -25, 0, 25, 50].forEach((a, i) => thorn(oo, tilt(d, right, a), [1.2, 1.75, 2.4, 1.75, 1.2][i] * s * e, 0.12 * s * (0.35 + 0.65 * f), 45, f));
+  if (t < 4) { const g = 1 - t / 4;
+    for (const v of [right, right.clone().negate(), tilt(up.clone().negate(), flat, 30)]) thorn(o, v, 0.75 * s * g, 0.07 * s, 45, g);
+    star(HOT, o, 1.1 * s * g + 0.2, 0.08, 0, hex(PAL.light, 0.85 * g)); diamond(HOT, o, d, 0.6 * s * g, 0.14 * s * g, hex(PAL.light, 0.85 * g)); glowQ(o, 1.0 * s * g + 0.2, hex(PAL.glow, 0.32 * g)); }
+}
+function trailFx(feet, start, w, h, fade) {
+  const drop = Math.min(4.5, Math.max(0, feet.y - start.y)); if (drop < 0.2) return;
+  const view = cam.position.clone().sub(feet.clone().add(V(0, h / 2, 0))); let side = V(view.z, 0, -view.x).normalize();
+  for (const i of [-1, 0, 1]) { const top = feet.clone().add(side.clone().multiplyScalar(i * w * 0.55)).add(V(0, h * (i === 0 ? 0.35 : 0.15), 0));
+    ribbon(HOT, top, top.clone().add(V(0, -drop * (i === 0 ? 1 : 0.75), 0)), 0.05, 0.01, hex(PAL.light, 0.65 * fade), hex(PAL.light, 0)); }
+  ribbon(GLOW, feet.clone().add(V(0, h * 0.4, 0)), feet.clone().add(V(0, -drop, 0)), w * 0.9, w * 0.2, hex(PAL.glow, 0.2 * fade), hex(PAL.glow, 0));
+}
+function lightNailFx(feet, h, d, t, s = 1) {
+  const chest = feet.clone().add(V(0, h * 0.62, 0)), e = ease(t / 3), f = 1 - clamp((t - 10) / 16, 0, 1), [b0, b1] = basis(d);
+  const nl = 1.7 * s, tip = chest.clone().add(d.clone().multiplyScalar(nl * e - 0.25 * s)), hin = tip.clone().sub(d.clone().multiplyScalar(nl));
+  ribbon(GLOW, hin, tip, 0.5 * s * f, 0.3 * s * f, hex(PAL.glow, 0.35 * f), hex(PAL.glow, 0.3 * f));
+  prism(HOT, hin, tip.clone().sub(d.clone().multiplyScalar(0.4 * s)), 0.05 * s, PAL.light, 0.9 * f);
+  thorn(tip.clone().sub(d.clone().multiplyScalar(0.42 * s)), d, 0.42 * s, 0.085 * s, 45, f);
+  for (let i = 0; i < 8; i++) { const a = (i * 45 + 22.5) * Math.PI / 180, rad = b0.clone().multiplyScalar(Math.cos(a)).add(b1.clone().multiplyScalar(Math.sin(a)));
+    thorn(chest.clone().add(d.clone().multiplyScalar(0.12 * s)), tilt(rad, d, 24), (i % 2 === 0 ? 1 : 0.6) * s * e, 0.065 * s * (0.4 + 0.6 * f), 45, f); }
+  thorn(chest, d.clone().negate(), 0.65 * s * e, 0.08 * s, 45, f * 0.85);
+  if (t < 8) { const g = 1 - t / 8; for (let i = 0; i < 4; i++) { const a = (i * 90 + 45) * Math.PI / 180, rad = b0.clone().multiplyScalar(Math.cos(a)).add(b1.clone().multiplyScalar(Math.sin(a))).multiplyScalar(0.2 * s);
+    const st = chest.clone().add(rad).add(d.clone().multiplyScalar(0.3 * s)); ribbon(HOT, st, st.clone().add(d.clone().multiplyScalar(2.4 * s * e)), 0.035, 0, hex(PAL.light, 0.6 * g), hex(PAL.light, 0)); } }
+  if (t < 5) { const g = 1 - t / 5; star(HOT, chest, 1.4 * s * g + 0.2, 0.08 * s, 45, hex(PAL.light, 0.85 * g)); glowQ(chest, 1.0 * s * g + 0.3, hex(PAL.glow, 0.35 * g)); }
+}
+
+// ---- the moves
+const lerp = (a, b, t) => a + (b - a) * t;
+function key(t, keys) { // piecewise ease between [tick, value] keys
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 0; i + 1 < keys.length; i++) { const [t0, v0] = keys[i], [t1, v1] = keys[i + 1]; if (t <= t1) { const u = (t - t0) / Math.max(1e-6, t1 - t0); return lerp(v0, v1, u * u * (3 - 2 * u)); } }
+  return keys[keys.length - 1][1];
+}
+const handPos = a => { a.updateWorldMatrix(true, false); return V(0, -0.68, 0).applyMatrix4(a.matrixWorld); };
+const headPos = () => { head.updateWorldMatrix(true, false); return V(0, 0.18, 0).applyMatrix4(head.matrixWorld); };
+const EYE = V(0, 1.62, 0);
+function strikePoint(look) { const r = look.clone().cross(V(0, 1, 0)).normalize(), u = r.clone().cross(look).normalize(); return EYE.clone().add(look.clone().multiplyScalar(0.85)).add(r.multiplyScalar(0.22)).add(u.multiplyScalar(-0.2)); }
+function smear(t, win, sample) {
+  if (t < win[0] || t > win[1]) return;
+  let prev = null;
+  for (let k = 0; k <= 12; k++) {
+    const st = t - 2.4 + k * 0.2; if (st < 0) continue;
+    const s = sample(st), a = 1 - (t - st) / 2.4;
+    if (prev && a > 0) {
+      const g0 = prev.h.clone().lerp(prev.g, 0.75), g1 = s.h.clone().lerp(s.g, 0.75);
+      quad(GLOW, g0, prev.h, s.h, g1, hex(PAL.glow, 0), hex(PAL.glow, 0.42 * prev.a), hex(PAL.glow, 0.42 * a), hex(PAL.glow, 0));
+      ribbon(HOT, prev.h, s.h, 0.1 * prev.a, 0.1 * a, hex(PAL.light, 0.7 * prev.a), hex(PAL.light, 0.7 * a));
+    }
+    prev = {h: s.h, g: s.g, a: Math.max(0, a)};
+  }
+}
+function hammerGlow(t, contact, slam) {
+  const charge = slam ? clamp((t - 1) / 6, 0, 1) : clamp(t / 3, 0, 1), after = clamp((t - contact) / 6, 0, 1);
+  const k = t < contact ? charge * (slam ? 0.75 : 0.45) : 1 - after;
+  if (k > 0.02) { const h = headPos(); glowQ(h, 0.22 + 0.25 * k, hex(PAL.glow, 0.32 * k)); star(HOT, h, 0.12 + 0.3 * k * (t >= contact && t < contact + 2 ? 1.6 : 1), 0.025, t * 7, hex(PAL.light, 0.75 * k)); }
+}
+function pose(rx, lx, rz = 0, lz = 0, tw = 0) { armR.rotation.set(rx, 0, rz); armL.rotation.set(lx, 0, lz); torso.rotation.y = tw; }
+
+// Nail Volley: three nails at the dummy 7 blocks ahead
+const VOLLEY_AIM = V(0, 1.2, 7);
+function volleyNails(t) {
+  const look = VOLLEY_AIM.clone().sub(EYE).normalize(), strike = strikePoint(look), right = look.clone().cross(V(0, 1, 0)).normalize();
+  const out = [];
+  for (const k of [-1, 0, 1]) {
+    const from = strike.clone().add(right.clone().multiplyScalar(k * 0.2));
+    let d = VOLLEY_AIM.clone().add(V(-k * 0.35, k === 0 ? 0.15 : -0.05, 0)).sub(from).normalize();
+    const hitZ = 6.81, dist = (hitZ - from.z) / d.z, hitT = 3 + dist / 2.2;
+    out.push({from, d, hitT, hit: from.clone().add(d.clone().multiplyScalar(dist + 0.14))});
+  }
+  return out;
+}
+const MOVES = {
+  volley: {name: 'Nail Volley', len: 30, cam: () => { cam.position.set(-2.6, 2.2, -1.8); cam.lookAt(0.4, 1.3, 3.5); cam.fov = 55; },
+    beats: [['0 to 2', 'Antic: the left hand tosses three nails up in front of the face; the hammer draws back, cursed energy gathering in its head.'],
+      ['2 to 3', 'The nails tumble up to the strike point beside the right cheek.'],
+      ['3', 'Contact: the hammer meets the nails. Strike flash: three forward streaks, one per nail, a cross of sparks and a hot core. The smear follows the real hammer path.'],
+      ['3 to 6', 'Nails fly where you look at 2.2 blocks a tick, an even fan 5 degrees apart, each in a straw-gold sheath with a straight streak behind it.'],
+      ['on hit', '4 HP each. Nails bite into the body or the block (four short sparks thrown back out of the hole), stay embedded as marks and pulse faintly. A hit tears a Remnant off the target.']],
+    draw(t) {
+      pose(key(t, [[0, 0], [2, 0.7], [3, -1.75], [4, -1.6], [8, 0]]), key(t, [[0, 0], [2, -2.2], [3, -1.2], [8, 0]]), 0, key(t, [[0, 0], [2, -0.3], [8, 0]]), key(t, [[0, 0], [2, 0.25], [3, -0.25], [8, 0]]));
+      hammerGlow(t, 3, false);
+      smear(t, [1.6, 5], st => { const saved = [armR.rotation.x, torso.rotation.y]; armR.rotation.x = key(st, [[0, 0], [2, 0.7], [3, -1.75], [4, -1.6], [8, 0]]); torso.rotation.y = key(st, [[0, 0], [2, 0.25], [3, -0.25], [8, 0]]); const r = {h: headPos(), g: handPos(armR)}; armR.rotation.x = saved[0]; torso.rotation.y = saved[1]; return r; });
+      const ns = volleyNails(t), hl = handPos(armL), look = VOLLEY_AIM.clone().sub(EYE).normalize();
+      ns.forEach((n, i) => {
+        const k = i - 1;
+        if (t < 3) {
+          const held = tilt(tilt(V(0, 1, 0), V(0, 0, 1), 35), V(-1, 0, 0), k * 14), tipH = hl.clone().add(held.clone().multiplyScalar(0.37)), toss = clamp(t - 2, 0, 1);
+          const tip = toss <= 0 ? tipH : tipH.clone().lerp(n.from, ease(toss)).add(V(0, 0.35 * Math.sin(Math.PI * toss), 0));
+          nail(tip, toss <= 0 ? held : held.clone().lerp(look, toss).normalize(), 0.5, 0.85);
+        } else if (t < n.hitT) nailFx(n.from.clone().add(n.d.clone().multiplyScalar((t - 3) * 2.2)), n.d, 'fly', t, 2.2);
+        else { nailFx(n.hit, n.d, 'embedded', t); biteFx(n.hit.clone().sub(n.d.clone().multiplyScalar(0.12)), n.d.clone().negate(), t - n.hitT); }
+      });
+      if (t >= 3) launchFx(strikePoint(look), look, t - 3);
+    }},
+  hairpin: {name: 'Hairpin', len: 26, cam: () => { cam.position.set(3.6, 2.6, 1.2); cam.lookAt(-1.2, 1.1, 6.4); cam.fov = 55; },
+    beats: [['0 to 3', 'Antic: the right hand comes up beside the face, cursed energy gathering at the fingertips. No hammer for this one.'],
+      ['4', 'Contact: the snap. A glint at the fingers. Every nail you have embedded within 20 blocks flares: primed.'],
+      ['6 +', 'Nearest first, one ripple outward (2 ticks + 1 tick per 6 blocks): each nail tears open into spikes laid along it, a long spine out of the head, a crown of thorns opening back along the shaft, a lower ring standing off it.'],
+      ['6 to 18', '6 HP to the body a nail is in, 6 HP to anything within 2 blocks of a nail in a wall. The nail breaks into four steel shards that fall away; the spikes thin and fade.']],
+    marks() { return [[V(0.08, 1.32, 6.81), V(0, -0.05, 1)], [V(-0.12, 1.12, 6.81), V(0.1, 0.05, 1)], [V(-3.5, 1.1, 6.2), V(-1, -0.15, 0.1)], [V(-3.5, 0.6, 8.4), V(-1, -0.1, -0.2)], [V(-4.5, 1.6, 9.6), V(-1, -0.3, 0.05)]].map(([p, d]) => [p, d.normalize()]); },
+    draw(t) {
+      pose(key(t, [[0, 0], [3, -2.5], [4, -2.75], [5.5, -2.7], [9, 0]]), 0, key(t, [[0, 0], [3, 0.5], [9, 0]]), 0, key(t, [[0, 0], [3, -0.15], [9, 0]]));
+      const hr = handPos(armR);
+      if (t >= 2 && t < 4) glowQ(hr, 0.1 + 0.05 * (t - 2), hex(PAL.glow, 0.3));
+      if (t >= 4 && t < 10) { const g = 1 - (t - 4) / 6; star(HOT, hr, 0.45 * g + 0.08, 0.03, 15 + (t - 4) * 12, hex(PAL.light, 0.85 * g)); for (const v of [V(0, 1, 0), tilt(V(0, 1, 0), V(-1, 0, 0), 50), tilt(V(0, 1, 0), V(1, 0, 0), -50)]) thorn(hr, v, 0.32 * ease((t - 4) / 1.5), 0.025, 45, g); }
+      for (const [p, d] of this.marks()) {
+        const at = 6 + Math.floor(p.distanceTo(EYE) / 6);
+        if (t < at) nailFx(p, d, t >= 4 ? 'primed' : 'embedded', t); else hairpinFx(p, d, t - at, 1.3);
+      }
+    }},
+  resonance: {name: 'Resonance', len: 36, cine: true,
+    beats: [['0.00 s', 'Close-up from the side: the straw doll comes up in the left fist, a nail set to its back. Colour drains to one kept straw-gold, letterbox closes.'],
+      ['0.25 s', 'The hammer rises over the doll; cursed energy gathers in its head.'],
+      ['0.35 s', 'Contact: the hammer drives the nail through the doll. Thorns burst back out of the nail head, the doll flares and keeps pulsing. Small shake, chromatic split.'],
+      ['0.90 s', 'Impact on the cut: the camera cuts to the target, wherever it is, even behind the wall. A nail of light bursts point first out of its chest with a starburst where it breaks out. 16 HP soul damage. One inverted frame.'],
+      ['0.95 to 1.7 s', '共鳴 brush title with "Resonance". The camera pushes in slowly. Release at 1.8 s. PvP plays the 0.25 to 1.35 s cut.']],
+    draw(t) {
+      const sec = t / 20;
+      pose(key(t, [[0, 0], [3, -0.6], [5, -2.9], [7, -1.25], [9, -1.3], [16, -1.2], [24, 0]]), key(t, [[0, 0], [3, -1.35], [30, -1.35], [36, 0]]), 0, key(t, [[0, 0], [3, -0.45]]), key(t, [[0, 0], [5, 0.15], [7, -0.1]]));
+      hammerGlow(t, 7, false);
+      smear(t, [4.5, 10], st => { const s0 = armR.rotation.x; armR.rotation.x = key(st, [[0, 0], [3, -0.6], [5, -2.9], [7, -1.25], [9, -1.3]]); const r = {h: headPos(), g: handPos(armR)}; armR.rotation.x = s0; return r; });
+      const hl = handPos(armL), pop = ease(t / 2.5);
+      doll.visible = true; doll.position.copy(hl).add(V(0, -0.1, 0.07)); doll.scale.setScalar(0.95 * pop);
+      const back = doll.position.clone().add(V(0, 0.34, -0.06)), d = V(0, 0, 1), len = NAIL_LEN * 0.62, drive = ease((t - 5) / 2);
+      const tip = back.clone().add(d.clone().multiplyScalar(-0.02 + drive * len * 0.72)), hd = tip.clone().sub(d.clone().multiplyScalar(len));
+      nail(tip, d, len, 0.62, Math.min(1, t / 2));
+      if (t >= 7) { const tt = t - 7, ee = ease(tt / 2), f = 1 - clamp((tt - 2) / 8, 0, 1), [b0, b1] = basis(d);
+        for (let i = 0; i < 6; i++) { const a = (i * 60 + 30) * Math.PI / 180; thorn(hd, tilt(d.clone().negate(), b0.clone().multiplyScalar(Math.cos(a)).add(b1.clone().multiplyScalar(Math.sin(a))), 55), (i % 2 === 0 ? 0.55 : 0.35) * ee, 0.035, 45, f); }
+        thorn(hd, d.clone().negate(), 0.7 * ee, 0.045, 45, f);
+        if (tt < 3) star(HOT, hd, 0.55 * (1 - tt / 3) + 0.1, 0.04, 45, hex(PAL.light, 0.85));
+        const pulse = 0.55 + 0.45 * Math.sin(t * 0.9); glowQ(back.clone().add(V(0, 0, 0.06)), 0.22 + 0.12 * pulse, hex(PAL.glow, (0.18 + 0.22 * f) * pulse)); }
+      if (t >= 18) lightNailFx(far.position.clone(), 2.06, V(0, 0, -1), t - 18, 0.9);
+    }},
+  slam: {name: 'Hammer Slam', len: 30, cam: () => { cam.position.set(2.4, 2.1, -2.8); cam.lookAt(-0.2, 1.4, 1.8); cam.fov = 55; },
+    beats: [['0 to 5', 'Antic (heavy class): the hammer winds back low behind the hip, the body coils, cursed energy loads into the head and keeps growing (reinforced).'],
+      ['5 to 7', 'Contact (2 ticks): an uppercut, the hammer comes up through the target. The smear is swept between fist and hammer head along the actual swing.'],
+      ['7', 'Impact: 10 HP as a melee hit (it can open a Black Flash window while reinforcing). Impact frame: a hot star, a flat cross of sparks, and a fan of five thorns opening upward across the swing.'],
+      ['7 to 11', 'Hitstop 4: both freeze. Camera kick 0.5 trauma, fading with distance.'],
+      ['12 +', 'Launch: about 4 blocks straight up with a 0.35 push along the swing; speed lines run from the launch point up to the body. Recovery 7 ticks, the hammer settles.']],
+    draw(t) {
+      const ax = st => key(st, [[0, 0], [5, 0.95], [6, -0.6], [7, -2.45], [11, -2.45], [14, -2.3], [20, 0]]);
+      const tw = st => key(st, [[0, 0], [5, 0.45], [7, -0.3], [11, -0.3], [20, 0]]);
+      pose(ax(t), key(t, [[0, 0], [5, -1.0], [7, 0.4], [20, 0]]), 0, 0, tw(t));
+      hammerGlow(t, 7, true);
+      smear(t, [4.5, 10], st => { const s0 = [armR.rotation.x, torso.rotation.y]; armR.rotation.x = ax(Math.min(st, 7.2)); torso.rotation.y = tw(Math.min(st, 7.2)); const r = {h: headPos(), g: handPos(armR)}; armR.rotation.x = s0[0]; torso.rotation.y = s0[1]; return r; });
+      const base = V(0, 0, 2.2);
+      let y = 0; if (t > 12) { let vy = 0.86, tt = t - 12; for (let i = 0; i < Math.floor(tt); i++) { y += vy; vy = (vy - 0.08) * 0.98; } y += vy * (tt % 1); y = Math.max(0, y); }
+      tgt.position.set(base.x, y, base.z + (t > 12 ? Math.min(t - 12, 8) * 0.06 : 0));
+      if (t >= 7) slamFx(V(0, 1.0, 2.0), V(0, 1, 0.35).normalize(), t - 7, 1);
+      if (t > 12 && t < 28) trailFx(tgt.position.clone(), base, 0.5, 1.9, 1 - (t - 12) / 16);
+    }},
+};
+
+// ---- the Resonance cinematic: camera keys and grade, ported from assets/jjkcraft/cinematics/resonance.json
+const CINE = {cam: [[0, 'c', [-2.5, 1.45, 0.75], [-0.1, 1.42, 0.35], 30, 'snap'], [0.3, 'c', [-2.3, 1.48, 0.72], [-0.1, 1.45, 0.35], 28, 'in_out'],
+  [0.4, 'c', [-2.2, 1.46, 0.7], [-0.1, 1.42, 0.35], 29, 'snap'], [0.85, 'c', [-2.05, 1.45, 0.68], [-0.1, 1.42, 0.35], 26, 'linear'],
+  [0.9, 't', [0.6, 0.15, -2.9], null, 50, 'snap'], [1.8, 't', [0.45, 0.1, -2.3], null, 44, 'in_out']]};
+const loc = a => V(-a[0], a[1], a[2]); // caster faces +Z, its right is -X
+function cineCam(sec) {
+  const K = CINE.cam; let i = 0; while (i + 1 < K.length && K[i + 1][0] <= sec) i++;
+  const at = k => { const tgtP = far.position.clone().add(V(0, 2.06 * 0.6, 0)); return k[1] === 'c' ? [loc(k[2]), loc(k[3])] : [tgtP.clone().add(loc(k[2])), tgtP]; };
+  let [p, l] = at(K[i]); let fov = K[i][4];
+  if (i + 1 < K.length && K[i + 1][5] !== 'snap') { let f = clamp((sec - K[i][0]) / (K[i + 1][0] - K[i][0]), 0, 1); if (K[i + 1][5] === 'in_out') f = f * f * (3 - 2 * f); const [p1, l1] = at(K[i + 1]); p.lerp(p1, f); l.lerp(l1, f); fov = lerp(fov, K[i + 1][4], f); }
+  cam.position.copy(p); cam.lookAt(l); cam.fov = fov;
+}
+const POST = [[0, {box: 0.12, sat: 0.3, keep: 1, vig: 0.5, chr: 0}], [0.35, {chr: 0.45}], [0.55, {chr: 0.08}], [0.9, {chr: 0.7, sat: 0.22}], [1.1, {chr: 0.2}], [1.65, {box: 0, sat: 1, keep: 0, vig: 0, chr: 0}]];
+function postAt(sec) { const s = {box: 0, sat: 1, keep: 0, vig: 0, chr: 0}; let prev = {...s};
+  for (let i = 0; i < POST.length; i++) { const [t0, k] = POST[i]; if (sec < t0) { const f = i ? clamp((sec - POST[i - 1][0]) / (t0 - POST[i - 1][0]), 0, 1) : 0; for (const key in k) s[key] = lerp(prev[key] ?? s[key], k[key], f); return s; } Object.assign(s, k); prev = {...s}; } return s; }
+const rt = new T.WebGLRenderTarget(4, 4);
+const post = new T.ShaderMaterial({uniforms: {D: {value: rt.texture}, Sat: {value: 1}, Keep: {value: 0}, Vig: {value: 0}, Chr: {value: 0}, Box: {value: 0}, Inv: {value: 0}},
+  vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader: `uniform sampler2D D;uniform float Sat,Keep,Vig,Chr,Box,Inv;varying vec2 v;
+  void main(){vec2 o=(v-.5)*Chr*.012;vec3 c=vec3(texture2D(D,v+o).r,texture2D(D,v).g,texture2D(D,v-o).b);
+  float l=dot(c,vec3(.299,.587,.114));vec3 g=mix(vec3(l),c,Sat);
+  vec3 k=vec3(.83,.63,.35);float m=Keep*smoothstep(.25,.05,distance(normalize(c+1e-3),normalize(k)));c=mix(g,c,m);
+  float r=distance(v,vec2(.5));c*=1.-Vig*smoothstep(.35,.8,r);if(v.y<Box||v.y>1.-Box)c=vec3(0.);if(Inv>.5)c=vec3(1.)-c;gl_FragColor=vec4(c,1.);}`});
+const pScene = new T.Scene(), pCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); pScene.add(new T.Mesh(new T.PlaneGeometry(2, 2), post));
+const titleTex = loader.load('m2-straw-doll/title.png'); titleTex.magFilter = T.LinearFilter;
+const titleMat = new T.SpriteMaterial({map: titleTex, transparent: true, depthTest: false, opacity: 0});
+const title = new T.Sprite(titleMat); const tScene = new T.Scene(); tScene.add(title);
+
+// ---- ui
+const ui = id => document.getElementById(id);
+let cur = 'volley', t = 0, playing = true;
+function select(m) {
+  cur = m; t = 0;
+  document.querySelectorAll('button[data-move]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.move === m)));
+  ui('mname').textContent = MOVES[m].name; ui('scrub').max = MOVES[m].len;
+  ui('beats').innerHTML = MOVES[m].beats.map(([k, v]) => `<li><b>${MOVES[m].cine ? k : 'tick ' + k}</b><span>${v}</span></li>`).join('');
+}
+document.querySelectorAll('button[data-move]').forEach(b => b.addEventListener('click', () => select(b.dataset.move)));
+ui('play').addEventListener('click', () => { playing = !playing; ui('play').setAttribute('aria-pressed', String(playing)); ui('play').textContent = playing ? 'Pause' : 'Play'; });
+ui('scrub').addEventListener('input', e => { t = +e.target.value; playing = false; ui('play').setAttribute('aria-pressed', 'false'); ui('play').textContent = 'Play'; });
+function size() { const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); const pr = R.getPixelRatio(); rt.setSize(w * pr, h * pr); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+new ResizeObserver(size).observe(cv);
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  const M = MOVES[cur];
+  if (playing) { t += dt * 20 * (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.5 : 1); if (t > M.len + 6) t = 0; }
+  const tt = Math.min(t, M.len);
+  ui('scrub').value = tt; ui('tick').textContent = M.cine ? `${(tt / 20).toFixed(2)} s` : `tick ${tt.toFixed(1)}`;
+  INK.n = GLOW.n = HOT.n = 0; doll.visible = false; tgt.visible = cur === 'slam'; wall.visible = cur === 'resonance';
+  if (cur !== 'slam') tgt.position.set(0, -10, 0);
+  if (M.cine) cineCam(tt / 20); else M.cam();
+  cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  M.draw(tt);
+  for (const b of [INK, GLOW, HOT]) { b.g.setDrawRange(0, b.n); b.g.attributes.position.needsUpdate = true; b.g.attributes.color.needsUpdate = true; }
+  const P = M.cine ? postAt(tt / 20) : {box: 0, sat: 1, keep: 0, vig: 0, chr: 0}, U = post.uniforms;
+  U.Sat.value = P.sat; U.Keep.value = P.keep; U.Vig.value = P.vig; U.Chr.value = P.chr; U.Box.value = P.box; U.Inv.value = M.cine && tt >= 18 && tt < 19 ? 1 : 0;
+  R.setRenderTarget(rt); R.render(scene, cam); R.setRenderTarget(null); R.render(pScene, pCam);
+  const sec = tt / 20, ta = M.cine && sec >= 0.95 && sec < 1.7 ? Math.min(1, (sec - 0.95) / 0.06) * Math.min(1, (1.7 - sec) / 0.09) : 0;
+  if (ta > 0) { titleMat.opacity = ta; const tc = new T.OrthographicCamera(-cam.aspect, cam.aspect, 1, -1, 0, 1); title.scale.set(1.0, 0.5, 1); title.position.set(0, 0.05, 0); R.autoClear = false; R.render(tScene, tc); R.autoClear = true; }
+  requestAnimationFrame(frame);
+}
+select('volley'); size(); requestAnimationFrame(frame);
+window.__jjk = {frame, set(v) { t = v; playing = false; }, opt(o) { if (o.move && o.move !== cur) select(o.move); }};
+const shots = window.SHOTS || [];
+ui('shots').innerHTML = shots.map(s => `<figure><img src="${s[0]}" alt=""><figcaption>${s[1]}</figcaption></figure>`).join('');
+}
+</script>
+</body>
+</html>

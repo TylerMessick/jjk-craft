@@ -65,7 +65,7 @@ final class Resonance implements MoveExecutor {
         if (t == null) return;
         Vec3 toCaster = Fx.flat(ctx.caster().position().subtract(t.position()));
         if (ctx.caster().position().distanceToSqr(t.position()) < 1e-4) toCaster = Fx.flat(ctx.look()).scale(-1);
-        ctx.fx(SdFx.LIGHT_NAIL).follow(t).dir(toCaster).size(Math.max(0.8f, t.getBbWidth() / 0.6f * 0.85f))
+        ctx.fx(SdFx.LIGHT_NAIL).follow(t).dir(toCaster).size(ctx.params().f("burst_size", 0.8f) * Math.max(1f, t.getBbHeight() / 1.8f))
                 .len(t.getBbHeight()).life(ctx.params().i("burst_t", 26)).spawn();
         ctx.hit(t, ctx.f("damage"));
         Fx.knock(t, toCaster.scale(-1), ctx.params().f("push", 0.25f));

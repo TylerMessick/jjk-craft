@@ -214,10 +214,17 @@ public final class Painter {
         for (Vec3[] a : arms) tri(l, at.add(a[1].scale(thick)), at.subtract(a[1].scale(thick)), at.add(a[0].scale(len)), col, col, clear);
     }
 
-    /** A soft camera-facing square glow. */
-    public void glow(Vec3 at, double half, int col) {
-        Vec3 a = camLeft.scale(half), b = camUp.scale(half);
-        quad(FxCanvas.Layer.GLOW, at.subtract(a).subtract(b), at.add(a).subtract(b), at.add(a).add(b), at.subtract(a).add(b), col);
+    /** A soft camera-facing glow: a disc fading from {@code col} at the centre to nothing at {@code radius}. */
+    public void glow(Vec3 at, double radius, int col) {
+        int clear = FxCanvas.argb(0f, col & 0xFFFFFF);
+        int n = 12;
+        Vec3 prev = null;
+        for (int i = 0; i <= n; i++) {
+            double a = i * Math.PI * 2 / n;
+            Vec3 rim = at.add(camLeft.scale(Math.cos(a) * radius)).add(camUp.scale(Math.sin(a) * radius));
+            if (prev != null) tri(FxCanvas.Layer.GLOW, at, prev, rim, col, clear, clear);
+            prev = rim;
+        }
     }
 
     // ---------------------------------------------------------------- the nail

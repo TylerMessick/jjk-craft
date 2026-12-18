@@ -63,7 +63,7 @@ final class Hairpin implements MoveExecutor {
         double r = ctx.params().f("blast_radius", 2f);
         Entity host = n.host();
         SpellFx nailFx = n.fx;
-        Ctx.FxBuilder burst = ctx.fx(SdFx.HAIRPIN).size(1f).life(12);
+        Ctx.FxBuilder burst = ctx.fx(SdFx.HAIRPIN).size(ctx.params().f("burst_size", 1f)).life(12);
         if (n.state() == Nails.State.IN_ENTITY && host != null) {
             burst.follow(host).style(SdFx.NAIL_IN_ENTITY).target(nailFx.target()).dir(Fx.dir(nailFx.aimYaw(), nailFx.aimPitch()));
         } else {
