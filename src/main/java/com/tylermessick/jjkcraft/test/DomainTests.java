@@ -33,13 +33,24 @@ import java.util.UUID;
 /**
  * M3 acceptance (Build spec section 11): occupants come back to where they entered, the barrier breaks from outside at
  * exactly 120 damage (and not from 120 on the inside), and the burnout after a domain blocks technique moves.
- * Each test has its own batch so no domain catches another test's entities. The GameTest server has no
+ * Each test has its own batch so no domain catches another test's entities. Bodies stand at relative y 2: the
+ * template's stone floor is the block at relative y 1, and an entry spot inside a block is (rightly) moved up. The GameTest server has no
  * jjkcraft:domain dimension, so cells go into the test level (DomainCells' fallback), on the same code path.
  */
 @GameTestHolder(JjkCraft.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class DomainTests {
     private DomainTests() {}
+
+    /** GameTestHelper.runAfterDelay can run a step twice in one tick; every delayed step here runs once. */
+    static Runnable once(Runnable r) {
+        boolean[] ran = {false};
+        return () -> {
+            if (ran[0]) return;
+            ran[0] = true;
+            r.run();
+        };
+    }
 
     static ServerPlayer caster(GameTestHelper h, String technique, int grade, Vec3 rel) {
         FakePlayer p = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), "jjk-dom-" + technique)) {
@@ -65,13 +76,13 @@ public final class DomainTests {
 
     @GameTest(template = "empty", batch = "domain_return", timeoutTicks = 200)
     public static void occupantsReturnToEntry(GameTestHelper h) {
-        ServerPlayer owner = caster(h, "limitless", 4, new Vec3(2.5, 1, 2.5));
-        Pig pig = h.spawn(EntityType.PIG, new Vec3(4.5, 1, 3.5));
+        ServerPlayer owner = caster(h, "limitless", 4, new Vec3(2.5, 2, 2.5));
+        Pig pig = h.spawn(EntityType.PIG, new Vec3(4.5, 2, 3.5));
         pig.setNoAi(true);
         Vec3 ownerEntry = owner.position(), pigEntry = pig.position();
         DomainInstance d = DomainManager.cast(owner, def(h, "unlimited_void"), 4, 0, 0f);
         h.assertTrue(d.phase() == S2CDomainState.CASTING, "the cast must start CASTING, is " + DomainInstance.phaseName(d.phase()));
-        h.runAfterDelay(DomainInstance.CAST_T + 2, () -> {
+        h.runAfterDelay(DomainInstance.CAST_T + 2, once(() -> {
             h.assertTrue(d.phase() == S2CDomainState.BUILDING, "after 12t the domain builds, is " + DomainInstance.phaseName(d.phase()));
             DomainCells.Cell cell = d.cell();
             h.assertTrue(cell != null, "a closed domain takes a cell");
@@ -86,7 +97,7 @@ public final class DomainTests {
             h.assertTrue(pig.position().distanceTo(pigEntry) < 0.01, "the pig is back at its entry: " + pig.position() + " vs " + pigEntry);
             h.assertTrue(owner.position().distanceTo(ownerEntry) < 0.01, "the owner is back: " + owner.position() + " vs " + ownerEntry);
             AABB box = cell.box();
-            h.runAfterDelay(DomainInstance.COLLAPSE_T + 10, () -> {
+            h.runAfterDelay(DomainInstance.COLLAPSE_T + 10, once(() -> {
                 h.assertTrue(!cell.wiping(), "the cell is wiped within the collapse");
                 int blocks = 0;
                 for (int x = (int) box.minX; x < box.maxX; x += 3)
@@ -97,15 +108,15 @@ public final class DomainTests {
                 h.assertTrue(h.getLevel().getEntities((Entity) null, box, e -> true).isEmpty(), "no entity is left in the cell");
                 h.assertTrue(d.outerBarrier() == null, "the outer shell is gone after the collapse");
                 h.succeed();
-            });
-        });
+            }));
+        }));
     }
 
     @GameTest(template = "empty", batch = "domain_barrier", timeoutTicks = 200)
     public static void barrierBreaksFromOutsideAt120(GameTestHelper h) {
-        ServerPlayer owner = caster(h, "limitless", 4, new Vec3(2.5, 1, 2.5));
+        ServerPlayer owner = caster(h, "limitless", 4, new Vec3(2.5, 2, 2.5));
         DomainInstance d = DomainManager.cast(owner, def(h, "unlimited_void"), 4, 0, 0f);
-        h.runAfterDelay(DomainInstance.CAST_T + DomainInstance.BUILD_T + 3, () -> {
+        h.runAfterDelay(DomainInstance.CAST_T + DomainInstance.BUILD_T + 3, once(() -> {
             h.assertTrue(d.phase() == S2CDomainState.ACTIVE, "the domain is ACTIVE, is " + DomainInstance.phaseName(d.phase()));
             long now = h.getLevel().getGameTime();
             // 120 from inside is far from the inside's 400
@@ -121,23 +132,23 @@ public final class DomainTests {
             h.assertTrue(Freeze.isFrozen(owner), "a broken barrier stuns the owner");
             SorcererData sd = owner.getData(ModAttachments.SORCERER);
             h.assertTrue(sd.burnedOut(now), "the owner burns out");
-            h.runAfterDelay(DomainInstance.STUN_T + 2, () -> {
+            h.runAfterDelay(DomainInstance.STUN_T + 2, once(() -> {
                 h.assertTrue(!Freeze.isFrozen(owner), "the stun lasts 40t");
                 h.succeed();
-            });
-        });
+            }));
+        }));
     }
 
     @GameTest(template = "empty", batch = "domain_burnout", timeoutTicks = 200)
     public static void burnoutBlocksTechnique(GameTestHelper h) {
-        ServerPlayer owner = caster(h, "limitless", 5, new Vec3(2.5, 1, 2.5));
+        ServerPlayer owner = caster(h, "limitless", 5, new Vec3(2.5, 2, 2.5));
         Reject before = DomainManager.validate(owner);
         h.assertTrue(before == Reject.NONE, "a Special-grade Limitless user with full CE can expand, got " + before);
         DomainInstance d = DomainManager.cast(owner, def(h, "unlimited_void"), 5, 0, 0f);
-        h.runAfterDelay(DomainInstance.CAST_T + DomainInstance.BUILD_T + 3, () -> {
+        h.runAfterDelay(DomainInstance.CAST_T + DomainInstance.BUILD_T + 3, once(() -> {
             h.assertTrue(d.phase() == S2CDomainState.ACTIVE, "ACTIVE, is " + DomainInstance.phaseName(d.phase()));
             d.setRemaining(1);
-            h.runAfterDelay(3, () -> {
+            h.runAfterDelay(3, once(() -> {
                 long now = h.getLevel().getGameTime();
                 SorcererData sd = owner.getData(ModAttachments.SORCERER);
                 h.assertTrue(d.endReason() == DomainInstance.End.TIMER, "the timer ended it, " + d.endReason());
@@ -149,7 +160,7 @@ public final class DomainTests {
                 h.assertTrue(again == Reject.BURNOUT, "a second domain during burnout is refused, got " + again);
                 CastPipeline.reset(owner);
                 h.succeed();
-            });
-        });
+            }));
+        }));
     }
 }
