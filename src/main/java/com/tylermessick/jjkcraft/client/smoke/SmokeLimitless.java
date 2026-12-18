@@ -9,8 +9,11 @@ import static com.tylermessick.jjkcraft.client.smoke.SmokeDriver.*;
 
 /**
  * Limitless section of the CI smoke scene. Uses SmokeDriver's step helpers (add, cmd, shot, cast, rejected, log).
- * Geography (player base 20,-60,0): east is the shared dummy and stepped slope; Blue and Maximum Blue go west over open
- * grass; Hollow Purple goes north through a wall built here. What this section breaks is put back at its end.
+ * Geography (player base 20,-60,0): east is the shared dummy and stepped slope. Blue hold and Maximum Blue are cast at
+ * angles off the axes (yaw 55 and 125) over open grass to the west, then Maximum Blue onto a dirt hill built west-south-west
+ * (rising toward -X, cast obliquely). Hollow Purple goes north through a wall built here (FULL), then north-west at yaw
+ * 145 into a stepped dirt ramp rising toward -Z (SHORT), then once more down the same tunnel with cinematics off for the
+ * crossed-fingers hand sign seen from the front and in first person. What this section breaks is put back at its end.
  */
 final class SmokeLimitless {
     private SmokeLimitless() {}
@@ -48,6 +51,37 @@ final class SmokeLimitless {
 
     static void expect(String move) {
         checkCast(move, BEFORE[0]);
+    }
+
+    static void cinematics(String mode) {
+        try {
+            com.tylermessick.jjkcraft.config.JjkConfig.CINEMATIC_MODE.set(mode);
+        } catch (Throwable t) {
+            log("SMOKE could not set cinematic_mode " + mode + ": " + t);
+        }
+    }
+
+    /** Logs the player's yaw so an angled shot can be checked against where the player looked. */
+    static void logFacing(Minecraft mc, String what) {
+        var p = mc.player;
+        if (p == null) return;
+        var l = p.getLookAngle();
+        log(String.format(java.util.Locale.ROOT, "SMOKE %s facing yaw %.1f pitch %.1f look %.2f %.2f %.2f at %.1f %.1f %.1f",
+                what, p.getYRot(), p.getXRot(), l.x, l.y, l.z, p.getX(), p.getY(), p.getZ()));
+    }
+
+    /**
+     * A stepped dirt slope with a grass skin: step i (1..steps) covers x0..x1 and z0..z1 shrunk by {@code run} blocks
+     * per step from the {@code lowX}/{@code lowZ} edge, each step one block higher.
+     */
+    static void ramp(int x0, int z0, int x1, int z1, int steps, int run, boolean alongX) {
+        for (int i = 1; i <= steps; i++) {
+            int ax = x0, az = z0, bx = x1, bz = z1;
+            if (alongX) bx = x1 - run * i; else bz = z1 - run * i;
+            int top = -61 + i;
+            cmd("fill " + ax + " -60 " + az + " " + bx + " " + top + " " + bz + " minecraft:dirt");
+            cmd("fill " + ax + " " + top + " " + az + " " + bx + " " + top + " " + bz + " minecraft:grass_block");
+        }
     }
 
     static void ready() {
@@ -98,17 +132,18 @@ final class SmokeLimitless {
             else log("SMOKE blue blink landed at " + String.format("%.1f %.1f %.1f", mc.player.getX(), mc.player.getY(), mc.player.getZ()));
         });
 
-        // ---- Blue hold: a singularity 12 blocks west drags mobs and loose ground in
+        // ---- Blue hold at an angle (yaw 55, 35 degrees off west toward south): a singularity 12 blocks out at
+        // (10.2, 6.9) drags mobs and loose ground in
         add(4, () -> {
             ready();
-            place(mc, 20, 0, 90, 0, BACK);
-            cmd("summon pig 10 -60 2.5");
-            cmd("summon sheep 9 -60 -2.5");
-            cmd("summon husk 12 -60 -1 {PersistenceRequired:1b}");
+            place(mc, 20, 0, 55, 0, BACK);
+            cmd("summon pig 11.5 -60 4.8");
+            cmd("summon sheep 8.4 -60 9.2");
+            cmd("summon husk 13 -60 8 {PersistenceRequired:1b}");
         });
-        add(6, () -> face(mc, 90, 0));
+        add(6, () -> { face(mc, 55, 0); logFacing(mc, "blue hold"); });
         // held long enough to be a hold, then released: the core stays where it was and lives out its 3 s;
-        // turning away puts it beside the player instead of behind the head in the back view
+        // turning right 40 degrees puts it left of the player (not behind the head) in the back view
         add(12, () -> down("x"));
         add(2, () -> up("x"));
         add(4, () -> turn(mc, 40));
@@ -142,26 +177,42 @@ final class SmokeLimitless {
         add(3, () -> shot("45_red_angled_slope"));
         add(16, () -> { expect("red"); shot("45b_red_angled_aftermath"); });
 
-        // ---- Maximum Blue among mobs: lift, churn, crush
+        // ---- Maximum Blue among mobs at an angle (yaw 125, 35 degrees off west toward north): the well lands 12 blocks
+        // out at (10.2, -6.9); lift, churn, crush
         add(4, () -> {
             ready();
-            place(mc, 20, 0, 90, 4, BACK);
-            cmd("summon pig 9 -60 1.5");
-            cmd("summon sheep 7 -60 -1.5");
-            cmd("summon cow 10 -60 -2");
-            cmd("summon husk 6 -60 2 {PersistenceRequired:1b}");
-            cmd("summon husk 8.5 -60 3.5 {PersistenceRequired:1b}");
+            place(mc, 20, 0, 125, 4, BACK);
+            cmd("summon pig 9 -60 -5.5");
+            cmd("summon sheep 8 -60 -8.5");
+            cmd("summon cow 11.5 -60 -9");
+            cmd("summon husk 7 -60 -5 {PersistenceRequired:1b}");
+            cmd("summon husk 9.5 -60 -10.5 {PersistenceRequired:1b}");
         });
-        add(6, () -> face(mc, 90, 4));
+        add(6, () -> { face(mc, 125, 4); logFacing(mc, "maximum blue angled"); });
         add(2, () -> down("v"));
         add(2, () -> up("v"));
         add(16, () -> {}); // (no shot: the CI montage of every shot must stay under 100 MB)
         add(24, () -> { expect("maximum_blue"); shot("46b_maximum_blue_column"); });
+        // turned right 35 degrees: the column must stand left of the player
         add(2, () -> turn(mc, 35));
         add(30, () -> shot("46c_maximum_blue_column_angle"));
-        add(18, () -> shot("46d_maximum_blue_crush"));
-        add(18, () -> shot("46e_maximum_blue_after"));
-        add(4, () -> cmd("kill @e[type=husk]"));
+        add(36, () -> shot("46e_maximum_blue_after"));
+        add(4, () -> {
+            for (String t : new String[]{"husk", "pig", "sheep", "cow", "item"}) cmd("kill @e[type=" + t + "]");
+            // a dirt hill west-south-west rising toward -X (one block per two), cast at obliquely from yaw 55
+            ramp(3, 1, 15, 13, 5, 2, true);
+        });
+
+        // ---- Maximum Blue onto the hill (yaw 55, looking a little up): the well sits on the second step at about
+        // (11.2, 7.9); the funnel lifts dirt from every height of the slope it covers
+        add(4, () -> { ready(); place(mc, 21, 1, 55, -5, BACK); });
+        add(6, () -> { face(mc, 55, -5); logFacing(mc, "maximum blue slope"); });
+        add(2, () -> down("v"));
+        add(2, () -> up("v"));
+        add(36, () -> { expect("maximum_blue"); shot("46f_maximum_blue_slope_lift"); });
+        add(2, () -> turn(mc, 35));
+        add(26, () -> shot("46g_maximum_blue_slope_column"));
+        add(40, () -> cmd("kill @e[type=item]"));
 
         // ---- Hollow Purple north through a wall. FULL plays once per 900t per caster and the scene's Black Flash was
         // under that ago, so wait it out first; the second cast right after is SHORT (the PvP cut).
@@ -194,13 +245,32 @@ final class SmokeLimitless {
         add(12, () -> shot("47j_purple_aftermath_back"));
         add(4, () -> mc.options.setCameraType(FRONT));
         add(6, () -> shot("47k_purple_aftermath_front"));
-        add(4, () -> { ready(); place(mc, 23.5, -2, 180, 0, BACK); });
-        add(6, () -> face(mc, 180, 0));
+        // the second cast (SHORT) at an angle, yaw 145 (35 degrees off north toward west), into a stepped dirt ramp
+        // rising toward -Z (one block per two, six steps), so the tunnel cuts the steps obliquely
+        add(4, () -> {
+            ready();
+            ramp(-16, -44, 12, -8, 6, 2, false);
+            place(mc, 14, -3, 145, 0, BACK);
+        });
+        add(6, () -> { face(mc, 145, 0); logFacing(mc, "hollow purple angled"); });
         add(2, () -> down("b"));
         add(16, () -> up("b"));
         add(10, () -> shot("47l_purple_short_orbit"));
         add(12, () -> { expect("hollow_purple"); shot("47m_purple_short_wide"); });
         add(16, () -> shot("47n_purple_short_released"));
+        // the crossed-fingers sign (from hand_sign_t 25 to the launch at 34) seen from the front and in first person:
+        // cinematics off so the camera stays put; the third cast runs down the same tunnel
+        add(30, () -> {
+            ready();
+            cinematics("off");
+            place(mc, 14, -3, 145, 0, FRONT);
+        });
+        add(6, () -> face(mc, 145, 0));
+        add(2, () -> down("b"));
+        add(3, () -> up("b"));
+        add(26, () -> { shot("47o_purple_sign_front"); mc.options.setCameraType(FP); });
+        add(4, () -> shot("47p_purple_sign_first_person"));
+        add(28, () -> { expect("hollow_purple"); cinematics("full"); mc.options.setCameraType(BACK); });
         add(4, () -> { mc.options.setCameraType(FP); cmd("jjk debug ce 60"); });
         add(6, () -> shot("48_techbar_cooldowns"));
         rejected(mc, "49_fizzle_on_cooldown", "b", "COOLDOWN");
@@ -218,6 +288,13 @@ final class SmokeLimitless {
             cmd("fill 14 -60 -12 30 -55 -3 minecraft:air");
             // the target walls go too; structure_void (invisible, not air) so the temporary restore leaves no floating chunks
             cmd("fill 13 -60 -23 27 -53 -13 minecraft:structure_void");
+            // the Maximum Blue hill and the Hollow Purple ramp, the angled tunnel's floor out to its end
+            cmd("fill 2 -60 0 16 -55 14 minecraft:air");
+            cmd("fill -17 -60 -45 13 -54 -7 minecraft:air");
+            cmd("fill -22 -62 -56 17 -62 0 minecraft:dirt");
+            cmd("fill -22 -61 -56 17 -61 0 minecraft:grass_block");
+            cmd("fill 0 -62 0 17 -62 15 minecraft:dirt");
+            cmd("fill 0 -61 0 17 -61 15 minecraft:grass_block");
             cmd("fill 0 -62 -9 17 -62 9 minecraft:dirt");
             cmd("fill 0 -61 -9 17 -61 9 minecraft:grass_block");
             for (int i = 0; i < 5; i++) cmd("fill " + (27 + i) + " -60 -8 " + (27 + i) + " " + (-60 + i) + " 12 minecraft:stone_bricks");

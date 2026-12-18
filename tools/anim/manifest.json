@@ -13,8 +13,8 @@
     "length_ticks": 8,
     "layer": "upper",
     "phases": {
-      "antic": 2,
-      "contact": 3,
+      "antic": 3,
+      "contact": 4,
       "recovery_end": 8
     },
     "loop": false
@@ -83,8 +83,8 @@
     "length_ticks": 8,
     "layer": "upper",
     "phases": {
-      "antic": 2,
-      "contact": 3,
+      "antic": 3,
+      "contact": 4,
       "recovery_end": 8
     },
     "loop": false

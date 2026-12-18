@@ -35,16 +35,16 @@ CLIPS = {
         K(7, 'inout', arm_r=A((0.08, 0.27, 0.23))),
         K(11, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), arm_l=A(REST_L), chest=S(0, 0, 0), head=S(0, 0, 0)),
     ]),
-    # Quick two-finger point forward: antic 2, contact 1, hold 1, recovery 4.
+    # Quick technique (Design tab quick class): antic 3, contact 1, recovery 4. Two-finger point forward.
     'blue_tap': dict(layer='upper', length=8, frames={'r': 'body'},
-                     phases={'antic': 2, 'contact': 3, 'recovery_end': 8}, keys=[
+                     phases={'antic': 3, 'contact': 4, 'recovery_end': 8}, keys=[
         K(0),
-        K(2, 'inout', arm_r=A((0.36, 0.06, 0.22), pole=(0.4, -0.2, -1.0), roll=-30), chest=S(yaw=12, lean=-2),
+        K(3, 'inout', arm_r=A((0.36, 0.06, 0.22), pole=(0.4, -0.2, -1.0), roll=-30), chest=S(yaw=12, lean=-2),
           arm_l=A((-0.34, 0.12, -0.24), pole=(-0.6, -0.4, -1.0))),
-        K(3, 'snap', arm_r=A((-0.07, 0.56, -0.03), pole=(0.6, -0.2, -1.0), roll=-80, frame='reach'),
+        K(4, 'snap', arm_r=A((-0.07, 0.56, -0.03), pole=(0.6, -0.2, -1.0), roll=-80, frame='reach'),
           chest=S(yaw=-10, lean=5),
           head=S(lean=-2), arm_l=A((-0.40, -0.10, -0.28), pole=POLE_L)),
-        K(4, 'back', arm_r=A((-0.07, 0.555, -0.04), frame='reach')),
+        K(5, 'back', arm_r=A((-0.07, 0.555, -0.04), frame='reach')),
         K(8, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), arm_l=A(REST_L), chest=S(0, 0, 0), head=S(0, 0, 0)),
     ]),
     # Looping hold: right arm pointing, left hand steadying the right wrist. 30-tick breath cycle.
@@ -158,16 +158,16 @@ CLIPS = {
           leg_r=L((0.18, 0.04, -0.68)), leg_l=L((-0.18, -0.04, -0.68))),
     ]),
     # ------------------------------------------------------------------ Nobara
-    # Light timing: antic 2 (left hand fans 3 nails, right hand winds up), contact 1 (snap), recovery 4.
+    # Quick technique timing: antic 3 (left hand fans 3 nails, right hand winds up), contact 1 (snap), recovery 4.
     'nail_throw': dict(layer='upper', length=8, frames={'r': 'body'},
-                       phases={'antic': 2, 'contact': 3, 'recovery_end': 8}, keys=[
+                       phases={'antic': 3, 'contact': 4, 'recovery_end': 8}, keys=[
         K(0),
-        K(2, 'inout', arm_l=A((-0.08, 0.32, 0.12), pole=(-1.0, -0.2, -0.8), roll=-50),
+        K(3, 'inout', arm_l=A((-0.08, 0.32, 0.12), pole=(-1.0, -0.2, -0.8), roll=-50),
           arm_r=A((0.36, -0.10, 0.26), pole=(0.5, -0.6, -1.0), roll=-20), chest=S(yaw=14, lean=-2),
           head=S(yaw=-10)),
-        K(3, 'snap', arm_r=A((-0.22, 0.52, -0.06), pole=(0.6, -0.1, -1.0), roll=-60, stretch=1.1, frame='reach'),
+        K(4, 'snap', arm_r=A((-0.22, 0.52, -0.06), pole=(0.6, -0.1, -1.0), roll=-60, stretch=1.1, frame='reach'),
           arm_l=A((-0.30, 0.16, -0.06), pole=(-0.8, -0.6, -1.0)), chest=S(yaw=-14, lean=6), head=S(yaw=8, lean=-2)),
-        K(4, 'out', arm_r=A((-0.27, 0.46, -0.16), stretch=1.0, frame='reach'), chest=S(yaw=-16, lean=7)),
+        K(5, 'out', arm_r=A((-0.27, 0.46, -0.16), stretch=1.0, frame='reach'), chest=S(yaw=-16, lean=7)),
         K(8, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), arm_l=A(REST_L, pole=POLE_L, roll=0),
           chest=S(0, 0, 0), head=S(0, 0, 0)),
     ]),
