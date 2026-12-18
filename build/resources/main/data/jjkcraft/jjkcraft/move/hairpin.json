@@ -1,0 +1,30 @@
+{
+  "id": "hairpin",
+  "technique": "straw_doll",
+  "slot": "x",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 40,
+  "cooldown_t": 160,
+  "executor": "detonate_marks",
+  "params": {
+    "mark": "embedded_nail",
+    "damage": 6,
+    "range": 20,
+    "blast_radius": 2
+  },
+  "tags": [],
+  "anim": {
+    "cast": "jjkcraft:hairpin_snap"
+  },
+  "vfx": "hairpin",
+  "sounds": {
+    "cast": "jjkcraft:hairpin.cast",
+    "travel": "jjkcraft:hairpin.travel",
+    "impact": "jjkcraft:hairpin.impact",
+    "voice": "jjkcraft:voice.hairpin"
+  }
+}

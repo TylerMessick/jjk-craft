@@ -1,0 +1,23 @@
+{
+  "id": "ten_shadows",
+  "rarity": "rare",
+  "roll_weight": 6,
+  "palette": {
+    "dark": "#0B0B12",
+    "mid": "#2A2140",
+    "light": "#D9D4F0",
+    "accent": "#5E3FA8"
+  },
+  "slots": {
+    "z": "divine_dogs",
+    "x": "nue",
+    "c": "toad",
+    "v": "max_elephant",
+    "v_hold": "rabbit_escape",
+    "b": "shadow_travel",
+    "b_hold": "mahoraga"
+  },
+  "domain": "chimera_shadow_garden",
+  "passives": [],
+  "simple_domain_grade": 1
+}

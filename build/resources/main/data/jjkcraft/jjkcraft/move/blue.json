@@ -1,0 +1,42 @@
+{
+  "id": "blue",
+  "technique": "limitless",
+  "slot": "x",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap|hold",
+  "ce": 40,
+  "cooldown_t": 120,
+  "executor": "pull_field",
+  "params": {
+    "tap": "blink",
+    "blink_distance": 8,
+    "hold": "pull_point",
+    "range": 12,
+    "radius": 5,
+    "hold_t": 60,
+    "dps": 4,
+    "pull_strength": 0.35,
+    "lift_blocks": "loose",
+    "max_drop": 4,
+    "swirl": 0.35,
+    "lift_hardness": 0.8,
+    "debris_max": 10,
+    "debris_every_t": 3,
+    "hit_every_t": 5
+  },
+  "tags": [],
+  "anim": {
+    "cast": "jjkcraft:blue_tap",
+    "hold": "jjkcraft:blue_hold"
+  },
+  "vfx": "blue",
+  "sounds": {
+    "cast": "jjkcraft:blue.cast",
+    "travel": "jjkcraft:blue.travel",
+    "impact": "jjkcraft:blue.impact",
+    "voice": "jjkcraft:voice.blue"
+  }
+}

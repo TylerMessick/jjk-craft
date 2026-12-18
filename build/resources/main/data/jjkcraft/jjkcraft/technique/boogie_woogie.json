@@ -1,0 +1,19 @@
+{
+  "id": "boogie_woogie",
+  "rarity": "common",
+  "roll_weight": 14,
+  "palette": {
+    "dark": "#1B1B24",
+    "mid": "#3FB0D8",
+    "light": "#D6F4FF",
+    "accent": "#FFC24A"
+  },
+  "slots": {
+    "z": "swap_self",
+    "x": "swap_pair",
+    "c": "fake_clap",
+    "v": "brother_rush"
+  },
+  "passives": [],
+  "simple_domain_grade": 1
+}
