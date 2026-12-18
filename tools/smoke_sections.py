@@ -2,7 +2,9 @@
 """Smoke-scene sections, shared by tools/check_smoke.py (per-section summary) and the CI montage step.
 
 A screenshot belongs to a section by the first digit of its number prefix (smoke_<NN...>_<name>.png):
-0x/1x M0-M1, 4x Limitless, 5x Ten Shadows, 6x Straw Doll, 7x Counters; anything else is "other".
+0x/1x M0-M1, 4x Limitless, 5x Ten Shadows, 6x Straw Doll, 7x Counters, 9x domain content; anything else is "other".
+Shots whose name holds '_dom_' (the domain core's 70-85) go to 'Domain core' whatever their number.
+0x/1x M0-M1, 4x Limitless, 5x Ten Shadows, 6x Straw Doll, 9x domain content; anything else is "other".
 
   python3 tools/smoke_sections.py montage <screenshots dir> <out dir> [title]
 writes montage-<section>.jpg per section (ImageMagick montage, JPEG quality 80, 480x270 tiles labelled
@@ -15,6 +17,8 @@ SECTIONS = [  # (key, label, first digits, technique id in the move data)
     ('ten-shadows', 'Ten Shadows', '5', 'ten_shadows'),
     ('straw-doll', 'Straw Doll', '6', 'straw_doll'),
     ('counters', 'Counters', '7', None),
+    ('domain-content', 'Domain content', '9', None),
+    ('domain-core', 'Domain core', '', None),
 ]
 OTHER = ('other', 'Other', '', None)
 
@@ -23,10 +27,12 @@ _NUM = re.compile(r'^(?:smoke_)?(\d)')
 
 def section_of_shot(name):
     """Section tuple for a screenshot file name or a 'SMOKE shot <id>' id."""
+    if '_dom_' in os.path.basename(name):
+        return next(s for s in SECTIONS if s[0] == 'domain-core')
     m = _NUM.match(os.path.basename(name))
     if m:
         for s in SECTIONS:
-            if m.group(1) in s[2]:
+            if s[2] and m.group(1) in s[2]:
                 return s
     return OTHER
 

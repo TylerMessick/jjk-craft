@@ -600,6 +600,7 @@ public final class DomainInstance implements DomainView {
     void collapse(End why, long now) {
         if (phase == S2CDomainState.COLLAPSE || phase == S2CDomainState.NONE) return;
         endReason = why;
+        if (owner != null) com.tylermessick.jjkcraft.cinematic.CinematicLock.stop(owner); // (domain content hook) the expansion cinematic ends with it
         if (sureHitStarted) {
             try {
                 SureHits.get(def.sureHit().executor()).stop(this, def.sureHit().params());

@@ -90,7 +90,45 @@ final class Shadows {
         pre.accept(s);
         level.addFreshEntity(s);
         ctx.own(s);
+        int copies = twinning ? 1 : TenShadowsMoves.SUMMON_COPIES.applyAsInt(ctx.caster());
+        if (copies > 1 && !(s instanceof com.tylermessick.jjkcraft.entity.tenshadows.ShadowRabbit)
+                && !(s instanceof com.tylermessick.jjkcraft.entity.tenshadows.Nue n && n.carryCast())) {
+            for (int i = 1; i < copies; i++) twin(ctx, type, pos, yaw, life, hp, pre, s, i);
+        }
         return s;
+    }
+
+    private static boolean twinning;
+
+    /**
+     * A second of the same shikigami (Chimera Shadow Garden): its own pool opens beside the first, further out to the
+     * same side (or to either side of a shikigami that rose straight ahead), and it rises out of it 3 ticks later with the
+     * same setup.
+     */
+    private static <T extends Shikigami> void twin(Ctx ctx, EntityType<T> type, Vec3 pos, float yaw, int life, float hp,
+                                                   java.util.function.Consumer<T> pre, T first, int n) {
+        Level level = ctx.level();
+        Vec3 off = pos.subtract(ctx.caster().position());
+        double side = off.x * right(ctx).x + off.z * right(ctx).z;
+        float r = first.poolRadius();
+        Vec3 shift = Math.abs(side) > 0.6 ? right(ctx).scale(Math.signum(side) * (1.4 + r))
+                : right(ctx).scale((n % 2 == 1 ? -1 : 1) * (1.2 + 1.2 * r));
+        Vec3 at = Fx.surface(level, pos.add(shift).add(fwd(ctx).scale(-0.4)).add(0, 1.2, 0));
+        if (Math.abs(at.y - pos.y) > 2.6 || !free(level, at, first.getBbWidth())) {
+            at = Fx.surface(level, pos.add(fwd(ctx).scale(-(1.2 + r))).add(0, 1.2, 0));
+            if (Math.abs(at.y - pos.y) > 2.6 || !free(level, at, first.getBbWidth())) at = pos;
+        }
+        Vec3 spot = at;
+        pool(ctx, spot, r, 30, pos, spot.subtract(pos).lengthSqr() > 1e-4 ? spot.subtract(pos) : fwd(ctx));
+        ctx.schedule(3, () -> {
+            twinning = true;
+            try {
+                T t = spawn(ctx, type, spot, yaw, life, hp, pre);
+                emerge(ctx, t, 14);
+            } finally {
+                twinning = false;
+            }
+        });
     }
 
     static float yaw(Vec3 dir) {

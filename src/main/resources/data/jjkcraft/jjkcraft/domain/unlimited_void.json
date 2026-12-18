@@ -9,5 +9,5 @@
   "sure_hit": { "executor": "freeze_info", "interval_t": 20, "params": { "mob_freeze": "full", "player_on_t": 80, "player_off_t": 20 } },
   "rules": ["owner_immune_from_frozen"],
   "cinematic": "jjkcraft:domain_unlimited_void",
-  "hand_sign": "enmaten"
+  "hand_sign": "cross_fingers"
 }

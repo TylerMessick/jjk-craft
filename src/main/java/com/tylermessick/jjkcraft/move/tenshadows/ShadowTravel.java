@@ -46,8 +46,12 @@ public final class ShadowTravel {
         else SUBMERGED.remove(p.getUUID());
     }
 
+    /** Ground that is all shadow whatever the light (Chimera Shadow Garden's floor); set by the domain content. */
+    public static java.util.function.BiPredicate<Level, BlockPos> SHADOW_FLOOR = (l, b) -> false;
+
     /** Light that forces you out of the shadow: block or sky light at the feet of {@code max_light + 1} or more. */
     static boolean tooBright(Level level, BlockPos feet, int maxLight) {
+        if (SHADOW_FLOOR.test(level, feet)) return false;
         return level.getMaxLocalRawBrightness(feet) > maxLight;
     }
 

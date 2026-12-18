@@ -9,5 +9,5 @@
   "sure_hit": { "executor": "free_summons", "interval_t": 20, "params": { "duplicate": 2, "free_shadow_travel": true } },
   "rules": ["no_sure_hit"],
   "cinematic": "jjkcraft:domain_chimera_shadow_garden",
-  "hand_sign": "prayer"
+  "hand_sign": "palms_thumb"
 }

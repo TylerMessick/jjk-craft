@@ -123,7 +123,8 @@ public final class ClientFx {
     private static MultiBufferSource.BufferSource OWN;
 
     /** Our own buffer source: each fx render type gets a fixed buffer, so glow and ink can be built interleaved. */
-    private static MultiBufferSource.BufferSource own() {
+    /** Our own buffer source with a fixed builder per fx render type, so several fx types can be filled interleaved. */
+    public static MultiBufferSource.BufferSource own() {
         if (OWN == null) {
             java.util.SequencedMap<RenderType, com.mojang.blaze3d.vertex.ByteBufferBuilder> fixed = new java.util.LinkedHashMap<>();
             fixed.put(FxRenderTypes.GLOW, new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 18));

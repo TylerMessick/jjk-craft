@@ -140,6 +140,26 @@ public final class CinematicLock {
         }
     }
 
+    /**
+     * Ends {@code caster}'s running cinematic now (its domain collapsed under it): participants are let go, release runs,
+     * clients are told; an impact not reached yet never fires.
+     */
+    public static void stop(Entity caster) {
+        Iterator<Active> it = ACTIVE.iterator();
+        while (it.hasNext()) {
+            Active a = it.next();
+            if (a.caster != caster && !a.caster.getUUID().equals(caster.getUUID())) continue;
+            it.remove();
+            for (Entity p : a.participants) if (Freeze.isLocked(p)) Freeze.release(p);
+            a.impacted = true;
+            a.release.run();
+            if (caster.level() instanceof ServerLevel level) {
+                PacketDistributor.sendToPlayersNear(level, null, caster.getX(), caster.getY(), caster.getZ(), 64,
+                        new S2CCinematicEnd(a.data.id(), a.caster.getId()));
+            }
+        }
+    }
+
     public static void clear() {
         ACTIVE.clear();
         LAST_FULL.clear();

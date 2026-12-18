@@ -81,6 +81,8 @@ public class Nue extends Shikigami {
     }
 
     public int mode() { return entityData.get(MODE); }
+    /** Cast with hold: this Nue came to carry its summoner. */
+    public boolean carryCast() { return carryCast; }
     public boolean diving() { return mode() == M_DIVE; }
     public boolean carrying() { return mode() == M_CARRY; }
 
