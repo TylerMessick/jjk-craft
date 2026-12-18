@@ -287,6 +287,7 @@ final class PullField implements MoveExecutor {
         static boolean pullable(Entity e) {
             if (e instanceof SpellFx || !e.isAlive() || e.isSpectator()) return false;
             if (e instanceof Player p && (p.isCreative() || p.isSpectator())) return false;
+            if (com.tylermessick.jjkcraft.domain.Counters.nullifies(e)) return false; // Domain Amplification
             return e instanceof LivingEntity || e instanceof ItemEntity || e instanceof ExperienceOrb
                     || e instanceof FallingBlockEntity || e instanceof Projectile;
         }

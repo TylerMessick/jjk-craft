@@ -58,6 +58,13 @@ public final class JjkAnimations {
         add(new Clip("hairpin_snap", Kind.UPPER, 9, 4, 0.06F, 0));
         add(new Clip("resonance_strike", Kind.FULL, 14, 7, 0.06F, 10));
         add(new Clip("hammer_slam", Kind.FULL, 14, 7, 0.05F, 10));
+        // M3 counters (any technique)
+        add(new Clip("simple_domain_stance", Kind.UPPER_LOOP, 40, 0, 0.12F, 0));
+        add(new Clip("amplification_stance", Kind.UPPER_LOOP, 40, 0, 0.12F, 0));
+        add(new Clip("rct_heal", Kind.UPPER_LOOP, 36, 0, 0.15F, 0));
+        add(new Clip("rct_output", Kind.UPPER_LOOP, 30, 0, 0.12F, 0));
+        add(new Clip("rct_cleanse", Kind.UPPER, 14, 7, 0.06F, 0));
+        add(new Clip("rct_reset", Kind.UPPER, 16, 8, 0.08F, 0));
     }
 
     private static void add(Clip c) {

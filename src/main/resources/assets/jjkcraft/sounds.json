@@ -421,5 +421,98 @@
   },
   "voice.domain_expansion": {
     "sounds": []
+  },
+  "simple_domain.on": {
+    "subtitle": "subtitles.jjkcraft.simple_domain.on",
+    "sounds": [
+      "jjkcraft:simple_domain/on"
+    ]
+  },
+  "simple_domain.loop": {
+    "subtitle": "subtitles.jjkcraft.simple_domain.loop",
+    "sounds": [
+      "jjkcraft:simple_domain/loop"
+    ]
+  },
+  "simple_domain.off": {
+    "subtitle": "subtitles.jjkcraft.simple_domain.off",
+    "sounds": [
+      "jjkcraft:simple_domain/off"
+    ]
+  },
+  "simple_domain.react": {
+    "subtitle": "subtitles.jjkcraft.simple_domain.react",
+    "sounds": [
+      "jjkcraft:simple_domain/react"
+    ]
+  },
+  "domain_amplification.on": {
+    "subtitle": "subtitles.jjkcraft.domain_amplification.on",
+    "sounds": [
+      "jjkcraft:domain_amplification/on"
+    ]
+  },
+  "domain_amplification.loop": {
+    "subtitle": "subtitles.jjkcraft.domain_amplification.loop",
+    "sounds": [
+      "jjkcraft:domain_amplification/loop"
+    ]
+  },
+  "domain_amplification.off": {
+    "subtitle": "subtitles.jjkcraft.domain_amplification.off",
+    "sounds": [
+      "jjkcraft:domain_amplification/off"
+    ]
+  },
+  "domain_amplification.nullify": {
+    "subtitle": "subtitles.jjkcraft.domain_amplification.nullify",
+    "sounds": [
+      "jjkcraft:domain_amplification/nullify"
+    ]
+  },
+  "rct_heal.on": {
+    "subtitle": "subtitles.jjkcraft.rct_heal.on",
+    "sounds": [
+      "jjkcraft:rct_heal/on"
+    ]
+  },
+  "rct_heal.loop": {
+    "subtitle": "subtitles.jjkcraft.rct_heal.loop",
+    "sounds": [
+      "jjkcraft:rct_heal/loop"
+    ]
+  },
+  "rct_heal.off": {
+    "subtitle": "subtitles.jjkcraft.rct_heal.off",
+    "sounds": [
+      "jjkcraft:rct_heal/off"
+    ]
+  },
+  "rct_heal.cleanse": {
+    "subtitle": "subtitles.jjkcraft.rct_heal.cleanse",
+    "sounds": [
+      "jjkcraft:rct_heal/cleanse"
+    ]
+  },
+  "rct_heal.reset": {
+    "subtitle": "subtitles.jjkcraft.rct_heal.reset",
+    "sounds": [
+      "jjkcraft:rct_heal/reset"
+    ]
+  },
+  "rct_heal.lock": {
+    "subtitle": "subtitles.jjkcraft.rct_heal.lock",
+    "sounds": [
+      "jjkcraft:rct_heal/lock"
+    ]
+  },
+  "voice.simple_domain": {
+    "sounds": []
+  },
+  "voice.domain_amplification": {
+    "sounds": []
+  },
+  "voice.rct_heal": {
+    "sounds": []
   }
 }

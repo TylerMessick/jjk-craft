@@ -39,6 +39,10 @@ public final class SorcererData implements INBTSerializable<CompoundTag> {
     public final List<VowInstance> vows = new ArrayList<>();
     public long lastCombatTick = Long.MIN_VALUE / 2;
     public boolean infinityOn, reinforcing, simpleDomainOn, amplificationOn;
+    /** RCT brain burn lock (M3): RCT is refused until this game time. */
+    public long rctLockUntil;
+    /** The burnoutUntil value whose burnout was already cleared by RCT (once per domain burnout). */
+    public long burnoutClearedFor = Long.MIN_VALUE;
 
     // transient (not saved): last values sent to the owner, so sync only fires on change
     public transient float sentCe = Float.NaN;
@@ -96,6 +100,8 @@ public final class SorcererData implements INBTSerializable<CompoundTag> {
         t.putBoolean("reinforcing", reinforcing);
         t.putBoolean("simpleDomainOn", simpleDomainOn);
         t.putBoolean("amplificationOn", amplificationOn);
+        t.putLong("rctLockUntil", rctLockUntil);
+        t.putLong("burnoutClearedFor", burnoutClearedFor);
         return t;
     }
 
@@ -130,6 +136,8 @@ public final class SorcererData implements INBTSerializable<CompoundTag> {
         reinforcing = t.getBoolean("reinforcing");
         simpleDomainOn = t.getBoolean("simpleDomainOn");
         amplificationOn = t.getBoolean("amplificationOn");
+        rctLockUntil = t.getLong("rctLockUntil");
+        burnoutClearedFor = t.contains("burnoutClearedFor") ? t.getLong("burnoutClearedFor") : Long.MIN_VALUE;
     }
 
     /** Hash of everything the HUD shows except CE, so the server resyncs when any of it changes. */
@@ -142,6 +150,7 @@ public final class SorcererData implements INBTSerializable<CompoundTag> {
         h = h * 31 + (burnedOut(now) ? 1 : 0);
         h = h * 31 + fingers;
         h = h * 31 + (infinityOn ? 1 : 0) + (reinforcing ? 2 : 0) + (simpleDomainOn ? 4 : 0) + (amplificationOn ? 8 : 0);
+        h = h * 31 + rctFatigue + (rctLockUntil > now ? 100 : 0);
         return h;
     }
 }

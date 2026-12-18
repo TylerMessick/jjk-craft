@@ -12,7 +12,9 @@ public final class Tracked {
         SorcererData d = p.getData(ModAttachments.SORCERER);
         long now = p.level().getGameTime();
         int flags = (d.inZone(now) ? TrackedState.ZONE : 0) | (d.infinityOn ? TrackedState.INFINITY : 0)
-                | (d.reinforcing ? TrackedState.REINFORCING : 0);
+                | (d.reinforcing ? TrackedState.REINFORCING : 0)
+                | (d.simpleDomainOn ? TrackedState.SIMPLE_DOMAIN : 0) | (d.amplificationOn ? TrackedState.AMPLIFICATION : 0)
+                | (com.tylermessick.jjkcraft.domain.Rct.healing(p) ? TrackedState.RCT : 0);
         float aura = d.origin.hasCe() ? GameData.grade(d.gradeIndex).output() : 0f;
         return new TrackedState(p.getId(), aura, flags);
     }

@@ -437,6 +437,106 @@ def hammer_slam():
     c.outline()
     return c
 
+
+# ------------------------------------------------------------------ M3 counters (any technique)
+SDP = dict(deep=hx('#103A86'), mid=hx('#3E8FFF'), light=hx('#C4F0FF'), ink=hx('#040A1C'), white=hx('#EAFBFF'))
+AMPP = dict(ink=hx('#07040F'), deep=hx('#1B0E38'), haze=hx('#2C1766'), rim=hx('#8466F0'), pale=hx('#C8B8FF'))
+GOLDP = dict(deep=hx('#8A5A16'), mid=hx('#C4862A'), gold=hx('#FFC35A'), light=hx('#FFEBC0'), white=hx('#FFF8E8'))
+
+@icon
+def simple_domain():
+    """The field seen at a low angle: a deep pool inside a crisp bright edge, light rising off the edge, the stance at its centre."""
+    c = Canvas(); P = SDP
+    cx, cy, rx, ry = 7.5, 11.0, 7.2, 3.3
+    for y in range(N):
+        for x in range(N):
+            dx, dy = (x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry
+            d = math.sqrt(dx * dx + dy * dy)
+            if d <= 1.0:
+                c.put(x, y, P['deep'] if d < 0.6 else P['mid'])
+    for i in range(240):
+        t = i / 240 * 2 * math.pi
+        c.put(cx + rx * math.cos(t) - 0.5, cy + ry * math.sin(t) - 0.5, P['light'])
+    # streams rising off the back half of the edge
+    for k, (ang, h) in enumerate([(200, 4), (235, 6), (270, 7), (305, 6), (340, 4), (160, 3), (20, 3)]):
+        t = math.radians(ang)
+        x0, y0 = cx + rx * math.cos(t) - 0.5, cy + ry * math.sin(t) - 0.5
+        for j in range(1, h + 1):
+            c.put(x0 + (0.3 if k % 2 else -0.3) * j / h, y0 - j, P['light'] if j < h * 0.5 else P['mid'])
+    # the figure: a small dark stance in the middle
+    c.grid(['.o.', 'ooo', '.o.', 'o.o'], {'o': P['ink']}, 6, 7)
+    c.outline()
+    return c
+
+@icon
+def domain_amplification():
+    """A body coated in a dark film: near-black silhouette, cold violet rim, a pale glint where a technique breaks on it."""
+    c = Canvas(); P = AMPP
+    body = ['......oo......',
+            '.....oooo.....',
+            '.....oooo.....',
+            '......oo......',
+            '...oooooooo...',
+            '..oooooooooo..',
+            '..oo.oooo.oo..',
+            '..oo.oooo.oo..',
+            '..oo.oooo.oo..',
+            '.....oooo.....',
+            '.....oo.oo....',
+            '.....oo..oo...',
+            '....oo....oo..',
+            '....o......o..']
+    c.grid(body, {'o': P['ink']}, 1, 1)
+    c.outline(P['rim'])
+    # a glint and ripple on the right shoulder: something touched it and came apart
+    for (x, y) in [(13, 5), (14, 4), (14, 6), (15, 5)]:
+        c.put(x, y, P['pale'])
+    c.put(12, 3, P['rim']); c.put(12, 7, P['rim'])
+    return c
+
+@icon
+def rct_heal():
+    """Positive energy: a warm four-point light over a closing seam."""
+    c = Canvas(); P = GOLDP
+    cx, cy = 7.5, 7.5
+    for y in range(N):
+        for x in range(N):
+            dx, dy = abs(x + 0.5 - cx), abs(y + 0.5 - cy)
+            star = (dx * 0.42 + dy) if dx < dy else (dy * 0.42 + dx)
+            if star < 2.2: c.put(x, y, P['white'])
+            elif star < 4.0: c.put(x, y, P['light'])
+            elif star < 6.2: c.put(x, y, P['gold'])
+            elif dx + dy < 7.5 and star < 7.2: c.put(x, y, P['mid'])
+    # the seam closing across it
+    for i in range(6):
+        c.put(3 + i, 11 - i, P['deep'])
+    c.outline()
+    return c
+
+
+STATE = 9
+
+def state_icons(d):
+    """9x9 HUD state icons (Simple Domain on, Amplification on, RCT, RCT locked)."""
+    os.makedirs(d, exist_ok=True)
+    def img(rows, pal):
+        im = Image.new('RGBA', (STATE, STATE), (0, 0, 0, 0))
+        for y, row in enumerate(rows):
+            for x, ch in enumerate(row):
+                if ch in pal: im.putpixel((x, y), pal[ch])
+        return im
+    sd = ['.........', '...lll...', '..l...l..', '.l..o..l.', 'l...o...l', 'lmmoommml', '.lmmmmml.', '..lllll..', '.........']
+    img(sd, {'l': SDP['light'], 'm': SDP['mid'], 'o': SDP['ink']}).save(os.path.join(d, 'simple_domain.png'))
+    amp = ['...rrr...', '..rkkkr..', '...rkr...', '.rrkkkrr.', 'rkkkkkkkr', 'rkrkkkrkr', '..rkkkr..', '..rk.kr..', '..rr.rr..']
+    img(amp, {'k': AMPP['ink'], 'r': AMPP['rim']}).save(os.path.join(d, 'amplification.png'))
+    rct = ['....g....', '....l....', '...glg...', 'gllwwwllg', '...glg...', '....l....', '....g....', '.........', '.........']
+    rct = ['.........', '....g....', '...glg...', '..glwlg..', '.glwwwlg.', '..glwlg..', '...glg...', '....g....', '.........']
+    img(rct, {'g': GOLDP['mid'], 'l': GOLDP['gold'], 'w': GOLDP['light']}).save(os.path.join(d, 'rct.png'))
+    lock = ['r.......r', '.r..g..r.', '..rglgr..', '..gr.rg..', '.gl.r.lg.', '..gr.rg..', '..rglgr..', '.r..g..r.', 'r.......r']
+    img(lock, {'g': GOLDP['deep'], 'l': GOLDP['mid'], 'r': hx('#E0482A')}).save(os.path.join(d, 'rct_locked.png'))
+    print('state icons: 4')
+
+
 def main():
     d = os.path.join(OUT, 'textures', 'gui', 'move')
     os.makedirs(d, exist_ok=True)
@@ -457,5 +557,6 @@ def main():
             sheet.alpha_composite(small.resize((60, 60), Image.NEAREST), (8 + i * (N * S + 8), N * S + 16))
         sheet.save(PREVIEW)
     print('icons:', len(ims))
+    state_icons(os.path.join(OUT, 'textures', 'gui', 'state'))
 
 main()
