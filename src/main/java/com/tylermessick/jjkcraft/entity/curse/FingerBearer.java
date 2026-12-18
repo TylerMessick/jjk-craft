@@ -68,6 +68,7 @@ public class FingerBearer extends CurseEntity {
     private final ServerBossEvent bar = new ServerBossEvent(Component.translatable("entity.jjkcraft.finger_bearer"),
             BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
     private S state = S.CHASE;
+    private float transformYaw;
     private int t, clawCd = 20, pounceCd = 60, spitCd = 80, clawSide;
     private float sinceSever;
     private final long[] regrowAt = new long[4];
@@ -204,6 +205,9 @@ public class FingerBearer extends CurseEntity {
         switch (state) {
             case TRANSFORM -> {
                 setDeltaMovement(0, getDeltaMovement().y, 0);
+                setYRot(transformYaw);
+                yBodyRot = transformYaw;
+                yHeadRot = transformYaw;
                 if (t >= 52) go(S.CHASE);
             }
             case CHASE -> chase(sl, target);
@@ -248,7 +252,7 @@ public class FingerBearer extends CurseEntity {
         }
         double d = distanceTo(target);
         boolean p2 = phase() == 2;
-        if (p2 && spitCd <= 0 && d > 4 && d < 22 && countSpawned(sl) < 3) {
+        if (p2 && spitCd <= 0 && d > 3 && d < 22 && countSpawned(sl) < 3) {
             go(S.SPIT);
             getNavigation().stop();
             playAction("spit");
@@ -423,6 +427,7 @@ public class FingerBearer extends CurseEntity {
     private void beginTransform(ServerLevel sl) {
         getNavigation().stop();
         go(S.TRANSFORM);
+        faceOpenSide(sl);
         entityData.set(PHASE, 2);
         bar.setColor(BossEvent.BossBarColor.PURPLE);
         bar.setName(Component.translatable("jjkcraft.boss.finger_bearer_p2"));
@@ -440,6 +445,34 @@ public class FingerBearer extends CurseEntity {
         });
         spitCd = 40;
         pounceCd = 30;
+    }
+
+    /**
+     * Turns to the side with the most open floor before the Phase 2 cinematic: its camera sits a few blocks in front of the
+     * Bearer, and in a cell block that would otherwise land inside a wall.
+     */
+    private void faceOpenSide(ServerLevel sl) {
+        Vec3 eye = position().add(0, 1.6, 0);
+        float best = getYRot();
+        double bestD = -1;
+        for (int k = 0; k < 16; k++) {
+            float yaw = getYRot() + k * 22.5f;
+            Vec3 dir = Vec3.directionFromRotation(0, yaw);
+            var hit = sl.clip(new net.minecraft.world.level.ClipContext(eye, eye.add(dir.scale(8)),
+                    net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, this));
+            double d = hit.getLocation().distanceTo(eye) - k * 0.01;   // ties keep the current facing
+            if (d > bestD) {
+                bestD = d;
+                best = yaw;
+            }
+        }
+        transformYaw = best;
+        setYRot(best);
+        yRotO = best;
+        yBodyRot = best;
+        yBodyRotO = best;
+        yHeadRot = best;
+        yHeadRotO = best;
     }
 
     /** Spit: the chest mouth heaves on tick 12 and throws a Grade 3 curse in a bile arc at the target. */
