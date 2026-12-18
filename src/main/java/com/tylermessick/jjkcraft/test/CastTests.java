@@ -15,7 +15,10 @@ import com.tylermessick.jjkcraft.move.Moves;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.GameType;
+import com.mojang.authlib.GameProfile;
+import net.minecraft.world.damagesource.DamageSource;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import java.util.UUID;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -28,10 +31,19 @@ public final class CastTests {
 
     private static final Vec3 LOOK = new Vec3(0, 0, 1);
 
-    /** A test server player holding {@code technique} at {@code grade}, CE full. */
+    /**
+     * A test server player holding {@code technique} at {@code grade}, CE full. A NeoForge fake player (packets go
+     * nowhere, no login, so Epic Fight's login sync is not triggered) that can still take damage.
+     */
     static ServerPlayer sorcerer(GameTestHelper h, String technique, int grade) {
-        ServerPlayer p = h.makeMockServerPlayerInLevel();
-        p.setGameMode(GameType.SURVIVAL);
+        GameProfile profile = new GameProfile(UUID.randomUUID(), "jjk-test-" + technique);
+        ServerPlayer p = new FakePlayer(h.getLevel(), profile) {
+            @Override
+            public boolean isInvulnerableTo(DamageSource source) {
+                return false;
+            }
+        };
+        p.setPos(h.absoluteVec(new Vec3(2.5, 1, 2.5)));
         SorcererData d = p.getData(ModAttachments.SORCERER);
         d.origin = Origin.SORCERER;
         d.gradeIndex = grade;
@@ -43,7 +55,6 @@ public final class CastTests {
     static void done(GameTestHelper h, ServerPlayer p) {
         CastPipeline.reset(p);
         TechniqueHolders.get(p.server).release(p.getUUID());
-        p.server.getPlayerList().remove(p);
         h.succeed();
     }
 
@@ -104,6 +115,7 @@ public final class CastTests {
         p.hurt(p.damageSources().fellOutOfWorld(), p.getMaxHealth() * 0.1f);
         h.assertTrue(CastPipeline.phase(p) == Ctx.Phase.CHARGING, "a 10% hit must not interrupt the charge");
         // a big one (cumulative 25%+ of max HP while charging) does
+        p.invulnerableTime = 0;
         p.hurt(p.damageSources().fellOutOfWorld(), p.getMaxHealth() * 0.2f);
         h.assertTrue(CastPipeline.phase(p) == null, "taking 25%+ of max HP while charging must interrupt, phase " + CastPipeline.phase(p));
         float expected = before - cost + cost * CastPipeline.INTERRUPT_REFUND;
