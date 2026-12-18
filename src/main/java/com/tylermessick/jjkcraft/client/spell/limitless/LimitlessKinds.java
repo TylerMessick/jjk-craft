@@ -367,7 +367,7 @@ public final class LimitlessKinds {
         float grow = easeOut3(t / 6f), end = clamp01((life - t) / 6f);
         float s = c.size() * grow * (0.15f + 0.85f * end);
         if (s <= 0.01f) return;
-        blueOrb(c, Vec3.ZERO, 0.55f * s, t, fx.getId(), 1f, 1f);
+        blueOrb(c, Vec3.ZERO, 0.65f * s, t, fx.getId(), 1f, 1f);
         if (t > life - 3) glint(c, Vec3.ZERO, 1.2f * (life - t) / 3f, 0.06f, SIX, 0.8f, 45);
     }
 
@@ -506,7 +506,7 @@ public final class LimitlessKinds {
                 Vec3 q = b[0].scale(Math.cos(a)).add(b[1].scale(Math.sin(a)));
                 Vec3 nrm = q.scale(len).add(f.scale(rad)).normalize();
                 float rim = 1 - (float) Math.abs(nrm.dot(vc));
-                float al = alpha * (0.2f + 0.8f * rim * rim) * Mth.sin(Mth.PI * Math.min(1, u * 1.2f + 0.1f));
+                float al = alpha * (0.06f + 0.94f * rim * rim * rim) * Mth.sin(Mth.PI * Math.min(1, u * 1.2f + 0.1f));
                 if (al > 0.004f) c.quad(Layer.GLOW, P[i][j], P[i][j + 1], P[i + 1][j + 1], P[i + 1][j], argb(al, col));
             }
         }
@@ -515,7 +515,8 @@ public final class LimitlessKinds {
     /**
      * Red fired: a crimson lance from the fingertips (len blocks along the aim) with a dark outline and a hot core, two
      * dark strands twisting round it, a spiked head riding the front, cone-shaped pressure shells flaring back along the
-     * path as the front passes, dust shoved outward, and a swelling burst of spikes where it stops. size = radius.
+     * path as the front passes, dust shoved outward, and a swelling burst of spikes where it stops, held about a second.
+     * size = radius.
      */
     static void redBeam(SpellFx fx, FxCanvas c) {
         float t = c.age, L = Math.max(1, c.len()), r = c.size();
@@ -539,9 +540,11 @@ public final class LimitlessKinds {
                 axis[i] = f.scale(reach * i / n);
                 k[i] = Math.min(1, reach * i / n / 1.2f + 0.15f) * r * w;
             }
+            // the game sorts each translucent batch by distance, so the lance is drawn in INK (after the cone shells'
+            // GLOW) and its outline is nudged away from the camera to stay under the body
             for (int i = 0; i < n; i++) c.ribbon(Layer.GLOW, axis[i], axis[i + 1], 2.2f * k[i], 2.2f * k[i + 1], argb(0.22f * vis, RED_DARK), argb(0.22f * vis, RED_DARK));
-            for (int i = 0; i < n; i++) c.ribbon(Layer.GLOW, axis[i], axis[i + 1], 1.15f * k[i], 1.15f * k[i + 1], argb(0.9f * vis, RED_INK), argb(0.9f * vis, RED_INK));
-            for (int i = 0; i < n; i++) c.ribbon(Layer.GLOW, axis[i], axis[i + 1], 0.85f * k[i], 0.85f * k[i + 1], argb(0.97f * vis, RED), argb(0.97f * vis, RED));
+            for (int i = 0; i < n; i++) c.ribbon(Layer.INK, nudge(c, axis[i], -0.08f), nudge(c, axis[i + 1], -0.08f), 1.15f * k[i], 1.15f * k[i + 1], argb(0.9f * vis, RED_INK), argb(0.9f * vis, RED_INK));
+            for (int i = 0; i < n; i++) c.ribbon(Layer.INK, axis[i], axis[i + 1], 0.85f * k[i], 0.85f * k[i + 1], argb(0.97f * vis, RED), argb(0.97f * vis, RED));
             for (int s = 0; s < 2; s++) {
                 int m = Math.max(4, (int) (reach * 2));
                 Vec3[] h = new Vec3[m + 1];
@@ -549,9 +552,9 @@ public final class LimitlessKinds {
                     float d = reach * i / m;
                     double ph = d * 2.1 + t * 0.9 + s * Math.PI;
                     float rad = 0.5f * r * w * Math.min(1, d / 1.5f);
-                    h[i] = f.scale(d).add(ux.scale(Math.cos(ph) * rad)).add(uy.scale(Math.sin(ph) * rad));
+                    h[i] = nudge(c, f.scale(d).add(ux.scale(Math.cos(ph) * rad)).add(uy.scale(Math.sin(ph) * rad)), 0.06f);
                 }
-                line(c, Layer.GLOW, h, 0.1f, 0.1f, RED_INK, RED_DARK, 0.7f * vis, 0.7f * vis);
+                line(c, Layer.INK, h, 0.1f, 0.1f, RED_INK, RED_DARK, 0.7f * vis, 0.7f * vis);
             }
             for (int i = 0; i < n; i++) c.ribbon(Layer.HOT, axis[i], axis[i + 1], 0.32f * k[i], 0.32f * k[i + 1], argb(0.8f * vis, RED_HOT), argb(0.8f * vis, RED_HOT));
             if (front < L) redOrb(c, f.scale(front), 0.6f * r, t, seed + 4, 1f);
@@ -572,11 +575,11 @@ public final class LimitlessKinds {
         if (t < 4) redOrb(c, Vec3.ZERO, 0.55f * r * (1 - t / 4f), t, seed + 2, 1f);
         // the burst where it stops: a swelling red shell, spikes thrown out, held a moment
         float bt = t - 4 * 0.9f;
-        if (bt >= 0 && bt < 13) {
-            float e = bt / 13f, a = 1 - smooth((bt - 4) / 9f);
+        if (bt >= 0 && bt < 20) {
+            float e = bt / 20f, a = 1 - smooth((bt - 8) / 12f);
             Vec3 E = f.scale(L);
             globe(c, Layer.GLOW, E, r * (1.2f + 2.4f * easeOut3(bt / 6f)), g(RED_DARK, RED, 0.12f * a, 0.55f * a, 1.8f).noise(0.12f).bands(3, 4, 0.4f, 1f), t, seed + 8);
-            if (bt < 8) redOrb(c, E, r * 1.1f * (1 - bt / 8f) + 0.1f, t, seed + 9, 1f);
+            if (bt < 12) redOrb(c, E, r * 1.1f * (1 - bt / 12f) + 0.1f, t, seed + 9, 1f);
             for (int j = 0; j < 16; j++) {
                 Vec3 d = unit(seed * 7 + j);
                 if (d.dot(f) > 0.2) d = d.subtract(f.scale(2 * d.dot(f)));
@@ -747,8 +750,8 @@ public final class LimitlessKinds {
                 e[i] = new Vec3(q.x, fd.y + gc + 0.04, q.z);
                 ea[i] = wakeGlow(t, d, v, 1f) * tail * (0.4f + 0.6f * (float) Math.exp(-Math.max(0, t - d / v) / 6f));
             }
-            for (int i = 0; i < nE; i++) c.ribbon(Layer.GLOW, e[i], e[i + 1], 0.38f, 0.38f, argb(ea[i] * 0.45f, PURPLE), argb(ea[i + 1] * 0.45f, PURPLE));
-            for (int i = 0; i < nE; i++) c.ribbon(Layer.HOT, e[i], e[i + 1], 0.09f, 0.09f, argb(ea[i] * 0.85f, PURPLE_LIGHT), argb(ea[i + 1] * 0.85f, PURPLE_LIGHT));
+            for (int i = 0; i < nE; i++) c.ribbon(Layer.GLOW, e[i], e[i + 1], 0.55f, 0.55f, argb(ea[i] * 0.55f, PURPLE), argb(ea[i + 1] * 0.55f, PURPLE));
+            for (int i = 0; i < nE; i++) c.ribbon(Layer.HOT, e[i], e[i + 1], 0.13f, 0.13f, argb(ea[i] * 0.9f, PURPLE_LIGHT), argb(ea[i + 1] * 0.9f, PURPLE_LIGHT));
         }
         // motes drifting up out of the cut
         Vec3[] b = basis(f);
@@ -766,9 +769,9 @@ public final class LimitlessKinds {
         }
     }
 
-    /** How lit the wake is at distance d along it: bright as the sphere passes, fading over about a second and a half. */
+    /** How lit the wake is at distance d along it: bright as the sphere passes, fading over about two seconds. */
     private static float wakeGlow(float t, float d, float v, float tail) {
-        return (float) Math.exp(-Math.max(0, t - d / v) / 26f) * tail;
+        return (float) Math.exp(-Math.max(0, t - d / v) / 40f) * tail;
     }
 
     // ================================================================ debris

@@ -128,6 +128,14 @@ final class LmDraw {
         return v.lengthSqr() < 1e-6 ? new Vec3(0, 0, 1) : v.normalize();
     }
 
+    /**
+     * A point moved {@code d} toward the camera (negative: away). The game sorts each translucent batch by distance on
+     * upload, so a dark outline drawn in the same layer as the body it outlines is nudged back to stay under it.
+     */
+    static Vec3 nudge(FxCanvas c, Vec3 p, float d) {
+        return p.add(toCam(c, p).scale(d));
+    }
+
     /** Smooth wobble in [-1, 1] over a direction: three seeded sine waves. */
     static float wob(Vec3 d, float t, Vec3 k1, Vec3 k2, Vec3 k3) {
         return (float) ((Math.sin(d.dot(k1) * 3.1 + t * 0.55) + Math.sin(d.dot(k2) * 5.3 - t * 0.8) * 0.6

@@ -215,6 +215,8 @@ function purpleHand(c, t, right) { const h = purpleHandRaw(t, right); return bod
 // ---------------------------------------------------------------- volumetric primitives (LmDraw port)
 const PURPLE_MID = 0x6A22E0, DUST = 0x2A2420;
 function toCam(c, at) { const v = c.cam.sub(at); return v.lenSq() < 1e-6 ? v3(0, 0, 1) : v.norm(); }
+// moved d toward the camera (negative: away): the game sorts each translucent batch by distance, so outlines are nudged back
+const nudge = (c, p, d) => p.add(toCam(c, p).scale(d));
 // smooth 3D wobble in [-1, 1] over a direction (three seeded sine waves)
 function wob(d, t, k1, k2, k3) {
   return (Math.sin(d.dot(k1) * 3.1 + t * 0.55) + Math.sin(d.dot(k2) * 5.3 - t * 0.8) * 0.6 + Math.sin(d.dot(k3) * 8.7 + t * 1.3) * 0.35) / 1.95;
@@ -460,7 +462,7 @@ K.blue_fold = (fx, c) => {
 K.blue_core = (fx, c) => {
   const t = c.age, life = Math.max(1, fx.life), grow = easeOut3(t / 6), end = clamp01((life - t) / 6), s = c.size() * grow * (0.15 + 0.85 * end);
   if (s <= 0.01) return;
-  blueOrb(c, ZERO, 0.55 * s, t, fx.id, 1, 1);
+  blueOrb(c, ZERO, 0.65 * s, t, fx.id, 1, 1);
   if (t > life - 3) glint(c, ZERO, 1.2 * (life - t) / 3, 0.06, SIX, 0.8, 45);
 };
 
@@ -526,7 +528,7 @@ function coneShell(c, apex, f, len, rad, alpha, t, seed) {
   for (let i = 0; i < rings; i++) for (let j = 0; j < seg; j++) {
     const a = (j + 0.5) * Math.PI * 2 / seg + seed, q = b[0].scale(Math.cos(a)).add(b[1].scale(Math.sin(a)));
     const nrm = q.scale(len).add(f.scale(rad)).norm(), face = Math.abs(nrm.dot(vc)), rim = 1 - face;
-    const u = (i + 0.5) / rings, al = alpha * (0.2 + 0.8 * rim * rim) * Math.sin(Math.PI * Math.min(1, u * 1.2 + 0.1));
+    const u = (i + 0.5) / rings, al = alpha * (0.06 + 0.94 * rim * rim * rim) * Math.sin(Math.PI * Math.min(1, u * 1.2 + 0.1));
     if (al > 0.004) c.quad('GLOW', P[i][j], P[i][j + 1], P[i + 1][j + 1], P[i + 1][j], argb(al, lerpRgb(RED, RED_DARK, u)));
   }
 }
@@ -545,12 +547,12 @@ K.red_beam = (fx, c) => {
     for (let i = 0; i < n; i++) { const d0 = reach * i / n, d1 = reach * (i + 1) / n;
       c.ribbon('GLOW', axis[i], axis[i + 1], 2.2 * r * w * k(d0), 2.2 * r * w * k(d1), argb(0.22 * vis, RED_DARK), argb(0.22 * vis, RED_DARK)); }
     for (let i = 0; i < n; i++) { const d0 = reach * i / n, d1 = reach * (i + 1) / n;
-      c.ribbon('GLOW', axis[i], axis[i + 1], 1.15 * r * w * k(d0), 1.15 * r * w * k(d1), argb(0.9 * vis, RED_INK), argb(0.9 * vis, RED_INK)); }
+      c.ribbon('INK', nudge(c, axis[i], -0.08), nudge(c, axis[i + 1], -0.08), 1.15 * r * w * k(d0), 1.15 * r * w * k(d1), argb(0.9 * vis, RED_INK), argb(0.9 * vis, RED_INK)); }
     for (let i = 0; i < n; i++) { const d0 = reach * i / n, d1 = reach * (i + 1) / n;
-      c.ribbon('GLOW', axis[i], axis[i + 1], 0.85 * r * w * k(d0), 0.85 * r * w * k(d1), argb(0.97 * vis, RED), argb(0.97 * vis, RED)); }
+      c.ribbon('INK', axis[i], axis[i + 1], 0.85 * r * w * k(d0), 0.85 * r * w * k(d1), argb(0.97 * vis, RED), argb(0.97 * vis, RED)); }
     for (let s = 0; s < 2; s++) { const m = Math.max(4, Math.floor(reach * 2)), h = [];
-      for (let i = 0; i <= m; i++) { const d = reach * i / m, ph = d * 2.1 + t * 0.9 + s * Math.PI, rad = 0.5 * r * w * Math.min(1, d / 1.5); h.push(f.scale(d).add(ux.scale(Math.cos(ph) * rad)).add(uy.scale(Math.sin(ph) * rad))); }
-      line(c, 'GLOW', h, 0.1, 0.1, RED_INK, RED_DARK, 0.7 * vis, 0.7 * vis); }
+      for (let i = 0; i <= m; i++) { const d = reach * i / m, ph = d * 2.1 + t * 0.9 + s * Math.PI, rad = 0.5 * r * w * Math.min(1, d / 1.5); h.push(nudge(c, f.scale(d).add(ux.scale(Math.cos(ph) * rad)).add(uy.scale(Math.sin(ph) * rad)), 0.06)); }
+      line(c, 'INK', h, 0.1, 0.1, RED_INK, RED_DARK, 0.7 * vis, 0.7 * vis); }
     for (let i = 0; i < n; i++) { const d0 = reach * i / n, d1 = reach * (i + 1) / n;
       c.ribbon('HOT', axis[i], axis[i + 1], 0.32 * r * w * k(d0), 0.32 * r * w * k(d1), argb(0.8 * vis, RED_HOT), argb(0.8 * vis, RED_HOT)); }
     // a bright crimson head with spikes riding the front while it travels
@@ -564,10 +566,10 @@ K.red_beam = (fx, c) => {
   if (t < 4) redOrb(c, ZERO, 0.55 * r * (1 - t / 4), t, seed + 2, 1);
   // the burst where it stops: a swelling red shell, spikes thrown out, held a moment
   const bt = t - 4 * 0.9;
-  if (bt >= 0 && bt < 13) {
-    const e = bt / 13, E = f.scale(L), a = 1 - smooth((bt - 4) / 9);
+  if (bt >= 0 && bt < 20) {
+    const e = bt / 20, E = f.scale(L), a = 1 - smooth((bt - 8) / 12);
     globe(c, 'GLOW', E, r * (1.2 + 2.4 * easeOut3(bt / 6)), {in: RED_DARK, out: RED, aIn: 0.12 * a, aOut: 0.55 * a, pow: 1.8, noise: 0.12, bands: 3, twist: 4, bandAmt: 0.4, bandSpeed: 1}, t, seed + 8);
-    if (bt < 8) redOrb(c, E, r * 1.1 * (1 - bt / 8) + 0.1, t, seed + 9, 1);
+    if (bt < 12) redOrb(c, E, r * 1.1 * (1 - bt / 12) + 0.1, t, seed + 9, 1);
     for (let j = 0; j < 16; j++) { let d = unit(seed * 7 + j); if (d.dot(f) > 0.2) d = d.sub(f.scale(2 * d.dot(f)));
       const len = (1.2 + 3.0 * easeOut(e)) * r * (0.7 + 0.6 * hash(seed, j + 9));
       spike(c, E.add(d.scale(0.4 * r)), E.add(d.scale(len)), (0.16 * (1 - e) + 0.03), RED_HOT, 0.85 * a, 1); }
@@ -618,7 +620,7 @@ K.purple_sphere = (fx, c) => {
 K.purple_wake = (fx, c) => {
   const t = c.age, R = c.size(), L = c.len(), v = Math.max(0.1, c.style() / 100), seed = fx.id, head = Math.min(L, t * v), tail = clamp01((fx.life - t) / 14), f = c.fwd();
   const rt = v3(-f.z, 0, f.x).norm(), step = 2;
-  const glowAt = d => Math.exp(-Math.max(0, t - d / v) / 26) * tail;
+  const glowAt = d => Math.exp(-Math.max(0, t - d / v) / 40) * tail;
   for (let d = 0; d + step <= head; d += step) {
     const a0 = glowAt(d) * 0.18, a1 = glowAt(d + step) * 0.18; if (a0 + a1 < 0.01) continue;
     c.ribbon('GLOW', f.scale(d), f.scale(d + step), R * 1.4, R * 1.4, argb(a0, PURPLE_DEEP), argb(a1, PURPLE_DEEP));
@@ -630,7 +632,7 @@ K.purple_wake = (fx, c) => {
       const fd = f.scale(d), out = fd.add(rt.scale(sgn * R * 1.12)), g = c.onGround(out, 0).y;
       const gc = Math.max(-R * 0.95, Math.min(R * 0.95, g - fd.y)), lat = Math.sqrt(R * R - gc * gc), q = fd.add(rt.scale(sgn * lat)), p = v3(q.x, fd.y + gc + 0.04, q.z);
       const a = glowAt(d) * (0.4 + 0.6 * Math.exp(-Math.max(0, t - d / v) / 6));
-      if (prev) { if (pass === 0) c.ribbon('GLOW', prev, p, 0.38, 0.38, argb(pa * 0.45, PURPLE), argb(a * 0.45, PURPLE)); else c.ribbon('HOT', prev, p, 0.09, 0.09, argb(pa * 0.85, PURPLE_LIGHT), argb(a * 0.85, PURPLE_LIGHT)); }
+      if (prev) { if (pass === 0) c.ribbon('GLOW', prev, p, 0.55, 0.55, argb(pa * 0.55, PURPLE), argb(a * 0.55, PURPLE)); else c.ribbon('HOT', prev, p, 0.13, 0.13, argb(pa * 0.9, PURPLE_LIGHT), argb(a * 0.9, PURPLE_LIGHT)); }
       prev = p; pa = a;
     }
   }
@@ -735,13 +737,13 @@ const MOVES = {
     beats: [['tick 0', 'Held 6 ticks: blue_hold loops; a Blue orb opens 12 blocks out (or short of a wall) and follows your look while held: a navy body with bands winding round it, a luminous heart, a cyan limb, two orbit ribbons, streaks and grit spiralling in.'], ['tick 0 to 60', 'Mobs, items and loose ground within 5 blocks are dragged in and swirl; 4 HP/s. Grass and soil tear free and orbit the core in tilted planes (TerrainChange, restored after 60 s).'], ['tick 54 to 60', 'It implodes: the debris is crushed into the core and everything drops.']],
     notes: 'Params: range 12, radius 5, hold_t 60, dps 4, pull_strength 0.35, swirl 0.35, debris_max 10, lift_hardness 0.8.'},
   red: {name: 'Red', key: 'C charge', total: 50, swatch: [RED, RED_DARK, RED_HOT],
-    beats: [['tick 0 to 16', 'red_charge: the hand draws back; a crimson orb grows at the fingertips: dark outline, plasma body, bright heart, outlined spikes pushing out and heat shimmer rising, its pulse quickening. A glint flares as the charge tops out.'], ['tick 18', 'Contact: the thrust. Red fires from the fingertips: 14 HP along the beam, 5-tick hitstop, then a 20-block shove. The impact frame: the screen inverted for about two game ticks, then a crimson tint (Reduced Flashing: a soft tint only).'], ['tick 18 to 30', 'The lance: a dark outline, a crimson body and a hot core, a spiked head riding the front. Cone-shaped pressure shells flare back along the path as it passes; dust is shoved out; blocks of hardness 3 or less are blasted out and thrown; a red shell swells where it ends and throws outlined spikes, held about half a second.']],
+    beats: [['tick 0 to 16', 'red_charge: the hand draws back; a crimson orb grows at the fingertips: dark outline, plasma body, bright heart, outlined spikes pushing out and heat shimmer rising, its pulse quickening. A glint flares as the charge tops out.'], ['tick 18', 'Contact: the thrust. Red fires from the fingertips: 14 HP along the beam, 5-tick hitstop, then a 20-block shove. The impact frame: the screen inverted for about two game ticks, then a crimson tint (Reduced Flashing: a soft tint only).'], ['tick 18 to 30', 'The lance: a dark outline, a crimson body and a hot core, a spiked head riding the front. Cone-shaped pressure shells flare back along the path as it passes; dust is shoved out; blocks of hardness 3 or less are blasted out and thrown; a red shell swells where it ends and throws outlined spikes, held about a second.']],
     notes: 'Executor push_beam. Params: damage 14, length 30, radius 1.2, knockback 20, break_hardness 3, break_budget 90, hitstop_t 5.'},
   maximum_blue: {name: 'Maximum Blue', key: 'V', total: 120, swatch: [BLUE_DEEP, BLUE, SIX],
     beats: [['tick 7', 'Contact: arms sweep up. A well opens on the ground under your look (12 blocks), its core rising 4 blocks.'], ['tick 7 to 107', 'Dashed pull lines run inward along the terrain; six spiral arms wind up from the ground into a big Blue core; everything within 6 blocks is lifted into a vortex turning the same way as the arms, wider lower down and faster near the axis: 6 HP/s.'], ['last 12 ticks', 'Everything speeds up and is crushed into the core; the column lets go and drops.']],
     notes: 'Executor pull_field (tag maximum). Params: range 12, radius 6, dur_t 100, dps 6, lift 4, pull_strength 0.5, swirl 0.55, debris_max 26.'},
   hollow_purple: {name: 'Hollow Purple', key: 'B', total: 82, cine: true, swatch: [PURPLE, PURPLE_DEEP, LAVENDER],
-    beats: [['0.00 s', 'Letterbox, saturation to 60% with purple kept. Low angle behind the right shoulder; the arms gather.'], ['0.30 to 0.70 s', 'Close on the left hand: Blue grows there as the arms spread, pulling dust in. Then the right: Red, pushing out.'], ['1.05 s', 'Orbit across the front; title 虚式「茈」 (light brush strokes, dark outline) / Hollow Purple. The hands come together; the two orbs circle each other.'], ['1.40 s (tick 28)', 'They collide in a spray of blue and red sparks, then the imaginary mass swells between the hands (kept under 0.3 blocks): a churning violet sphere with a dark torn outline, blue and red filaments twisting inside, white noise and crackling arcs. Close-up framed from further back so the hands and face stay in view; the crossed-fingers sign.'], ['1.65 to 1.70 s', 'One white frame, one inverted frame. Tick 34, the flick: launch and the impact mark.'], ['1.70 to 3.40 s', 'Wide side shot: a 3-block sphere tears 60 blocks down the line at 3 b/t, 40 HP to all it touches (ignores Infinity), trailing a dark gash of erased space and sheared streaks; the tunnel's rims glow where the cut meets the ground and violet motes drift up out of it. Blend back.']],
+    beats: [['0.00 s', 'Letterbox, saturation to 60% with purple kept. Low angle behind the right shoulder; the arms gather.'], ['0.30 to 0.70 s', 'Close on the left hand: Blue grows there as the arms spread, pulling dust in. Then the right: Red, pushing out.'], ['1.05 s', 'Orbit across the front; title 虚式「茈」 (light brush strokes, dark outline) / Hollow Purple. The hands come together; the two orbs circle each other.'], ['1.40 s (tick 28)', 'They collide in a spray of blue and red sparks, then the imaginary mass swells between the hands (kept under 0.3 blocks): a churning violet sphere with a dark torn outline, blue and red filaments twisting inside, white noise and crackling arcs. Close-up framed from further back so the hands and face stay in view; the crossed-fingers sign.'], ['1.65 to 1.70 s', 'One white frame, one inverted frame. Tick 34, the flick: launch and the impact mark.'], ['1.70 to 3.40 s', 'Wide side shot: a 3-block sphere tears 60 blocks down the line at 3 b/t, 40 HP to all it touches (ignores Infinity), trailing a dark gash of erased space and sheared streaks; the tunnel rims glow where the cut meets the ground and violet motes drift up out of it. Blend back.']],
     notes: 'Executor beam. Cinematic hollow_purple.json, 3.4 s; SHORT [0, 2.2] for PvP. Params: damage 40, length 60, radius 3, speed 3, erase_max_hardness 100, launch_t 34, hand_sign cross_fingers at 25.'}
 };
 
