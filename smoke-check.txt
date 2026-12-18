@@ -1,0 +1,2 @@
+screenshots: 73
+smoke OK
