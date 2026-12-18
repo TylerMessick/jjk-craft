@@ -133,7 +133,8 @@ public final class RoppongiLump {
                         sl.sendParticles(dustOf, p.x, e.getY() + 0.1, p.z, 2, 0.05, 0.05, 0.05, 0.15);
                     }
                 }
-                sl.sendParticles(ParticleTypes.EXPLOSION, fist.x, e.getY() + 0.2, fist.z, 1, 0, 0, 0, 0);
+                // a low burst of grit thrown up from the impact point (no white flash)
+                sl.sendParticles(LowKit.dust(0x5A4636, 1.6f), fist.x, e.getY() + 0.25, fist.z, 14, 0.45, 0.12, 0.45, 0.02);
             }
         }
     }

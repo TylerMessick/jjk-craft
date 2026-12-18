@@ -42,12 +42,12 @@ public final class SchoolBell {
         Vec3 c = e.position();
         for (int lat = 0; lat < 3; lat++) {
             double phi = Math.toRadians(8 + lat * 22), rr = r * Math.cos(phi), y = c.y + 0.15 + r * Math.sin(phi) * 0.45;
-            int n = (int) Math.max(10, rr * 7);
+            int n = (int) Math.max(14, rr * 11);
             for (int i = 0; i < n; i++) {
                 double a = (i + lat * 0.5) * Math.PI * 2 / n;
                 double x = c.x + Math.sin(a) * rr, z = c.z + Math.cos(a) * rr;
                 double gy = Math.max(y, LowKit.groundY(e, x, y + 1, z) + 0.12);
-                sl.sendParticles(LowKit.dust(lat == 0 ? 0xFFD84A : 0xC89A30, 1.3f - lat * 0.25f), x, gy, z, 1, 0, 0, 0, 0);
+                sl.sendParticles(LowKit.dust(lat == 0 ? 0xFFD84A : 0xC89A30, 2.0f - lat * 0.4f), x, gy, z, 1, 0, 0, 0, 0);
             }
         }
     }

@@ -86,7 +86,7 @@ public final class JarHead {
             for (int i = 0; i <= 8; i++) {
                 double s = i / 8.0;
                 Vec3 p = mouth.add(f.scale(s * 2.4)).add(0, 0.35 * s - 1.25 * s * s, 0);
-                sl.sendParticles(LowKit.dust(i % 2 == 0 ? 0x2AB894 : 0x7AF0D0, 1.0f), p.x, p.y, p.z, 1, 0.05, 0.03, 0.05, 0);
+                sl.sendParticles(LowKit.dust(i % 2 == 0 ? 0x2AB894 : 0x7AF0D0, 1.6f), p.x, p.y, p.z, 2, 0.06, 0.04, 0.06, 0);
             }
             if (k % 3 == 0) sl.sendParticles(ParticleTypes.FALLING_WATER, mouth.x + f.x * 2.4, mouth.y - 0.9, mouth.z + f.z * 2.4, 6, 0.4, 0.1, 0.4, 0);
         }

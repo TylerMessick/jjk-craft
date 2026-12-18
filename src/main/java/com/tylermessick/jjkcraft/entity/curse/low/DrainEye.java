@@ -110,7 +110,7 @@ public final class DrainEye {
             }
             if (!e.hasLineOfSight(t)) return;   // broke line of sight in time
             if (e.level() instanceof ServerLevel sl) {
-                LowKit.line(sl, LowKit.dust(0xFFE070, 1.3f), eye(e), t.getEyePosition(), 0.3, Vec3.ZERO, 0);
+                LowKit.line(sl, LowKit.dust(0xFFE070, 1.8f), eye(e), t.getEyePosition(), 0.22, Vec3.ZERO, 0);
                 sl.sendParticles(LowKit.dust(0xFFF0A0, 1.6f), t.getX(), t.getEyeY(), t.getZ(), 10, 0.2, 0.2, 0.2, 0);
             }
             if (LowKit.hurt(e, t, a.damage(), 0)) {
