@@ -886,7 +886,7 @@ const MOVES = [
 {
   id: 'max_elephant', name: 'Max Elephant (V)', len: 112,
   beats: [[0, 'Palms pressed, one thumb out.'], [2, 'The widest pool: ink runs out 3 blocks ahead and opens to 2.8 blocks.'], [6, 'Max Elephant rises (18 t).'],
-    [26, 'Stomp clip: it rears; the front feet land at 38: water thrown up at each foot, cracks of ink.'], [46, 'Spray clip: the trunk comes up.'],
+    [26, 'Stomp clip: it rears; the front feet land at 39 (the clip\'s 0.64 s contact, with the stamp sound): water thrown up at each foot, cracks of ink.'], [46, 'Spray clip: the trunk coils, then sweeps up at 53 with the whoosh.'],
     [62, 'Water: a torrent from the trunk, and a 6-block-wide wave rolls 12 blocks over the ground in 22 t, a curling white lip and spray on its front. 8 HP and a 1.5 shove to all it passes, once each.'],
     [84, 'The water drains and spreads thin; nothing is left behind.'], [86, 'The elephant sinks.']],
   run(t, F, fx) {
@@ -905,7 +905,7 @@ const MOVES = [
       fx.push({kind: 'ts_emerge', pos: at, t0: 6, life: 34, size: 2.8, len: 18, style: 6, yaw: F.yaw, ent: {h: 3.1, w: 2.0}});
       if (s >= 62) fx.push({kind: 'ts_pool', pos: at, t0: 86, life: 32, size: 2.8, style: 62, yaw: F.yaw});
     }
-    fx.push({kind: 'elephant_stomp', pos: F.P(4.0, 0), t0: 38, life: 16, size: 0.55, style: 4, yaw: F.yaw});
+    fx.push({kind: 'elephant_stomp', pos: F.P(4.0, 0), t0: 39, life: 16, size: 0.55, style: 4, yaw: F.yaw});
     const start = F.P(5.4, 0);
     fx.push({kind: 'flood_wave', pos: start, t0: 62, life: 66, size: 6, len: 12, style: 22, yaw: F.yaw, target: at.add(F.f.scale(2.2)).add(v3(0, 3.3, 0))});
     return {focus: F.P(6, 0).add(v3(0, 1.2, 0)), dist: 13, theta: 0.75, phi: 0.38};
