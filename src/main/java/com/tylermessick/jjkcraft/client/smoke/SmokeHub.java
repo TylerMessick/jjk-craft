@@ -215,19 +215,21 @@ final class SmokeHub {
         double[] lc = new double[3];
         add(40, () -> {
             cmd("jjk hub detention look lair");
-            cmd("tp @s ~ ~ ~7 180 6");
+            cmd("tp @s ~2 ~ ~7 180 6");
             cmd("effect give @s minecraft:resistance 200 3 true");
             cmd("effect give @s minecraft:regeneration 200 2 true");
         });
         add(3, () -> {
             var b = bearer(mc);
             log(b != null ? "SMOKE hub finger bearer awake" : "SMOKE FAIL hub finger bearer did not wake");
-            lc[0] = Math.floor(mc.player.getX()) + 0.5;
-            lc[1] = Math.floor(mc.player.getY());
-            lc[2] = Math.floor(mc.player.getZ()) + 0.5 - 7;
-            lairCam(mc, lc, -7.5, 3.8, 4, 0, 1.0, 4.5);
+            // the lair's centre from the room grid (cells 256 apart on x, rooms 20 apart, floor y 64), wherever it pounced us
+            int x = mc.player.getBlockX(), z = mc.player.getBlockZ(), cell = Math.floorDiv(x, 256) * 256;
+            lc[0] = cell + Math.floorDiv(x - cell, 20) * 20 + 10.5;
+            lc[1] = 64;
+            lc[2] = Math.floorDiv(z, 20) * 20 + 10.5;
+            lairCam(mc, lc, -7.5, 3.8, 1, 0.5, 1.0, 5);
         });
-        add(2, () -> pickCam(mc, lc, -7.5, 3.8, 4));
+        add(2, () -> pickCam(mc, lc, -7.5, 3.8, 1));
         add(30, () -> shot("84a_hub_bearer_awake"));
         add(30, () -> shot("84b_hub_bearer_t30"));
         add(30, () -> shot("84c_hub_bearer_t60"));
@@ -247,7 +249,7 @@ final class SmokeHub {
             log(cine[0] && b != null && b.phase() == 2 ? "SMOKE hub finger bearer phase 2 with cinematic" : "SMOKE FAIL hub phase 2 (cinematic " + cine[0] + ")");
         });
         // step back so the second mouth has a reason to spit
-        add(30, () -> cmd(String.format(java.util.Locale.ROOT, "tp @s %.2f %.2f %.2f 180 6", lc[0] - 1, lc[1], lc[2] + 8)));
+        add(30, () -> cmd(String.format(java.util.Locale.ROOT, "tp @s %.2f %.2f %.2f 180 6", lc[0] + 2, lc[1], lc[2] + 8)));
         add(50, () -> shot("84j_hub_bearer_p2_mouth"));
         add(40, () -> {
             shot("84k_hub_bearer_p2_spit");
