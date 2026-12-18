@@ -296,9 +296,9 @@ public class CurseEntity extends Monster implements GeoEntity {
         if (tag.contains("CurseState")) {
             for (String k : tag.getCompound("CurseState").getAllKeys()) state.put(k, tag.getCompound("CurseState").get(k));
         }
-        // goals are not saved: the behaviour's goals are added again on the next tick (stats re-applied without healing)
+        // stats are re-applied on the next tick without healing. Goals are not touched here: an entity read from disk is a
+        // new instance whose goals are added on its first tick, and a /data merge on a live one must not add them twice.
         statsApplied = false;
-        goalsAdded = false;
     }
 
     // ---------------------------------------------------------------- animation
