@@ -235,6 +235,9 @@ public final class CastPipeline {
             List<Entity> targets = new ArrayList<>();
             safe(p, c, () -> targets.addAll(c.exec.previewTargets(ctx)));
             CinematicLock.begin(cine, p, targets, () -> {
+                // the cast was cleaned up (death, logout, technique change) or interrupted before the impact mark:
+                // the lock still plays out and fires, but the move must not start for a caster who is gone
+                if (ctx.phase == Ctx.Phase.DONE || p.isRemoved()) return;
                 c.waitingImpact = false;
                 ctx.inCinematic = true;
                 ctx.activeStart = p.level().getGameTime();

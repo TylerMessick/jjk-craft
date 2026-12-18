@@ -65,6 +65,26 @@ public final class M2ReleaseTests {
         h.succeed();
     }
 
+    /**
+     * Death, logout or a technique change while a move's cinematic is still before its impact mark: the lock plays
+     * out, but the move itself must never start (no Hollow Purple fired by a caster who is gone).
+     */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void cleanupBeforeImpactCancelsMove(GameTestHelper h) {
+        ServerPlayer p = CastTests.sorcerer(h, "limitless", 5);
+        Reject r = CastPipeline.press(p, "b", false, LOOK, -1);
+        h.assertTrue(r == Reject.NONE, "Hollow Purple should cast, got " + r);
+        h.assertTrue(CinematicLock.isActive(p), "Hollow Purple plays its cinematic");
+        // same tick (a test fake player is not in the player list, so its pipeline state would not survive a tick)
+        CastPipeline.cleanup(p, false);
+        int impact = CinematicData.get("hollow_purple").map(d -> d.impactTick(false)).orElse(34);
+        h.runAfterDelay(impact + 8, () -> {
+            h.assertTrue(Owned.entities(p.getUUID(), Entity.class).isEmpty(),
+                    "the move started after its caster was cleaned up: " + Owned.entities(p.getUUID(), Entity.class).size() + " owned");
+            CastTests.done(h, p);
+        });
+    }
+
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void limitlessCleansUpOnDeath(GameTestHelper h) {
         ServerPlayer p = CastTests.sorcerer(h, "limitless", 5);
