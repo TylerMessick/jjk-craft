@@ -61,7 +61,7 @@ public final class CastPipeline {
 
     /** Why a cast was refused. Lang key: jjkcraft.cast.reject.<name in lower case>. */
     public enum Reject {
-        NONE, NOT_OWNED, LOCKED, BURNOUT, CINEMATIC, COOLDOWN, LOW_CE, LOW_HP, STATE, BUSY, UNKNOWN;
+        NONE, NOT_OWNED, LOCKED, BURNOUT, CINEMATIC, COOLDOWN, LOW_CE, LOW_HP, STATE, BUSY, UNKNOWN, NEEDS;
 
         public String langKey() {
             return "jjkcraft.cast.reject." + name().toLowerCase(java.util.Locale.ROOT);
@@ -139,6 +139,14 @@ public final class CastPipeline {
             JjkCraft.LOG.error("move {} names unknown executor '{}'", m.id(), m.executor());
             return reject(p, slot, m.id(), Reject.UNKNOWN);
         }
+        Reject need;
+        try {
+            need = exec.precheck(p, m);
+        } catch (Throwable ex) {
+            JjkCraft.LOG.error("precheck of move {} failed", m.id(), ex);
+            need = Reject.UNKNOWN;
+        }
+        if (need != Reject.NONE) return reject(p, slot, m.id(), need);
 
         long now = p.level().getGameTime();
         int seed = (int) (now * 31L + p.getId() * 7919L + m.id().hashCode());

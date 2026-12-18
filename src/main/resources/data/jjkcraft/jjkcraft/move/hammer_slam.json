@@ -13,7 +13,11 @@
   "params": {
     "damage": 10,
     "reach": 3,
-    "launch": 4
+    "launch": 4,
+    "cone_deg": 45,
+    "hitstop_t": 4,
+    "push": 0.35,
+    "fan_lean": 0.35
   },
   "tags": [
     "melee"

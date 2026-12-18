@@ -28,6 +28,14 @@ public interface MoveExecutor {
      */
     default void stop(Ctx ctx, StopReason reason) {}
 
+    /**
+     * A move's own requirement, checked after VALIDATE and before anything is spent (Resonance needs a Remnant, Hairpin
+     * a nail to detonate). Anything but NONE refuses the cast like a VALIDATE failure. Runs on this cast's instance.
+     */
+    default CastPipeline.Reject precheck(net.minecraft.server.level.ServerPlayer caster, com.tylermessick.jjkcraft.data.MoveDef move) {
+        return CastPipeline.Reject.NONE;
+    }
+
     /** The CHARGING phase, every tick before ACTIVE (charge and hold inputs only). For charge-up VFX. */
     default void chargeTick(Ctx ctx) {}
 
