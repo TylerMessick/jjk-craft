@@ -556,7 +556,7 @@ public final class LimitlessKinds {
                             argb(0.8f * (1 - kk), j % 2 == 0 ? SIX : RED_HOT), argb(0f, PURPLE));
                 }
             }
-            float r = 0.18f + 0.55f * easeOut3(Math.max(0, k) / (T - fuse));
+            float r = 0.16f + 0.3f * easeOut3(Math.max(0, k) / (T - fuse));
             purpleMass(c, m, r, t, seed, 1f);
         }
     }

@@ -10,8 +10,7 @@ import static com.tylermessick.jjkcraft.client.smoke.SmokeDriver.*;
 /**
  * Limitless section of the CI smoke scene. Uses SmokeDriver's step helpers (add, cmd, shot, cast, rejected, log).
  * Geography (player base 20,-60,0): east is the shared dummy and stepped slope; Blue and Maximum Blue go west over open
- * grass; Hollow Purple goes north through a wall built here. What this section breaks near the base is put back at its
- * end (the wall up north is left for the 60 s temporary restore).
+ * grass; Hollow Purple goes north through a wall built here. What this section breaks is put back at its end.
  */
 final class SmokeLimitless {
     private SmokeLimitless() {}
@@ -86,8 +85,8 @@ final class SmokeLimitless {
         });
 
         // ---- Blue tap at an angle: blink onto the stepped slope
-        add(4, () -> { ready(); place(mc, 21.5, 0, -60, 8, BACK); });
-        add(4, () -> face(mc, -60, 8));
+        add(4, () -> { ready(); place(mc, 21.5, -4, -60, -4, BACK); });
+        add(4, () -> face(mc, -60, -4));
         add(2, () -> down("x"));
         add(6, () -> up("x"));
         add(5, () -> shot("42_blue_tap_blink_slope"));
@@ -215,6 +214,8 @@ final class SmokeLimitless {
             cmd("fill 14 -62 -64 30 -62 -3 minecraft:dirt");
             cmd("fill 14 -61 -64 30 -61 -3 minecraft:grass_block");
             cmd("fill 14 -60 -12 30 -55 -3 minecraft:air");
+            // the target walls go too; structure_void (invisible, not air) so the temporary restore leaves no floating chunks
+            cmd("fill 13 -60 -23 27 -53 -13 minecraft:structure_void");
             cmd("fill 0 -62 -9 17 -62 9 minecraft:dirt");
             cmd("fill 0 -61 -9 17 -61 9 minecraft:grass_block");
             for (int i = 0; i < 5; i++) cmd("fill " + (27 + i) + " -60 -8 " + (27 + i) + " " + (-60 + i) + " 12 minecraft:stone_bricks");
