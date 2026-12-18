@@ -175,19 +175,25 @@ final class SmokeLimitless {
         add(4, () -> face(mc, -110, 0));
         add(21, () -> { redMark(mc); down("c"); });
         add(0, () -> up("c"));
-        redShots(mc, 34, () -> turn(mc, -35), 3, "45_red_angled_slope", 5, "45a_red_slope_splash", 9, "45ab_red_slope_dust",
+        redShots(mc, 34, () -> turn(mc, -35), 5, "45_red_angled_slope", 7, "45a_red_slope_splash", 11, "45ab_red_slope_dust",
                 24, "45b_red_angled_aftermath");
         add(2, () -> expect("red"));
 
-        // ---- Red seen from 20 blocks: cast at the dummy in first person, then watch the impact from 19 blocks off
-        // to the side, level with it
+        // ---- Red in first person at the dummy (the caster's own view of the blast)
         add(4, () -> { ready(); place(mc, 20, 0, -90, 0, FP); });
         add(4, () -> face(mc, -90, 0));
         add(21, () -> { redMark(mc); down("c"); });
         add(0, () -> up("c"));
-        Runnable stepOff = () -> cmd("tp @s 24.5 -60 -19 0 4");
-        redShots(mc, 30, () -> {}, 3, "45c_red_first_person", 4, stepOff, 8, "45d_red_from_20_blocks", 12, "45e_red_from_20_blocks_late");
-        add(2, () -> { expect("red"); mc.options.setCameraType(BACK); });
+        redShots(mc, 12, () -> {}, 4, "45c_red_first_person");
+        add(16, () -> expect("red"));
+
+        // ---- Red at the dummy from 20 blocks away: the blast must still read at that range
+        add(4, () -> { ready(); place(mc, 4.5, 0.5, -90, 0, BACK); });
+        add(4, () -> face(mc, -90, 0));
+        add(21, () -> { redMark(mc); down("c"); });
+        add(0, () -> up("c"));
+        redShots(mc, 24, () -> {}, 5, "45d_red_from_20_blocks", 9, "45e_red_from_20_blocks_late");
+        add(2, () -> expect("red"));
 
         // ---- Maximum Blue among mobs at an angle (yaw 125, 35 degrees off west toward north): the well lands 12 blocks
         // out at (10.2, -6.9); lift, churn, crush
