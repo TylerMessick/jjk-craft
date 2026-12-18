@@ -99,6 +99,25 @@ public final class TenShadowsClient {
         }
     }
 
+    /** Vanilla model pose while hanging from the Nue (HumanoidModelMixin): both arms straight up on the talons, the legs
+     *  swinging slowly against each other, like the nue_hang clip Epic Fight's model plays. */
+    public static void hangPose(net.minecraft.client.model.HumanoidModel<?> m, net.minecraft.world.entity.LivingEntity e, float age) {
+        if (!(e.getVehicle() instanceof Nue)) return;
+        float sw = net.minecraft.util.Mth.sin(age * (float) Math.PI / 20f);
+        m.rightArm.xRot = (float) -Math.PI + 0.06f * sw;
+        m.leftArm.xRot = (float) -Math.PI - 0.06f * sw;
+        m.rightArm.yRot = 0;
+        m.leftArm.yRot = 0;
+        m.rightArm.zRot = 0.16f;
+        m.leftArm.zRot = -0.16f;
+        m.rightLeg.xRot = 0.24f * sw;
+        m.leftLeg.xRot = -0.24f * sw;
+        m.rightLeg.yRot = m.leftLeg.yRot = 0;
+        m.rightLeg.zRot = 0.03f;
+        m.leftLeg.zRot = -0.03f;
+        m.body.xRot = 0;
+    }
+
     static final net.minecraft.resources.ResourceLocation VIGNETTE = JjkCraft.id("textures/fx/tenshadows/shadow_vignette.png");
 
     /** Your own view while under: ink creeping in from the edges in liquid fingers, a thin violet line where it ends
