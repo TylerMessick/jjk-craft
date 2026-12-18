@@ -132,6 +132,8 @@ public final class DomainGem implements LayeredDraw.Layer {
         } else if (mine && ClientDomainState.phase == S2CDomainState.ACTIVE) {
             String s = Integer.toString((int) Math.ceil(Math.max(0, ClientDomainState.endTick - now) / 20.0));
             MiniFont.draw(g, s, cx - MiniFont.width(s) / 2, cy - R - 7, argb(1f, pal.light()), 0xC0000000);
+        } else if (mine) {
+            // casting, clashing or building: the full gem glows, no number
         } else if (locked) {
             MiniFont.draw(g, "G1", cx - MiniFont.width("G1") / 2, cy - R - 7, 0xFFB0866A, 0xC0000000);
         } else if (!castable) {

@@ -46,6 +46,7 @@ public final class ClashBar implements LayeredDraw.Layer {
         long cnow = mc.level.getGameTime();
         float tt = cnow + partial;
         Pal pa = pal(mc, s.aDomain()), pb = pal(mc, s.bDomain());
+        if (pa.equals(pb)) pb = counter(pb); // the same technique on both sides: B takes the palette's accent so the seam reads
         int me = ClientClash.side(s);
         boolean over = s.winner() >= 0;
         float elapsed = ClientClash.elapsed(partial);
@@ -155,6 +156,8 @@ public final class ClashBar implements LayeredDraw.Layer {
             col = tie ? 0xFFE8D088 : won ? 0xFFA8F0C0 : 0xFFFF6A6A;
             float stamp = Mth.clamp((cnow - ClientClash.endedAt + partial) / 4f, 0f, 1f);
             float sc = 1.6f - 0.6f * stamp;
+            int tw = font.width(line) / 2 + 6;
+            for (int i = 0; i < 4; i++) g.fill(cx - tw - i * 3, by - 3 + i / 2, cx + tw + i * 3, by + BAR_H + 3 - i / 2, argb(0.55f * stamp * (1 - i / 4f), 0x05050A));
             g.pose().pushPose();
             g.pose().translate(cx, by + BAR_H / 2f, 0);
             g.pose().scale(sc, sc, 1);
@@ -208,6 +211,11 @@ public final class ClashBar implements LayeredDraw.Layer {
         if (you) { // a small chevron over your own side
             for (int i = 0; i < 3; i++) g.fill(x + 8 - 2 + i, y - 6 + i, x + 8 + 3 - i, y - 5 + i, argb(1f, p.light()));
         }
+    }
+
+    /** A second palette for side B when both casters share a technique: built on the accent instead of the mid tone. */
+    static Pal counter(Pal p) {
+        return new Pal(Pal.shade(p.accent(), 0.35f), p.accent(), Pal.lerp(p.accent(), 0xFFFFFF, 0.55f), p.mid());
     }
 
     private static Pal pal(Minecraft mc, String domainId) {
