@@ -664,7 +664,7 @@ function shockShell(c, E, n, R, alpha, tb, seed, thMax, w) {
     if (hash(seed + 7, i * 31 + j) < 0.24) continue; // torn open
     const dc = D[i][j].add(D[i + 1][j]).add(D[i][j + 1]).add(D[i + 1][j + 1]).norm();
     const rim = 1 - Math.abs(dc.dot(vc)), u = (i + 0.5) / rings, lip = 1 - smooth((u - 0.55) / 0.45);
-    const a = alpha * (0.03 + 0.72 * Math.pow(rim, 3)) * lip;
+    const a = alpha * (0.03 + 0.5 * Math.pow(rim, 3)) * lip;
     if (a > 0.004) c.quad('GLOW', P[i][j], P[i][j + 1], P[i + 1][j + 1], P[i + 1][j], argb(a, lerpRgb(RED, RED_DARK, u * 0.8)));
   }
   for (let j = 0; j < seg; j++) { // ribs: streaks over the outer shell, alternate ones shorter

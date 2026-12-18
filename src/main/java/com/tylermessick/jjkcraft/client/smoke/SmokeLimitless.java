@@ -156,30 +156,36 @@ final class SmokeLimitless {
         });
         add(20, () -> cmd("kill @e[type=husk]"));
 
-        // ---- Red at the dummy and the slope behind it (charge, glint, fire, aftermath)
+        // ---- Red at the dummy and the slope behind it (charge, glint, fire, aftermath). The impact is shot at fixed
+        // ages of the red_beam shape (ticks since it fired), so the core flash and the shock front are caught every run.
         add(4, () -> { ready(); place(mc, 20, 0, -90, 0, BACK); });
         add(4, () -> face(mc, -90, 0));
-        add(8, () -> down("c"));
+        add(8, () -> { redMark(mc); down("c"); });
         add(6, () -> shot("44a_red_charge"));
-        add(8, () -> shot("44b_red_charge_glint"));
-        // turn after it fires so the beam shows beside the player rather than behind the head
-        add(1, () -> turn(mc, -45));
-        add(2, () -> shot("44c_red_fire"));
-        add(3, () -> shot("44cc_red_burst"));
-        add(3, () -> shot("44cd_red_shock_front"));
-        add(3, () -> shot("44ce_red_dust_wave"));
-        add(6, () -> shot("44d_red_impact"));
+        add(2, () -> shot("44b_red_charge_glint"));
+        // turn once it has fired so the beam shows beside the player rather than behind the head
+        redShots(mc, 40, () -> turn(mc, -45), 2, "44c_red_fire", 4, "44cc_red_burst", 6, "44cd_red_shock_front",
+                9, "44ce_red_dust_wave", 18, "44d_red_impact");
         add(10, () -> { up("c"); expect("red"); shot("44e_red_aftermath"); });
 
         // ---- Red at an angle into the slope
         add(4, () -> { ready(); place(mc, 20, 0, -60, 0, BACK); });
         add(4, () -> face(mc, -60, 0));
-        add(21, () -> down("c"));
-        add(1, () -> { up("c"); turn(mc, -40); });
-        add(3, () -> shot("45_red_angled_slope"));
-        add(3, () -> shot("45a_red_slope_splash"));
-        add(4, () -> shot("45ab_red_slope_dust"));
-        add(9, () -> { expect("red"); shot("45b_red_angled_aftermath"); });
+        add(21, () -> { redMark(mc); down("c"); });
+        add(0, () -> up("c"));
+        redShots(mc, 34, () -> turn(mc, -40), 3, "45_red_angled_slope", 5, "45a_red_slope_splash", 9, "45ab_red_slope_dust",
+                24, "45b_red_angled_aftermath");
+        add(2, () -> expect("red"));
+
+        // ---- Red seen from 20 blocks: cast at the dummy in first person, then watch the impact from 19 blocks off
+        // to the side, level with it
+        add(4, () -> { ready(); place(mc, 20, 0, -90, 0, FP); });
+        add(4, () -> face(mc, -90, 0));
+        add(21, () -> { redMark(mc); down("c"); });
+        add(0, () -> up("c"));
+        Runnable stepOff = () -> cmd("tp @s 24.5 -60 -19 0 4");
+        redShots(mc, 30, () -> {}, 2, "45c_red_first_person", 3, stepOff, 5, "45d_red_from_20_blocks", 9, "45e_red_from_20_blocks_late");
+        add(2, () -> { expect("red"); mc.options.setCameraType(BACK); });
 
         // ---- Maximum Blue among mobs at an angle (yaw 125, 35 degrees off west toward north): the well lands 12 blocks
         // out at (10.2, -6.9); lift, churn, crush
@@ -320,5 +326,56 @@ final class SmokeLimitless {
             cmd("difficulty peaceful");
             cmd("gamerule doMobSpawning true");
         });
+    }
+
+    // ---------------------------------------------------------------- Red's impact, shot by the shape's age
+
+    private static final int[] RED_BEFORE = {-1};
+
+    /** Remembers the newest red_beam shape before a cast, so {@link #redShots} only follows the new one. */
+    static void redMark(Minecraft mc) {
+        RED_BEFORE[0] = newestRed(mc) == null ? -1 : newestRed(mc).getId();
+    }
+
+    private static com.tylermessick.jjkcraft.entity.SpellFx newestRed(Minecraft mc) {
+        com.tylermessick.jjkcraft.entity.SpellFx best = null;
+        if (mc.level == null) return null;
+        for (var e : mc.level.entitiesForRendering()) {
+            if (e instanceof com.tylermessick.jjkcraft.entity.SpellFx fx && "red_beam".equals(fx.kind()) && (best == null || fx.getId() > best.getId())) best = fx;
+        }
+        return best;
+    }
+
+    /**
+     * Polls every tick for {@code ticks} ticks: once the new red_beam shape appears runs {@code onFire}, then at each
+     * given age of the shape takes a shot or runs an action ({@code agesAndNames}: age, name or Runnable, ...).
+     */
+    static void redShots(Minecraft mc, int ticks, Runnable onFire, Object... agesAndNames) {
+        boolean[] fired = new boolean[1];
+        boolean[] taken = new boolean[agesAndNames.length / 2];
+        for (int i = 0; i < ticks; i++) {
+            boolean last = i == ticks - 1;
+            add(0, () -> {
+                var fx = newestRed(mc);
+                if (fx == null || fx.getId() <= RED_BEFORE[0]) {
+                    if (last) log("SMOKE FAIL red never fired");
+                    return;
+                }
+                if (!fired[0]) {
+                    fired[0] = true;
+                    log("SMOKE red fired, shape " + fx.getId());
+                    onFire.run();
+                }
+                for (int k = 0; k < taken.length; k++) {
+                    if (!taken[k] && fx.tickCount >= (Integer) agesAndNames[2 * k]) {
+                        taken[k] = true;
+                        if (agesAndNames[2 * k + 1] instanceof Runnable r) r.run();
+                        else shot((String) agesAndNames[2 * k + 1]);
+                        break; // one per tick
+                    }
+                }
+                if (last) for (int k = 0; k < taken.length; k++) if (!taken[k] && agesAndNames[2 * k + 1] instanceof String n) shot(n);
+            });
+        }
     }
 }

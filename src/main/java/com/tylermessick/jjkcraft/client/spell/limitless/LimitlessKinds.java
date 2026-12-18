@@ -701,7 +701,7 @@ public final class LimitlessKinds {
                 if (hash(seed + 7, i * 31 + j) < 0.24f) continue; // torn open
                 Vec3 dc = D[i][j].add(D[i + 1][j]).add(D[i][j + 1]).add(D[i + 1][j + 1]).normalize();
                 float rim = 1 - (float) Math.abs(dc.dot(vc)), u = (i + 0.5f) / rings, lip = 1 - smooth((u - 0.55f) / 0.45f);
-                float a = alpha * (0.03f + 0.72f * (float) Math.pow(rim, 3)) * lip;
+                float a = alpha * (0.03f + 0.5f * (float) Math.pow(rim, 3)) * lip;
                 if (a > 0.004f) c.quad(Layer.GLOW, P[i][j], P[i][j + 1], P[i + 1][j + 1], P[i + 1][j], argb(a, Pal.lerp(RED, RED_DARK, u * 0.8f)));
             }
         }
