@@ -29,3 +29,15 @@ domain JSON 113-126), tools/spec/design.txt (Domains 395-460, interiors 765-775,
 - entity.domain.BarrierEntity + ModRegistries.DOMAIN_BARRIER (jjkcraft:domain_barrier): core owns behaviour, content owns
   client.domain.BarrierRenderer (already registered in ClientSetup). Synced getters: domainId, radius, hpFraction,
   phase (S2CDomainState constants), ownerId, inner, phaseTick.
+
+# M4 Curses and world: contract on main (commit "M4 contract")
+- entity/curse: CurseEntities (30 types, one line each: id, width, height), CurseEntity (generic Monster + GeoEntity:
+  curseId(), def() from data curse/<id>.json, grade(), state() scratch tag, playAction(clip); controllers base
+  spawn/idle/walk/run/death, action one-shots, face), CurseBehavior (goals/tick/hurt/died), CurseBehaviors (by "ai"),
+  CursesLow.register() (owner m4-curses-low), CursesHigh.register() (owner m4-curses-high).
+- client/curse/CurseRenderer: geo/entity/curse/<id>.geo.json, animations/entity/curse/<id>.animation.json,
+  textures/entity/curse/<id>.png + _glowmask; falls back to curse/placeholder until a curse's model exists.
+- Owners: m4-world (CurseEntity internals, Negative Energy, spawning, awakening/visibility, cores, XP, tests NE/Spawn),
+  m4-curses-low (G4+G3: 12 curses, data+lang+art+behaviours), m4-curses-high (G2, G1, Special except finger_bearer:
+  11 curses), m4-hub (Tokyo Jujutsu High, missions, exams + ExamTests, Detention Center, Finger Bearer boss, Cursed
+  Finger item).

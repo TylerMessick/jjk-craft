@@ -25,6 +25,8 @@ public final class JjkCraft {
         com.tylermessick.jjkcraft.anim.JjkAnimations.init(modBus);
         com.tylermessick.jjkcraft.move.TechniqueBootstrap.init(modBus);
         com.tylermessick.jjkcraft.domain.SureHits.init();
+        com.tylermessick.jjkcraft.entity.curse.CurseEntities.init(modBus);
+        com.tylermessick.jjkcraft.entity.curse.CurseBehaviors.init();
         container.registerConfig(ModConfig.Type.SERVER, JjkConfig.SERVER_SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, JjkConfig.CLIENT_SPEC);
         LOG.info("Jujutsu Craft loading");
