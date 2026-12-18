@@ -110,10 +110,10 @@ public final class StrawDollFirstPerson {
                 Vec3 strike = new Vec3(np[1], -np[2], -np[0]);
                 return new Key[]{
                         new Key(0f, new Vec3(0.66, -0.5, -0.66), new Vec3(0.2, 0.9, 0.35), face, false),
-                        new Key(1.8f, new Vec3(0.5, 0.1, -0.56), new Vec3(0.15, 0.92, 0.36), new Vec3(0, -0.3, -1), false),
-                        new Key(3f, strike.add(0.03, 0.02, 0.02), strike.subtract(0.5, -0.5, -0.74).normalize(), face, true),
-                        new Key(4.5f, strike.add(-0.06, -0.14, 0.0), new Vec3(-0.45, 0.55, -0.25), face, false),
-                        new Key(11f, new Vec3(0.45, -0.95, -0.6), new Vec3(0.1, 0.7, -0.3), face, false)};
+                        new Key(2.8f, new Vec3(0.5, 0.1, -0.56), new Vec3(0.15, 0.92, 0.36), new Vec3(0, -0.3, -1), false),
+                        new Key(4f, strike.add(0.03, 0.02, 0.02), strike.subtract(0.5, -0.5, -0.74).normalize(), face, true),
+                        new Key(5.5f, strike.add(-0.06, -0.14, 0.0), new Vec3(-0.45, 0.55, -0.25), face, false),
+                        new Key(12f, new Vec3(0.45, -0.95, -0.6), new Vec3(0.1, 0.7, -0.3), face, false)};
             }
             case SdFx.MOVE_RESONANCE -> {
                 // the nail head on the doll's back (DOLL_HAND, DOLL_YAW, DOLL_SCALE): the blow drives it along its axis
@@ -170,8 +170,8 @@ public final class StrawDollFirstPerson {
         mc.getEntityRenderDispatcher().getItemInHandRenderer().renderItem(pl, stack, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, false, pose, buffers, light);
         pose.popPose();
 
-        int contact = move == SdFx.MOVE_VOLLEY ? 3 : 7;
-        float charge = move == SdFx.MOVE_VOLLEY ? Mth.clamp(age / 3f, 0f, 1f) : Mth.clamp((age - 1f) / 6f, 0f, 1f);
+        int contact = move == SdFx.MOVE_VOLLEY ? 4 : 7;
+        float charge = move == SdFx.MOVE_VOLLEY ? Mth.clamp(age / 4f, 0f, 1f) : Mth.clamp((age - 1f) / 6f, 0f, 1f);
         float after = Mth.clamp((age - contact) / 6f, 0f, 1f);
         float k = age < contact ? charge * (move == SdFx.MOVE_SLAM ? 0.75f : 0.45f) : (1f - after);
         if (k > 0.02f) {

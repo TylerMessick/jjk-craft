@@ -165,7 +165,7 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
 
         // cursed energy gathers in the head through the wind-up and flares on the blow
         int contact = switch (move) {
-            case SdFx.MOVE_VOLLEY -> 3;
+            case SdFx.MOVE_VOLLEY -> 4;
             case SdFx.MOVE_RESONANCE, SdFx.MOVE_SLAM -> 7;
             default -> 0;
         };
