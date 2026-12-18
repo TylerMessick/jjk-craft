@@ -1,0 +1,37 @@
+{
+  "id": "lamp_moth",
+  "grade": 0,
+  "hp": 8,
+  "armor": 0,
+  "speed": 0.3,
+  "group": [
+    1,
+    3
+  ],
+  "spawn": {
+    "ne_min": 0,
+    "ne_max": 30,
+    "weight": 26,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "lamp_dive",
+  "attacks": [
+    {
+      "id": "dust",
+      "damage": 1,
+      "reach": 6.0,
+      "cooldown_t": 70,
+      "anim": "attack_dust",
+      "contact_t": 10,
+      "recovery_t": 10
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g4",
+      "chance": 0.5
+    }
+  ],
+  "model": "jjkcraft:lamp_moth"
+}

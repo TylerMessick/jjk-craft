@@ -1,0 +1,42 @@
+{
+  "id": "doll_choir",
+  "grade": 2,
+  "hp": 65,
+  "armor": 2,
+  "speed": 0.22,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 56,
+    "ne_max": 75,
+    "weight": 10,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "doll_choir",
+  "attacks": [
+    {
+      "id": "sing",
+      "damage": 0,
+      "reach": 10,
+      "cooldown_t": 220,
+      "anim": "sing"
+    },
+    {
+      "id": "shriek",
+      "damage": 5,
+      "reach": 5,
+      "cooldown_t": 60,
+      "anim": "attack_shriek"
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g2",
+      "chance": 1.0
+    }
+  ],
+  "model": "jjkcraft:doll_choir"
+}

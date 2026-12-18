@@ -1,0 +1,34 @@
+{
+  "id": "rabbit_escape",
+  "technique": "ten_shadows",
+  "slot": "v",
+  "unlock": {
+    "grade": 2,
+    "fingers": 0
+  },
+  "input": "hold",
+  "ce": 40,
+  "cooldown_t": 600,
+  "executor": "decoy_swarm",
+  "params": {
+    "entity": "jjkcraft:shadow_rabbit",
+    "count": 30,
+    "dur_t": 80,
+    "radius": 8
+  },
+  "tags": [
+    "summon",
+    "shikigami"
+  ],
+  "anim": {
+    "cast": "jjkcraft:sign_summon",
+    "hand_sign": "prayer"
+  },
+  "vfx": "rabbit_escape",
+  "sounds": {
+    "cast": "jjkcraft:rabbit_escape.cast",
+    "travel": "jjkcraft:rabbit_escape.travel",
+    "impact": "jjkcraft:rabbit_escape.impact",
+    "voice": "jjkcraft:voice.rabbit_escape"
+  }
+}

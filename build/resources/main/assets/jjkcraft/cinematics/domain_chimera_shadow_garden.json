@@ -1,0 +1,38 @@
+{
+  "id": "domain_chimera_shadow_garden",
+  "length": 3.2,
+  "short": [0.7, 2.2],
+  "marks": { "impact": 1.25, "release": 3.2 },
+  "camera": [
+    { "t": 0.0, "pos": [-0.3, 1.3, 1.3], "look": [0.0, 1.25, 0.3], "fov": 40, "ease": "snap" },
+    { "t": 0.5, "pos": [-0.22, 1.28, 1.05], "look": [0.0, 1.25, 0.3], "fov": 36, "ease": "in_out" },
+    { "t": 0.55, "pos": [1.6, 0.25, 3.4], "look": [0.0, 1.3, 0.0], "fov": 58, "ease": "snap" },
+    { "t": 1.2, "pos": [2.4, 0.3, 4.8], "look": [0.0, 1.5, 0.0], "fov": 62, "ease": "linear" },
+    { "t": 1.27, "pos": [-8.0, 9.0, 11.0], "look": [0.0, 0.0, 1.0], "fov": 60, "ease": "snap" },
+    { "t": 2.5, "pos": [-10.0, 10.5, 9.0], "look": [0.0, 0.0, 1.5], "fov": 62, "ease": "linear" },
+    { "t": 2.55, "pos": [0.9, 1.9, -2.6], "look": [0.0, 1.2, 6.0], "fov": 62, "ease": "snap" },
+    { "t": 3.2, "pos": [0.8, 1.9, -2.4], "look": [0.0, 1.3, 6.0], "fov": 66, "ease": "linear" }
+  ],
+  "post": [
+    { "t": 0.0, "letterbox": 0.12, "saturation": 0.4, "keep_hues": ["#5E3FA8", "#D9D4F0"], "vignette": 0.4 },
+    { "t": 0.55, "vignette": 0.5 },
+    { "t": 1.2, "chromatic": 0.3 },
+    { "t": 1.4, "saturation": 0.7, "chromatic": 0.0, "vignette": 0.35 },
+    { "t": 2.55, "letterbox": 0, "saturation": 1, "keep_hues": [], "vignette": 0 }
+  ],
+  "title": { "t": 1.25, "kanji": "領域展開「嵌合暗翳庭」", "en": "Domain Expansion: Chimera Shadow Garden", "hold": 1.2 },
+  "vfx": [
+    { "t": 0.0, "preset": "hand_sign", "sign": "palms_thumb" },
+    { "t": 0.5, "preset": "ink_spread", "over": 0.75 },
+    { "t": 1.2, "preset": "black", "frames": 4 }
+  ],
+  "sound": [
+    { "t": 0.0, "event": "jjkcraft:domain.csg_cast" },
+    { "t": 1.2, "event": "jjkcraft:domain.csg_swell" },
+    { "t": 0.05, "event": "jjkcraft:voice.domain_chimera_shadow_garden" }
+  ],
+  "shake": [
+    { "t": 0.55, "trauma": 0.15, "decay": 1.6 },
+    { "t": 1.25, "trauma": 0.25, "decay": 2.0 }
+  ]
+}

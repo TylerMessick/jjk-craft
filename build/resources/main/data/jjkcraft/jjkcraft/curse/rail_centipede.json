@@ -1,0 +1,42 @@
+{
+  "id": "rail_centipede",
+  "grade": 2,
+  "hp": 80,
+  "armor": 5,
+  "speed": 0.28,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 56,
+    "ne_max": 75,
+    "weight": 9,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "rail_centipede",
+  "attacks": [
+    {
+      "id": "bite",
+      "damage": 6,
+      "reach": 2.5,
+      "cooldown_t": 25,
+      "anim": "attack_bite"
+    },
+    {
+      "id": "charge",
+      "damage": 10,
+      "reach": 16,
+      "cooldown_t": 140,
+      "anim": "rear"
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g2",
+      "chance": 1.0
+    }
+  ],
+  "model": "jjkcraft:rail_centipede"
+}

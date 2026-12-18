@@ -1,0 +1,33 @@
+{
+  "id": "supernova",
+  "technique": "blood_manipulation",
+  "slot": "v",
+  "unlock": {
+    "grade": 2,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 80,
+  "hp_cost": 4,
+  "cooldown_t": 360,
+  "executor": "orbit_burst",
+  "params": {
+    "damage": 4,
+    "orbs": 6,
+    "radius": 5,
+    "orbit_t": 26,
+    "orbit_r": 2.1,
+    "shrapnel": 9
+  },
+  "tags": [],
+  "anim": {
+    "cast": "jjkcraft:supernova"
+  },
+  "vfx": "supernova",
+  "sounds": {
+    "cast": "jjkcraft:supernova.cast",
+    "travel": "jjkcraft:supernova.travel",
+    "impact": "jjkcraft:supernova.impact",
+    "voice": "jjkcraft:voice.supernova"
+  }
+}

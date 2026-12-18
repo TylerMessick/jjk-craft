@@ -1,0 +1,38 @@
+{
+  "id": "ember_insects",
+  "technique": "disaster_flames",
+  "slot": "z",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 25,
+  "cooldown_t": 60,
+  "executor": "homing_swarm",
+  "params": {
+    "damage": 3,
+    "count": 5,
+    "range": 24,
+    "speed": 0.62,
+    "turn": 0.16,
+    "life_t": 90,
+    "burn_t": 60,
+    "burst_r": 1.6,
+    "explode_on_hit": true
+  },
+  "tags": [
+    "projectile",
+    "ignores_fire_res"
+  ],
+  "anim": {
+    "cast": "jjkcraft:ember_insects"
+  },
+  "vfx": "ember_insects",
+  "sounds": {
+    "cast": "jjkcraft:ember_insects.cast",
+    "travel": "jjkcraft:ember_insects.travel",
+    "impact": "jjkcraft:ember_insects.impact",
+    "voice": "jjkcraft:voice.ember_insects"
+  }
+}

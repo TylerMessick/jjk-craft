@@ -1,0 +1,42 @@
+{
+  "id": "prism_serpent",
+  "grade": 4,
+  "hp": 140,
+  "armor": 8,
+  "speed": 0.3,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 76,
+    "ne_max": 90,
+    "weight": 6,
+    "light_max": 15,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "prism_serpent",
+  "attacks": [
+    {
+      "id": "ram",
+      "damage": 12,
+      "reach": 18,
+      "cooldown_t": 100,
+      "anim": "attack_ram"
+    },
+    {
+      "id": "shards",
+      "damage": 4,
+      "reach": 16,
+      "cooldown_t": 80,
+      "anim": "attack_shards"
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g1",
+      "chance": 1.0
+    }
+  ],
+  "model": "jjkcraft:prism_serpent"
+}

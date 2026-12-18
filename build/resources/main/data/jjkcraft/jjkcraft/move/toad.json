@@ -1,0 +1,35 @@
+{
+  "id": "toad",
+  "technique": "ten_shadows",
+  "slot": "c",
+  "unlock": {
+    "grade": 1,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 30,
+  "cooldown_t": 160,
+  "executor": "tongue_pull",
+  "params": {
+    "entity": "jjkcraft:toad",
+    "range": 14,
+    "bind_t": 40,
+    "pull_strength": 1.2,
+    "hp": 24
+  },
+  "tags": [
+    "summon",
+    "shikigami"
+  ],
+  "anim": {
+    "cast": "jjkcraft:sign_summon",
+    "hand_sign": "toad"
+  },
+  "vfx": "toad",
+  "sounds": {
+    "cast": "jjkcraft:toad.cast",
+    "travel": "jjkcraft:toad.travel",
+    "impact": "jjkcraft:toad.impact",
+    "voice": "jjkcraft:voice.toad"
+  }
+}
