@@ -1,0 +1,122 @@
+{
+  "cast_infinity": {
+    "length_ticks": 11,
+    "layer": "upper",
+    "phases": {
+      "antic": 3,
+      "contact": 4,
+      "recovery_end": 11
+    },
+    "loop": false
+  },
+  "blue_tap": {
+    "length_ticks": 8,
+    "layer": "upper",
+    "phases": {
+      "antic": 2,
+      "contact": 3,
+      "recovery_end": 8
+    },
+    "loop": false
+  },
+  "blue_hold": {
+    "length_ticks": 30,
+    "layer": "upper",
+    "phases": {
+      "loop": 30
+    },
+    "loop": true
+  },
+  "red_charge": {
+    "length_ticks": 28,
+    "layer": "full",
+    "phases": {
+      "charge_end": 16,
+      "contact": 18,
+      "recovery_end": 28
+    },
+    "loop": false
+  },
+  "maximum_blue": {
+    "length_ticks": 14,
+    "layer": "full",
+    "phases": {
+      "antic": 4,
+      "contact": 7,
+      "recovery_end": 14
+    },
+    "loop": false
+  },
+  "hollow_purple": {
+    "length_ticks": 42,
+    "layer": "full",
+    "phases": {
+      "antic": 6,
+      "arms_out": 14,
+      "together": 28,
+      "contact": 34,
+      "recovery_end": 42
+    },
+    "loop": false
+  },
+  "sign_summon": {
+    "length_ticks": 16,
+    "layer": "upper",
+    "phases": {
+      "sign": 3,
+      "release": 10,
+      "recovery_end": 16
+    },
+    "loop": false
+  },
+  "shadow_sink": {
+    "length_ticks": 12,
+    "layer": "full",
+    "phases": {
+      "antic": 2,
+      "crouch": 6,
+      "sunk": 12
+    },
+    "loop": false
+  },
+  "nail_throw": {
+    "length_ticks": 8,
+    "layer": "upper",
+    "phases": {
+      "antic": 2,
+      "contact": 3,
+      "recovery_end": 8
+    },
+    "loop": false
+  },
+  "hairpin_snap": {
+    "length_ticks": 9,
+    "layer": "upper",
+    "phases": {
+      "antic": 3,
+      "contact": 4,
+      "recovery_end": 9
+    },
+    "loop": false
+  },
+  "resonance_strike": {
+    "length_ticks": 14,
+    "layer": "full",
+    "phases": {
+      "antic": 5,
+      "contact": 7,
+      "recovery_end": 14
+    },
+    "loop": false
+  },
+  "hammer_slam": {
+    "length_ticks": 14,
+    "layer": "full",
+    "phases": {
+      "antic": 5,
+      "contact": 7,
+      "recovery_end": 14
+    },
+    "loop": false
+  }
+}

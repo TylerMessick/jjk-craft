@@ -96,16 +96,368 @@ x = bp(n, 400, 2500) * env(len(n), 0.001, 0.04, 7) + sine(np.linspace(180, 90, l
 x += bp(noise(0.3), 1500, 5000) * env(len(n), 0.01, 0.1, 5) * 0.3
 S['dummy/hit'] = norm(sat(x, 1.8), 0.8)
 
+
+# ======================================================================== technique moves (M2+)
+# Each move has three layers: <move>/cast, <move>/travel (a seamless loop) and <move>/impact, plus an empty voice slot.
+# Every move reseeds its own generator, so adding or reordering moves never changes another move's sound,
+# and the M1 sounds above keep their original random stream.
+import zlib
+MOVES = {}
+def moveseed(name):
+    global rng
+    rng = np.random.default_rng(zlib.crc32(name.encode()))
+def penv(sec, pts):
+    """Piecewise-linear envelope over (time, value) points."""
+    return np.interp(t(sec), [p[0] for p in pts], [p[1] for p in pts])
+def expsweep(f0, f1, sec, k=1.0):
+    u = t(sec) / sec
+    return f0 * (f1 / f0) ** (u ** k)
+def osc(f, ph=0.0): return np.sin(2 * np.pi * np.cumsum(f) / SR + ph)
+def harm(f, nh=12, tilt=1.0, formants=None, top=7000):
+    """Additive harmonic tone on a frequency track f; optional formant weighting [(center, width, gain)]."""
+    phi = 2 * np.pi * np.cumsum(f) / SR; y = np.zeros(len(f))
+    for k in range(1, nh + 1):
+        fk = k * f; w = 1.0 / k ** tilt
+        if formants is not None: w = w * (0.08 + sum(g * np.exp(-((fk - c) / bw) ** 2) for c, bw, g in formants))
+        y += np.sin(k * phi) * w * (fk < top)
+    return y
+def loopify(x, sec, xf=0.15):
+    """Cut a seamless loop of `sec` seconds out of a longer render: the tail crossfades into the head."""
+    n = int(SR * sec); m = int(SR * xf)
+    out = x[:n].copy(); fi = np.sin(np.linspace(0, np.pi / 2, m)) ** 2
+    out[:m] = x[:m] * fi + x[n:n + m] * (1 - fi)
+    return out
+def tame(x, fc=8500): return lp(x, fc)  # rolls off piercing highs
+def place(dst, src, at):
+    i = int(SR * at); j = min(len(dst), i + len(src))
+    if i < len(dst): dst[i:j] += src[:j - i]
+    return dst
+def bubbles(sec, rate, f0=180, f1=900, dur=0.035, rise=1.7):
+    """Liquid blips: short sines gliding up in pitch, random times and sizes."""
+    y = np.zeros(int(SR * sec)); n = int(rate * sec)
+    for _ in range(n):
+        f = f0 * (f1 / f0) ** rng.random(); d = dur * (0.5 + rng.random())
+        L = int(SR * d); x = np.arange(L) / SR
+        b = np.sin(2 * np.pi * np.cumsum(f * rise ** (x / d)) / SR) * np.exp(-x / (d / 3)) * (0.3 + 0.7 * rng.random())
+        place(y, b, rng.random() * (sec - d))
+    return y
+def ticks(sec, rate, dur=0.004, lo=500, hi=3200):
+    y = np.zeros(int(SR * sec)); n = int(rate * sec)
+    for _ in range(n):
+        L = int(SR * dur * (0.6 + rng.random()))
+        b = rng.standard_normal(L) * np.exp(-np.arange(L) / (L / 4)) * (0.2 + 0.8 * rng.random())
+        place(y, b, rng.random() * (sec - dur * 2))
+    return bp(y, lo, hi)
+def ring(f0, sec, ratios=(1, 2.32, 3.86, 5.2), decays=(1.0, 0.6, 0.35, 0.2), amps=(1, 0.6, 0.4, 0.25), detune=0.0):
+    """Inharmonic metal ring; detune adds a beating twin to each partial."""
+    x = t(sec); y = np.zeros(len(x))
+    for r, d, a in zip(ratios, decays, amps):
+        f = f0 * r
+        if f > 7500: continue
+        y += a * np.sin(2 * np.pi * f * x) * np.exp(-x / d)
+        if detune: y += a * 0.6 * np.sin(2 * np.pi * f * (1 + detune) * x + 1.3) * np.exp(-x / d)
+    return y
+def thump(sec, f0=90, f1=35, decay=0.12, att=0.002):
+    return sine(expsweep(f0, f1, sec, 0.5), sec) * env(int(SR * sec), att, decay, 4)
+def burst(sec, decay, lo=None, hi=None, att=0.001, curve=5):
+    n = noise(sec)
+    if lo and hi: n = bp(n, lo, hi)
+    elif hi: n = lp(n, hi)
+    elif lo: n = hp(n, lo)
+    return n * env(len(n), att, decay, curve)
+def jitter(sec, rate=30, depth=0.8):
+    """Rough random amplitude wobble (growl/tear texture)."""
+    m = lp(noise(sec), rate); m = m / (np.max(np.abs(m)) or 1)
+    return 1 - depth + depth * np.abs(m) * 1.6
+def fadeout(x, sec):
+    m = int(SR * sec); x = x.copy(); x[-m:] *= np.linspace(1, 0, m) ** 2; return x
+def ink_rise(sec, depth=1.0):
+    """Ten Shadows: inky liquid shadow welling up out of the ground."""
+    sw = penv(sec, [(0, 0), (sec * 0.7, 1), (sec, 0.6)])
+    body = lp(noise(sec), 500) * sw * 0.9 + bp(noise(sec), 120, 380) * sw * 0.6
+    gl = sine(expsweep(60 * depth, 150 * depth, sec), sec) * sw * 0.35
+    return body + gl + bubbles(sec, 22, 90, 420, 0.05) * sw * 0.8
+def growl(sec, f=72, rough=1.0):
+    ff = f * (1 + 0.04 * lp(noise(sec), 6) / 0.05)
+    g = harm(ff, 30, 0.6, [(420, 160, 1.0), (950, 260, 0.6), (2300, 500, 0.2)])
+    return g * jitter(sec, 28, 0.7 * rough)
+def wingbeat():
+    """One heavy wing stroke: a cloth-like whump and an air push."""
+    x = lp(noise(0.32), 700) * penv(0.32, [(0, 0), (0.06, 1), (0.32, 0)]) * 1.2
+    return x + thump(0.32, 75, 40, 0.08, 0.02) * 0.7 + bp(noise(0.32), 500, 2500) * penv(0.32, [(0, 0), (0.1, 0.3), (0.3, 0)])
+def thunder(sec, crack=1.0):
+    n = noise(sec)
+    boom = lp(n, 280) * env(len(n), 0.006, sec * 0.45, 2.2)
+    clap = bp(noise(sec), 300, 3500) * env(len(n), 0.001, 0.1, 6) * crack
+    roll = lp(noise(sec), 110) * (0.55 + 0.45 * np.sin(2 * np.pi * 6 * t(sec))) * env(len(n), 0.08, sec * 0.6, 1.8)
+    return boom * 1.4 + clap + roll * 0.9 + sine(expsweep(55, 26, sec), sec) * env(len(n), 0.004, sec * 0.35, 2.5)
+def choir(sec, roots, rise=1.5, vowel_shift=True, vib=5.0):
+    """Original wordless 'choir' made of formant-weighted harmonic voices rising in pitch."""
+    y = np.zeros(int(SR * sec))
+    for i, r in enumerate(roots):
+        f = expsweep(r, r * rise, sec, 1.3) * (1 + 0.006 * np.sin(2 * np.pi * (vib + 0.37 * i) * t(sec) + i))
+        for det in (-0.004, 0.0035):
+            fm = [(700, 180, 1.0), (1150, 220, 0.55), (2600, 380, 0.25)]
+            y += harm(f * (1 + det), 18, 1.1, fm)
+    return y / len(roots)
+
+M = {}
+# --------------------------------------------------------------- Limitless
+moveseed('infinity')
+x = sine(41 + 0.0 * t(1.8), 1.8) * 0.7 + sine(41.7 + 0 * t(1.8), 1.8) * 0.5 + sine(82 + 0 * t(1.8), 1.8) * 0.3
+x = x * penv(1.8, [(0, 0), (0.45, 1), (1.3, 0.85), (1.8, 0)])
+x += sweep_bp(noise(1.8), 2600, 350) * penv(1.8, [(0, 0), (0.9, 0.5), (1.4, 0.15), (1.8, 0)]) * 0.6
+x += (sine(660 + 0 * t(1.8), 1.8) + sine(663.5 + 0 * t(1.8), 1.8) * 0.8 + sine(990 + 0 * t(1.8), 1.8) * 0.3) * penv(1.8, [(0, 0), (0.6, 0.12), (1.8, 0)])
+M['infinity/cast'] = norm(tame(sat(x, 1.3)), 0.85)
+L = 2.0; x = t(L + 0.2)
+h = np.sin(2 * np.pi * 40 * x) * 0.6 + np.sin(2 * np.pi * 80.5 * x) * 0.3 + np.sin(2 * np.pi * 120 * x) * 0.12
+air = bp(noise(L + 0.2), 300, 900) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.0 * x)) * 0.35
+M['infinity/travel'] = norm(loopify(tame(h + air), L), 0.55)
+x = thump(1.4, 95, 32, 0.14) * 1.2 + lp(noise(1.4), 600) * env(int(SR * 1.4), 0.002, 0.08, 5) * 0.8
+x += sine(expsweep(440, 95, 1.4, 0.6), 1.4) * penv(1.4, [(0, 0), (0.02, 0.5), (1.4, 0)]) * 0.45
+x += sine(expsweep(447, 97, 1.4, 0.6), 1.4) * penv(1.4, [(0, 0), (0.02, 0.3), (1.4, 0)]) * 0.45
+M['infinity/impact'] = norm(tame(sat(x, 1.6)), 0.85)
+
+moveseed('blue')
+sw = penv(1.4, [(0, 0), (1.2, 1), (1.3, 0.2), (1.4, 0)])
+x = sweep_bp(noise(1.4), 3000, 260) * sw ** 2 * 1.1 + sine(expsweep(48, 95, 1.4), 1.4) * sw * 0.7
+x = place(x, burst(0.1, 0.02, hi=2000) * 0.6, 1.24)
+M['blue/cast'] = norm(tame(sat(x, 1.4)), 0.85)
+L = 1.5; x = t(L + 0.2)
+vort = bp(noise(L + 0.2), 220, 1300) * (0.55 + 0.45 * np.sin(2 * np.pi * 6 * x)) * 0.7
+drone = np.sin(2 * np.pi * 60 * x) * 0.5 + np.sin(2 * np.pi * 120 * x + 0.4) * 0.15
+whis = np.sin(2 * np.pi * 300 * x + 2.5 * np.sin(2 * np.pi * 6 * x)) * 0.06
+M['blue/travel'] = norm(loopify(tame(vort + drone + whis), L), 0.55)
+n = int(SR * 2.0); x = np.zeros(n)
+x = place(x, lp(noise(0.35), 1500) * penv(0.35, [(0, 0), (0.33, 1), (0.35, 0)]) ** 2, 0.0)
+x = place(x, thump(1.6, 75, 28, 0.25) * 1.4 + lp(noise(1.6), 300) * env(int(SR * 1.6), 0.003, 0.45, 2.5), 0.35)
+x = place(x, crackle(1.4, 260) * env(int(SR * 1.4), 0.0, 0.5, 3) * 0.5, 0.37)
+M['blue/impact'] = norm(tame(fadeout(sat(x, 2.0), 0.3)), 0.9)
+
+moveseed('red')
+x = harm(expsweep(110, 420, 1.2, 1.4), 14, 1.0) * penv(1.2, [(0, 0), (1.05, 1), (1.2, 0.6)])
+x = sat(x * 1.5, 2.0) * 0.6 + crackle(1.2, 30) * penv(1.2, [(0, 0), (1.2, 1)]) * 0.6
+x += lp(noise(1.2), 900) * penv(1.2, [(0, 0), (1.1, 0.5), (1.2, 0.2)])
+M['red/cast'] = norm(tame(x), 0.85)
+L = 1.5; x = t(L + 0.2)
+roar = lp(noise(L + 0.2), 2400) * jitter(L + 0.2, 18, 0.5) * 0.8
+low = sat(np.sin(2 * np.pi * 70 * x) + 0.5 * np.sin(2 * np.pi * 140 * x), 2.0) * 0.5
+M['red/travel'] = norm(loopify(tame(roar + low), L), 0.6)
+n = int(SR * 2.2); x = np.zeros(n)
+x += burst(2.2, 0.15, 200, 5000) * 1.5
+x += thump(2.2, 85, 24, 0.5, 0.001) * 1.6
+x += lp(noise(2.2), 420) * env(n, 0.002, 0.8, 2.4) * 1.4
+x += crackle(2.2, 500, 0.003) * env(n, 0.0, 0.7, 2.5) * 0.7
+M['red/impact'] = norm(tame(fadeout(sat(x, 3.0), 0.4), 6500), 0.85)
+
+moveseed('maximum_blue')
+sw = penv(2.3, [(0, 0), (2.0, 1), (2.2, 0.3), (2.3, 0)])
+x = sweep_bp(noise(2.3), 2200, 140) * sw ** 2 * 1.2 + sine(expsweep(24, 58, 2.3), 2.3) * sw * 1.0
+x += lp(harm(expsweep(42, 60, 2.3), 10, 0.8), 320) * sw * 0.8
+M['maximum_blue/cast'] = norm(tame(sat(x, 1.6)), 0.88)
+L = 2.0; x = t(L + 0.2)
+lo_ = bp(noise(L + 0.2), 60, 400) * (0.6 + 0.4 * np.sin(2 * np.pi * 2 * x)) * 0.9
+sub = np.sin(2 * np.pi * 30 * x) * 0.6 + np.sin(2 * np.pi * 60.5 * x) * 0.2
+wind = bp(noise(L + 0.2), 500, 2000) * (0.5 + 0.5 * np.sin(2 * np.pi * 3 * x + 1)) * 0.3
+M['maximum_blue/travel'] = norm(loopify(tame(lo_ + sub + wind), L), 0.6)
+n = int(SR * 2.4); x = np.zeros(n)
+x = place(x, lp(noise(0.25), 1000) * penv(0.25, [(0, 0), (0.24, 1), (0.25, 0)]) ** 2, 0.0)
+x = place(x, thump(2.1, 65, 20, 0.45) * 1.8 + lp(noise(2.1), 150) * env(int(SR * 2.1), 0.004, 1.0, 2.0) * 1.5, 0.25)
+for k in range(6): x = place(x, burst(0.12, 0.03, 250, 1800) * (0.6 - 0.07 * k), 0.27 + 0.11 * k + 0.03 * rng.random())
+x = place(x, crackle(1.8, 220) * env(int(SR * 1.8), 0, 0.7, 2.5) * 0.4, 0.3)
+M['maximum_blue/impact'] = norm(tame(fadeout(sat(x, 2.4), 0.4)), 0.85)
+
+moveseed('hollow_purple')
+c = choir(2.4, [110, 165, 220, 277], 1.6) * penv(2.4, [(0, 0), (1.8, 1), (2.25, 1.1), (2.4, 0.2)])
+wn = bp(noise(2.4), 600, 5000) * penv(2.4, [(0, 0), (2.2, 0.35), (2.4, 0)])
+sub = sine(expsweep(35, 60, 2.4), 2.4) * penv(2.4, [(0, 0), (2.2, 0.8), (2.4, 0.1)])
+M['hollow_purple/cast'] = norm(tame(sat(c * 1.2 + wn + sub, 1.4)), 0.88)
+L = 2.0; x = t(L + 0.2)
+tear = lp(noise(L + 0.2), 3000) * jitter(L + 0.2, 45, 0.9) * 0.7
+cl = sum(np.sin(2 * np.pi * f * x) for f in (55, 58.5, 61.5)); cl = sat(cl, 1.5) * 0.4
+pad_ = sum(np.sin(2 * np.pi * f * x) * a for f, a in ((220, 0.15), (330, 0.1), (440.5, 0.07)))
+M['hollow_purple/travel'] = norm(loopify(tame(tear + cl + pad_), L), 0.6)
+n = int(SR * 2.45); x = np.zeros(n)
+x += hp(noise(2.45), 500) * jitter(2.45, 60, 1.0) * env(n, 0.001, 0.25, 4) * 1.2
+x += thump(2.45, 72, 18, 0.6, 0.002) * 1.8
+x += lp(noise(2.45), 500) * env(n, 0.003, 1.2, 2.0) * 1.3
+x += lp(noise(2.45), 90) * env(n, 0.1, 1.6, 1.6) * 1.2
+x += choir(2.45, [220, 330], 0.7, vib=4.0) * env(n, 0.05, 1.3, 2.0) * 0.25
+M['hollow_purple/impact'] = norm(tame(fadeout(sat(x, 2.8), 0.6)), 0.85)
+
+# --------------------------------------------------------------- Ten Shadows
+moveseed('divine_dogs')
+x = ink_rise(1.8)
+g = growl(1.3, 70) * penv(1.3, [(0, 0), (0.3, 1), (1.0, 0.9), (1.3, 0)]) * 0.5
+M['divine_dogs/cast'] = norm(tame(place(x, g, 0.5)), 0.85)
+L = 1.5; x = np.zeros(int(SR * (L + 0.2)))
+for k in range(4):
+    for off in (0.0, 0.09):  # gallop: two paws per beat
+        x = place(x, lp(noise(0.08), 900) * env(int(SR * 0.08), 0.002, 0.02, 6) * 0.9 + thump(0.08, 110, 60, 0.02) * 0.6, k * 0.375 + off)
+x += growl(L + 0.2, 64, 0.6) * 0.12 + lp(noise(L + 0.2), 400) * 0.08
+M['divine_dogs/travel'] = norm(loopify(tame(x), L), 0.6)
+n = int(SR * 1.0); x = np.zeros(n)
+x = place(x, burst(0.05, 0.006, hi=3500) * 1.3 + thump(0.05, 220, 120, 0.01) * 0.8, 0.0)
+x = place(x, bp(noise(0.3), 500, 2500) * jitter(0.3, 70, 1.0) * penv(0.3, [(0, 0), (0.03, 1), (0.3, 0)]) * 0.8, 0.04)
+x = place(x, growl(0.7, 80) * penv(0.7, [(0, 0), (0.08, 1), (0.7, 0)]) * 0.5, 0.15)
+M['divine_dogs/impact'] = norm(tame(sat(x, 1.8)), 0.88)
+
+moveseed('nue')
+x = ink_rise(1.8) * 0.8
+for at in (0.6, 1.05, 1.4): x = place(x, wingbeat(), at)
+x += crackle(1.8, 25) * penv(1.8, [(0, 0), (1.8, 0.6)]) * 0.4
+M['nue/cast'] = norm(tame(x), 0.85)
+L = 1.6; x = np.zeros(int(SR * (L + 0.4)))
+for k in range(5): x = place(x, wingbeat() * 0.9, k * 0.4)
+x += crackle(L + 0.4, 15) * 0.25 + bp(noise(L + 0.4), 400, 1600) * 0.08
+M['nue/travel'] = norm(loopify(tame(x), L), 0.6)
+n = int(SR * 2.3); x = np.zeros(n)
+x += hp(noise(2.3), 1200) * env(n, 0.0005, 0.03, 10) * 1.2 + crackle(2.3, 700, 0.002) * env(n, 0, 0.2, 3) * 0.8
+x = x + place(np.zeros(n), thunder(2.2), 0.04)
+M['nue/impact'] = norm(tame(fadeout(sat(x, 2.4), 0.4)), 0.85)
+
+moveseed('toad')
+x = ink_rise(1.4) * 0.8
+def croak(sec=0.32, f=26, res=(240, 620)):
+    y = np.zeros(int(SR * sec)); L = int(SR * 0.03); xx = np.arange(L) / SR
+    pulse = sum(np.sin(2 * np.pi * r * xx) * a for r, a in zip(res, (1, 0.5))) * np.exp(-xx / 0.008)
+    for k in range(int(sec * f)): place(y, pulse * (0.6 + 0.4 * rng.random()), k / f)
+    return y * penv(sec, [(0, 0), (0.04, 1), (sec, 0.3)])
+x = place(x, croak() * 0.9, 0.7); x = place(x, croak(0.28, 24) * 0.8, 1.05)
+M['toad/cast'] = norm(tame(x), 0.85)
+L = 1.0; x = t(L + 0.2)
+lash = bp(noise(L + 0.2), 300, 1800) * (0.5 + 0.5 * np.sin(2 * np.pi * 2 * x)) ** 2 * 0.7
+lash += bubbles(L + 0.2, 10, 200, 700, 0.03) * 0.4
+M['toad/travel'] = norm(loopify(tame(lash), L), 0.55)
+n = int(SR * 0.9); x = np.zeros(n)
+x += lp(noise(0.9), 2000) * env(n, 0.001, 0.03, 6) * 1.2 + thump(0.9, 130, 60, 0.05) * 0.8
+x = place(x, sine(expsweep(320, 170, 0.5), 0.5) * jitter(0.5, 40, 0.8) * penv(0.5, [(0, 0), (0.05, 0.5), (0.5, 0)]), 0.08)
+x = place(x, bubbles(0.6, 25, 250, 900, 0.025) * penv(0.6, [(0, 1), (0.6, 0)]) * 0.6, 0.06)
+M['toad/impact'] = norm(tame(sat(x, 1.6)), 0.88)
+
+moveseed('max_elephant')
+x = ink_rise(2.0, 0.8) * 1.0
+horn = harm(expsweep(68, 88, 1.2, 0.8), 26, 0.9, [(520, 180, 1.0), (1250, 300, 0.7), (2500, 500, 0.25)])
+horn *= penv(1.2, [(0, 0), (0.4, 0.8), (1.0, 1), (1.2, 0)]) * (1 + 0.05 * np.sin(2 * np.pi * 5.5 * t(1.2)))
+M['max_elephant/cast'] = norm(tame(place(x, sat(horn, 1.6) * 0.45, 0.75)), 0.88)
+L = 2.0; x = t(L + 0.2)
+flood = lp(noise(L + 0.2), 1200) * (0.75 + 0.25 * np.sin(2 * np.pi * 1.5 * x)) + bp(noise(L + 0.2), 1000, 4000) * 0.25
+flood += bubbles(L + 0.2, 45, 120, 600, 0.05) * 0.5 + lp(noise(L + 0.2), 90) * 0.8
+M['max_elephant/travel'] = norm(loopify(tame(flood), L), 0.6)
+n = int(SR * 2.4); x = np.zeros(n)
+x += lp(noise(2.4), 400) * env(n, 0.004, 0.5, 2.5) * 1.5 + thump(2.4, 70, 25, 0.35) * 1.4
+x += bp(noise(2.4), 800, 5000) * env(n, 0.01, 0.6, 2.5) * 0.9
+x += bubbles(2.4, 60, 150, 800, 0.05) * env(n, 0.2, 1.2, 2.0) * 0.7
+x += lp(noise(2.4), 1500) * env(n, 0.2, 1.0, 2.0) * 0.4
+M['max_elephant/impact'] = norm(tame(fadeout(sat(x, 2.0), 0.5)), 0.85)
+
+moveseed('rabbit_escape')
+x = ink_rise(1.2) * 0.6
+x = place(x, bubbles(0.9, 45, 500, 1500, 0.015, 2.2) * penv(0.9, [(0, 0.3), (0.2, 1), (0.9, 0.3)]) * 0.9, 0.3)
+M['rabbit_escape/cast'] = norm(tame(x), 0.85)
+L = 1.5; x = ticks(L + 0.2, 75, 0.004, 400, 3000) * 1.0 + bp(noise(L + 0.2), 800, 3000) * 0.05
+x += ticks(L + 0.2, 40, 0.006, 150, 900) * 0.6
+M['rabbit_escape/travel'] = norm(loopify(tame(x), L), 0.55)
+n = int(SR * 0.9); x = lp(noise(0.9), 1500) * env(n, 0.005, 0.12, 4) * 0.9
+x += ticks(0.9, 90, 0.004, 400, 3000) * penv(0.9, [(0, 1), (0.9, 0)]) ** 2 * 1.0
+M['rabbit_escape/impact'] = norm(tame(x), 0.85)
+
+moveseed('shadow_travel')
+x = sine(expsweep(230, 65, 1.0, 0.7), 1.0) * penv(1.0, [(0, 0), (0.05, 1), (1.0, 0)]) * 0.8
+x = pad(x, 0.3) + lp(noise(1.3), 450) * penv(1.3, [(0, 0), (0.3, 0.8), (1.3, 0)]) * 0.7 + bubbles(1.3, 20, 80, 300, 0.06) * penv(1.3, [(0, 0.5), (0.5, 1), (1.3, 0)]) * 0.6
+M['shadow_travel/cast'] = norm(tame(x), 0.85)
+L = 2.0; x = t(L + 0.2)
+flow = lp(noise(L + 0.2), 400) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.5 * x)) + lp(bubbles(L + 0.2, 8, 80, 260, 0.08), 600) * 0.6
+M['shadow_travel/travel'] = norm(loopify(tame(flow), L), 0.5)
+n = int(SR * 1.1); x = sine(expsweep(70, 260, 0.45, 1.5), 0.45) * penv(0.45, [(0, 0), (0.3, 1), (0.45, 0)]) * 0.8
+x = pad(x, 0.65) + place(np.zeros(n), bp(noise(0.6), 300, 2500) * env(int(SR * 0.6), 0.005, 0.15, 4) * 0.7 + bubbles(0.6, 30, 200, 900, 0.03) * 0.5, 0.4)
+M['shadow_travel/impact'] = norm(tame(x), 0.85)
+
+# --------------------------------------------------------------- Straw Doll
+def flick(f0):
+    """A nail flicked off the fingers: tiny click and a short bright ring, kept out of the piercing range."""
+    return burst(0.15, 0.002, 800, 4000) * 0.6 + ring(f0, 0.15, (1, 1.83, 2.94), (0.05, 0.03, 0.02), (1, 0.5, 0.25))
+moveseed('nail_volley')
+n = int(SR * 0.9); x = np.zeros(n)
+for k, at in enumerate((0.0, 0.07, 0.15, 0.22, 0.31)): x = place(x, flick(1150 + 90 * k + 60 * rng.random()) * (1 - 0.08 * k), at)
+x += sweep_bp(noise(0.9), 600, 2400) * penv(0.9, [(0, 0), (0.2, 0.35), (0.6, 0)])
+M['nail_volley/cast'] = norm(tame(x), 0.8)
+L = 1.0; x = t(L + 0.2)
+whirr = bp(noise(L + 0.2), 1800, 3800) * (0.5 + 0.5 * np.sin(2 * np.pi * 8 * x)) * 0.35
+whirr += np.sin(2 * np.pi * 1500 * x + 3 * np.sin(2 * np.pi * 8 * x)) * 0.05 + bp(noise(L + 0.2), 300, 1000) * 0.15
+M['nail_volley/travel'] = norm(loopify(tame(whirr, 6000), L), 0.45)
+n = int(SR * 0.9); x = np.zeros(n)
+for k, at in enumerate((0.0, 0.06, 0.13, 0.2)):
+    th = lp(noise(0.12), 1500) * env(int(SR * 0.12), 0.001, 0.02, 6) + thump(0.12, 230, 120, 0.025) * 0.8
+    x = place(x, th + ring(900 + 70 * k, 0.12, (1, 2.1), (0.02, 0.01), (0.3, 0.1)), at)
+M['nail_volley/impact'] = norm(tame(sat(x, 1.8)), 0.85)
+
+moveseed('hairpin')
+n = int(SR * 0.9); x = burst(0.9, 0.004, 600, 3500) * 1.2
+x += sine(expsweep(300, 900, 0.9, 0.8), 0.9) * penv(0.9, [(0, 0), (0.1, 0.2), (0.8, 0.3), (0.9, 0)]) * 0.5
+x += lp(crackle(0.9, 80), 5000) * penv(0.9, [(0, 0), (0.9, 1)]) * 0.6
+M['hairpin/cast'] = norm(tame(x, 7000), 0.8)
+L = 1.0; x = t(L + 0.2)
+fizz = lp(crackle(L + 0.2, 160, 0.003), 5000) * 0.8 + np.sin(2 * np.pi * 110 * x) * 0.2 + bp(noise(L + 0.2), 2000, 5000) * 0.05
+M['hairpin/travel'] = norm(loopify(tame(fizz), L), 0.5)
+n = int(SR * 1.4); x = np.zeros(n)
+for k, at in enumerate((0.0, 0.11, 0.19, 0.34, 0.43)):
+    pop = burst(0.25, 0.025, 300, 3000) * 1.2 + thump(0.25, 140, 45, 0.05) * 1.1
+    x = place(x, pop * (1 - 0.1 * k), at + 0.02 * rng.random())
+x += crackle(1.4, 120) * env(n, 0, 0.6, 3) * 0.4
+M['hairpin/impact'] = norm(tame(fadeout(sat(x, 2.5), 0.3)), 0.85)
+
+moveseed('resonance')
+n = int(SR * 2.3); x = burst(2.3, 0.01, 400, 5000) * 0.9
+x += ring(520, 2.3, (1, 2.11, 3.32, 4.63), (1.6, 0.9, 0.5, 0.3), (1, 0.55, 0.35, 0.2), detune=0.004) * 0.8
+x += thump(2.3, 60, 32, 0.4, 0.003) * 1.4 + lp(noise(2.3), 200) * env(n, 0.01, 0.6, 2.5) * 0.6
+x += sat(np.sin(2 * np.pi * 46 * t(2.3)), 2.0) * penv(2.3, [(0, 0), (0.3, 0.3), (2.0, 0.2), (2.3, 0)])
+M['resonance/cast'] = norm(tame(fadeout(x, 0.3)), 0.88)
+L = 1.5; x = t(L + 0.2)
+hum = sum(a * np.sin(2 * np.pi * f * x) for f, a in ((520, 0.3), (522, 0.25), (1097.3, 0.12), (1100, 0.1), (46, 0.5)))
+hum *= 0.8 + 0.2 * np.sin(2 * np.pi * (2 / L) * x)
+M['resonance/travel'] = norm(loopify(tame(hum), L), 0.5)
+n = int(SR * 1.8); x = thump(1.8, 70, 28, 0.35, 0.002) * 1.6 + lp(noise(1.8), 300) * env(n, 0.003, 0.4, 3) * 1.0
+x += sat(ring(480, 1.8, (1, 2.11, 3.32), (0.8, 0.4, 0.25), (1, 0.6, 0.3), detune=0.01) * 2.5, 2.5) * 0.4
+x += lp(noise(1.8), 100) * env(n, 0.05, 0.9, 2) * 0.8
+M['resonance/impact'] = norm(tame(fadeout(sat(x, 1.8), 0.4)), 0.85)
+
+moveseed('hammer_slam')
+x = sweep_bp(noise(0.8), 300, 1300) * penv(0.8, [(0, 0), (0.55, 1), (0.8, 0)]) ** 1.5 + thump(0.8, 60, 40, 0.3, 0.3) * 0.3
+M['hammer_slam/cast'] = norm(tame(x), 0.75)
+L = 1.0; x = t(L + 0.2)
+sw_ = bp(noise(L + 0.2), 250, 1400) * (np.maximum(0, np.sin(2 * np.pi * 1.0 * x)) ** 3) + lp(noise(L + 0.2), 300) * 0.1
+M['hammer_slam/travel'] = norm(loopify(tame(sw_), L), 0.55)
+n = int(SR * 1.5); x = thump(1.5, 110, 38, 0.13, 0.001) * 1.5 + lp(noise(1.5), 1800) * env(n, 0.001, 0.05, 6) * 1.1
+x += ring(380, 1.5, (1, 2.4, 3.9), (0.25, 0.12, 0.07), (0.6, 0.3, 0.15)) + crackle(1.5, 160) * env(n, 0, 0.25, 4) * 0.5
+x += place(np.zeros(n), sum(burst(0.1, 0.02, 300, 2000) * 0.4 for _ in range(1)), 0.05) + lp(noise(1.5), 160) * env(n, 0.01, 0.5, 2.5) * 0.6
+M['hammer_slam/impact'] = norm(tame(fadeout(sat(x, 2.2), 0.3)), 0.85)
+
+S.update(M)
+
 os.makedirs(os.path.join(OUT, 'sounds'), exist_ok=True)
+def decoded(f): return subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-f', 's16le', '-'], capture_output=True, check=True).stdout
 for name, x in S.items():
-    x = pad(x, 0.02)
+    x = x if name in M and name.endswith('/travel') else pad(x, 0.02)  # loops stay seamless, one-shots get a short tail
     dst = os.path.join(OUT, 'sounds', name + '.ogg')
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as f:
-        w = wave.open(f.name, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+    with tempfile.TemporaryDirectory() as td:
+        wav, ogg = os.path.join(td, 'a.wav'), os.path.join(td, 'a.ogg')
+        w = wave.open(wav, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()); w.close()
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f.name, '-c:a', 'libvorbis', '-q:a', '5', dst], check=True)
-        os.unlink(f.name)
+        enc = lambda: subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-c:a', 'libvorbis', '-q:a', '5', '-fflags', '+bitexact', ogg], check=True)
+        enc()
+        if name in M:  # lossy encoding can overshoot full scale on dense hits: pull the level down until it doesn't
+            for _ in range(4):
+                pk = np.max(np.abs(np.frombuffer(decoded(ogg), '<i2'))) / 32767
+                if pk < 0.97: break
+                x = x * 0.93 / pk
+                w = wave.open(wav, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+                w.writeframes((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()); w.close(); enc()
+        # Vorbis streams get a fresh serial number per encode; keep an existing file whose audio is unchanged
+        # so a re-run leaves already generated sounds byte for byte as they were.
+        if not (os.path.exists(dst) and decoded(dst) == decoded(ogg)):
+            os.replace(ogg, dst)
 
 events = {
     'reinforce.on': ['reinforce/on'], 'reinforce.loop': ['reinforce/loop'], 'reinforce.hit': ['reinforce/hit'],
@@ -116,5 +468,14 @@ sj = {k: {'subtitle': f'subtitles.jjkcraft.{k}', 'sounds': [f'jjkcraft:{v}' for 
 # voice-line slots ship empty so players can drop in their own resource pack (Design tab, Audio)
 for v in ['voice.ce_reinforcement']:
     sj[v] = {'sounds': []}
+# technique moves: three layers each, then their (empty) voice slots
+MOVE_IDS = ['infinity', 'blue', 'red', 'maximum_blue', 'hollow_purple', 'divine_dogs', 'nue', 'toad', 'max_elephant',
+            'rabbit_escape', 'shadow_travel', 'nail_volley', 'hairpin', 'resonance', 'hammer_slam']
+for mv in MOVE_IDS:
+    for layer in ('cast', 'travel', 'impact'):
+        k = f'{mv}.{layer}'; sj[k] = {'subtitle': f'subtitles.jjkcraft.{k}', 'sounds': [f'jjkcraft:{mv}/{layer}']}
+for mv in MOVE_IDS:
+    sj[f'voice.{mv}'] = {'sounds': []}
+assert all(f'{mv}/{l}' in S for mv in MOVE_IDS for l in ('cast', 'travel', 'impact'))
 json.dump(sj, open(os.path.join(OUT, 'sounds.json'), 'w'), indent=2)
 print('sounds:', ', '.join(S))
