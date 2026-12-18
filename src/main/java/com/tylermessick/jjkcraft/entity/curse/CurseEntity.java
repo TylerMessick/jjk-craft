@@ -338,6 +338,15 @@ public class CurseEntity extends Monster implements GeoEntity {
         return cache;
     }
 
+    /**
+     * Invisible to anyone who cannot see curses (a non-sorcerer): their client draws only the shimmer, and HUD marks
+     * that honour invisibility (Epic Fight's target indicator, name tags) stay off the unseen curse.
+     */
+    @Override
+    public boolean isInvisibleTo(Player player) {
+        return !com.tylermessick.jjkcraft.world.CurseVisibility.seesCurses(player) || super.isInvisibleTo(player);
+    }
+
     @Override
     protected boolean shouldDespawnInPeaceful() {
         return true;

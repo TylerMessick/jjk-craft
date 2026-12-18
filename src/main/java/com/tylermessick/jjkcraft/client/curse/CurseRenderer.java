@@ -61,7 +61,7 @@ public class CurseRenderer extends GeoEntityRenderer<CurseEntity> {
             return;
         }
         float t = e.tickCount + pt + e.getId() * 13.7f;
-        shimmerAlpha = 0.16f + 0.05f * Mth.sin(t * 0.21f);
+        shimmerAlpha = 0.30f + 0.07f * Mth.sin(t * 0.21f);
         if (e.isDeadOrDying()) shimmerAlpha *= Math.max(0, 1 - e.deathTime / (float) e.deathHoldTicks());
         try {
             super.render(e, yaw, pt, ps, type -> new Haze(buf.getBuffer(type), t), light);
@@ -72,7 +72,8 @@ public class CurseRenderer extends GeoEntityRenderer<CurseEntity> {
 
     @Override
     public RenderType getRenderType(CurseEntity e, ResourceLocation texture, MultiBufferSource buf, float pt) {
-        return shimmer ? RenderType.entityTranslucentEmissive(SHIMMER) : super.getRenderType(e, texture, buf, pt);
+        // outline false: an outline pass (Epic Fight highlights its target with the glowing outline) must not give the unseen curse away
+        return shimmer ? RenderType.entityTranslucentEmissive(SHIMMER, false) : super.getRenderType(e, texture, buf, pt);
     }
 
     @Override
