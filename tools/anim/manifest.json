@@ -170,5 +170,59 @@
       "recovery_end": 16
     },
     "loop": false
+  },
+  "shrine_dismantle": {
+    "length_ticks": 8,
+    "layer": "upper",
+    "phases": {
+      "antic": 3,
+      "contact": 4,
+      "recovery_end": 8
+    },
+    "loop": false
+  },
+  "shrine_cleave": {
+    "length_ticks": 12,
+    "layer": "full",
+    "phases": {
+      "antic": 4,
+      "contact": 6,
+      "recovery_end": 12
+    },
+    "loop": false
+  },
+  "shrine_web": {
+    "length_ticks": 14,
+    "layer": "upper",
+    "phases": {
+      "antic": 4,
+      "contact": 6,
+      "recovery_end": 14
+    },
+    "loop": false
+  },
+  "shrine_fuga": {
+    "length_ticks": 44,
+    "layer": "full",
+    "phases": {
+      "kindle": 6,
+      "bow": 12,
+      "drawn": 26,
+      "contact": 28,
+      "recovery_end": 44
+    },
+    "loop": false
+  },
+  "shrine_world_cut": {
+    "length_ticks": 52,
+    "layer": "full",
+    "phases": {
+      "sign": 4,
+      "chant": 30,
+      "wind": 38,
+      "contact": 40,
+      "recovery_end": 52
+    },
+    "loop": false
   }
 }

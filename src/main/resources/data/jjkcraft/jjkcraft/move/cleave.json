@@ -1,0 +1,46 @@
+{
+  "id": "cleave",
+  "technique": "shrine",
+  "slot": "x",
+  "unlock": {
+    "grade": 0,
+    "fingers": 3
+  },
+  "input": "tap",
+  "ce": 60,
+  "cooldown_t": 160,
+  "executor": "shrine_touch_strike",
+  "params": {
+    "damage": 6,
+    "max_hp_share": 0.2,
+    "pvp_max_hp_share": 0.1,
+    "reach": 3,
+    "cone_deg": 50,
+    "scales_toughness": true,
+    "toughness_per_armor": 0.025,
+    "toughness_per_toughness": 0.04,
+    "toughness_cap": 1.6,
+    "cuts_min": 3,
+    "cuts_max": 6,
+    "hitstop_t": 4
+  },
+  "tags": [
+    "shrine",
+    "slash",
+    "melee",
+    "soul"
+  ],
+  "anim": {
+    "cast": "jjkcraft:shrine_cleave"
+  },
+  "vfx": "cleave",
+  "sounds": {
+    "cast": "jjkcraft:cleave.cast",
+    "travel": "jjkcraft:cleave.travel",
+    "impact": "jjkcraft:cleave.impact",
+    "voice": "jjkcraft:voice.cleave"
+  },
+  "pvp": {
+    "damage_mult": 1.0
+  }
+}

@@ -75,6 +75,9 @@ public final class DomainManager {
                 .flatMap(id -> JjkRegistries.domain(p.registryAccess(), id.contains(":") ? ResourceLocation.parse(id) : JjkCraft.id(id)));
     }
 
+    /** A technique's own domain unlock (M5: Malevolent Shrine opens at 10 fingers instead of a grade); null = the grade rule. */
+    public static java.util.function.BiFunction<ServerPlayer, DomainDef, Boolean> UNLOCK = (p, def) -> null;
+
     static int unlockGrade(Player p) {
         return Moves.get(p.registryAccess(), "domain_expansion").map(m -> m.unlock().grade()).orElse(UNLOCK_GRADE_FALLBACK);
     }
@@ -86,7 +89,8 @@ public final class DomainManager {
         if (!p.isAlive() || p.isSpectator() || !d.awakened()) return Reject.STATE;
         Optional<DomainDef> def = domainOf(p);
         if (def.isEmpty()) return Reject.NOT_OWNED;
-        if (d.gradeIndex < unlockGrade(p)) return Reject.LOCKED;
+        Boolean own = UNLOCK.apply(p, def.get());
+        if (own != null ? !own : d.gradeIndex < unlockGrade(p)) return Reject.LOCKED;
         if (d.burnedOut(now)) return Reject.BURNOUT;
         if (Freeze.isLocked(p) || CinematicLock.isActive(p)) return Reject.CINEMATIC;
         if (d.ce < def.get().ce()) return Reject.LOW_CE;

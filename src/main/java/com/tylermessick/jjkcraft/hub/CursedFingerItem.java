@@ -27,6 +27,8 @@ import java.util.List;
  */
 public class CursedFingerItem extends Item {
     public static final float NON_VESSEL_DAMAGE = 20f;
+    /** Set by the Shrine package (M5): runs after a Vessel's finger count rose. */
+    public static java.util.function.BiConsumer<ServerPlayer, Integer> ON_VESSEL_EAT = (p, i) -> {};
     private final int index;
 
     public CursedFingerItem(int index, Properties p) {
@@ -75,6 +77,7 @@ public class CursedFingerItem extends Item {
         if ((h.fingerBits & (1 << index)) == 0) {
             h.fingerBits |= 1 << index;
             d.fingers = Math.min(20, d.fingers + 1);
+            ON_VESSEL_EAT.accept(p, index); // M5 Shrine: mask, Takeover meter, unlock messages
         }
         com.tylermessick.jjkcraft.core.CeSystem.sync(p, true);
         p.displayClientMessage(Component.translatable("jjkcraft.finger.eaten", d.fingers), true);
