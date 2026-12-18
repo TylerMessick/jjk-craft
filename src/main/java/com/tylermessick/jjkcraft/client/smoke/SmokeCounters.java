@@ -174,7 +174,12 @@ final class SmokeCounters {
         cam(mc, near34, chest);
         add(1, () -> { h0[0] = mc.player.getHealth(); CounterKeys.force("h", true); });
         when(() -> rctShown(mc), 40, () -> log("SMOKE counters ok: RCT glow shown"), "RCT glow never showed");
-        add(8, () -> shot("72a_rct_front34"));
+        add(8, () -> {
+            log("SMOKE counters diag: rct glow k " + com.tylermessick.jjkcraft.client.counters.CounterFx.lastRctK + ", limbs "
+                    + com.tylermessick.jjkcraft.client.counters.CounterFx.lastRctSegs + ", cinematic " + com.tylermessick.jjkcraft.client.cinematic.CinematicDirector.active()
+                    + ", camera " + mc.getCameraEntity());
+            shot("72a_rct_front34");
+        });
         uncam(mc);
         cam(mc, new Vec3(X - 0.2, Y + 1.5, Z + 3.0), chest);
         add(2, () -> shot("72b_rct_side"));

@@ -691,11 +691,17 @@ public final class CounterFx {
     private static final float[][] WOUNDS = {{5, 0.45f, -0.45f, 35}, {4, 0.55f, 0.4f, -20}, {7, 0.5f, 0f, 70}, {0, 0.5f, 0.2f, 10},
             {9, 0.55f, 0f, -60}, {3, 0.4f, -0.1f, 40}};
 
+    /** Smoke diagnostics: the last frame's RCT glow strength and how many limbs it wrapped. */
+    public static volatile float lastRctK = -1;
+    public static volatile int lastRctSegs = -1;
+
     static void rctGlow(Player pl, float partial, float time, float k) {
+        lastRctK = k;
         if (k <= 0) return;
         float A = Draw3.smooth(k);
         double feet = pl.getPosition(partial).y, h = pl.getBbHeight();
         List<Seg> segs = segs(pl, partial);
+        lastRctSegs = segs.size();
         float breathe = 0.8f + 0.2f * Mth.sin(time * 0.2f);
         // two soft bands of light climbing the body, half a cycle apart
         float c1 = Draw3.frac(time / 34f) * 1.2f - 0.1f, c2 = Draw3.frac(time / 34f + 0.5f) * 1.2f - 0.1f;
