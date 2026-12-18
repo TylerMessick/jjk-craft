@@ -378,7 +378,7 @@ def crawling_mouth_shader():
                 return hexc('#2a0a12'), glow(hexc('#ff3a4a'), 110)
             col = skin(c, LIP, 12, 0.35, 0.5)
             if c.side and ((mat == 'lipu' and c.j == c.fh - 1) or (mat == 'lipl' and c.j == 0)):
-                col = LIP[4]
+                return LIP[4], glow(hexc('#ff3a4a'), 150)   # the seam of the lips, lit from the gullet
             return col, None
         if mat == 'tongue':
             return ramp([hexc('#5a1a34'), hexc('#8a2e52'), hexc('#b54a72')], 0.55 + LIGHT[f], c.i, c.j), glow(hexc('#ff5a8a'), 60)
@@ -1418,9 +1418,9 @@ def hospital_hand_shader():
                 u, v = fc(c)
                 # eyes stitched shut: a dark seam with cross stitches; a gaping round mouth that glows
                 if c.j in (2,) and c.i in (0, 1, 4, 5):
-                    return hexc('#1a1a1e'), None
+                    return hexc('#1a1a1e'), glow(IV, 120)
                 if c.j in (1, 3) and c.i in (1, 4):
-                    return hexc('#2a1a1a'), None
+                    return hexc('#2a1a1a'), glow(IV, 170)
                 if c.j >= 4 and 1 <= c.i <= 4 and not (c.j == 6 and c.i in (1, 4)):
                     return hexc('#080608'), glow(IV, 90 if c.j == 5 else 40)
             return skin(c, SK, 120, 0.5, 0.35, 0.6), None
@@ -1451,8 +1451,8 @@ def hospital_hand_shader():
                 col = hexc('#3a2a24')   # broken nails
             return col, None
         col = skin(c, SK, 126, 0.4, 0.45)
-        if f != 'bottom' and veinmask(c, 127, 0.3, 0.02):
-            return mix(col, IV, 0.3), glow(IV, 90)
+        if f != 'bottom' and veinmask(c, 127, 0.3, 0.022):
+            return mix(col, IV, 0.4), glow(IV, 160)
         return col, None
     return shade
 

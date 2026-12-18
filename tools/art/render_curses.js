@@ -109,13 +109,19 @@ for (const job of jobs) {
   const ground = new T.Mesh(new T.PlaneGeometry(8, 8), new T.MeshLambertMaterial({color: night ? 0x14181c : 0x5f7a45}));
   ground.rotation.x = -Math.PI / 2; scene.add(ground);
   const e = instance(scene, job.id);
-  e.pose(job.anim || 'idle', job.t || 0);
-  // frame the model: bounding box of the posed meshes
-  e.root.updateMatrixWorld(true);
-  const box = new T.Box3().setFromObject(e.root);
-  const c = box.getCenter(new T.Vector3()), sz = box.getSize(new T.Vector3());
-  const rad = Math.max(sz.x, sz.y, sz.z) * 0.62 + 0.15;
+  // frames: [[anim, t], ...] gives each tile its own pose (seen from yaws[i]); otherwise one pose for every tile
+  const poses = job.frames || yaws.map(() => [job.anim || 'idle', job.t || 0]);
+  let c, rad;
+  const frame = () => {
+    e.root.updateMatrixWorld(true);
+    const box = new T.Box3().setFromObject(e.root);
+    c = box.getCenter(new T.Vector3()); const sz = box.getSize(new T.Vector3());
+    rad = Math.max(sz.x, sz.y, sz.z) * 0.62 + 0.15;
+  };
+  e.pose(poses[0][0], poses[0][1]); frame();
+  const fixed = !job.frames && !job.refit;
   for (let i = 0; i < n; i++) {
+    if (!fixed) { e.pose(poses[i][0], poses[i][1]); if (job.refit !== false) frame(); }
     // yaw: the angle the camera stands at around the model (0 = in front, the model faces -z)
     const a = yaws[i] * Math.PI / 180, dist = rad / Math.tan(T.MathUtils.degToRad(17));
     const cam = new T.PerspectiveCamera(34, 1, 0.05, 100);
