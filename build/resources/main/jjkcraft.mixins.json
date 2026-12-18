@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.tylermessick.jjkcraft.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PrimaryLevelDataMixin",
+    "WorldDimensionsMixin"
+  ],
+  "client": [
+    "WorldOpenFlowsMixin",
+    "client.CameraMixin",
+    "client.HumanoidModelMixin",
+    "client.ItemInHandLayerMixin",
+    "client.LivingEntityRendererMixin",
+    "client.PatchedItemInHandLayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

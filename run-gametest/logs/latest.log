@@ -1,0 +1,188 @@
+[18Dec2026 07:52:03.222] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430]
+[18Dec2026 07:52:03.224] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[18Dec2026 07:52:03.226] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[18Dec2026 07:52:03.344] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[18Dec2026 07:52:03.371] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[18Dec2026 07:52:03.573] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[18Dec2026 07:52:03.575] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Epic Fight 21.17.3.1 (epicfight)
+		GeckoLib 4 4.9.6 (geckolib)
+		Jujutsu Craft 0.2.0 (jjkcraft)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.268 (neoforge)
+[18Dec2026 07:52:04.102] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[18Dec2026 07:52:04.105] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[18Dec2026 07:52:04.133] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[18Dec2026 07:52:04.198] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[18Dec2026 07:52:04.200] [main/WARN] [mixin/]: Reference map 'epicfight.mixins.refmap.json' for epicfight.mixins.json could not be read. If this is a development environment you can ignore this message
+[18Dec2026 07:52:05.608] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[18Dec2026 07:52:09.785] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18Dec2026 07:52:09.793] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18Dec2026 07:52:09.800] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[18Dec2026 07:52:09.804] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[18Dec2026 07:52:09.807] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18Dec2026 07:52:09.878] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[18Dec2026 07:52:10.033] [modloading-worker-0/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: Jujutsu Craft loading
+[18Dec2026 07:52:10.311] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:combo_attacks
+[18Dec2026 07:52:10.312] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:guard
+[18Dec2026 07:52:10.312] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:impact_guard
+[18Dec2026 07:52:10.313] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty_restore_counter, epicfight:penalty, epicfight:parry_motion_counter, epicfight:last_active] for epicfight:parrying
+[18Dec2026 07:52:10.313] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:resisting_damage_type, epicfight:tick_record, epicfight:stacks] for epicfight:adaptive_skin
+[18Dec2026 07:52:10.314] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[18Dec2026 07:52:10.314] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:entity_id, epicfight:stacks] for epicfight:bonebreaker
+[18Dec2026 07:52:10.314] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:entity_id, epicfight:tick_record] for epicfight:vengeance
+[18Dec2026 07:52:10.315] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:fall_distance, epicfight:slam_protect_next_fall] for epicfight:meteor_slam
+[18Dec2026 07:52:10.315] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks] for epicfight:revelation
+[18Dec2026 07:52:10.315] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[18Dec2026 07:52:10.315] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:jump_count, epicfight:slam_protect_next_fall, epicfight:jump_key_pressed_last_tick] for epicfight:phantom_ascent
+[18Dec2026 07:52:10.318] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[18Dec2026 07:52:10.318] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu
+[18Dec2026 07:52:10.319] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[18Dec2026 07:52:10.319] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
+[18Dec2026 07:52:10.319] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[18Dec2026 07:52:10.491] [main/ERROR] [net.minecraft.server.dedicated.Settings/]: Failed to load properties from file: server.properties
+java.nio.file.NoSuchFileException: server.properties
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?]
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?]
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?]
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261) ~[?:?]
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380) ~[?:?]
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432) ~[?:?]
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:420) ~[?:?]
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.Settings.loadFromFile(Settings.java:38) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:132) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:12) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:125) ~[neoforge-21.1.268.jar%23125!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.serverService(CommonLaunchHandler.java:128) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeServerDevLaunchHandler.runService(NeoForgeServerDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%2382!/:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+[18Dec2026 07:52:10.511] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[18Dec2026 07:52:10.562] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/jjk-craft/jjk-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[18Dec2026 07:52:10.562] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/jjk-craft/jjk-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[18Dec2026 07:52:10.570] [main/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [jjkcraft]
+[18Dec2026 07:52:11.341] [Worker-Main-2/INFO] [epicfight/]: Generated conditional modifier: epicfight:bokken/generated/modifier/ochs
+[18Dec2026 07:52:11.342] [Worker-Main-2/INFO] [epicfight/]: Generated moveset modifier: epicfight:bokken/generated/modifier/ochs
+[18Dec2026 07:52:11.456] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1322 recipes
+[18Dec2026 07:52:11.602] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1431 advancements
+[18Dec2026 07:52:11.907] [main/WARN] [epicfight/]: Skill epicfight:air_slash doesn't exist in the registry.
+[18Dec2026 07:52:11.909] [main/INFO] [epicfight/]: Pulling epicfight:map from register
+[18Dec2026 07:52:11.912] [main/INFO] [epicfight/]: Pulling epicfight:uchigatana from register
+[18Dec2026 07:52:11.913] [main/INFO] [epicfight/]: Pulling epicfight:greatsword from register
+[18Dec2026 07:52:11.914] [main/INFO] [epicfight/]: Pulling epicfight:spear from register
+[18Dec2026 07:52:11.915] [main/INFO] [epicfight/]: Pulling epicfight:armor from register
+[18Dec2026 07:52:11.915] [main/INFO] [epicfight/]: Pulling epicfight:sword from register
+[18Dec2026 07:52:11.915] [main/INFO] [epicfight/]: Pulling epicfight:bokken from register
+[18Dec2026 07:52:11.916] [main/INFO] [epicfight/]: Pulling epicfight:longsword from register
+[18Dec2026 07:52:11.916] [main/INFO] [epicfight/]: Pulling epicfight:tachi from register
+[18Dec2026 07:52:11.917] [main/INFO] [epicfight/]: Pulling epicfight:shovel from register
+[18Dec2026 07:52:11.917] [main/INFO] [epicfight/]: Pulling epicfight:axe from register
+[18Dec2026 07:52:11.917] [main/INFO] [epicfight/]: Pulling epicfight:bow from register
+[18Dec2026 07:52:11.917] [main/INFO] [epicfight/]: Pulling epicfight:hoe from register
+[18Dec2026 07:52:11.917] [main/INFO] [epicfight/]: Pulling epicfight:shield from register
+[18Dec2026 07:52:11.917] [main/INFO] [epicfight/]: Pulling epicfight:trident from register
+[18Dec2026 07:52:11.918] [main/INFO] [epicfight/]: Pulling epicfight:fist from register
+[18Dec2026 07:52:11.918] [main/INFO] [epicfight/]: Pulling epicfight:crossbow from register
+[18Dec2026 07:52:11.919] [main/INFO] [epicfight/]: Pulling epicfight:pickaxe from register
+[18Dec2026 07:52:11.919] [main/INFO] [epicfight/]: Pulling epicfight:dagger from register
+[18Dec2026 07:52:11.935] [main/WARN] [epicfight/]: Error while deserializing datapack for minecraft:wooden_sword: No value present
+[18Dec2026 07:52:12.655] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[18Dec2026 07:52:12.692] [worldgen/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[18Dec2026 07:52:12.862] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 206 ms
+[18Dec2026 07:52:12.874] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Started game test server
+[18Dec2026 07:52:12.898] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[18Dec2026 07:52:12.963] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: 34 tests are now running at position 7837786, -59, 9970563!
+[18Dec2026 07:52:13.147] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'domain_return:0' (1 tests)...
+[18Dec2026 07:52:13.221] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [                                  ]
+[18Dec2026 07:52:13.355] [Server thread/WARN] [com.tylermessick.jjkcraft.JjkCraft/]: dimension jjkcraft:domain is not loaded; domain cells go into minecraft:overworld at y 200
+[18Dec2026 07:52:13.548] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain unlimited_void#1[CASTING r=16.0 ref=16 occ=0 cell=0] cast by jjk-dom-limitless at BlockPos{x=7837788, y=-59, z=9970565} (clash none)
+[18Dec2026 07:52:13.667] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_                                 ]
+[18Dec2026 07:52:13.722] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain return: jjk-dom-limitless does not fit at (7837788.5, -59.0, 9970565.5) (AABB[7837788.209999988, -58.99, 9970565.209999988] -> [7837788.790000012, -57.210000047683714, 9970565.790000012]): block AABB[7837788.0, -59.0, 9970565.0] -> [7837789.0, -58.0, 9970566.0]
+[18Dec2026 07:52:13.723] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain return: Pig does not fit at (7837790.5, -59.0, 9970566.5) (AABB[7837790.060000012, -58.99, 9970566.060000012] -> [7837790.939999988, -58.110000023841856, 9970566.939999988]): block AABB[7837790.0, -59.0, 9970566.0] -> [7837791.0, -58.0, 9970567.0]
+[18Dec2026 07:52:13.745] [Server thread/ERROR] [net.minecraft.gametest.framework.LogTestReporter/]: occupantsreturntoentry failed at 7837786, -60, 9970563! the pig is back at its entry: (7837790.5, -58.0, 9970566.5) vs (7837790.5, -59.0, 9970566.5)
+[18Dec2026 07:52:13.758] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'domain_barrier:0' (1 tests)...
+[18Dec2026 07:52:14.339] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X                                 ]
+[18Dec2026 07:52:14.743] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain unlimited_void#2[CASTING r=16.0 ref=16 occ=0 cell=0] cast by jjk-dom-limitless at BlockPos{x=7837798, y=-59, z=9970565} (clash none)
+[18Dec2026 07:52:14.801] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X_                                ]
+[18Dec2026 07:52:14.853] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X_                                ]
+[18Dec2026 07:52:14.861] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain return: jjk-dom-limitless does not fit at (7837798.5, -59.0, 9970565.5) (AABB[7837798.209999988, -58.99, 9970565.209999988] -> [7837798.790000012, -57.210000047683714, 9970565.790000012]): block AABB[7837798.0, -59.0, 9970565.0] -> [7837799.0, -58.0, 9970566.0]
+[18Dec2026 07:52:15.103] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X_                                ]
+[18Dec2026 07:52:15.110] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X_                                ]
+[18Dec2026 07:52:15.247] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'defaultBatch:0' (29 tests)...
+[18Dec2026 07:52:15.264] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+                                ]
+[18Dec2026 07:52:15.282] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+                                ]
+[18Dec2026 07:52:15.374] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+       +       ++++             ]
+[18Dec2026 07:52:15.580] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+_____++++++++++++++++_++_+___   ]
+[18Dec2026 07:52:15.617] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++_+_+++++++++++++++++_++_+_++   ]
+[18Dec2026 07:52:15.653] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'clash_refinement:0' (1 tests)...
+[18Dec2026 07:52:15.727] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++   ]
+[18Dec2026 07:52:15.806] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain unlimited_void#3[CASTING r=16.0 ref=16 occ=0 cell=0] cast by jjk-dom-limitless at BlockPos{x=7837857, y=-59, z=9970597} (clash none)
+[18Dec2026 07:52:15.813] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++_  ]
+[18Dec2026 07:52:15.814] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain clash 1: unlimited_void#3[CLASH r=16.0 ref=16 occ=0 cell=0] (refinement 16) vs chimera_shadow_garden#4[CLASH r=24.0 ref=13 occ=0] (refinement 13)
+[18Dec2026 07:52:15.814] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain chimera_shadow_garden#4[CLASH r=24.0 ref=13 occ=0] cast by jjk-dom-ten_shadows at BlockPos{x=7837859, y=-59, z=9970599} (clash 1)
+[18Dec2026 07:52:15.824] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++_  ]
+[18Dec2026 07:52:15.858] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++_  ]
+[18Dec2026 07:52:15.882] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++_  ]
+[18Dec2026 07:52:15.887] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++_  ]
+[18Dec2026 07:52:15.891] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++_  ]
+[18Dec2026 07:52:15.896] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++_  ]
+[18Dec2026 07:52:15.896] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain clash 1: last beat, bar 36.0
+[18Dec2026 07:52:15.900] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain clash 1 ended: A wins (bar 36.0)
+[18Dec2026 07:52:15.902] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain return: jjk-dom-limitless does not fit at (7837857.5, -59.0, 9970597.5) (AABB[7837857.209999988, -58.99, 9970597.209999988] -> [7837857.790000012, -57.210000047683714, 9970597.790000012]): block AABB[7837857.0, -59.0, 9970597.0] -> [7837858.0, -58.0, 9970598.0]
+[18Dec2026 07:52:15.903] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain return: jjk-dom-ten_shadows does not fit at (7837859.5, -59.0, 9970599.5) (AABB[7837859.209999988, -58.99, 9970599.209999988] -> [7837859.790000012, -57.210000047683714, 9970599.790000012]): block AABB[7837859.0, -59.0, 9970599.0] -> [7837860.0, -58.0, 9970600.0]
+[18Dec2026 07:52:15.904] [Server thread/ERROR] [net.minecraft.gametest.framework.LogTestReporter/]: higherrefinementwinsequalpresses failed at 7837856, -60, 9970596! the loser is returned after
+[18Dec2026 07:52:15.913] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'clash_tie:0' (1 tests)...
+[18Dec2026 07:52:16.023] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++X  ]
+[18Dec2026 07:52:16.103] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain unlimited_void#5[CASTING r=16.0 ref=16 occ=0 cell=0] cast by jjk-dom-limitless at BlockPos{x=7837787, y=-59, z=9970608} (clash none)
+[18Dec2026 07:52:16.284] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain clash 2: unlimited_void#5[CLASH r=16.0 ref=16 occ=0 cell=0] (refinement 16) vs unlimited_void#6[CLASH r=16.0 ref=16 occ=0 cell=1] (refinement 16)
+[18Dec2026 07:52:16.284] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain unlimited_void#6[CLASH r=16.0 ref=16 occ=0 cell=1] cast by jjk-dom-limitless at BlockPos{x=7837789, y=-59, z=9970610} (clash 2)
+[18Dec2026 07:52:16.297] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++X_ ]
+[18Dec2026 07:52:16.343] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++X_ ]
+[18Dec2026 07:52:16.351] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++X_ ]
+[18Dec2026 07:52:16.359] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++X_ ]
+[18Dec2026 07:52:16.366] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++X_ ]
+[18Dec2026 07:52:16.374] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++X_ ]
+[18Dec2026 07:52:16.380] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain clash 2: last beat, bar 0.0
+[18Dec2026 07:52:16.381] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++X_ ]
+[18Dec2026 07:52:16.384] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain clash 2 ended: tie (bar 0.0)
+[18Dec2026 07:52:16.388] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'domain_burnout:0' (1 tests)...
+[18Dec2026 07:52:16.610] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++X+ ]
+[18Dec2026 07:52:16.659] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain unlimited_void#7[CASTING r=24.0 ref=18 occ=0 cell=0] cast by jjk-dom-limitless at BlockPos{x=7837798, y=-59, z=9970609} (clash none)
+[18Dec2026 07:52:16.678] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++X+_]
+[18Dec2026 07:52:16.690] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++X+_]
+[18Dec2026 07:52:16.693] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain return: jjk-dom-limitless does not fit at (7837798.5, -59.0, 9970609.5) (AABB[7837798.209999988, -58.99, 9970609.209999988] -> [7837798.790000012, -57.210000047683714, 9970609.790000012]): block AABB[7837798.0, -59.0, 9970609.0] -> [7837799.0, -58.0, 9970610.0]
+[18Dec2026 07:52:16.726] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++++++++++++++++++++++++++X++]
+[18Dec2026 07:52:16.728] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ========= 34 GAME TESTS COMPLETE IN 3.764 s ======================
+[18Dec2026 07:52:16.729] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: 2 required tests failed :(
+[18Dec2026 07:52:16.729] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]:    - occupantsreturntoentry
+[18Dec2026 07:52:16.729] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]:    - higherrefinementwinsequalpresses
+[18Dec2026 07:52:16.730] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ====================================================
+[18Dec2026 07:52:16.763] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[18Dec2026 07:52:16.763] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[18Dec2026 07:52:16.763] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[18Dec2026 07:52:17.156] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[18Dec2026 07:52:18.047] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[18Dec2026 07:52:18.050] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[18Dec2026 07:52:18.062] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[18Dec2026 07:52:18.062] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[18Dec2026 07:52:18.062] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[18Dec2026 07:52:18.062] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[18Dec2026 07:52:18.079] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Game test server shutting down

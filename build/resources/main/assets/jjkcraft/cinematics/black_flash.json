@@ -1,0 +1,114 @@
+{
+  "id": "black_flash",
+  "length": 0.8,
+  "short": [
+    0.0,
+    0.4
+  ],
+  "marks": {
+    "impact": 0.05,
+    "release": 0.8
+  },
+  "camera": [
+    {
+      "t": 0.0,
+      "anchor": "mid",
+      "pos": [
+        3.3,
+        0.45,
+        -0.35
+      ],
+      "look": "mid",
+      "fov": 54,
+      "ease": "snap"
+    },
+    {
+      "t": 0.1,
+      "anchor": "mid",
+      "pos": [
+        3.0,
+        0.3,
+        0.0
+      ],
+      "look": "mid",
+      "fov": 50,
+      "ease": "in_out"
+    },
+    {
+      "t": 0.5,
+      "anchor": "mid",
+      "pos": [
+        2.9,
+        0.3,
+        0.3
+      ],
+      "look": "target",
+      "fov": 48,
+      "ease": "in_out"
+    },
+    {
+      "t": 0.8,
+      "anchor": "mid",
+      "pos": [
+        2.8,
+        0.3,
+        0.4
+      ],
+      "look": "target",
+      "fov": 47,
+      "ease": "linear"
+    }
+  ],
+  "post": [
+    {
+      "t": 0.0,
+      "letterbox": 0.1,
+      "saturation": 0.18,
+      "keep_hues": [
+        "#FF1E1E"
+      ],
+      "vignette": 0.55
+    },
+    {
+      "t": 0.05,
+      "invert_frames": 2,
+      "chromatic": 1.0,
+      "radial_blur": 0.8
+    },
+    {
+      "t": 0.15,
+      "chromatic": 0.55,
+      "radial_blur": 0.35
+    },
+    {
+      "t": 0.5,
+      "chromatic": 0.2,
+      "radial_blur": 0.1
+    },
+    {
+      "t": 0.72,
+      "letterbox": 0,
+      "saturation": 1,
+      "keep_hues": [],
+      "chromatic": 0,
+      "radial_blur": 0,
+      "vignette": 0
+    }
+  ],
+  "title": {
+    "t": 0.1,
+    "kanji": "黒閃",
+    "en": "Black Flash",
+    "hold": 0.62,
+    "size": "small"
+  },
+  "vfx": [],
+  "sound": [],
+  "shake": [
+    {
+      "t": 0.1,
+      "trauma": 0.6,
+      "decay": 1.8
+    }
+  ]
+}
