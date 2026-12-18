@@ -33,8 +33,8 @@ import java.util.Set;
  * the Cinematic Director for every client that receives the cinematic, caster, occupants and bystanders alike:
  * <ul>
  * <li>"hand_sign" (sign): the caster makes the domain's hand sign as the cinematic starts;</li>
- * <li>"barrier_close" (over): the barrier's BUILDING look follows this cue (BarrierRenderer); with no barrier entity
- * near (none spawned yet) the closing ink dome is drawn here, around the caster's start position;</li>
+ * <li>"barrier_close" (over): the barrier's BUILDING look follows this cue (BarrierRenderer); when the caster has no
+ * barrier shell at all (a cinematic played on its own) the closing ink dome is drawn here, around the caster's start;</li>
  * <li>"ink_spread" (over): Chimera Shadow Garden's floor spreads around the caster (InkFloor) before the domain starts;</li>
  * <li>"black" (frames): the screen goes black for that many ticks (under the title card);</li>
  * <li>"eyes" (color): the caster's blindfold lifts and their eyes glow.</li>
@@ -130,7 +130,7 @@ public final class DomainCinematics {
         float t = CinematicDirector.time(partial);
         Vec3 cam = e.getCamera().getPosition();
         JsonObject close = cue(d, "barrier_close");
-        if (close != null && t < close.get("t").getAsFloat() + 1.2f && !barrierNear(mc, origin)) {
+        if (close != null && t < close.get("t").getAsFloat() + 1.2f && !barrierOf(mc, CinematicDirector.casterId())) {
             Float k = BarrierRenderer.cinematicClose(CinematicDirector.casterId(), partial);
             if (k != null && k > 0 && DomainShaders.barrier != null && origin.distanceToSqr(cam) < 200 * 200) {
                 var sh = DomainShaders.barrier;
@@ -168,9 +168,10 @@ public final class DomainCinematics {
         }
     }
 
-    private static boolean barrierNear(Minecraft mc, Vec3 at) {
-        for (Entity en : mc.level.entitiesForRendering()) if (en instanceof BarrierEntity b && !b.inner() && en.position().distanceToSqr(at) < 9) return true;
-        return false;
+    /** True when the caster's domain has a barrier shell in this level (then BarrierRenderer draws the closing). */
+    private static boolean barrierOf(Minecraft mc, int casterId) {
+        for (Entity en : mc.level.entitiesForRendering()) if (en instanceof BarrierEntity b && b.ownerId() == casterId) return true;
+        return ClientDomainState.active() && ClientDomainState.ownerEntityId == casterId;
     }
 
     /**
