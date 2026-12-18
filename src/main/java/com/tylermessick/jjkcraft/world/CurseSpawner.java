@@ -98,7 +98,8 @@ public final class CurseSpawner {
 
     /**
      * One spawn attempt near a player. {@code forced} (debug, /jjk ne spawn) skips the chance, the cap and the
-     * clearance and picks a spot 8-12 blocks in front of the player; light, value, data and biome rules still apply.
+     * clearance and picks a spot 8-12 blocks in front of the player; it reads the player's own chunk value; light, data
+     * and biome rules still apply.
      */
     public static List<CurseEntity> tryNear(ServerLevel l, ServerPlayer p, boolean forced) {
         if (p.isSpectator() || !p.isAlive()) return List.of();
@@ -114,7 +115,8 @@ public final class CurseSpawner {
             BlockPos at = forced ? spotAhead(l, p) : spotAround(l, p);
             if (at == null) continue;
             int light = l.getMaxLocalRawBrightness(at);
-            int ne = NegativeEnergy.value(l, at);
+            // a forced spawn reads the value where the player stands (the chunk /jjk ne set pinned), not the spot ahead
+            int ne = NegativeEnergy.value(l, forced ? p.blockPosition() : at);
             boolean special = ne > CurseGrades.BAND_MAX[CurseGrades.BAND_MAX.length - 1] && specialAvailable(l)
                     && (forced || l.random.nextFloat() < SPECIAL_CHANCE);
             Holder<Biome> biome = l.getBiome(at);

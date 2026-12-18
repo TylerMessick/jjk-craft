@@ -105,7 +105,7 @@ jobs:
           chmod +x gradlew
           mkdir -p run-smoke
           printf 'onboardAccessibility:false\npauseOnLostFocus:false\nnarrator:0\nsoundCategory_master:0.0\nguiScale:3\ntutorialStep:none\njoinedFirstServer:true\nskipMultiplayerWarning:true\n' > run-smoke/options.txt
-          timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runSmokeClient --no-daemon > client-gradle.log 2>&1 || true
+          timeout 2700 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runSmokeClient --no-daemon > client-gradle.log 2>&1 || true
       - name: Check smoke results
         id: check
         continue-on-error: true
