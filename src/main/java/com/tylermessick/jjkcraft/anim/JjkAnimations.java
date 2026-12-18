@@ -45,7 +45,7 @@ public final class JjkAnimations {
     static {
         // Gojo
         add(new Clip("cast_infinity", Kind.UPPER, 11, 4, 0.08F, 0));
-        add(new Clip("blue_tap", Kind.UPPER, 8, 3, 0.06F, 0));
+        add(new Clip("blue_tap", Kind.UPPER, 8, 4, 0.06F, 0));
         add(new Clip("blue_hold", Kind.UPPER_LOOP, 30, 0, 0.10F, 0));
         add(new Clip("red_charge", Kind.FULL, 28, 18, 0.08F, 20));
         add(new Clip("maximum_blue", Kind.FULL, 14, 7, 0.08F, 10));
@@ -54,7 +54,7 @@ public final class JjkAnimations {
         add(new Clip("sign_summon", Kind.UPPER, 16, 10, 0.08F, 0));
         add(new Clip("shadow_sink", Kind.FULL, 12, 12, 0.06F, 12));
         // Nobara
-        add(new Clip("nail_throw", Kind.UPPER, 8, 3, 0.05F, 0));
+        add(new Clip("nail_throw", Kind.UPPER, 8, 4, 0.05F, 0));
         add(new Clip("hairpin_snap", Kind.UPPER, 9, 4, 0.06F, 0));
         add(new Clip("resonance_strike", Kind.FULL, 14, 7, 0.06F, 10));
         add(new Clip("hammer_slam", Kind.FULL, 14, 7, 0.05F, 10));
