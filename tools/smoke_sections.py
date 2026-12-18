@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Smoke-scene sections, shared by tools/check_smoke.py (per-section summary) and the CI montage step.
+
+A screenshot belongs to a section by the first digit of its number prefix (smoke_<NN...>_<name>.png):
+0x/1x M0-M1, 4x Limitless, 5x Ten Shadows, 6x Straw Doll; anything else is "other".
+
+  python3 tools/smoke_sections.py montage <screenshots dir> <out dir> [title]
+writes montage-<section>.jpg per section (ImageMagick montage, JPEG quality 80, 480x270 tiles labelled
+with the shot name)."""
+import os, re, subprocess, sys
+
+SECTIONS = [  # (key, label, first digits, technique id in the move data)
+    ('m0-m1', 'M0-M1', '0123', None),
+    ('limitless', 'Limitless', '4', 'limitless'),
+    ('ten-shadows', 'Ten Shadows', '5', 'ten_shadows'),
+    ('straw-doll', 'Straw Doll', '6', 'straw_doll'),
+]
+OTHER = ('other', 'Other', '', None)
+
+_NUM = re.compile(r'^(?:smoke_)?(\d)')
+
+
+def section_of_shot(name):
+    """Section tuple for a screenshot file name or a 'SMOKE shot <id>' id."""
+    m = _NUM.match(os.path.basename(name))
+    if m:
+        for s in SECTIONS:
+            if m.group(1) in s[2]:
+                return s
+    return OTHER
+
+
+def section_of_technique(tech):
+    for s in SECTIONS:
+        if s[3] and s[3] == tech:
+            return s
+    return None
+
+
+def group_shots(shot_dir):
+    groups = {}
+    for f in sorted(os.listdir(shot_dir)):
+        if f.lower().endswith('.png'):
+            groups.setdefault(section_of_shot(f)[0], []).append(os.path.join(shot_dir, f))
+    return groups
+
+
+def montage(shot_dir, out_dir, title=''):
+    os.makedirs(out_dir, exist_ok=True)
+    made = []
+    for key, files in group_shots(shot_dir).items():
+        out = os.path.join(out_dir, 'montage-%s.jpg' % key)
+        label = next((s[1] for s in SECTIONS + [OTHER] if s[0] == key), key)
+        # -label is a read setting, so it goes before the files
+        cmd = ['montage', '-label', '%t', '-pointsize', '13'] + files + ['-tile', '4x', '-geometry', '480x270+2+2',
+                                                                          '-title', ('%s %s' % (title, label)).strip(), '-quality', '80', out]
+        try:
+            subprocess.run(cmd, check=True)
+            made.append('%s (%d shots)' % (os.path.basename(out), len(files)))
+        except (OSError, subprocess.CalledProcessError) as e:
+            print('montage for %s failed: %s' % (key, e), file=sys.stderr)
+    print('section montages: ' + (', '.join(made) if made else 'none'))
+
+
+if __name__ == '__main__':
+    if len(sys.argv) >= 4 and sys.argv[1] == 'montage':
+        montage(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else '')
+    else:
+        print(__doc__)
+        sys.exit(2)
