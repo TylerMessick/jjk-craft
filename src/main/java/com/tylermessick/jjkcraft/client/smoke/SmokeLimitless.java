@@ -276,7 +276,7 @@ final class SmokeLimitless {
             });
             add(6, () -> face(mc, 145, 0));
             add(3, () -> down("b"));
-            add(26, () -> { up("b"); if (front) mc.options.hideGui = true; });
+            add(27, () -> { up("b"); if (front) mc.options.hideGui = true; });
             add(1, () -> {
                 shot(front ? "47o_purple_sign_front" : "47p_purple_sign_first_person");
                 mc.options.hideGui = false;
