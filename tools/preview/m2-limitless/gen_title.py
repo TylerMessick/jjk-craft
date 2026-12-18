@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Hollow Purple title card: 虚式「茈」 brushed in ink with a violet swipe (our own art, glyph outlines from IPA Gothic,
+the same dry-brush restyle as the Black Flash card). Writes assets/jjkcraft/textures/title/hollow_purple.png (2:1)."""
+import math, os, random
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ROOT = os.path.join(os.path.dirname(__file__), '..', '..', '..', 'src', 'main', 'resources', 'assets', 'jjkcraft')
+FONT = '/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf'
+
+def noise1(x, s): return (math.sin(x * 1.7 + s) * .5 + math.sin(x * 3.1 + s * 1.3) * .3 + math.sin(x * 5.9 + s * .7) * .2) * .5 + .5
+
+def card(out, w=1024, h=512, seed=11):
+    rnd = random.Random(seed)
+    mask = Image.new('L', (w, h), 0)
+    d = ImageDraw.Draw(mask)
+    small, big = ImageFont.truetype(FONT, 150), ImageFont.truetype(FONT, 300)
+    # 虚式 stacked small at the left, 「茈」 large to the right
+    d.text((60, 52), '虚', font=small, fill=255)
+    d.text((60, 282), '式', font=small, fill=255)
+    bb = d.textbbox((0, 0), '「茈」', font=big)
+    d.text((w - (bb[2] - bb[0]) - 40 - bb[0], (h - (bb[3] - bb[1])) // 2 - bb[1]), '「茈」', font=big, fill=255)
+    soft = mask.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3.5))
+    soft = soft.transform(soft.size, Image.AFFINE, (1, -0.16, 40, 0.02, 1, -4), resample=Image.BICUBIC)
+    px = soft.load()
+    ink = Image.new('L', (w, h), 0); ip = ink.load()
+    for y in range(h):
+        for x in range(w):
+            v = px[x, y]
+            if v < 40: continue
+            n = noise1(x * 0.03 + y * 0.014, y * 0.021) - 0.5
+            on = v > 118 + 70 * n
+            if on and v < 235 and math.sin(y * 1.6 + math.sin(x * 0.035) * 2.5) > 0.55 and rnd.random() < 0.3 + 0.5 * (x / w):
+                on = False
+            ip[x, y] = 255 if on else 0
+    ink = ink.filter(ImageFilter.GaussianBlur(1.0)).point(lambda v: 255 if v > 110 else 0)
+    # violet swipe: a tapered diagonal stroke behind the big glyph, dry at its tail
+    swipe = Image.new('L', (w, h), 0); sp = swipe.load()
+    for x in range(250, w - 30):
+        t = (x - 250) / (w - 280)
+        cy = h * 0.66 - t * h * 0.22
+        half = 70 * math.sin(math.pi * min(1, t * 1.1)) ** 0.6
+        for y in range(int(cy - half), int(cy + half) + 1):
+            if 0 <= y < h:
+                e = abs(y - cy) / max(half, 1)
+                if e < 0.92 - 0.25 * noise1(x * 0.07, y * 0.05) or (e < 1 and rnd.random() < 0.25):
+                    if not (math.sin(y * 1.2 + x * 0.015) > 0.8 and rnd.random() < 0.6 * t):
+                        sp[x, y] = 255
+    swipe = swipe.filter(ImageFilter.GaussianBlur(1.2))
+    img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    img.paste(Image.new('RGBA', (w, h), (112, 40, 214, 255)), (0, 0), swipe.point(lambda v: int(v * 0.85)))
+    rim = ink.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(1.8))
+    img.paste(Image.new('RGBA', (w, h), (190, 150, 255, 255)), (0, 0), rim.point(lambda v: int(v * 0.85)))
+    img.paste(Image.new('RGBA', (w, h), (8, 4, 14, 255)), (0, 0), ink)
+    sd = ImageDraw.Draw(img)
+    for _ in range(22):
+        cx, cy, r = rnd.randint(int(w * 0.5), w - 30), rnd.randint(30, h - 30), rnd.choice([2, 3, 4, 5])
+        sd.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(8, 4, 14, 255))
+    img.resize((w // 2, h // 2), Image.LANCZOS).save(out)
+
+card(os.path.join(ROOT, 'textures', 'title', 'hollow_purple.png'))
+print('wrote hollow_purple.png')

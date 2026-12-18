@@ -16,7 +16,9 @@
     "length": 30,
     "radius": 1.2,
     "knockback": 20,
-    "break_hardness": 3
+    "break_hardness": 3,
+    "break_budget": 90,
+    "hitstop_t": 5
   },
   "tags": [
     "terrain_breaking"

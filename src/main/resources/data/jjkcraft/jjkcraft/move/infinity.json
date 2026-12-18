@@ -18,7 +18,11 @@
       "inverted_spear",
       "black_flash",
       "soul"
-    ]
+    ],
+    "melee_gap": 0.55,
+    "slow_share": 0.3,
+    "slow_zone": 3,
+    "hang_t": 100
   },
   "tags": [
     "toggle",

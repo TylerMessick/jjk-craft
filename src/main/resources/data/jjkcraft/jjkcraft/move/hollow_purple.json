@@ -16,7 +16,12 @@
     "radius": 3,
     "erase_blocks": true,
     "pierce": -1,
-    "speed": 3
+    "speed": 3,
+    "erase_max_hardness": 100,
+    "debris_max": 28,
+    "launch_t": 34,
+    "hand_sign": "cross_fingers",
+    "hand_sign_t": 25
   },
   "tags": [
     "maximum",
@@ -24,8 +29,7 @@
     "ignores_infinity"
   ],
   "anim": {
-    "cast": "jjkcraft:hollow_purple",
-    "hand_sign": "cross_fingers"
+    "cast": "jjkcraft:hollow_purple"
   },
   "cinematic": "jjkcraft:hollow_purple",
   "vfx": "hollow_purple",
