@@ -1,0 +1,19 @@
+{
+  "id": "straw_doll",
+  "rarity": "common",
+  "roll_weight": 14,
+  "palette": {
+    "dark": "#2A1A0E",
+    "mid": "#B07A3A",
+    "light": "#F0D9A0",
+    "accent": "#C8C8D0"
+  },
+  "slots": {
+    "z": "nail_volley",
+    "x": "hairpin",
+    "c": "resonance",
+    "v": "hammer_slam"
+  },
+  "passives": [],
+  "simple_domain_grade": 1
+}
