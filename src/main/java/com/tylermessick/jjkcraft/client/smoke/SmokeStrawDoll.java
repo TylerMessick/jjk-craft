@@ -185,7 +185,7 @@ final class SmokeStrawDoll {
             cmd("effect give @e[type=minecraft:villager] minecraft:slowness 30 255 true");
         });
         add(6, () -> cmd("tp @e[type=minecraft:villager] 28.5 -58 1.2 90 0"));
-        multi(mc, "v", "hammer_slam", BACK, new int[]{7, 12}, "65l_hammer_impact_slope", "65m_hammer_launch_slope");
+        slopeSlam(mc);
         add(6, () -> {
             cmd("tp @e[type=minecraft:villager] 0 -250 0");
             cmd("time set 13000");
@@ -350,6 +350,46 @@ final class SmokeStrawDoll {
             }
             checkCast("resonance", before[0]);
         });
+    }
+
+    /** Hammer Slam up the slope: the impact at a fixed beat, the launch shot once the villager has left its step. */
+    static void slopeSlam(Minecraft mc) {
+        int[] before = new int[1], state = new int[1];
+        double[] y0 = new double[1];
+        add(2, () -> mc.options.setCameraType(BACK));
+        add(1, () -> {
+            before[0] = CastClient.startedCount;
+            var v = villager(mc);
+            y0[0] = v == null ? 0 : v.getY();
+            CastKeys.force("v", true);
+            log("SMOKE cast v -> hammer_slam (slope)");
+        });
+        for (int i = 0; i < 40; i++) {
+            int tick = i + 1;
+            add(1, () -> {
+                if (tick == 2) CastKeys.force("v", false);
+                if (state[0] == 0 && tick >= 7) { shot("65l_hammer_impact_slope"); state[0] = 1; }
+                var v = villager(mc);
+                if (state[0] == 1 && v != null && v.getY() - y0[0] > 0.8) {
+                    shot("65m_hammer_launch_slope");
+                    log(String.format(java.util.Locale.ROOT, "SMOKE 65m_hammer_launch_slope at +%dt, villager %.2f above its step", tick, v.getY() - y0[0]));
+                    state[0] = 2;
+                }
+            });
+        }
+        add(1, () -> {
+            if (state[0] < 2) {
+                shot("65m_hammer_launch_slope");
+                var v = villager(mc);
+                log("SMOKE 65m_hammer_launch_slope taken late: the villager did not leave its step (" + (v == null ? "gone" : String.format(java.util.Locale.ROOT, "%.2f", v.getY() - y0[0])) + ")");
+            }
+            checkCast("hammer_slam", before[0]);
+        });
+    }
+
+    static net.minecraft.world.entity.npc.Villager villager(Minecraft mc) {
+        var l = mc.level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, mc.player.getBoundingBox().inflate(12));
+        return l.isEmpty() ? null : l.get(0);
     }
 
     /** Taps {@code slot} (2 ticks) and takes a screenshot at each tick in {@code at} counted from the press; 44 ticks in all. */
