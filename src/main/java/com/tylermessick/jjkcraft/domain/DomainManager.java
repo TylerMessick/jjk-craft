@@ -126,6 +126,8 @@ public final class DomainManager {
         ALL.add(inst);
         inst.beginCasting(now);
         Clash.maybeStart(inst, now);
+        JjkCraft.LOG.info("domain {} cast by {} at {} (clash {})", inst, caster.getName().getString(), caster.blockPosition(),
+                inst.clash == null ? "none" : inst.clash.id);
         return inst;
     }
 
@@ -461,7 +463,8 @@ public final class DomainManager {
     }
 
     private static boolean fits(ServerLevel level, Entity e, Vec3 at) {
-        AABB box = e.getDimensions(e.getPose()).makeBoundingBox(at);
+        // a hair smaller than the body, so standing on a floor or against a wall still fits
+        AABB box = e.getDimensions(e.getPose()).makeBoundingBox(at).deflate(0.01);
         return level.noCollision(e, box);
     }
 

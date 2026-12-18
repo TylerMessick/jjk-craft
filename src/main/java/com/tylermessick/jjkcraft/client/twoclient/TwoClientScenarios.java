@@ -10,6 +10,7 @@ public final class TwoClientScenarios {
     private TwoClientScenarios() {}
 
     public static final List<TwoClientScenario> ALL = List.of(
-            new BasicsScenario()
+            new BasicsScenario(),
+            new DomainClashScenario()
     );
 }

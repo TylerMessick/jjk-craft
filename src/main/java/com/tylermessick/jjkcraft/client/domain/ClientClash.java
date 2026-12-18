@@ -52,6 +52,12 @@ public final class ClientClash {
             endedAt = now;
             String r = p.clashId() + ":" + (p.winner() == 0 ? "A" : p.winner() == 1 ? "B" : "TIE") + ":" + Math.round(p.bar());
             RESULTS.add(r);
+            if (com.tylermessick.jjkcraft.client.twoclient.TwoClient.active()) {
+                Minecraft mc = Minecraft.getInstance();
+                net.minecraft.world.entity.Entity w = p.winner() == 2 || mc.level == null ? null : mc.level.getEntity(p.winner() == 0 ? p.aCaster() : p.bCaster());
+                com.tylermessick.jjkcraft.client.twoclient.TwoClient.sync("clash.result",
+                        p.winner() == 2 ? "tie" : w instanceof net.minecraft.world.entity.player.Player pl ? pl.getGameProfile().getName() : "unseen");
+            }
             com.tylermessick.jjkcraft.JjkCraft.LOG.info("CLASH result {} (side {})", r, side(p) == SIDE_A ? "A" : side(p) == SIDE_B ? "B" : "-");
         }
         state = p;

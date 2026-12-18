@@ -51,7 +51,8 @@ public final class ClashTests {
         h.runAfterDelay(3, () -> {
             DomainInstance db = DomainManager.cast(b, DomainTests.def(h, "chimera_shadow_garden"), 5, 0, 0f);
             Clash c = Clash.of(db);
-            h.assertTrue(c != null && Clash.of(da) == c, "casting within reach 3t apart starts a clash");
+            h.assertTrue(c != null && Clash.of(da) == c, "casting within reach 3t apart starts a clash: da " + da + " db " + db
+                    + " clash(da) " + (Clash.of(da) == null ? "-" : Clash.of(da).a + "/" + Clash.of(da).b) + " clash(db) " + (c == null ? "-" : c.a + "/" + c.b));
             h.assertTrue(da.phase() == S2CDomainState.CLASH && db.phase() == S2CDomainState.CLASH, "both are in CLASH");
             h.assertTrue(c.a == da && c.b == db, "the first domain is side A");
             h.assertTrue(da.refinement() == 16 && db.refinement() == 13, "refinements 16 and 13, got " + da.refinement() + " and " + db.refinement());
@@ -80,7 +81,7 @@ public final class ClashTests {
         h.runAfterDelay(5, () -> {
             DomainInstance db = DomainManager.cast(b, DomainTests.def(h, "unlimited_void"), 4, 0, 0f);
             Clash c = Clash.of(db);
-            h.assertTrue(c != null, "a clash starts");
+            h.assertTrue(c != null, "a clash starts: da " + da + " db " + db + " clash(da) " + (Clash.of(da) == null ? "-" : Clash.of(da).a + "/" + Clash.of(da).b));
             long start = c.start;
             pressEveryBeat(h, c, () -> {
                 long now = h.getLevel().getGameTime();
