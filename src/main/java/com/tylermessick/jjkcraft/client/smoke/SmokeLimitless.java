@@ -129,7 +129,8 @@ final class SmokeLimitless {
         add(8, () -> shot("44b_red_charge_glint"));
         // turn after it fires so the beam shows beside the player rather than behind the head
         add(1, () -> turn(mc, -45));
-        add(5, () -> shot("44c_red_fire"));
+        add(2, () -> shot("44c_red_fire"));
+        add(3, () -> shot("44cc_red_burst"));
         add(12, () -> shot("44d_red_impact"));
         add(10, () -> { up("c"); expect("red"); shot("44e_red_aftermath"); });
 

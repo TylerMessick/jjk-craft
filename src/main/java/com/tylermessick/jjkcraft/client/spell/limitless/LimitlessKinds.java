@@ -668,7 +668,7 @@ public final class LimitlessKinds {
         float tb = t - tHit;
         if (tb >= 0 && tb < 32) {
             Vec3 E = f.scale(Math.max(0.3f, H - 0.6f));
-            float a = 1 - smooth((tb - 4) / 12f);
+            float a = 1 - smooth((tb - 6) / 14f);
             Vec3 ax = rotate(unit(seed + 9), f, tb * 0.05);
             float R1 = Math.min(r * (0.6f + 1.0f * easeOut3(tb / 6f)) * (1 + 0.15f * smooth((tb - 6) / 16f)), 0.3f + 0.55f * H);
             if (tb > 3) for (int k = 0; k < 5; k++) { // smoke rolls out behind the fire
@@ -678,12 +678,12 @@ public final class LimitlessKinds {
                 globe(c, Layer.GLOW, E.add(d.scale(R1 * (0.75f + 0.35f * ks))).add(0, 0.5f * ks * r, 0), sr,
                         g(0x2A0E10, 0x120608, sa, sa * 0.8f, 1.5f).noise(0.2f).grid(7, 12).axis(unit(seed + k), tb * 0.05f), tb * 0.6f, seed + 40 + k);
             }
-            globe(c, Layer.GLOW, E, R1 * 1.1f, g(RED_INK, RED_INK, 0f, 0.9f * a, 3.5f).noise(0.2f).grid(11, 20).axis(ax, tb * 0.1f), tb, seed + 11);
-            globe(c, Layer.INK, E, R1, g(RED, RED_DARK, 0.85f * a * a, 0.92f * a, 1.2f).bands(5, 7, 0.45f, 1.6f).noise(0.18f).grid(11, 20).axis(ax, tb * 0.15f), tb, seed + 12);
-            globe(c, Layer.HOT, E, R1 * 0.7f, g(RED_HOT, RED, 0.75f * a * (1 - smooth(tb / 18f)), 0.1f * a, 1.1f).noise(0.15f).axis(ax, -tb * 0.2f), tb, seed + 13);
+            globe(c, Layer.GLOW, E, R1 * 1.1f, g(RED_INK, RED_INK, 0f, 0.9f * a, 3.5f).noise(0.2f).grid(16, 30).axis(ax, tb * 0.1f), tb, seed + 11);
+            globe(c, Layer.INK, E, R1, g(RED, RED_DARK, 0.85f * a * a, 0.92f * a, 1.2f).bands(5, 7, 0.3f, 1.6f).noise(0.18f).grid(16, 30).axis(ax, tb * 0.15f), tb, seed + 12);
+            globe(c, Layer.HOT, E, R1 * 0.7f, g(RED_HOT, RED, 0.75f * a * (1 - smooth(tb / 18f)), 0.1f * a, 1.1f).noise(0.15f).grid(12, 22).axis(ax, -tb * 0.2f), tb, seed + 13);
             if (tb < 5) globe(c, Layer.HOT, E, r * (0.5f + 1.2f * easeOut(tb / 3f)), g(0xFFE6EA, RED_HOT, 0.85f * (1 - tb / 5f), 0.2f * (1 - tb / 5f), 1f).grid(7, 12), tb, seed + 14);
             float sk = tb / 9f; // the shock sphere: only its rim shows, so it reads as a sphere tearing outward, not a disc
-            if (sk < 1) globe(c, Layer.HOT, E, r * (1 + 4.2f * easeOut(sk)), g(RED, RED_HOT, 0f, 0.55f * (1 - sk), 9f).noise(0.05f).grid(16, 30), tb, seed + 15);
+            if (sk < 1) globe(c, Layer.HOT, E, Math.min(r * (1 + 4.2f * easeOut(sk)), 0.85f * (float) c.cam.distanceTo(E)), g(RED, RED_HOT, 0f, 0.55f * (1 - sk), 9f).noise(0.05f).grid(16, 30), tb, seed + 15);
             for (int j = 0; j < 30; j++) { // streaks thrown back toward the caster and sideways (the surface takes the rest)
                 Vec3 d = unit(seed * 7 + j);
                 if (d.dot(f) > 0.15) d = d.subtract(f.scale(1.7 * d.dot(f))).normalize();

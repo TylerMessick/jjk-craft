@@ -630,19 +630,19 @@ K.red_beam = (fx, c) => {
   // outlined streaks and embers thrown back toward the caster and sideways, dark smoke rolling off; about 1.5 s
   const tb = t - tHit;
   if (tb >= 0 && tb < 32) {
-    const E = f.scale(Math.max(0.3, H - 0.6)), a = 1 - smooth((tb - 4) / 12), ax = rotate(unit(seed + 9), f, tb * 0.05);
+    const E = f.scale(Math.max(0.3, H - 0.6)), a = 1 - smooth((tb - 6) / 14), ax = rotate(unit(seed + 9), f, tb * 0.05);
     const R1 = Math.min(r * (0.6 + 1.0 * easeOut3(tb / 6)) * (1 + 0.15 * smooth((tb - 6) / 16)), 0.3 + 0.55 * H);
     if (tb > 3) for (let k = 0; k < 5; k++) { // smoke rolls out behind the fire
       let d = unit(seed * 13 + k); if (d.dot(f) > 0) d = d.sub(f.scale(1.6 * d.dot(f))).norm();
       const ks = smooth((tb - 3) / 10), sr = r * (0.45 + 0.6 * ks) * (0.8 + 0.4 * hash(seed, k + 3)), sa = 0.3 * ks * (1 - smooth((tb - 10) / 14));
       globe(c, 'GLOW', E.add(d.scale(R1 * (0.75 + 0.35 * ks))).add(0, 0.5 * ks * r, 0), sr, {in: 0x2A0E10, out: 0x120608, aIn: sa, aOut: sa * 0.8, pow: 1.5, noise: 0.2, lat: 7, lon: 12, axis: unit(seed + k), spin: tb * 0.05}, tb * 0.6, seed + 40 + k);
     }
-    globe(c, 'GLOW', E, R1 * 1.1, {in: RED_INK, out: RED_INK, aIn: 0.0, aOut: 0.9 * a, pow: 3.5, noise: 0.2, lat: 11, lon: 20, axis: ax, spin: tb * 0.1}, tb, seed + 11);
-    globe(c, 'INK', E, R1, {in: RED, out: RED_DARK, aIn: 0.85 * a * a, aOut: 0.92 * a, pow: 1.2, bands: 5, twist: 7, bandAmt: 0.45, bandSpeed: 1.6, noise: 0.18, lat: 11, lon: 20, axis: ax, spin: tb * 0.15}, tb, seed + 12);
-    globe(c, 'HOT', E, R1 * 0.7, {in: RED_HOT, out: RED, aIn: 0.75 * a * (1 - smooth(tb / 18)), aOut: 0.1 * a, pow: 1.1, noise: 0.15, lat: 9, lon: 16, axis: ax, spin: -tb * 0.2}, tb, seed + 13);
+    globe(c, 'GLOW', E, R1 * 1.1, {in: RED_INK, out: RED_INK, aIn: 0.0, aOut: 0.9 * a, pow: 3.5, noise: 0.2, lat: 16, lon: 30, axis: ax, spin: tb * 0.1}, tb, seed + 11);
+    globe(c, 'INK', E, R1, {in: RED, out: RED_DARK, aIn: 0.85 * a * a, aOut: 0.92 * a, pow: 1.2, bands: 5, twist: 7, bandAmt: 0.3, bandSpeed: 1.6, noise: 0.18, lat: 16, lon: 30, axis: ax, spin: tb * 0.15}, tb, seed + 12);
+    globe(c, 'HOT', E, R1 * 0.7, {in: RED_HOT, out: RED, aIn: 0.75 * a * (1 - smooth(tb / 18)), aOut: 0.1 * a, pow: 1.1, noise: 0.15, lat: 12, lon: 22, axis: ax, spin: -tb * 0.2}, tb, seed + 13);
     if (tb < 5) globe(c, 'HOT', E, r * (0.5 + 1.2 * easeOut(tb / 3)), {in: 0xFFE6EA, out: RED_HOT, aIn: 0.85 * (1 - tb / 5), aOut: 0.2 * (1 - tb / 5), pow: 1, lat: 7, lon: 12}, tb, seed + 14);
     const sk = tb / 9; // the shock shell: only its rim shows, so it reads as a sphere tearing outward, not a disc
-    if (sk < 1) { const sr = r * (1 + 4.2 * easeOut(sk));
+    if (sk < 1) { const sr = Math.min(r * (1 + 4.2 * easeOut(sk)), 0.85 * c.cam.dist(E));
       globe(c, 'HOT', E, sr, {in: RED, out: RED_HOT, aIn: 0.0, aOut: 0.55 * (1 - sk), pow: 9, noise: 0.05, lat: 16, lon: 30}, tb, seed + 15); }
     for (let j = 0; j < 30; j++) { // streaks thrown out, back toward the caster and sideways (the surface takes the rest)
       let d = unit(seed * 7 + j); if (d.dot(f) > 0.15) d = d.sub(f.scale(1.7 * d.dot(f))).norm();
@@ -928,7 +928,7 @@ const CINE = [
   {t: 0.35, pos: [-2.9, 1.6, 2.6], look: [-0.7, 1.4, 0.15], fov: 44, ease: 'snap'}, {t: 0.68, pos: [-2.6, 1.55, 2.3], look: [-0.85, 1.42, 0.14], fov: 40, ease: 'in_out'},
   {t: 0.7, pos: [2.9, 1.6, 2.6], look: [0.7, 1.4, 0.15], fov: 44, ease: 'snap'}, {t: 1.03, pos: [2.6, 1.55, 2.3], look: [0.85, 1.42, 0.14], fov: 40, ease: 'in_out'},
   {t: 1.05, orbit: {deg: 100, radius: 3.0, from: -50, over: 0.35}, look: 'hands', fov: 50, ease: 'snap'},
-  {t: 1.4, pos: [0.75, 1.75, 4.2], look: 'hands', fov: 38, ease: 'snap'}, {t: 1.68, pos: [0.55, 1.72, 3.6], look: 'hands', fov: 34, ease: 'in_out'},
+  {t: 1.4, pos: [1.9, 1.75, 3.7], look: 'hands', fov: 38, ease: 'snap'}, {t: 1.68, pos: [1.7, 1.72, 3.2], look: 'hands', fov: 34, ease: 'in_out'},
   {t: 1.7, pos: [-22.0, 7.0, 2.0], look: [0.0, 2.0, 14.0], fov: 56, ease: 'snap'}, {t: 3.0, pos: [-22.0, 7.5, 12.0], look: [0.0, 1.6, 28.0], fov: 58, ease: 'in_out'},
   {t: 3.4, pos: [-22.0, 7.6, 13.0], look: [0.0, 1.6, 29.0], fov: 58, ease: 'linear'}];
 const POST = [{t: 0, lb: 0.12, sat: 0.6}, {t: 1.4, sat: 0.3}, {t: 3.0, lb: 0, sat: 1}];

@@ -6,10 +6,6 @@
  ["hold_t12", 12, {"move": "blue_hold"}],
  ["hold_t34", 34, {"move": "blue_hold"}],
  ["hold_t58", 58, {"move": "blue_hold"}],
- ["red_t08", 8, {"move": "red"}],
- ["red_t15", 15, {"move": "red"}],
- ["red_t20", 20, {"move": "red"}],
- ["red_t25", 25, {"move": "red"}],
  ["mb_t14", 14, {"move": "maximum_blue"}],
  ["mb_t50", 50, {"move": "maximum_blue"}],
  ["mb_t100", 100, {"move": "maximum_blue"}],
@@ -21,4 +17,9 @@
  ["hp_c38", 38, {"move": "hollow_purple", "cine": true}],
  ["hp_c48", 48, {"move": "hollow_purple", "cine": true}],
  ["hp_o18", 18, {"move": "hollow_purple", "cine": false}],
- ["hp_o31", 31, {"move": "hollow_purple", "cine": false}]]
+ ["hp_o31", 31, {"move": "hollow_purple", "cine": false}],
+ ["red_t19", 19, {"move": "red"}],
+ ["red_t21", 21, {"move": "red"}],
+ ["red_t24", 24, {"move": "red"}],
+ ["red_t30", 30, {"move": "red"}],
+ ["hold_far_t40", 40, {"move": "blue_hold", "theta": 1.25, "phi": 0.12, "dist": 10}]]
