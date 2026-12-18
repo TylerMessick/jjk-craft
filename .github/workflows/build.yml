@@ -127,7 +127,19 @@ jobs:
             mkdir -p /tmp/logs/techbar && for f in /tmp/logs/screenshots/*techbar*.png /tmp/logs/screenshots/*fizzle*.png; do [ -f "$f" ] && convert "$f" -crop 400x150+880+570 +repage -filter point -resize 300% "/tmp/logs/techbar/$(basename "$f")"; done
             montage /tmp/logs/techbar/*.png -tile 2x -geometry +4+4 /tmp/logs/techbar-montage.png || true
           fi
-          if ls /tmp/logs/screenshots/*.png >/dev/null 2>&1; then montage /tmp/logs/screenshots/*.png -tile 4x -geometry 480x270+2+2 -title "${GITHUB_SHA::8}" -quality 80 /tmp/logs/montage.jpg || true; fi
+          if ls /tmp/logs/screenshots/*.png >/dev/null 2>&1; then
+            montage /tmp/logs/screenshots/*.png -tile 4x -geometry 480x270+2+2 -title "${GITHUB_SHA::8}" -quality 80 /tmp/logs/montage.jpg || true
+            # one labelled montage per smoke section (0x/1x M0-M1, 4x Limitless, 5x Ten Shadows, 6x Straw Doll)
+            python3 tools/smoke_sections.py montage /tmp/logs/screenshots /tmp/logs "${GITHUB_SHA::8}" || true
+          fi
+          # GitHub refuses files over 100 MB: re-encode any big PNG as JPEG, drop anything still too big (and say so)
+          find /tmp/logs -type f -size +95M | while read -r f; do
+            case "$f" in *.png) convert "$f" -quality 80 "${f%.png}.jpg" && rm -f "$f" && f="${f%.png}.jpg";; esac
+            if [ -f "$f" ] && [ "$(stat -c%s "$f")" -gt 99000000 ]; then
+              echo "dropped $(basename "$f") ($(stat -c%s "$f") bytes, over GitHub's file limit)" | tee -a /tmp/logs/smoke-check.txt; rm -f "$f"
+            fi
+          done
+          du -sh /tmp/logs; find /tmp/logs -maxdepth 1 -type f -printf '%s %f\n' | sort -n | tail -6
           git config user.name ci && git config user.email ci@users.noreply.github.com
           SUF=""; [ "$GITHUB_REF_NAME" != "main" ] && SUF="-$GITHUB_REF_NAME"
           git checkout --orphan "smoke-log$SUF"

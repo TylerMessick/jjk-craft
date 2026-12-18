@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0 (M1)",
+  "version": "0.2.0 (M2)",
   "technique_milestone": {
     "limitless": "M2",
     "ten_shadows": "M2",
@@ -31,7 +31,7 @@
       "id": "M2",
       "name": "First techniques",
       "done": false,
-      "note": "Limitless, Ten Shadows, Straw Doll, Hollow Purple cinematic, hand signs"
+      "note": "Limitless, Ten Shadows (no Mahoraga), Straw Doll: 15 moves, Hollow Purple and Resonance cinematics, hand signs"
     },
     {
       "id": "M3",
