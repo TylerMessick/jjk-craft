@@ -67,6 +67,26 @@ final class TsDraw {
     enum Pass { RIM, INK }
 
     /** One irregular ink blob, rim glow pass or ink pass, every vertex on the ground. */
+    /** Set while a shape that follows a moving body (Shadow Travel's pool) is drawn: see {@link #ground}. */
+    private static boolean follow;
+
+    /**
+     * A point snapped onto the ground. Fixed shapes use the canvas's per-column cache. A shape that follows a body up and
+     * down steps samples per block level of the body instead (the shared cache keeps the height a column was first
+     * sampled from, which can be a level below), searches from 2.5 above so a pool reaching two steps up finds the upper
+     * tread, and takes the highest ground within 0.15, so where it crosses a riser it pours over the edge just in front
+     * of the riser instead of cutting into the step.
+     */
+    static Vec3 ground(FxCanvas c, Vec3 off, float lift) {
+        if (!follow) return c.onGround(off, lift);
+        int key = (1 << 23) | ((Mth.floor(c.world.y + off.y) & 0x7F) << 16) | (c.fx.getId() & 0xFFFF);
+        double wx = c.world.x + off.x, wz = c.world.z + off.z, ny = c.world.y + off.y + 1.0;
+        float g = -Float.MAX_VALUE;
+        for (int i = 0; i < 4; i++)
+            g = Math.max(g, com.tylermessick.jjkcraft.client.spell.Terrain.groundY(key, wx + (i < 2 ? -0.15 : 0.15), wz + ((i & 1) == 0 ? -0.15 : 0.15), ny));
+        return new Vec3(off.x, g - c.world.y + lift, off.z);
+    }
+
     static void blobShape(FxCanvas c, Vec3 ctr, double r, int seed, double grow, double stretchAng, double stretch, Pass pass, float alpha, int segs) {
         Pal pal = c.pal;
         double[][] rings;
@@ -87,7 +107,7 @@ final class TsDraw {
         for (int i = 0; i <= segs; i++) {
             double th = i / (double) segs * 6.2832, m = blob(th, seed, c.age, grow, stretchAng, stretch) * r;
             double cx = Math.cos(th) * m, cz = Math.sin(th) * m;
-            for (int k = 0; k < fr.length; k++) pts[k][i] = c.onGround(ctr.add(cx * fr[k], 0, cz * fr[k]), lift);
+            for (int k = 0; k < fr.length; k++) pts[k][i] = ground(c, ctr.add(cx * fr[k], 0, cz * fr[k]), lift);
         }
         for (int k = 0; k < rings.length; k++) {
             for (int i = 0; i < segs; i++) c.quad(l, pts[k][i], pts[k][i + 1], pts[k + 1][i + 1], pts[k + 1][i], cols[k]);
@@ -146,7 +166,7 @@ final class TsDraw {
             Vec3 prev = null;
             for (int j = 0; j <= 6; j++) {
                 double th = a0 + span * j / 6, m = blob(th, seed, a, grow, dirAng, stretch) * r * f;
-                Vec3 q = c.onGround(v(Math.cos(th) * m, 0, Math.sin(th) * m), 0.04f);
+                Vec3 q = ground(c, v(Math.cos(th) * m, 0, Math.sin(th) * m), 0.04f);
                 int col = argb((float) (0.18 * alpha * Math.sin(j / 6.0 * Math.PI + 0.3)), light);
                 if (prev != null) c.ribbon(Layer.HOT, prev, q, 0.05f, 0.05f, col, col);
                 prev = q;
@@ -160,7 +180,7 @@ final class TsDraw {
             Vec3 prev = null;
             for (int j = 0; j <= 40; j++) {
                 double th = j / 40.0 * 6.2832, m = blob(th, seed, a, grow, dirAng, stretch) * r * f;
-                Vec3 q = c.onGround(v(Math.cos(th) * m, 0, Math.sin(th) * m), 0.045f);
+                Vec3 q = ground(c, v(Math.cos(th) * m, 0, Math.sin(th) * m), 0.045f);
                 if (prev != null) c.ribbon(Layer.HOT, prev, q, 0.04f, 0.04f, col, col);
                 prev = q;
             }
@@ -604,6 +624,15 @@ final class TsDraw {
 
     /** st_pool: the shadow the caster travels in, with a wake of ink behind it; ink climbs the body while sinking. */
     static void stPool(SpellFx fx, FxCanvas c) {
+        follow = true;
+        try {
+            stPoolDraw(fx, c);
+        } finally {
+            follow = false;
+        }
+    }
+
+    private static void stPoolDraw(SpellFx fx, FxCanvas c) {
         float a = c.age, R = c.size();
         int seed = c.style();
         Entity e = fx.follow();
@@ -615,7 +644,7 @@ final class TsDraw {
         for (int i = 1; i < hp.size(); i++) {
             Vec3 p = hp.get(i).subtract(c.world);
             double k = i / (double) hp.size();
-            wake.add(new W(v(p.x, 0, p.z), R * 0.7 * (1 - k * 0.85), seed + i));
+            wake.add(new W(p, R * 0.7 * (1 - k * 0.85), seed + i)); // keeps the height it was left at (steps)
         }
         Vec3 vel = hp.size() > 2 ? c.world.subtract(hp.get(2)) : Vec3.ZERO;
         double ang = Math.atan2(vel.z, vel.x), st = Math.min(0.45, vel.length() * 0.6);
@@ -629,7 +658,7 @@ final class TsDraw {
             float up = smooth(a / 5) * (1 - smooth((a - 7) / 7));
             for (int i = 0; i < 7; i++) {
                 double th = i / 7.0 * 6.2832 + 0.4 * hash(seed, i);
-                Vec3 b = c.onGround(v(Math.cos(th) * 0.36, 0, Math.sin(th) * 0.3), 0.02f);
+                Vec3 b = ground(c, v(Math.cos(th) * 0.36, 0, Math.sin(th) * 0.3), 0.02f);
                 double h = e.getBbHeight() * (0.5 + 0.4 * hash(seed, 9 + i)) * up;
                 if (h > 0.05) c.ribbon(Layer.INK, b, b.add(-Math.cos(th) * 0.12, h, -Math.sin(th) * 0.1), 0.2f, 0.02f, argb(0.92f, INK_DEEP), argb(0.85f, c.pal.dark()));
             }
@@ -638,6 +667,15 @@ final class TsDraw {
 
     /** st_rise: coming back up: the ink pours off the body into a pool that closes. */
     static void stRise(SpellFx fx, FxCanvas c) {
+        follow = true;
+        try {
+            stRiseDraw(fx, c);
+        } finally {
+            follow = false;
+        }
+    }
+
+    private static void stRiseDraw(SpellFx fx, FxCanvas c) {
         float a = c.age, R = c.size();
         int seed = c.style(), life = Math.max(8, fx.life());
         Entity e = fx.follow();
@@ -650,7 +688,7 @@ final class TsDraw {
         float down = smooth(a / 9);
         for (int i = 0; i < 9; i++) {
             double th = i / 9.0 * 6.2832 + 0.4 * hash(seed, i), top = e.getBbHeight() * (0.95 - 0.15 * hash(seed, 20 + i)) * (1 - down);
-            Vec3 b = c.onGround(v(Math.cos(th) * 0.38, 0, Math.sin(th) * 0.3), 0.02f);
+            Vec3 b = ground(c, v(Math.cos(th) * 0.38, 0, Math.sin(th) * 0.3), 0.02f);
             if (top > 0.05) c.ribbon(Layer.INK, b.add(0, top, 0), b, 0.05f, 0.22f, argb(0.85f, c.pal.dark()), argb(0.92f, INK_DEEP));
             double dt = a - 3 - hash(seed, 40 + i) * 4;
             if (dt > 0 && dt < 8) c.billboard(Layer.INK, b.add(0.1 * Math.cos(th), Math.max(0.05, e.getBbHeight() * 0.6 - 0.04 * dt * dt), 0.1 * Math.sin(th)), 0.05f, 45, argb(0.9f, INK_DEEP));
