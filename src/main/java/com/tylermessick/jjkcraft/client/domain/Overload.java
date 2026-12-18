@@ -104,7 +104,8 @@ public final class Overload {
     @SubscribeEvent
     static void onGui(RenderGuiEvent.Post e) {
         SpellFx fx = mine();
-        if (fx == null || DomainShaders.infoFlood == null) return;
+        // not over a locked cinematic (the expansion's title and reveal stay readable); it floods in when the lock ends
+        if (fx == null || DomainShaders.infoFlood == null || com.tylermessick.jjkcraft.client.cinematic.CinematicDirector.locked()) return;
         float partial = e.getPartialTick().getGameTimeDeltaPartialTick(true);
         float age = fx.tickCount + partial;
         float len = Math.max(1, fx.len());
@@ -117,6 +118,7 @@ public final class Overload {
         DomainDraw.set(sh, "Strength", strength);
         DomainDraw.set(sh, "Reduced", reduced ? 1 : 0);
         DomainDraw.set(sh, "Aspect", (float) w.getWidth() / Math.max(1, w.getHeight()));
+        e.getGuiGraphics().flush();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableDepthTest();

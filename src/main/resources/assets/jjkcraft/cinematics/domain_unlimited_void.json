@@ -34,7 +34,6 @@
   ],
   "sound": [
     { "t": 0.0, "event": "jjkcraft:domain.uv_cast" },
-    { "t": 0.6, "event": "jjkcraft:domain.barrier_close" },
     { "t": 1.6, "event": "jjkcraft:domain.uv_swell" },
     { "t": 3.0, "event": "jjkcraft:domain.uv_chime" },
     { "t": 0.05, "event": "jjkcraft:voice.domain_unlimited_void" }

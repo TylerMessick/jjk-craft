@@ -37,7 +37,15 @@ public final class Interiors {
         Vec3 c = ClientDomainState.center;
         double r = ClientDomainState.radius + 1.5;
         if (mc.player.position().distanceToSqr(c) > r * r) return "";
+        // the domain's own expansion cinematic still before its impact mark (the black frames): the place is still the world
+        var d = com.tylermessick.jjkcraft.client.cinematic.CinematicDirector.data();
+        if (d != null && d.id().equals("domain_" + path(ClientDomainState.domainId))
+                && com.tylermessick.jjkcraft.client.cinematic.CinematicDirector.time(0) < d.impact()) return "";
         return ClientDomainState.interior;
+    }
+
+    static String path(String id) {
+        return id.contains(":") ? id.substring(id.indexOf(':') + 1) : id;
     }
 
     public static boolean in(String interior) {

@@ -489,12 +489,6 @@ x = lp(noise(L), 400) * penv(L, [(0, 0), (0.35, 1), (L, 0)]) + sine(expsweep(70,
 M['domain/csg_pulse'] = norm(tame(x, 3000), 0.5)
 
 moveseed('domain_barrier')
-# close: ink rushing up from the ground and over, sealing with a deep hollow thump
-L = 1.4; n = int(SR * L)
-rushup = sweep_bp(noise(L), 150, 1600) * penv(L, [(0, 0), (0.9, 1), (1.05, 0.3), (L, 0)])
-gloop = bubbles(L, 30, 80, 400, 0.06) * penv(L, [(0, 0.3), (0.9, 1), (L, 0)])
-seal = place(np.zeros(n), thump(0.45, 80, 30, 0.2, 0.002) * 1.3 + lp(noise(0.45), 300) * env(int(SR * 0.45), 0.002, 0.15, 3) * 0.6, 0.95)
-M['domain/barrier_close'] = norm(tame(rushup * 0.8 + gloop * 0.5 + seal, 6000), 0.85)
 # crack: a hard glassy snap with a short ring
 L = 0.7; n = int(SR * L)
 x = burst(L, 0.02, 1500, 7000) * 1.2 + crackle(L, 500, 0.002) * env(n, 0, 0.2, 4) * 0.8
@@ -555,7 +549,7 @@ for mv in MOVE_IDS:
 assert all(f'{mv}/{l}' in S for mv in MOVE_IDS for l in ('cast', 'travel', 'impact'))
 # domains (M3 domain content): expansion casts and swells, interior ambience loops, sure-hit pulses, the barrier; empty voice slots
 for k in ['uv_cast', 'uv_swell', 'uv_chime', 'uv_ambience', 'uv_pulse', 'csg_cast', 'csg_swell', 'csg_ambience', 'csg_pulse',
-          'barrier_close', 'barrier_crack', 'barrier_shatter']:
+          'barrier_crack', 'barrier_shatter']:
     sj[f'domain.{k}'] = {'subtitle': f'subtitles.jjkcraft.domain.{k}', 'sounds': [f'jjkcraft:domain/{k}']}
 for v in ['domain_unlimited_void', 'domain_chimera_shadow_garden']:
     sj[f'voice.{v}'] = {'sounds': []}

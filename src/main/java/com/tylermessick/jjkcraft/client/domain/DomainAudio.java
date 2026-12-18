@@ -25,7 +25,7 @@ import java.util.function.BooleanSupplier;
 /**
  * Domain sound on the client: each interior's ambience loop while you are in it (Unlimited Void's choir-like pad; the
  * garden's drips and low liquid hum near its floor), and the barrier's positional cues from its synced state: the ink
- * rush when it starts to close, a crack each time it loses a chunk of hp, the shatter on collapse.
+ * crack each time it loses a chunk of hp and the glassy shower of shards on collapse.
  */
 @EventBusSubscriber(modid = JjkCraft.MOD_ID, value = Dist.CLIENT)
 public final class DomainAudio {
@@ -93,14 +93,9 @@ public final class DomainAudio {
             Seen was = BARRIERS.get(b.getId());
             Seen is = new Seen(b.phase(), b.hpFraction());
             now.put(b.getId(), is);
-            if (was == null) {
-                if (is.phase == S2CDomainState.BUILDING) at(b, DomainSounds.BARRIER_CLOSE.value(), 1.4f, 1f);
-                continue;
-            }
-            if (is.phase != was.phase) {
-                if (is.phase == S2CDomainState.BUILDING) at(b, DomainSounds.BARRIER_CLOSE.value(), 1.4f, 1f);
-                if (is.phase == S2CDomainState.COLLAPSE) at(b, DomainSounds.BARRIER_SHATTER.value(), 2.0f, 1f);
-            }
+            if (was == null) continue;
+            // the shards raining down as the shell breaks apart (the core plays its own close, hit, break and collapse)
+            if (is.phase != was.phase && is.phase == S2CDomainState.COLLAPSE) at(b, DomainSounds.BARRIER_SHATTER.value(), 1.6f, 1f);
             if (was.hp - is.hp >= 0.08f) at(b, DomainSounds.BARRIER_CRACK.value(), 1.2f, 0.9f + 0.3f * is.hp);
         }
         BARRIERS.clear();

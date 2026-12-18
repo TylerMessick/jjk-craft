@@ -419,12 +419,6 @@
       "jjkcraft:domain/csg_pulse"
     ]
   },
-  "domain.barrier_close": {
-    "subtitle": "subtitles.jjkcraft.domain.barrier_close",
-    "sounds": [
-      "jjkcraft:domain/barrier_close"
-    ]
-  },
   "domain.barrier_crack": {
     "subtitle": "subtitles.jjkcraft.domain.barrier_crack",
     "sounds": [

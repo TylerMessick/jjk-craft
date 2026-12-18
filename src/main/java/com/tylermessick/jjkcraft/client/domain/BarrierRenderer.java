@@ -59,8 +59,10 @@ public class BarrierRenderer extends EntityRenderer<BarrierEntity> {
         float age = mc.level == null ? 99 : mc.level.getGameTime() - e.phaseTick() + partial;
         Float cue = cinematicClose(e.ownerId(), partial);
         int ph = e.phase();
-        if (ph == S2CDomainState.BUILDING) return cue != null ? cue : Mth.clamp(age / CLOSE_T, 0, 1);
-        if (ph == S2CDomainState.CASTING || ph == S2CDomainState.CLASH) return cue != null ? cue : 0;
+        if (ph == S2CDomainState.COLLAPSE) return 1;
+        if (cue != null) return cue;
+        if (ph == S2CDomainState.BUILDING) return Mth.clamp(age / CLOSE_T, 0, 1);
+        if (ph == S2CDomainState.CASTING || ph == S2CDomainState.CLASH) return 0;
         return 1;
     }
 
@@ -90,10 +92,11 @@ public class BarrierRenderer extends EntityRenderer<BarrierEntity> {
         float crack = 1 - Mth.clamp(e.hpFraction(), 0, 1);
         if (ph == S2CDomainState.COLLAPSE) crack = Math.max(crack, 0.6f);
         float[] t = tint(e.domainId());
-        // the shell seen from within (the instance cell's shell, or anyone standing inside the world-side dome) is drawn as
-        // its faint inner face, so it never hides the view
+        // seen from within (the instance cell's shell from its occupants, or anyone inside the world-side dome) the shell is
+        // its faint inner face, so it never hides the view; seen from outside (a cinematic's wide shot of the cell's shell
+        // closing, or the cast site) it is the near-black dome
         net.minecraft.world.phys.Vec3 camPos = this.entityRenderDispatcher.camera.getPosition();
-        boolean innerView = e.inner() || camPos.distanceToSqr(e.getPosition(partial)) < (double) r * r;
+        boolean innerView = camPos.distanceToSqr(e.getPosition(partial)) < (double) r * r;
         var sh = DomainShaders.barrier;
         if (sh != null && shatter < 1) {
             DomainDraw.set(sh, "Time", Interiors.seconds(partial));

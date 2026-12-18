@@ -12,8 +12,9 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 import java.util.List;
 
 /**
- * Sound events of the domain content (tools/sound/gen.py, "domains" block): expansion casts, the barrier closing,
- * cracking and shattering, each interior's ambience loop, the sure-hit pulses, and empty voice slots.
+ * Sound events of the domain content (tools/sound/gen.py, "domains" block): expansion casts and swells, the barrier
+ * cracking and shattering (the core owns its closing, hits, break and collapse), each interior's ambience loop, the
+ * sure-hit pulses, and empty voice slots.
  */
 @EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public final class DomainSounds {
@@ -22,7 +23,7 @@ public final class DomainSounds {
     static final List<String> NAMES = List.of(
             "domain.uv_cast", "domain.uv_swell", "domain.uv_chime", "domain.uv_ambience", "domain.uv_pulse",
             "domain.csg_cast", "domain.csg_swell", "domain.csg_ambience", "domain.csg_pulse",
-            "domain.barrier_close", "domain.barrier_crack", "domain.barrier_shatter",
+            "domain.barrier_crack", "domain.barrier_shatter",
             "voice.domain_unlimited_void", "voice.domain_chimera_shadow_garden");
 
     public static final DeferredHolder<SoundEvent, SoundEvent> UV_CAST = h("domain.uv_cast");
@@ -34,7 +35,6 @@ public final class DomainSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> CSG_SWELL = h("domain.csg_swell");
     public static final DeferredHolder<SoundEvent, SoundEvent> CSG_AMBIENCE = h("domain.csg_ambience");
     public static final DeferredHolder<SoundEvent, SoundEvent> CSG_PULSE = h("domain.csg_pulse");
-    public static final DeferredHolder<SoundEvent, SoundEvent> BARRIER_CLOSE = h("domain.barrier_close");
     public static final DeferredHolder<SoundEvent, SoundEvent> BARRIER_CRACK = h("domain.barrier_crack");
     public static final DeferredHolder<SoundEvent, SoundEvent> BARRIER_SHATTER = h("domain.barrier_shatter");
 

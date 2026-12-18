@@ -84,7 +84,10 @@ public final class FreezeInfo implements SureHit {
                 if (!gone && now < h.until) release(e);
                 if (h.fx != null && !h.fx.isRemoved()) h.fx.discard();
                 it.remove();
+                continue;
             }
+            // something else let go of the hold early (a cinematic lock ending releases its participants): hold again
+            if (!Freeze.isFrozen(e)) Freeze.hold(e, h.until, Freeze.Kind.HITSTOP);
         }
     }
 
