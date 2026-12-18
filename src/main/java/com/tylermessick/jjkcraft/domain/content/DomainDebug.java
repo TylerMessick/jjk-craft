@@ -1,7 +1,6 @@
 package com.tylermessick.jjkcraft.domain.content;
 
 import com.google.gson.JsonElement;
-import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -13,9 +12,7 @@ import com.tylermessick.jjkcraft.domain.DomainView;
 import com.tylermessick.jjkcraft.domain.SureHit;
 import com.tylermessick.jjkcraft.domain.SureHits;
 import com.tylermessick.jjkcraft.entity.TrainingDummy;
-import com.tylermessick.jjkcraft.entity.domain.BarrierEntity;
 import com.tylermessick.jjkcraft.net.S2CDomainState;
-import com.tylermessick.jjkcraft.registry.ModRegistries;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -46,8 +43,6 @@ import java.util.Map;
  * interval_t to everyone in radius 12 without a counter, S2C_DomainState ACTIVE to the players in it (so the interior
  * shows), COLLAPSE for the last 10 ticks, then NONE;</li>
  * <li>/jjk debug shikigami_restore: brings every destroyed shikigami back and undoes Totality;</li>
- * <li>/jjk debug barrier &lt;domain&gt; &lt;x y z&gt; &lt;radius&gt; &lt;phase&gt; &lt;hp&gt; &lt;inner&gt;: a barrier entity with
- * that synced state (phase 3 BUILDING, 4 ACTIVE, 5 COLLAPSE), removed after 200 ticks;</li>
  * </ul>
  */
 @EventBusSubscriber(modid = JjkCraft.MOD_ID)
@@ -83,8 +78,6 @@ public final class DomainDebug {
     }
 
     private static final List<StandIn> RUNNING = new ArrayList<>();
-    private static final List<BarrierEntity> BARRIERS = new ArrayList<>();
-    private static final Map<BarrierEntity, Long> BARRIER_END = new java.util.IdentityHashMap<>();
 
     @SubscribeEvent
     static void onCommands(RegisterCommandsEvent e) {
@@ -99,12 +92,8 @@ public final class DomainDebug {
                     sd.destroyedUntil.clear();
                     sd.totality = false;
                     return 1;
-                }))
-                .then(Commands.literal("barrier").then(Commands.argument("domain", StringArgumentType.word())
-                        .then(Commands.argument("x", FloatArgumentType.floatArg()).then(Commands.argument("y", FloatArgumentType.floatArg())
-                                .then(Commands.argument("z", FloatArgumentType.floatArg()).then(Commands.argument("radius", FloatArgumentType.floatArg(1, 64))
-                                        .then(Commands.argument("phase", IntegerArgumentType.integer(0, 5)).then(Commands.argument("hp", FloatArgumentType.floatArg(0, 1))
-                                                .then(Commands.argument("inner", IntegerArgumentType.integer(0, 1)).executes(DomainDebug::barrier))))))))))));
+                }))));
+
     }
 
     private static int run(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
@@ -188,33 +177,6 @@ public final class DomainDebug {
             }
             s.sh().tick(s, s.params());
         }
-        Iterator<BarrierEntity> bi = BARRIERS.iterator();
-        while (bi.hasNext()) {
-            BarrierEntity b = bi.next();
-            Long end = BARRIER_END.get(b);
-            if (b.isRemoved() || end == null || b.level().getGameTime() >= end) {
-                if (!b.isRemoved()) b.discard();
-                BARRIER_END.remove(b);
-                bi.remove();
-            }
-        }
-    }
-
-    private static int barrier(CommandContext<CommandSourceStack> c) {
-        ServerLevel level = c.getSource().getLevel();
-        BarrierEntity b = new BarrierEntity(ModRegistries.DOMAIN_BARRIER.get(), level);
-        b.setPos(FloatArgumentType.getFloat(c, "x"), FloatArgumentType.getFloat(c, "y"), FloatArgumentType.getFloat(c, "z"));
-        b.setDomainId(JjkCraft.id(StringArgumentType.getString(c, "domain")).toString());
-        b.setRadius(FloatArgumentType.getFloat(c, "radius"));
-        b.setHpFraction(FloatArgumentType.getFloat(c, "hp"));
-        b.setPhase(IntegerArgumentType.getInteger(c, "phase"), (int) level.getGameTime());
-        Entity src = c.getSource().getEntity();
-        b.setOwnerId(src == null ? -1 : src.getId());
-        b.setInner(IntegerArgumentType.getInteger(c, "inner") == 1);
-        level.addFreshEntity(b);
-        BARRIERS.add(b);
-        BARRIER_END.put(b, level.getGameTime() + 200);
-        return 1;
     }
 
     /** Ends every stand-in (server stop). */
@@ -222,7 +184,5 @@ public final class DomainDebug {
     static void onStopping(net.neoforged.neoforge.event.server.ServerStoppingEvent e) {
         for (StandIn s : RUNNING) if (s.running) s.sh().stop(s, s.params());
         RUNNING.clear();
-        BARRIERS.clear();
-        BARRIER_END.clear();
     }
 }

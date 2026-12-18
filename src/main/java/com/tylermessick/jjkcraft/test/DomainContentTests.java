@@ -104,8 +104,9 @@ public final class DomainContentTests {
             h.assertTrue(FreezeInfo.frozen(golem), "a mob is frozen");
             h.assertTrue(CastPipeline.validate(victim, victim.getData(ModAttachments.SORCERER),
                     Moves.get(victim.registryAccess(), "divine_dogs").orElseThrow()) == Reject.CINEMATIC, "a frozen player cannot cast");
-            List<SpellFx> fx = h.getLevel().getEntitiesOfClass(SpellFx.class, victim.getBoundingBox().inflate(2), f -> "uv_overload".equals(f.kind()) && f.followId() == victim.getId());
-            h.assertTrue(fx.size() == 1, "one overload shape follows the frozen player, found " + fx.size());
+            // (a test player is not in the level, so a shape that follows it goes at once; the golem's stays)
+            List<SpellFx> fx = h.getLevel().getEntitiesOfClass(SpellFx.class, golem.getBoundingBox().inflate(3), f -> "uv_overload".equals(f.kind()) && f.followId() == golem.getId());
+            h.assertTrue(fx.size() == 1, "one overload shape follows the frozen golem, found " + fx.size());
             // owner immune: a hit from a body it holds does nothing; from anyone else it lands
             float hp = owner.getHealth();
             owner.hurt(h.getLevel().damageSources().mobAttack(golem), 4f);
