@@ -1,0 +1,13 @@
+{
+  "id": "unlimited_void",
+  "technique": "limitless",
+  "type": "closed",
+  "ce": 500,
+  "base_refinement": 12,
+  "barrier_hp": { "inside": 400, "outside": 120 },
+  "interior": "jjkcraft:void_starfield",
+  "sure_hit": { "executor": "freeze_info", "interval_t": 20, "params": { "mob_freeze": "full", "player_on_t": 80, "player_off_t": 20 } },
+  "rules": ["owner_immune_from_frozen"],
+  "cinematic": "jjkcraft:domain_unlimited_void",
+  "hand_sign": "enmaten"
+}

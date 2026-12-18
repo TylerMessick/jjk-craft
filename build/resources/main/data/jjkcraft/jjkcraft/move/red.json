@@ -1,0 +1,36 @@
+{
+  "id": "red",
+  "technique": "limitless",
+  "slot": "c",
+  "unlock": {
+    "grade": 1,
+    "fingers": 0
+  },
+  "input": "charge",
+  "charge_t": 16,
+  "ce": 70,
+  "cooldown_t": 200,
+  "executor": "push_beam",
+  "params": {
+    "damage": 14,
+    "length": 30,
+    "radius": 1.2,
+    "knockback": 20,
+    "break_hardness": 3,
+    "break_budget": 90,
+    "hitstop_t": 5
+  },
+  "tags": [
+    "terrain_breaking"
+  ],
+  "anim": {
+    "cast": "jjkcraft:red_charge"
+  },
+  "vfx": "red",
+  "sounds": {
+    "cast": "jjkcraft:red.cast",
+    "travel": "jjkcraft:red.travel",
+    "impact": "jjkcraft:red.impact",
+    "voice": "jjkcraft:voice.red"
+  }
+}
