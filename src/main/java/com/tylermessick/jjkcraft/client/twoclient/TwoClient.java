@@ -121,7 +121,11 @@ public final class TwoClient {
                     }
                 }
             }
-            case WAITING, RUNNING, FINISHING -> inWorld(mc);
+            case WAITING, RUNNING, FINISHING -> {
+                // keep the chat empty so command feedback never covers a screenshot (announcements are read on arrival)
+                if (mc.level != null) mc.gui.getChat().clearMessages(false);
+                inWorld(mc);
+            }
             default -> {}
         }
     }

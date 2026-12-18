@@ -51,7 +51,7 @@ PY
 
 # ---- clients: no onboarding, no pause on focus loss, silent
 for c in A B; do
-  printf 'onboardAccessibility:false\npauseOnLostFocus:false\nnarrator:0\nsoundCategory_master:0.0\nguiScale:2\ntutorialStep:none\njoinedFirstServer:true\nskipMultiplayerWarning:true\nrenderDistance:6\nsimulationDistance:6\nmaxFps:30\nchatOpacity:0.0\ntextBackgroundOpacity:0.0\n' > "$OUT/$c/options.txt"
+  printf 'onboardAccessibility:false\npauseOnLostFocus:false\nnarrator:0\nsoundCategory_master:0.0\nguiScale:2\ntutorialStep:none\njoinedFirstServer:true\nskipMultiplayerWarning:true\nrenderDistance:6\nsimulationDistance:6\nmaxFps:30\n' > "$OUT/$c/options.txt"
 done
 
 # ---- launch scripts (what runTwoServer / runTwoClientA / runTwoClientB would run), built once
