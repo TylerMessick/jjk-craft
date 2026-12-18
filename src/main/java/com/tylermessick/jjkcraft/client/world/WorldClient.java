@@ -36,14 +36,13 @@ public final class WorldClient {
     static void onDebugText(CustomizeGuiOverlayEvent.DebugText e) {
         Minecraft mc = Minecraft.getInstance();
         if (ne == null || mc.player == null || !mc.getDebugOverlay().showDebugScreen()) return;
-        e.getLeft().add("");
-        e.getLeft().add(readout(ne).getString());
-        if (ne.pinned()) {
-            e.getLeft().add("  (pinned by /jjk ne set)");
-        } else {
-            e.getLeft().add(String.format("  villagers %d, deaths %d, night %d, structures %d, exorcised -%d",
-                    ne.villagers(), ne.deaths(), ne.night(), ne.structures(), ne.relief()));
-        }
+        // near the top of the left column, under the version and fps lines, where it is read at a glance
+        var left = e.getLeft();
+        int at = Math.min(2, left.size());
+        left.add(at, "");
+        left.add(at + 1, readout(ne).getString());
+        left.add(at + 2, ne.pinned() ? "  (pinned by /jjk ne set)" : String.format("  villagers +%d, deaths +%d, night +%d, structures +%d, exorcised -%d",
+                ne.villagers(), ne.deaths(), ne.night(), ne.structures(), ne.relief()));
     }
 
     /** "Negative Energy 42 / 100: Grade 3 curses" */

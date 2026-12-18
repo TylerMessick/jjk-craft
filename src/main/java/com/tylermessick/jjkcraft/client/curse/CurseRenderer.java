@@ -63,7 +63,11 @@ public class CurseRenderer extends GeoEntityRenderer<CurseEntity> {
         float t = e.tickCount + pt + e.getId() * 13.7f;
         shimmerAlpha = 0.16f + 0.05f * Mth.sin(t * 0.21f);
         if (e.isDeadOrDying()) shimmerAlpha *= Math.max(0, 1 - e.deathTime / (float) e.deathHoldTicks());
-        super.render(e, yaw, pt, ps, type -> new Haze(buf.getBuffer(type), t), light);
+        try {
+            super.render(e, yaw, pt, ps, type -> new Haze(buf.getBuffer(type), t), light);
+        } finally {
+            shimmer = false;
+        }
     }
 
     @Override
@@ -80,6 +84,11 @@ public class CurseRenderer extends GeoEntityRenderer<CurseEntity> {
     public void applyRenderLayers(PoseStack ps, CurseEntity e, BakedGeoModel model, RenderType type, MultiBufferSource buf,
                                   VertexConsumer vc, float pt, int light, int overlay) {
         if (!shimmer) super.applyRenderLayers(ps, e, model, type, buf, vc, pt, light, overlay);
+    }
+
+    @Override
+    public java.util.List<software.bernie.geckolib.renderer.layer.GeoRenderLayer<CurseEntity>> getRenderLayers() {
+        return shimmer ? java.util.List.of() : super.getRenderLayers();
     }
 
     @Override
