@@ -29,7 +29,7 @@ final class SmokeCursesLow {
 
     static final List<Spec> SPECS = List.of(
             new Spec("fly_head", 1.2, 2.6, 2.6, 120, "nip"),
-            new Spec("crawling_mouth", 0, 3.4, 3.6, 120, "lunge"),
+            new Spec("crawling_mouth", 0, 3.4, 3.6, 200, "lunge"),
             new Spec("grass_lurker", 0, 3.4, 5.5, 140, "snare"),
             new Spec("jar_head", 0, 3.4, 3.1, 160, "spill"),
             new Spec("lamp_moth", 2.2, 3.4, 3.2, 180, "dust"),
@@ -38,7 +38,7 @@ final class SmokeCursesLow {
             new Spec("hospital_hand", 0, 5.0, 4.4, 160, "grab"),
             new Spec("stair_crawler", 0, 4.2, 4.5, 220, "pounce"),
             new Spec("bus_stop_mother", 0, 5.2, 6.0, 200, "embrace"),
-            new Spec("mirror_twin", 0, 3.6, 2.4, 140, "mirror"),
+            new Spec("mirror_twin", 0, 3.6, 2.4, 180, "mirror"),
             new Spec("school_bell", 0, 4.2, 4.0, 140, "toll"));
 
     static void scene(Minecraft mc) {

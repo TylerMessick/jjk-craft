@@ -15,8 +15,8 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Mirror Twin (Grade 3, ai mirror_copy): your reflection. Within a couple of blocks it keeps facing you and copies your
  * sidesteps as a reflection would. It remembers the last blow you landed on it and answers with that same blow (clip
- * "attack_mirror", contact 8 t, damage = your last hit, 2 to 9). A quarter of your blows it reflects instead (clip
- * "reflect"): it takes half and half comes back at you.
+ * "attack_mirror", contact 8 t, damage = your last hit, 2 to 9). A quarter of your blows (never a killing one) it
+ * reflects instead (clip "reflect"): it takes half and half comes back at you, at most 6.
  */
 public final class MirrorTwin {
     private MirrorTwin() {}
@@ -48,11 +48,12 @@ public final class MirrorTwin {
                 var st = e.state();
                 st.putFloat("copy", Mth.clamp(amount, 2f, 9f));
                 long now = LowKit.now(e);
-                if (now >= st.getLong("reflectReady") && !st.getBoolean("swing") && e.getRandom().nextFloat() < 0.25f) {
+                // never reflects a killing blow; what comes back is capped (Grade 3: a blow, not an execution)
+                if (amount < e.getHealth() && now >= st.getLong("reflectReady") && !st.getBoolean("swing") && e.getRandom().nextFloat() < 0.25f) {
                     st.putLong("reflectReady", now + 60);
                     e.playAction("reflect");
                     LowKit.sound(e, "reflect", 1.2f, 1f);
-                    p.hurt(e.damageSources().thorns(e), amount * 0.5f);
+                    p.hurt(e.damageSources().thorns(e), Math.min(amount * 0.5f, 6f));
                     if (e.level() instanceof ServerLevel sl)
                         LowKit.line(sl, LowKit.dust(0xDFFAFF, 1.0f), e.position().add(0, 1.2, 0), p.position().add(0, 1.2, 0), 0.3, Vec3.ZERO, 0);
                     return amount * 0.5f;
