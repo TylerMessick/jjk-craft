@@ -575,6 +575,11 @@ x += lp(noise(1.0), 500) * penv(1.0, [(0, 0.9), (1.0, 0)]) * 0.5
 x += harm(expsweep(330, 150, 1.0, 0.7), 6, 1.2) * penv(1.0, [(0, 0.8), (1.0, 0)]) * 0.4
 C['rct_heal/lock'] = norm(tame(sat(x, 1.4), 5000), 0.75)
 S.update(C)
+# M4 curses, Grades 4 and 3 (tools/sound/curses_low.py): ambient / attack / hurt / death and signature extras
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import curses_low
+CL = curses_low.build(globals())
+S.update(CL)
 
 os.makedirs(os.path.join(OUT, 'sounds'), exist_ok=True)
 def decoded(f): return subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-f', 's16le', '-'], capture_output=True, check=True).stdout
@@ -630,5 +635,7 @@ for k in ['uv_cast', 'uv_swell', 'uv_chime', 'uv_ambience', 'uv_pulse', 'csg_cas
     sj[f'domain.{k}'] = {'subtitle': f'subtitles.jjkcraft.domain.{k}', 'sounds': [f'jjkcraft:domain/{k}']}
 for v in ['domain_unlimited_void', 'domain_chimera_shadow_garden']:
     sj[f'voice.{v}'] = {'sounds': []}
+for name in CL:  # curse/<id>/<layer> -> event curse.<id>.<layer>
+    k = name.replace('/', '.'); sj[k] = {'subtitle': f'subtitles.jjkcraft.{k}', 'sounds': [f'jjkcraft:{name}']}
 json.dump(sj, open(os.path.join(OUT, 'sounds.json'), 'w'), indent=2)
 print('sounds:', ', '.join(S))
