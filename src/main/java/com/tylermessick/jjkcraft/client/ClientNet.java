@@ -44,6 +44,7 @@ public final class ClientNet {
 
     public static void onFx(S2CFxSpawn p) {
         ClientFx.spawn(p);
+        com.tylermessick.jjkcraft.client.twoclient.TwoClient.onFx(p);
     }
 
     public static void onCinematicStart(S2CCinematicStart p) {
