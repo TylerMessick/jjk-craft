@@ -249,17 +249,17 @@ public final class ClientFx {
         // flickering outline shows around the silhouette
         Vec3 away = new Vec3(view.x, 0, view.z);
         away = away.lengthSqr() < 1e-6 ? Vec3.ZERO : away.normalize().scale(0.32);
-        float sheetHw = silhouette(0.6f, side, bodyYaw) * s + 0.1f;
+        float sheetHw = silhouette(0.6f, side, bodyYaw) * s + 0.2f;
         int cols = 5;
         for (int c = 0; c < cols; c++) {
             float u = (c + 0.5f) / cols * 2 - 1;
             Vec3 at = base.add(away).add(side.scale(u * sheetHw)).add(0, -0.05, 0);
             float wob = 0.92f + 0.08f * Mth.sin(time * 0.45f + c * 1.7f);
-            float w = sheetHw * 2 / cols * 1.7f, th = (h + 0.45f) * (1f - 0.12f * Math.abs(u)) * wob;
+            float w = sheetHw * 2 / cols * 1.8f, th = (h + 0.6f) * (1f - 0.12f * Math.abs(u)) * wob;
             int frame = Math.floorMod((int) (time * 0.55f) + c * 3, FLAME_FRAMES);
-            billboard(body, m, camPos, at, left, up, w, th, frame, 0.7f);
+            billboard(body, m, camPos, at, left, up, w, th, frame, 0.75f);
             rimTint();
-            billboard(rim, m, camPos, at, left, up, w, th, frame, 0.65f);
+            billboard(rim, m, camPos, at, left, up, w, th, frame, 0.85f);
             noTint();
         }
         int per = 11;

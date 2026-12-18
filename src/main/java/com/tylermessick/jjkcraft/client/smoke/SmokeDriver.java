@@ -155,7 +155,9 @@ public final class SmokeDriver {
         });
         add(10, () -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
         add(6, () -> shot("10_reinforced_aura_front"));
+        add(2, () -> turn(mc, 55));
         add(4, () -> shot("11_reinforced_aura_front_b"));
+        add(2, () -> turn(mc, -55));
         add(6, () -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
         add(8, () -> shot("12_reinforced_first_person"));
         add(2, () -> attackDummy(mc));
@@ -216,5 +218,17 @@ public final class SmokeDriver {
             Files.writeString(p, s + "\n", StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException ignored) {
         }
+    }
+
+    /** Turn the player in place (head and body) so the aura is seen at an angle. */
+    private static void turn(Minecraft mc, float deg) {
+        if (mc.player == null) return;
+        float y = mc.player.getYRot() + deg;
+        mc.player.setYRot(y);
+        mc.player.yRotO = y;
+        mc.player.yBodyRot = y;
+        mc.player.yBodyRotO = y;
+        mc.player.yHeadRot = y;
+        mc.player.yHeadRotO = y;
     }
 }
