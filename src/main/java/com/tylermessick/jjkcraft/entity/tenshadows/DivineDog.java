@@ -93,6 +93,10 @@ public class DivineDog extends Shikigami {
     @Override
     protected int summonAnimTicks() { return totality() ? 43 : 37; }
 
+    // run clip: a 0.5 s gallop of about 2.2 blocks (Totality 0.59 s, 3.4 blocks); walk: 1 s, about 1.3 blocks
+    @Override protected double strideRun() { return totality() ? 0.29 : 0.22; }
+    @Override protected double strideWalk() { return totality() ? 0.09 : 0.065; }
+
     @Override
     protected void activeTick() {
         if (biteCd > 0) biteCd--;

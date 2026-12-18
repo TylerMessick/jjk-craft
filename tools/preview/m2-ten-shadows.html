@@ -953,6 +953,23 @@ const MOVES = [
     return {focus: pg.add(v3(0, 0.8, 0)), dist: 7, theta: 0.7, phi: 0.5};
   },
 },
+{
+  id: 'closeup', name: 'Close-up: the dogs', len: 120,
+  beats: [[0, 'The white dog, the black dog and Totality side by side in their idle, turning slowly: muzzle, mane, legs and markings up close.']],
+  run(t, F, fx) {
+    caster.g.visible = false;
+    const S = window.STUDIO;
+    if (S) {
+      const e = ent('studio_' + S.tex, S.model, S.tex);
+      e.place(F.P(0, 0), S.yaw ?? (t * 3)); e.pose(S.anim || 'idle', (S.at ?? t) / 20);
+      return {focus: F.P(S.fz ?? 0, S.fx ?? 0).add(v3(0, S.fy ?? 0.9, 0)), dist: S.dist ?? 3.2, theta: S.theta ?? 0.4, phi: S.phi ?? 0.25};
+    }
+    const turn = 140 + t * 3;
+    [['cw', 'divine_dog', 'divine_dog_white', -2.6], ['cb', 'divine_dog', 'divine_dog_black', 0], ['ct', 'divine_dog_totality', 'divine_dog_totality', 3.2]]
+      .forEach(([k, m, tex, side]) => { const e = ent(k, m, tex); e.place(F.P(3, side), turn); e.pose('idle', t / 20); });
+    return {focus: F.P(3, 0.3).add(v3(0, 1.3, 0)), dist: 8.5, theta: 3.14, phi: 0.18};
+  },
+},
 ];
 
 // ======================================================================= toad tongue: same maths as client/tenshadows/ToadModel
@@ -1040,7 +1057,7 @@ const ready = (async () => {
   (window.SHOTS || []).forEach(([src, cap]) => { const f = document.createElement('figure'); f.innerHTML = '<img loading="lazy" src="' + src + '" alt="' + cap + '"><figcaption>' + cap + '</figcaption>'; shots.appendChild(f); });
 })();
 window.__jjk = {ready, frame, moves: MOVES.map(m => m.id),
-  set(v) { t = v; playing = false; }, opt(o) { if (o.move !== undefined) setMove(MOVES.findIndex(m => m.id === o.move)); if (o.angle !== undefined) ANGLE = o.angle; if (o.slope !== undefined && o.slope !== SLOPE) { SLOPE = o.slope; buildTerrain(); } if (o.night !== undefined) night = o.night; CAMOV = o.cam || {}; }};
+  set(v) { t = v; playing = false; }, opt(o) { if (o.move !== undefined) setMove(MOVES.findIndex(m => m.id === o.move)); if (o.angle !== undefined) ANGLE = o.angle; if (o.slope !== undefined && o.slope !== SLOPE) { SLOPE = o.slope; buildTerrain(); } if (o.night !== undefined) night = o.night; CAMOV = o.cam || {}; window.STUDIO = o.studio; }};
 }
 </script>
 </body>
