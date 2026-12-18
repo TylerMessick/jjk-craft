@@ -154,7 +154,7 @@ final class SmokeLimitless {
         add(6, () -> face(mc, 90, 4));
         add(2, () -> down("v"));
         add(2, () -> up("v"));
-        add(16, () -> shot("46a_maximum_blue_rise"));
+        add(16, () -> {}); // (no shot: the CI montage of every shot must stay under 100 MB)
         add(24, () -> { expect("maximum_blue"); shot("46b_maximum_blue_column"); });
         add(2, () -> turn(mc, 35));
         add(30, () -> shot("46c_maximum_blue_column_angle"));
@@ -173,7 +173,7 @@ final class SmokeLimitless {
             place(mc, 20, -2, 180, 0, BACK);
         });
         add(8, () -> face(mc, 180, 0));
-        add(4, () -> shot("47_purple_target"));
+        add(4, () -> {});
         add(2, () -> down("b"));
         add(3, () -> up("b"));
         add(2, () -> {
