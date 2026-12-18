@@ -263,13 +263,15 @@ final class SmokeHub {
             shot("84n_hub_bearer_drop");
             List<ItemEntity> items = mc.level.getEntitiesOfClass(ItemEntity.class, mc.player.getBoundingBox().inflate(30),
                     i -> i.getItem().getItem() instanceof CursedFingerItem);
-            log(!items.isEmpty() ? "SMOKE hub finger dropped" : "SMOKE FAIL hub no finger dropped");
+            boolean picked = mc.player.getInventory().items.stream().anyMatch(i -> i.getItem() instanceof CursedFingerItem);
+            log(!items.isEmpty() || picked ? "SMOKE hub finger dropped" + (picked ? " (picked up)" : "") : "SMOKE FAIL hub no finger dropped");
         });
         // ------------------------------------------------------------ back to the overworld for the next section
         add(10, () -> {
             mc.setCameraEntity(mc.player);
             cmd("kill @e[type=minecraft:armor_stand,tag=jjk_cam]");
             cmd("kill @e[type=item]");
+            for (int f = 1; f <= 3; f++) cmd("clear @s jjkcraft:cursed_finger_0" + f);
             for (String id : new String[]{"roppongi_lump", "hospital_hand", "stair_crawler", "bus_stop_mother", "mirror_twin", "school_bell"})
                 cmd("kill @e[type=jjkcraft:" + id + "]");
             cmd("execute in minecraft:overworld run tp @s 20 -60 0 -90 0");
