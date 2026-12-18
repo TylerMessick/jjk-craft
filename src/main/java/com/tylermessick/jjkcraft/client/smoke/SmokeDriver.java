@@ -219,6 +219,10 @@ public final class SmokeDriver {
         SmokeCounters.scene(mc);
         SmokeDomains.scene(mc);
         SmokeDomainContent.scene(mc);
+        SmokeShrine.scene(mc);
+        SmokeTechB.scene(mc);
+        SmokeTechC.scene(mc);
+        SmokeTechE.scene(mc);
         SmokeCursesLow.scene(mc);
         SmokeCursesHigh.scene(mc);
         SmokeProgression.scene(mc);

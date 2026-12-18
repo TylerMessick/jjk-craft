@@ -41,3 +41,33 @@ domain JSON 113-126), tools/spec/design.txt (Domains 395-460, interiors 765-775,
   m4-curses-low (G4+G3: 12 curses, data+lang+art+behaviours), m4-curses-high (G2, G1, Special except finger_bearer:
   11 curses), m4-hub (Tokyo Jujutsu High, missions, exams + ExamTests, Detention Center, Finger Bearer boss, Cursed
   Finger item).
+
+# M5 Remaining techniques: contract (branch m5, commit "M5 contract")
+
+Integration branch: m5 (the lead merges each owner's branch into it; main moves when m5 is green and checked).
+Already in the code: SorcererData.fingers / takeover / vows (VowInstance), technique JSONs for all 12 techniques with
+their domain ids, Moves/Executors/CastPipeline, TechniqueBootstrap (add one init + register line per technique package),
+SureHits.register (domain sure-hits, see domain/content/DomainContent), Interiors (client domain interiors),
+DomainCinematics, BarrierRenderer, the M4 Cursed Finger items (hub) and Finger Bearer. Awakening only rolls techniques
+that have moves in the data, so a technique becomes rollable the moment its move JSONs land.
+Smoke: one stub class per owner, wired in SmokeDriver after SmokeDomainContent. Shot prefixes (tools/smoke_sections.py
+PREFIX): sr shrine, fg fingers/takeover, cs cursed speech, ra ratio, bw boogie woogie, sm cursed spirit manipulation,
+bm blood, df disaster flames, it idle transfiguration, ds deadly sentencing, vt vows/tools/forge. Name shots
+<prefix>_NN_<what>. check_smoke counts "moves n/n" per technique section from SMOKE cast ok lines.
+
+## Owners
+- m5-shrine: Shrine (5 moves: dismantle, cleave, dismantle_web, fuga, world_cutting_slash per moves.csv), Malevolent
+  Shrine domain (open domain, no barrier; sure-hit slashes), Cursed Fingers for the Vessel (eat: unlock order 1,3,6,10,15,20;
+  non-Vessel takes 20 HP and the item is consumed), Takeover (fingers >= 15 rolls; 400t AI control; cannot die during it).
+  King's Vessel form waits for M7. PvP nerf from the Build spec section 9. Tests: FingerTests.nonVesselTakesDamage,
+  .unlockOrder; TakeoverTests.cannotDieDuringTakeover. Smoke: SmokeShrine (sr_, fg_).
+- m5-b: Cursed Speech (5), Ratio (4), Boogie Woogie (4), Cursed Spirit Manipulation (5; absorb, release, uzumaki,
+  prism_serpent mount and the roster use the M4 curse entities). No domains. Tests: SpeechTests.strainOverflowSilences,
+  BoogieTests.swapPreservesVelocity. Smoke: SmokeTechB (cs_, ra_, bw_, sm_).
+- m5-c: Blood Manipulation (4), Disaster Flames (4) + Coffin of the Iron Mountain, Idle Transfiguration (5) + Self-Embodiment
+  of Perfection (soul_touch sure-hit). Smoke: SmokeTechC (bm_, df_, it_).
+- m5-e: Deadly Sentencing (4) + its domain (trial sure-hit; the verdict reads the action logs), binding vows (vow
+  registry, time_vow, life_vow, break locks technique moves 24000t), the 13 cursed tools (Design tab's Cursed tools table)
+  and the Cursed Forge. Tests: VowTests.breakLocksTechniques, SentencingTests.verdictUsesLogs. Smoke: SmokeTechE (ds_, vt_).
+Every owner: a three.js preview page tools/preview/m5-<branch>.html for its moves (lead assembles the M5 page and codex),
+GameTests added to tools/required_tests.txt, all moves in the smoke scene with shots checked by eye.

@@ -24,7 +24,23 @@ SECTIONS = [  # (key, label, first digits, technique id in the move data)
     ('curses-low', 'Curses G4-G3', '', None),
     ('curses-high', 'Curses G2-Special', '', None),
     ('progression', 'Progression', '', None),
+    # M5: one section per technique (shots named <prefix>_NN_<name>), plus vows/tools/forge and fingers/takeover
+    ('shrine', 'Shrine', '', 'shrine'),
+    ('cursed-speech', 'Cursed Speech', '', 'cursed_speech'),
+    ('ratio', 'Ratio', '', 'ratio'),
+    ('boogie-woogie', 'Boogie Woogie', '', 'boogie_woogie'),
+    ('spirit-manipulation', 'Cursed Spirit Manipulation', '', 'cursed_spirit_manipulation'),
+    ('blood', 'Blood Manipulation', '', 'blood_manipulation'),
+    ('disaster-flames', 'Disaster Flames', '', 'disaster_flames'),
+    ('idle-transfiguration', 'Idle Transfiguration', '', 'idle_transfiguration'),
+    ('deadly-sentencing', 'Deadly Sentencing', '', 'deadly_sentencing'),
+    ('fingers', 'Fingers, Takeover, King\'s Vessel', '', None),
+    ('vows-tools', 'Vows, cursed tools, Cursed Forge', '', None),
 ]
+# shot-name prefix -> section key (M5 sections)
+PREFIX = {'sr': 'shrine', 'cs': 'cursed-speech', 'ra': 'ratio', 'bw': 'boogie-woogie', 'sm': 'spirit-manipulation',
+          'bm': 'blood', 'df': 'disaster-flames', 'it': 'idle-transfiguration', 'ds': 'deadly-sentencing',
+          'fg': 'fingers', 'vt': 'vows-tools'}
 OTHER = ('other', 'Other', '', None)
 
 _NUM = re.compile(r'^(?:smoke_)?(\d)')
@@ -42,6 +58,9 @@ def section_of_shot(name):
         return next(s for s in SECTIONS if s[0] == 'curses-high')
     if re.match(r'^(?:smoke_)?cl_', os.path.basename(name)):
         return next(s for s in SECTIONS if s[0] == 'curses-low')
+    m = re.match(r'^(?:smoke_)?([a-z]{2})_\d', os.path.basename(name))
+    if m and m.group(1) in PREFIX:
+        return next(s for s in SECTIONS if s[0] == PREFIX[m.group(1)])
     m = _NUM.match(os.path.basename(name))
     if m:
         for s in SECTIONS:
