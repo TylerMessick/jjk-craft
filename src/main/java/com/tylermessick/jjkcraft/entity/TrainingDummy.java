@@ -103,6 +103,15 @@ public class TrainingDummy extends Mob implements GeoEntity {
         setHealth(getMaxHealth());
     }
 
+    /**
+     * /kill removes it. Without this the vanilla kill (a generic-kill hit) reached die(), which refills health, so
+     * "kill @e[type=jjkcraft:training_dummy]" left every dummy standing and a following summon stacked a second one.
+     */
+    @Override
+    public void kill() {
+        remove(RemovalReason.KILLED);
+    }
+
     @Override
     public void tick() {
         super.tick();

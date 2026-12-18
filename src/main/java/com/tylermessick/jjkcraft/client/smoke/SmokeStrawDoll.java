@@ -30,6 +30,9 @@ final class SmokeStrawDoll {
             cmd("kill @e[type=minecraft:item]");
             cmd("kill @e[type=minecraft:experience_orb]");
             cmd("clear @s jjkcraft:remnant");
+            // exactly one dummy, where this section expects it
+            cmd("kill @e[type=jjkcraft:training_dummy]");
+            cmd("summon jjkcraft:training_dummy 24 -60 1 {Rotation:[90.0f,0.0f]}");
         });
         add(10, () -> {
             cmd("jjk reset");
@@ -132,7 +135,7 @@ final class SmokeStrawDoll {
         multi(mc, "v", "hammer_slam", FP, new int[]{3, 6, 8, 11}, "65h_fp_hammer_windup", "65i_fp_hammer_swing",
                 "65j_fp_hammer_impact", "65k_fp_hammer_launch");
         add(6, () -> {
-            cmd("kill @e[type=minecraft:villager]");
+            cmd("tp @e[type=minecraft:villager] 0 -250 0");
             cmd("time set 13000");
             cmd("jjk debug cooldowns");
             mc.options.setCameraType(FP);

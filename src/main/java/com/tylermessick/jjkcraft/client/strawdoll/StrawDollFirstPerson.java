@@ -37,9 +37,10 @@ public final class StrawDollFirstPerson {
 
     private static final Vec3 LEFT = new Vec3(-1, 0, 0), UP = new Vec3(0, 1, 0), FWD = new Vec3(0, 0, -1);
     /** View-space hand points: the doll's hand and the nails' fist on the left, the snapping fingers on the right. */
-    private static final Vec3 DOLL_HAND = new Vec3(-0.2, -0.26, -0.62), NAIL_FIST = new Vec3(-0.34, -0.42, -0.7),
+    private static final Vec3 DOLL_HAND = new Vec3(-0.22, -0.24, -0.8), NAIL_FIST = new Vec3(-0.34, -0.42, -0.7),
             SNAP = new Vec3(0.42, -0.36, -0.78);
-    private static final float DOLL_SCALE = 0.42f;
+    /** The doll is turned 150 degrees, its back (and the nail) toward the camera's right where the hammer comes from. */
+    private static final float DOLL_SCALE = 0.5f, DOLL_YAW = 150f;
     /** The hammer model's grip, head and striking-face direction in item-model units (see gen_straw_doll.py). */
     private static final Vector3f GRIP = modelPoint(8, 2.6, 8), HEAD = modelPoint(8.2, 12.5, 8);
     private static final float SCALE = 0.68f;
@@ -89,12 +90,12 @@ public final class StrawDollFirstPerson {
         int glow = StrawDollKinds.glowOf(pal);
         Matrix4f view = new Matrix4f(pose.last().pose());
         Painter p = new Painter(new Matrix4f(view), buffers, Vec3.ZERO, light, LEFT, UP);
-        if ((style & SdFx.PROP_DOLL) != 0) StrawDollProps.doll(p, pal, glow, age, DOLL_HAND, 180f, DOLL_SCALE);
+        if ((style & SdFx.PROP_DOLL) != 0) StrawDollProps.doll(p, pal, glow, age, DOLL_HAND, DOLL_YAW, DOLL_SCALE, 0.5f);
         if ((style & SdFx.PROP_NAILS) != 0) {
             float[] np = StrawDollProps.nailParams(pl);
             StrawDollProps.nails(p, pal, glow, age, NAIL_FIST, FWD, FWD, Vec3.ZERO, np);
         }
-        if ((style & SdFx.PROP_SNAP) != 0) StrawDollProps.snap(p, pal, glow, age, SNAP, FWD);
+        if ((style & SdFx.PROP_SNAP) != 0) StrawDollProps.snap(p, pal, glow, age, SNAP, FWD, 0.45);
         if ((style & SdFx.PROP_HAMMER) != 0) hammer(mc, pl, pose, buffers, light, p, pal, glow, move, age, partial);
     }
 
@@ -115,22 +116,23 @@ public final class StrawDollFirstPerson {
                         new Key(11f, new Vec3(0.45, -0.95, -0.6), new Vec3(0.1, 0.7, -0.3), face, false)};
             }
             case SdFx.MOVE_RESONANCE -> {
-                Vec3 nail = new Vec3(DOLL_HAND.x, DOLL_HAND.y + 0.1, DOLL_HAND.z + 0.08);
-                Vec3 down = new Vec3(0, -0.45, -0.9);
-                Vec3 struck = new Vec3(-0.6, 0.58, -0.38);
+                // the nail head on the doll's back (DOLL_HAND, DOLL_YAW, DOLL_SCALE): the blow drives it along its axis
+                Vec3 nail = new Vec3(-0.171, -0.129, -0.716);
+                Vec3 drive = new Vec3(-0.5, -0.1, -0.86);
+                Vec3 struck = new Vec3(-0.55, 0.55, -0.6);
                 return new Key[]{
                         new Key(0f, new Vec3(0.66, -0.55, -0.66), new Vec3(0.2, 0.9, 0.35), face, false),
-                        new Key(3.5f, new Vec3(0.2, 0.2, -0.55), new Vec3(-0.25, 0.95, -0.1), down, false),
-                        new Key(5.8f, new Vec3(0.18, 0.25, -0.52), new Vec3(-0.22, 0.96, -0.05), down, false),
-                        new Key(7f, nail.add(0.02, 0.04, 0.03), struck, down, true),
-                        new Key(9f, nail.add(0.04, 0.1, 0.05), struck, down, false),
+                        new Key(3.5f, new Vec3(0.48, 0.32, -0.66), new Vec3(0.15, 0.97, 0.15), drive, false),
+                        new Key(5.8f, new Vec3(0.46, 0.36, -0.64), new Vec3(0.18, 0.97, 0.16), drive, false),
+                        new Key(7f, nail.add(0.02, 0.03, 0.02), struck, drive, true),
+                        new Key(9f, nail.add(0.05, 0.09, 0.04), struck, drive, false),
                         new Key(14f, new Vec3(0.5, -0.95, -0.6), new Vec3(0.1, 0.7, -0.3), face, false)};
             }
             case SdFx.MOVE_SLAM -> {
                 Vec3 rise = new Vec3(-0.3, 0.75, -0.2);
                 return new Key[]{
                         new Key(0f, new Vec3(0.62, -0.42, -0.62), new Vec3(0.3, 0.85, 0.4), rise, false),
-                        new Key(5.6f, new Vec3(0.66, -0.56, -0.5), new Vec3(0.85, 0.05, 0.5), rise, false),
+                        new Key(5.6f, new Vec3(0.58, -0.36, -0.55), new Vec3(0.6, -0.15, 0.55), rise, false),
                         new Key(7f, new Vec3(0.04, -0.06, -0.95), new Vec3(-0.31, 0.39, -0.2), rise, true),
                         new Key(9f, new Vec3(-0.22, 0.3, -0.8), new Vec3(-0.35, 0.8, -0.1), rise, false),
                         new Key(17f, new Vec3(0.4, -0.95, -0.6), new Vec3(0.1, 0.7, -0.3), rise, false)};
@@ -183,17 +185,17 @@ public final class StrawDollFirstPerson {
         if (SWING.isEmpty() || now - SWING.peekLast().t() > 1e-3) SWING.addLast(new Sample(now, head, grip));
         while (!SWING.isEmpty() && (now - SWING.peekFirst().t() > 3.0 || now < SWING.peekFirst().t())) SWING.pollFirst();
         if (age < contact - 1.6f || age > contact + 3f) return;
-        float span = 2.0f;
+        float span = 1.4f;
         Sample prev = null;
         for (Sample sm : SWING) {
             if (prev != null) {
                 float a0 = Math.max(0f, 1f - (float) ((now - prev.t()) / span)), a1 = 1f - (float) ((now - sm.t()) / span);
                 if (a1 > 0 && prev.head().distanceToSqr(sm.head()) > 1e-5) {
                     Vec3 g0 = prev.head().lerp(prev.grip(), 0.7), g1 = sm.head().lerp(sm.grip(), 0.7);
-                    p.quad(FxCanvas.Layer.GLOW, g0, prev.head(), sm.head(), g1, FxCanvas.argb(0f, glow), FxCanvas.argb(0.4f * a0, glow),
-                            FxCanvas.argb(0.4f * a1, glow), FxCanvas.argb(0f, glow));
-                    p.ribbon(FxCanvas.Layer.HOT, prev.head(), sm.head(), 0.035 * a0, 0.035 * a1, FxCanvas.argb(0.65f * a0, pal.light()),
-                            FxCanvas.argb(0.65f * a1, pal.light()));
+                    p.quad(FxCanvas.Layer.GLOW, g0, prev.head(), sm.head(), g1, FxCanvas.argb(0f, glow), FxCanvas.argb(0.2f * a0, glow),
+                            FxCanvas.argb(0.2f * a1, glow), FxCanvas.argb(0f, glow));
+                    p.ribbon(FxCanvas.Layer.HOT, prev.head(), sm.head(), 0.025 * a0, 0.025 * a1, FxCanvas.argb(0.55f * a0, pal.light()),
+                            FxCanvas.argb(0.55f * a1, pal.light()));
                 }
             }
             prev = sm;

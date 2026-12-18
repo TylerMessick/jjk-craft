@@ -134,8 +134,8 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
             Vec3 cam = mc.gameRenderer.getMainCamera().getPosition();
             nails(p, pal, glow, age, handL, fwd, e.getViewVector(partial), e.getEyePosition(partial).subtract(cam), nailParams(e));
         }
-        if ((style & SdFx.PROP_DOLL) != 0) doll(p, pal, glow, age, handL, yawDeg, 0.52f);
-        if ((style & SdFx.PROP_SNAP) != 0) snap(p, pal, glow, age, handR, fwd);
+        if ((style & SdFx.PROP_DOLL) != 0) doll(p, pal, glow, age, handL, yawDeg, 0.52f, 1f);
+        if ((style & SdFx.PROP_SNAP) != 0) snap(p, pal, glow, age, handR, fwd, 1.0);
     }
 
     // ---------------------------------------------------------------- hammer
@@ -259,7 +259,7 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
      * bundled straw with crimson cord bound round the ankles, waist, wrists and neck, a cord-tied topknot and straw
      * splaying from every cut end. Drawn opaque with depth so the bindings sit on the straw from every side.
      */
-    static void doll(Painter p, Pal pal, int glow, float age, Vec3 handL, float yawDeg, float scale) {
+    static void doll(Painter p, Pal pal, int glow, float age, Vec3 handL, float yawDeg, float scale, float fxScale) {
         float pop = StrawDollKinds.ease(Mth.clamp(age / 2.5f, 0f, 1f));
         float ds = scale * pop;
         if (ds < 0.02f) return;
@@ -308,7 +308,7 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
 
         // the strike: thorns burst back out of the nail head, the doll flares and keeps a pulse of cursed energy
         float t = age - 7f;
-        double ks = scale / 0.52;
+        double ks = scale / 0.52 * fxScale;
         if (t >= 0) {
             float ee = StrawDollKinds.ease(t / 2f), f = 1f - Mth.clamp((t - 2f) / 8f, 0f, 1f);
             Vec3[] b = Painter.basis(d);
@@ -351,18 +351,18 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
 
     // ---------------------------------------------------------------- hairpin: the snap
 
-    static void snap(Painter p, Pal pal, int glow, float age, Vec3 handR, Vec3 fwd) {
+    static void snap(Painter p, Pal pal, int glow, float age, Vec3 handR, Vec3 fwd, double k) {
         float t = age - 4f;
         if (t < -2f || t > 6f) return;
         if (t < 0) { // fingers gather cursed energy
-            p.glow(handR, 0.1 + 0.05 * (t + 2), FxCanvas.argb(0.3f, glow));
+            p.glow(handR, (0.1 + 0.05 * (t + 2)) * k, FxCanvas.argb(0.3f, glow));
             return;
         }
         float g = 1f - t / 6f;
-        p.star(FxCanvas.Layer.HOT, handR, 0.45 * g + 0.08, 0.03, 15 + t * 12, FxCanvas.argb(0.85f * g, pal.light()));
+        p.star(FxCanvas.Layer.HOT, handR, (0.45 * g + 0.08) * k, 0.03 * k, 15 + t * 12, FxCanvas.argb(0.85f * g, pal.light()));
         Vec3 up = new Vec3(0, 1, 0), right = fwd.cross(up).normalize();
         for (Vec3 v : new Vec3[]{up, Painter.tilt(up, right, 50), Painter.tilt(up, right, -50)}) {
-            p.thorn(handR, v, 0.32 * StrawDollKinds.ease(t / 1.5f), 0.025, 45, glow, pal.light(), pal.dark(), g);
+            p.thorn(handR, v, 0.32 * k * StrawDollKinds.ease(t / 1.5f), 0.025 * k, 45, glow, pal.light(), pal.dark(), g);
         }
     }
 
