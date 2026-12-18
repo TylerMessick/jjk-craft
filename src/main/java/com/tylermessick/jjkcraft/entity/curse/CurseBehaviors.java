@@ -33,5 +33,6 @@ public final class CurseBehaviors {
         CurseMelee.register();
         CursesLow.register();
         CursesHigh.register();
+        FingerBearer.register();
     }
 }

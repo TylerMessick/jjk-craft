@@ -31,6 +31,8 @@ CounterTests.simpleDomainBlocksSureHit
 CounterTests.hrImmune
 CounterTests.amplificationBlocksSureHit
 RctTests.fatigueLocksAt60
+# M4 hub
+ExamTests.passPromotes
 # M4 world
 NegativeEnergyTests.villagersRaiseValue
 NegativeEnergyTests.exorcismLowersValue

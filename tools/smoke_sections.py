@@ -18,6 +18,7 @@ SECTIONS = [  # (key, label, first digits, technique id in the move data)
     ('straw-doll', 'Straw Doll', '6', 'straw_doll'),
     ('counters', 'Counters', '7', None),
     ('world', 'World', '8', None),
+    ('hub', 'Hub (M4: Jujutsu High, exams, Detention Center, Finger Bearer)', '', None),
     ('domain-content', 'Domain content', '9', None),
     ('domain-core', 'Domain core', '', None),
 ]
@@ -30,6 +31,8 @@ def section_of_shot(name):
     """Section tuple for a screenshot file name or a 'SMOKE shot <id>' id."""
     if '_dom_' in os.path.basename(name):
         return next(s for s in SECTIONS if s[0] == 'domain-core')
+    if '_hub_' in os.path.basename(name):
+        return next(s for s in SECTIONS if s[0] == 'hub')
     m = _NUM.match(os.path.basename(name))
     if m:
         for s in SECTIONS:

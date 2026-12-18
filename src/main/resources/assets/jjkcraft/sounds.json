@@ -586,5 +586,131 @@
   },
   "voice.rct_heal": {
     "sounds": []
+  },
+  "hub.board_open": {
+    "subtitle": "subtitles.jjkcraft.hub.board_open",
+    "sounds": [
+      "jjkcraft:hub/board_open"
+    ]
+  },
+  "hub.mission_done": {
+    "subtitle": "subtitles.jjkcraft.hub.mission_done",
+    "sounds": [
+      "jjkcraft:hub/mission_done"
+    ]
+  },
+  "hub.promoted": {
+    "subtitle": "subtitles.jjkcraft.hub.promoted",
+    "sounds": [
+      "jjkcraft:hub/promoted"
+    ]
+  },
+  "hub.exam_begin": {
+    "subtitle": "subtitles.jjkcraft.hub.exam_begin",
+    "sounds": [
+      "jjkcraft:hub/exam_begin"
+    ]
+  },
+  "hub.examiner_strike": {
+    "subtitle": "subtitles.jjkcraft.hub.examiner_strike",
+    "sounds": [
+      "jjkcraft:hub/examiner_strike"
+    ]
+  },
+  "hub.examiner_stomp": {
+    "subtitle": "subtitles.jjkcraft.hub.examiner_stomp",
+    "sounds": [
+      "jjkcraft:hub/examiner_stomp"
+    ]
+  },
+  "hub.talisman": {
+    "subtitle": "subtitles.jjkcraft.hub.talisman",
+    "sounds": [
+      "jjkcraft:hub/talisman"
+    ]
+  },
+  "hub.room_shift": {
+    "subtitle": "subtitles.jjkcraft.hub.room_shift",
+    "sounds": [
+      "jjkcraft:hub/room_shift"
+    ]
+  },
+  "hub.detention_gate": {
+    "subtitle": "subtitles.jjkcraft.hub.detention_gate",
+    "sounds": [
+      "jjkcraft:hub/detention_gate"
+    ]
+  },
+  "hub.vault_open": {
+    "subtitle": "subtitles.jjkcraft.hub.vault_open",
+    "sounds": [
+      "jjkcraft:hub/vault_open"
+    ]
+  },
+  "hub.finger_eat": {
+    "subtitle": "subtitles.jjkcraft.hub.finger_eat",
+    "sounds": [
+      "jjkcraft:hub/finger_eat"
+    ]
+  },
+  "finger_bearer.roar": {
+    "subtitle": "subtitles.jjkcraft.finger_bearer.roar",
+    "sounds": [
+      "jjkcraft:finger_bearer/roar"
+    ]
+  },
+  "finger_bearer.claw": {
+    "subtitle": "subtitles.jjkcraft.finger_bearer.claw",
+    "sounds": [
+      "jjkcraft:finger_bearer/claw"
+    ]
+  },
+  "finger_bearer.pounce": {
+    "subtitle": "subtitles.jjkcraft.finger_bearer.pounce",
+    "sounds": [
+      "jjkcraft:finger_bearer/pounce"
+    ]
+  },
+  "finger_bearer.slam": {
+    "subtitle": "subtitles.jjkcraft.finger_bearer.slam",
+    "sounds": [
+      "jjkcraft:finger_bearer/slam"
+    ]
+  },
+  "finger_bearer.sever": {
+    "subtitle": "subtitles.jjkcraft.finger_bearer.sever",
+    "sounds": [
+      "jjkcraft:finger_bearer/sever"
+    ]
+  },
+  "finger_bearer.regrow": {
+    "subtitle": "subtitles.jjkcraft.finger_bearer.regrow",
+    "sounds": [
+      "jjkcraft:finger_bearer/regrow"
+    ]
+  },
+  "finger_bearer.spit": {
+    "subtitle": "subtitles.jjkcraft.finger_bearer.spit",
+    "sounds": [
+      "jjkcraft:finger_bearer/spit"
+    ]
+  },
+  "finger_bearer.mouth": {
+    "subtitle": "subtitles.jjkcraft.finger_bearer.mouth",
+    "sounds": [
+      "jjkcraft:finger_bearer/mouth"
+    ]
+  },
+  "finger_bearer.death": {
+    "subtitle": "subtitles.jjkcraft.finger_bearer.death",
+    "sounds": [
+      "jjkcraft:finger_bearer/death"
+    ]
+  },
+  "finger_bearer.skitter": {
+    "subtitle": "subtitles.jjkcraft.finger_bearer.skitter",
+    "sounds": [
+      "jjkcraft:finger_bearer/skitter"
+    ]
   }
 }

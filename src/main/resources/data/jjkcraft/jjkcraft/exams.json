@@ -1,0 +1,8 @@
+{
+  "exams": [
+    {"id": "exam_g2", "hp": 70, "damage": 4, "speed": 0.30, "armor": 2, "moves": ["strike", "dash"], "time_t": 3600, "yield_frac": 0.12, "move_cd_t": 60},
+    {"id": "exam_semi1", "hp": 110, "damage": 6, "speed": 0.32, "armor": 4, "moves": ["strike", "dash", "talisman"], "time_t": 3600, "yield_frac": 0.12, "move_cd_t": 52},
+    {"id": "exam_g1", "hp": 170, "damage": 8, "speed": 0.34, "armor": 6, "moves": ["strike", "dash", "talisman", "stomp"], "time_t": 4800, "yield_frac": 0.1, "move_cd_t": 44},
+    {"id": "exam_special", "hp": 260, "damage": 11, "speed": 0.37, "armor": 9, "moves": ["strike", "dash", "talisman", "stomp", "flash"], "time_t": 6000, "yield_frac": 0.08, "move_cd_t": 36}
+  ]
+}

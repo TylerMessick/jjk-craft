@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jujutsu Craft M4: Jujutsu High and the Finger Bearer</title>
+<meta name="claude:search" content="A 3D preview of Jujutsu Craft M4 hub content for a Jujutsu Kaisen inspired Minecraft mod: the Finger Bearer boss of the Detention Center (wall-crawl pounce, regenerating limbs, a second mouth in Phase 2) and the Jujutsu High examiner, with every animation clip.">
+<style>
+:root{color-scheme:dark;--bg:#0c0a0d;--ink:#ecebf2;--dim:#a8a0a6;--acc:#8e1b2c;--line:#2c2428}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 64px}
+h1{font-weight:300;font-size:clamp(30px,6vw,48px);margin:0 0 8px}
+h2{font-weight:500;font-size:21px;margin:32px 0 10px}
+p{max-width:72ch;color:var(--dim)}
+#stage{position:relative;width:100%;aspect-ratio:16/9;max-height:72vh;background:#000;border-radius:6px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:500 15px system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:#17131a;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Jujutsu High and the Finger Bearer</h1>
+<p>Milestone 4 of Jujutsu Craft, hub content. The Finger Bearer is an original Special-grade curse that guards the Detention Center's shifting interior: it crawls up walls and pounces, regrows the arms you tear off, and at half health a second mouth splits its chest and spits Grade 3 curses. The examiner is the original sorcerer who runs the promotion exams at Jujutsu High. Every model, texture and clip here is the mod's own file.</p>
+<div id="stage"><canvas id="c"></canvas></div>
+<div class="bar" id="models" role="group" aria-label="Model"></div>
+<div class="bar" id="clips" role="group" aria-label="Clip"></div>
+<div class="bar"><button id="spin" aria-pressed="true">Turntable</button><button id="night" aria-pressed="false">Night</button></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+{
+const T = THREE, cv = document.getElementById('c');
+const R = new T.WebGLRenderer({canvas: cv, antialias: true});
+R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const scene = new T.Scene();
+const cam = new T.PerspectiveCamera(40, 16 / 9, 0.05, 120);
+const hemi = new T.HemisphereLight(0xe8e0f0, 0x3a3030, 0.9); scene.add(hemi);
+const sun = new T.DirectionalLight(0xffffff, 0.7); sun.position.set(4, 9, -5); scene.add(sun);
+const DIR = 'm4-hub/';
+const load = window.__load || {json: url => fetch(url).then(r => r.json()), tex: url => new Promise(res => new T.TextureLoader().load(url, res))};
+const floor = new T.Mesh(new T.PlaneGeometry(16, 16), new T.MeshLambertMaterial({color: 0x2a2226})); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+const grid = new T.GridHelper(16, 16, 0x4a3a40, 0x3a2e33); grid.position.y = 0.002; scene.add(grid);
+const MODELS = {};
+async function loadModel(id, texNames) {
+  const geo = (await load.json(DIR + id.split('/').pop() + '.geo.json'))['minecraft:geometry'][0];
+  const anims = (await load.json(DIR + id.split('/').pop() + '.animation.json')).animations;
+  const texs = {};
+  for (const tn of texNames) {
+    const prep = t => { t.flipY = false; t.magFilter = T.NearestFilter; t.minFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; };
+    texs[tn] = [prep(await load.tex(DIR + tn.split('/').pop() + '.png')), prep(await load.tex(DIR + tn.split('/').pop() + '_glowmask.png'))];
+  }
+  MODELS[id] = {geo, anims, texs};
+}
+function buildCube(c, TW, TH) {
+  const inflate = (c.inflate || 0) / 16, size = c.size.map(v => v / 16);
+  const o = [-(c.origin[0] + c.size[0]) / 16, c.origin[1] / 16, c.origin[2] / 16];
+  const x0 = o[0] - inflate, y0 = o[1] - inflate, z0 = o[2] - inflate, x1 = o[0] + size[0] + inflate, y1 = o[1] + size[1] + inflate, z1 = o[2] + size[2] + inflate;
+  const BLB = [x0, y0, z0], BRB = [x0, y0, z1], TLB = [x0, y1, z0], TRB = [x0, y1, z1], TLF = [x1, y1, z0], TRF = [x1, y1, z1], BLF = [x1, y0, z0], BRF = [x1, y0, z1];
+  const Q = {W: [TRB, TLB, BLB, BRB], E: [TLF, TRF, BRF, BLF], N: [TLB, TLF, BLF, BLB], S: [TRF, TRB, BRB, BRF], U: [TRB, TRF, TLF, TLB], D: [BLB, BLF, BRF, BRB]};
+  const mirror = c.mirror === true, [u, v] = c.uv, sx = Math.floor(c.size[0]), sy = Math.floor(c.size[1]), sz = Math.floor(c.size[2]);
+  const uvd = {W: [[u + sz + sx, v + sz], [sz, sy]], E: [[u, v + sz], [sz, sy]], N: [[u + sz, v + sz], [sx, sy]], S: [[u + sz + sx + sz, v + sz], [sx, sy]], U: [[u + sz, v], [sx, sz]], D: [[u + sz + sx, v + sz], [sx, -sz]]};
+  const pos = [], uv = [], idx = [];
+  for (const dir of ['W', 'E', 'N', 'S', 'U', 'D']) {
+    let verts = Q[dir]; if (dir === 'W' && mirror) verts = Q.E; if (dir === 'E' && mirror) verts = Q.W;
+    const [[uu, vv], [us, vs]] = uvd[dir];
+    let uW = (uu + us) / TW, vH = (vv + vs) / TH, u0 = uu / TW, v0 = vv / TH;
+    if (!mirror) { const t = uW; uW = u0; u0 = t; }
+    const uvs = [[u0, v0], [uW, v0], [uW, vH], [u0, vH]], b = pos.length / 3;
+    verts.forEach((p, i) => { pos.push(...p); uv.push(...uvs[i]); });
+    idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+function instance(id, tex) {
+  const M = MODELS[id], geo = M.geo, TW = geo.description.texture_width, TH = geo.description.texture_height;
+  const [tx, gx] = M.texs[tex];
+  const mat = new T.MeshLambertMaterial({map: tx, side: T.DoubleSide, alphaTest: 0.1});
+  const gmat = new T.MeshBasicMaterial({map: gx, side: T.DoubleSide, transparent: true, blending: T.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1});
+  const root = new T.Group(), ent = new T.Group(); root.add(ent);
+  const bones = {}, order = [];
+  for (const b of geo.bones) {
+    const grp = new T.Group(); grp.matrixAutoUpdate = false;
+    const bone = {def: b, grp, pivot: b.pivot || [0, 0, 0], rot0: b.rotation || [0, 0, 0], ov: null};
+    bones[b.name] = bone; order.push(bone);
+    for (const c of (b.cubes || [])) {
+      const g = buildCube(c, TW, TH), holder = new T.Group(); holder.matrixAutoUpdate = false;
+      if (c.rotation) {
+        const p = [-(c.pivot[0]) / 16, c.pivot[1] / 16, c.pivot[2] / 16], r = [-(c.rotation[0]) * Math.PI / 180, -(c.rotation[1]) * Math.PI / 180, c.rotation[2] * Math.PI / 180];
+        holder.matrix.copy(new T.Matrix4().makeTranslation(...p).multiply(new T.Matrix4().makeRotationZ(r[2])).multiply(new T.Matrix4().makeRotationY(r[1]))
+          .multiply(new T.Matrix4().makeRotationX(r[0])).multiply(new T.Matrix4().makeTranslation(-p[0], -p[1], -p[2])));
+      }
+      holder.add(new T.Mesh(g, mat)); holder.add(new T.Mesh(g, gmat)); grp.add(holder);
+    }
+  }
+  for (const b of order) (b.def.parent ? bones[b.def.parent].grp : ent).add(b.grp);
+  scene.add(root);
+  return {id, root, ent, bones, order, anims: M.anims, w: 1, h: 1,
+    pose(anim, t, overrides) {
+      const an = anim ? this.anims[anim] : null;
+      if (an && an.loop === true) t = t % an.animation_length;
+      for (const b of this.order) {
+        const ab = an && an.bones[b.def.name] || {}, ov = overrides && overrides[b.def.name] || {};
+        const r = ov.rot || sample(ab.rotation, t) || [0, 0, 0], p = ov.pos || sample(ab.position, t) || [0, 0, 0], s = ov.scale || sample(ab.scale, t) || [1, 1, 1];
+        // GeckoLib: geo/anim rotations x and y negated, position x negated, /16 at render
+        const rx = ov.radX !== undefined ? ov.radX : -(b.rot0[0] + r[0]) * Math.PI / 180, ry = ov.radY !== undefined ? ov.radY : -(b.rot0[1] + r[1]) * Math.PI / 180, rz = (b.rot0[2] + r[2]) * Math.PI / 180;
+        const pv = [-b.pivot[0] / 16, b.pivot[1] / 16, b.pivot[2] / 16];
+        b.grp.matrix.copy(new T.Matrix4().makeTranslation(-p[0] / 16, p[1] / 16, p[2] / 16).multiply(new T.Matrix4().makeTranslation(...pv))
+          .multiply(new T.Matrix4().makeRotationZ(rz)).multiply(new T.Matrix4().makeRotationY(ry)).multiply(new T.Matrix4().makeRotationX(rx))
+          .multiply(new T.Matrix4().makeScale(s[0], s[1], s[2])).multiply(new T.Matrix4().makeTranslation(-pv[0], -pv[1], -pv[2])));
+      }
+    },
+    place(pos, yaw) { this.root.position.set(pos.x, pos.y, pos.z); this.ent.rotation.y = (180 - yaw) * Math.PI / 180; this.root.visible = true; },
+  };
+}
+function sample(ch, t) {
+  if (!ch) return null;
+  if (Array.isArray(ch)) return ch;
+  const keys = Object.keys(ch).map(Number).sort((a, b) => a - b);
+  const val = k => { const e = ch[Object.keys(ch).find(s => Number(s) === k)]; return Array.isArray(e) ? e : (e.post || e.vector); };
+  if (t <= keys[0]) return val(keys[0]);
+  if (t >= keys[keys.length - 1]) return val(keys[keys.length - 1]);
+  for (let i = 0; i < keys.length - 1; i++) if (t >= keys[i] && t <= keys[i + 1]) {
+    const a = val(keys[i]), b = val(keys[i + 1]), f = (t - keys[i]) / (keys[i + 1] - keys[i]);
+    return a.map((v, j) => v + (b[j] - v) * f);
+  }
+}
+
+
+const ENTS = {};
+const SETS = [
+  {id: 'curse/finger_bearer', tex: 'curse/finger_bearer', name: 'Finger Bearer', h: 3.4, base: {mouth: 'mouth_shut'}},
+  {id: 'examiner', tex: 'examiner', name: 'Examiner', h: 2.0, base: {}},
+];
+let cur = 0, clip = 'idle', t = 0, yaw = 200, spin = true, night = false, last = 0, layers = {}, CAM = {};
+const ui = id => document.getElementById(id);
+const toggle = (b, v) => { b.setAttribute('aria-pressed', String(v)); return v; };
+function setModel(i) {
+  cur = i; const S = SETS[i]; layers = Object.assign({}, S.base);
+  [...ui('models').children].forEach((b, j) => toggle(b, j === i));
+  const names = Object.keys(MODELS[S.id].anims);
+  ui('clips').innerHTML = '';
+  names.forEach(n => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => setClip(n); ui('clips').appendChild(b); });
+  setClip(names.includes('idle') ? 'idle' : names[0]);
+}
+function setClip(n) { clip = n; t = 0; [...ui('clips').children].forEach(b => toggle(b, b.textContent === n)); }
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now;
+  t += dt; if (spin) yaw += dt * 25;
+  scene.background = new T.Color(night ? 0x0d0f18 : 0x3b3640);
+  hemi.intensity = night ? 0.25 : 0.9; sun.intensity = night ? 0.12 : 0.7;
+  const S = SETS[cur];
+  for (const k in ENTS) ENTS[k].root.visible = false;
+  const e = ENTS[S.id] || (ENTS[S.id] = instance(S.id, S.tex));
+  const an = MODELS[S.id].anims[clip];
+  let tt = an ? (an.loop === true ? t % an.animation_length : Math.min(t, an.animation_length)) : 0;
+  if (an && an.loop !== true && t > an.animation_length + 1) t = 0;
+  // layered controllers like the game: base clip, then always-on layers (the hidden second mouth)
+  const ov = {};
+  for (const L of Object.values(layers)) {
+    const la = MODELS[S.id].anims[L]; if (!la) continue;
+    for (const [bn, ch] of Object.entries(la.bones)) if (ch.scale) ov[bn] = Object.assign(ov[bn] || {}, {scale: sample(ch.scale, t % la.animation_length)});
+  }
+  if (clip.startsWith('mouth') || clip.startsWith('phase2') || clip === 'spit') delete ov['mouth2'];
+  e.pose(clip, tt, ov);
+  e.place({x: 0, y: 0, z: 0}, CAM.yaw ?? yaw);
+  const d = CAM.dist ?? S.h * 2.2, ph = (CAM.phi ?? 14) * Math.PI / 180, th = (CAM.theta ?? 0) * Math.PI / 180;
+  cam.position.set(Math.sin(th) * Math.cos(ph) * d, S.h * 0.55 + Math.sin(ph) * d, -Math.cos(th) * Math.cos(ph) * d);
+  cam.lookAt(0, S.h * 0.5, 0);
+  R.render(scene, cam);
+}
+function resize() { const w = cv.clientWidth || 960, h = cv.clientHeight || 540; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+const ready = (async () => {
+  for (const S of SETS) await loadModel(S.id, [S.tex]);
+  SETS.forEach((S, i) => { const b = document.createElement('button'); b.textContent = S.name; b.onclick = () => setModel(i); ui('models').appendChild(b); });
+  setModel(0); resize();
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
+  if (!window.__headless) { const loop = n => { frame(n); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+})();
+ui('spin').onclick = () => { spin = toggle(ui('spin'), !spin); };
+ui('night').onclick = () => { night = toggle(ui('night'), !night); };
+window.__jjk = {ready, frame: () => frame(last), set(v) { t = v; spin = false; },
+  opt(o) { if (o.model !== undefined) setModel(o.model); if (o.clip) setClip(o.clip); if (o.night !== undefined) night = o.night; if (o.layers) layers = o.layers; CAM = o.cam || {}; }};
+}
+</script>
+</body>
+</html>

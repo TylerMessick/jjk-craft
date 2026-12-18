@@ -27,6 +27,7 @@ public final class JjkCraft {
         com.tylermessick.jjkcraft.domain.SureHits.init();
         com.tylermessick.jjkcraft.entity.curse.CurseEntities.init(modBus);
         com.tylermessick.jjkcraft.entity.curse.CurseBehaviors.init();
+        com.tylermessick.jjkcraft.hub.HubReg.init(modBus);
         com.tylermessick.jjkcraft.world.WorldSetup.init(modBus);
         container.registerConfig(ModConfig.Type.SERVER, JjkConfig.SERVER_SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, JjkConfig.CLIENT_SPEC);
