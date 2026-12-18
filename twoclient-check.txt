@@ -1,0 +1,51 @@
+TWOCLIENT CHECK FAIL
+
+- client A: stopped or hung before 'TWOCLIENT done'; last progress: TWOCLIENT shot clash_inside_winner_domain
+- client A: crash report crash-2026-12-18_09.47.24-client.txt
+- client B: no start announcement from client A
+- client B: stopped or hung before 'TWOCLIENT done'; last progress: TWOCLIENT FAIL no start announcement from client A
+- SYNC clash.after: only client B logged it (['minecraft:overworld NONE'])
+
+key                                              A                      B                      verdict
+basics.c1.infinity.smokeA                        0                      0                      ok (expect 0)
+basics.c1.zone.smokeA                            0                      0                      ok (expect 0)
+basics.c1.reinforcing.smokeA                     1                      1                      ok (expect 1)
+basics.c1.infinity.smokeB                        1                      1                      ok (expect 1)
+basics.c1.zone.smokeB                            0                      0                      ok (expect 0)
+basics.c1.reinforcing.smokeB                     0                      0                      ok (expect 0)
+basics.black_flash                               smokeA>jjkcraft:training_dummy smokeA>jjkcraft:training_dummy ok (expect smokeA>jjkcraft:training_dummy)
+basics.dummy_bf                                  3.3dmg/2t              3.3dmg/2t              ok
+basics.c2.infinity.smokeA                        0                      0                      ok
+basics.c2.zone.smokeA                            1                      1                      ok (expect 1)
+basics.c2.reinforcing.smokeA                     1                      1                      ok (expect 1)
+basics.c2.infinity.smokeB                        1                      1                      ok (expect 1)
+basics.c2.zone.smokeB                            0                      0                      ok
+basics.c2.reinforcing.smokeB                     0                      0                      ok
+basics.c3.infinity.smokeA                        0                      0                      ok
+basics.c3.zone.smokeA                            1                      1                      ok (expect 1)
+basics.c3.reinforcing.smokeA                     0                      0                      ok (expect 0)
+basics.c3.infinity.smokeB                        0                      0                      ok (expect 0)
+basics.c3.zone.smokeB                            0                      0                      ok
+basics.c3.reinforcing.smokeB                     0                      0                      ok
+clash.running                                    1                      1                      ok (expect 1)
+clash.sides                                      smokeA|smokeB|23|16    smokeA|smokeB|23|16    ok (expect smokeA|smokeB|23|16)
+clash.result                                     smokeA                 smokeA                 ok (expect smokeA)
+clash.winner                                     smokeA                 smokeA                 ok (expect smokeA)
+clash.inside                                     jjkcraft:domain ACTIVE unlimited_void owner=smokeA jjkcraft:domain ACTIVE unlimited_void owner=smokeA ok (expect jjkcraft:domain ACTIVE unlimited_void owner=smokeA)
+clash.after                                      -                      minecraft:overworld NONE MISSING (expect minecraft:overworld NONE)
+
+client A game log tail:
+    [18Dec2026 09:47:24.637] [Render thread/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu
+    [18Dec2026 09:47:24.637] [Render thread/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:blade_rush
+    [18Dec2026 09:47:24.637] [Render thread/INFO] [epicfight/]: Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
+    [18Dec2026 09:47:24.637] [Render thread/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+    [18Dec2026 09:47:24.908] [Render thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID f36b24bd-9e62-4613-b361-f93955126d5c
+    [18Dec2026 09:47:24.917] [Render thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID dd0e828c-efb9-49db-b499-ee1079754ba2
+client B game log tail:
+    [18Dec2026 09:51:27.524] [Render thread/INFO] [epicfight/]: Data keys [epicfight:jump_count, epicfight:slam_protect_next_fall, epicfight:jump_key_pressed_last_tick] for epicfight:phantom_ascent
+    [18Dec2026 09:51:27.524] [Render thread/INFO] [epicfight/]: Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+    [18Dec2026 09:51:27.524] [Render thread/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu
+    [18Dec2026 09:51:27.524] [Render thread/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:blade_rush
+    [18Dec2026 09:51:27.524] [Render thread/INFO] [epicfight/]: Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
+    [18Dec2026 09:51:27.524] [Render thread/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+server: 2 join(s): smokeA joined the game, smokeB joined the game
