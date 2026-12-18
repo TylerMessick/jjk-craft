@@ -1,6 +1,6 @@
 # M2 audit: definition of done and release gate
 
-Checked against Build spec sections 10 and 11 (tools/spec/buildspec.txt), the Design tab (tools/spec/design.txt: timing classes, hand sign library, cinematic list) and DECISIONS.md, on main at 4308846 (everything from m2-limitless-polish, m2-ten-shadows and m2-straw-doll is merged). Screenshot ids refer to the main smoke-log run for 4308846 (`smoke_<id>.png`, 141 shots; same shot set as smoke-log-m2-limitless-polish). GameTests: main jar run "All 24 required tests passed"; the new M2ReleaseTests were added on m2-rel2.
+Checked against Build spec sections 10 and 11 (tools/spec/buildspec.txt), the Design tab (tools/spec/design.txt: timing classes, hand sign library, cinematic list) and DECISIONS.md, on main at 4308846 (everything from m2-limitless-polish, m2-ten-shadows and m2-straw-doll is merged). Screenshot ids refer to the main smoke-log run for 4308846 (`smoke_<id>.png`, 141 shots; same shot set as smoke-log-m2-limitless-polish). GameTests: main jar run "All 24 required tests passed"; m2-rel2 run 50229686631 (743b39b): "All 28 required tests passed" (24 + 4 new M2ReleaseTests), smoke identical to main apart from the two known Straw Doll lines.
 
 ## Gaps to route (technique code)
 
@@ -39,7 +39,7 @@ Checked against Build spec sections 10 and 11 (tools/spec/buildspec.txt), the De
 
 | Test | Status | Evidence |
 |---|---|---|
-| CastTests.rejectsOnCooldown | met | main jar gametest.log: all 24 required tests passed |
+| CastTests.rejectsOnCooldown | met | main jar gametest.log: all 24 required tests passed; m2-rel2: all 28 |
 | CastTests.rejectsLowCe | met | same |
 | CastTests.refundOnInterrupt | met | same |
 | LimitlessTests.infinityStopsArrow | met | same; smoke 41_infinity_arrows_hang |
@@ -63,7 +63,7 @@ Checked against Build spec sections 10 and 11 (tools/spec/buildspec.txt), the De
 | Infinity | Cinematic FULL/SHORT, SP + PvP | n/a | none listed |
 | Infinity | Yaw 0 / angle / slope | n/a | direction-free field around the holder |
 | Infinity | Smoke cast + screenshot | met | cast ok x1 (main smoke-log 4308846); 41a/41/41b/41c, 50_infinity_off |
-| Infinity | Cleanup: technique change / death / logout | met | InfinityField ctx.onCleanup → InfinitySystem.disable; technique change: CastPipeline.checkTechnique/onTechniqueChanged → cleanup → Owned.clear; death/logout: CastPipeline.onDeath/onLogout → cleanup; M2ReleaseTests.limitlessCleansUpOnDeath (passed, CI run 50229314084) |
+| Infinity | Cleanup: technique change / death / logout | met | InfinityField ctx.onCleanup → InfinitySystem.disable; technique change: CastPipeline.checkTechnique/onTechniqueChanged → cleanup → Owned.clear; death/logout: CastPipeline.onDeath/onLogout → cleanup; M2ReleaseTests.limitlessCleansUpOnDeath (passed in CI run 50229686631, 28/28 GameTests) |
 | Blue (tap / hold) | Data JSON | met | move/blue.json; validate.py OK; numbers match tools/spec/moves.csv |
 | Blue (tap / hold) | Lang name + desc | met | en_us.json move.jjkcraft.blue + .desc |
 | Blue (tap / hold) | Animation (antic/contact/recovery) | partial | blue_tap 2/1/5 t: antic 2 t vs the quick class 3 t (2 t is the global minimum); blue_hold 30 t loop |
@@ -93,17 +93,17 @@ Checked against Build spec sections 10 and 11 (tools/spec/buildspec.txt), the De
 | Maximum Blue | Cinematic FULL/SHORT, SP + PvP | n/a | none listed |
 | Maximum Blue | Yaw 0 / angle / slope | **not met** | cast only at yaw 90 on flat ground; 46c is a camera angle, not an angled cast; no slope cast |
 | Maximum Blue | Smoke cast + screenshot | met | cast ok x1 (main smoke-log 4308846); 46b-e |
-| Maximum Blue | Cleanup: technique change / death / logout | met | scheduler + Owned debris; technique change: CastPipeline.checkTechnique/onTechniqueChanged → cleanup → Owned.clear; death/logout: CastPipeline.onDeath/onLogout → cleanup; M2ReleaseTests.limitlessCleansUpOnDeath (passed, CI run 50229314084) |
+| Maximum Blue | Cleanup: technique change / death / logout | met | scheduler + Owned debris; technique change: CastPipeline.checkTechnique/onTechniqueChanged → cleanup → Owned.clear; death/logout: CastPipeline.onDeath/onLogout → cleanup; M2ReleaseTests.limitlessCleansUpOnDeath (passed in CI run 50229686631, 28/28 GameTests) |
 | Hollow Purple | Data JSON | met | move/hollow_purple.json; validate.py OK; numbers match tools/spec/moves.csv |
 | Hollow Purple | Lang name + desc | met | en_us.json move.jjkcraft.hollow_purple + .desc |
 | Hollow Purple | Animation (antic/contact/recovery) | met | hollow_purple 42 t: antic 6, arms out 14, together 28, contact 34, recovery to 42 |
 | Hollow Purple | Hand sign | partial | cross_fingers from LimitlessClient at hand_sign_t 25 (params.hand_sign, DECISIONS); hands shown in 47a-47d but the current run has no dedicated sign shot (first-person or front) |
 | Hollow Purple | VFX in palette, readable, no white-out | met | 47a-47n; 47e is the intended one-frame inverted impact |
 | Hollow Purple | Sounds cast/travel/impact + voice slot | met | sounds/hollow_purple/cast,travel,impact.ogg in sounds.json; voice.hollow_purple present with an empty list |
-| Hollow Purple | Cinematic FULL/SHORT, SP + PvP | met | cinematics/hollow_purple.json 3.4 s, SHORT 0-2.2 s (44 t < 50 t cap); smoke FULL 47a-k and SHORT 47l-n (anti-spam path); PvP: M2ReleaseTests.cinematicsShortInPvp (passed, CI run 50229314084) |
+| Hollow Purple | Cinematic FULL/SHORT, SP + PvP | met | cinematics/hollow_purple.json 3.4 s, SHORT 0-2.2 s (44 t < 50 t cap); smoke FULL 47a-k and SHORT 47l-n (anti-spam path); PvP: M2ReleaseTests.cinematicsShortInPvp (passed in CI run 50229686631, 28/28 GameTests) |
 | Hollow Purple | Yaw 0 / angle / slope | **not met** | cast only at yaw 180 on flat ground; no angled or slope cast |
 | Hollow Purple | Smoke cast + screenshot | met | cast ok x2 (main smoke-log 4308846); 47a-47n |
-| Hollow Purple | Cleanup: technique change / death / logout | met | fixed here: a cleanup before the impact mark no longer starts the beam (CastPipeline); M2ReleaseTests.cleanupBeforeImpactCancelsMove (passed, CI run 50229314084) |
+| Hollow Purple | Cleanup: technique change / death / logout | met | fixed here: a cleanup before the impact mark no longer starts the beam (CastPipeline); M2ReleaseTests.cleanupBeforeImpactCancelsMove (passed in CI run 50229686631, 28/28 GameTests) |
 | Divine Dogs (tap / hold Totality) | Data JSON | met | move/divine_dogs.json; validate.py OK; numbers match tools/spec/moves.csv |
 | Divine Dogs (tap / hold Totality) | Lang name + desc | met | en_us.json move.jjkcraft.divine_dogs + .desc |
 | Divine Dogs (tap / hold Totality) | Animation (antic/contact/recovery) | met | sign_summon 10/-/6 t = summon-with-sign class 10/n/a/6 |
@@ -113,7 +113,7 @@ Checked against Build spec sections 10 and 11 (tools/spec/buildspec.txt), the De
 | Divine Dogs (tap / hold Totality) | Cinematic FULL/SHORT, SP + PvP | n/a | none listed |
 | Divine Dogs (tap / hold Totality) | Yaw 0 / angle / slope | **not met** | cast only at yaw -90 on flat ground |
 | Divine Dogs (tap / hold Totality) | Smoke cast + screenshot | met | cast ok x2 (main smoke-log 4308846); 52a-f, 53a-c |
-| Divine Dogs (tap / hold Totality) | Cleanup: technique change / death / logout | met | Owned; TenShadowsTests.dogsDespawnOnTechniqueChange (passes); M2ReleaseTests.shikigamiGoOnDeath (passed, CI run 50229314084) |
+| Divine Dogs (tap / hold Totality) | Cleanup: technique change / death / logout | met | Owned; TenShadowsTests.dogsDespawnOnTechniqueChange (passes); M2ReleaseTests.shikigamiGoOnDeath (passed in CI run 50229686631, 28/28 GameTests) |
 | Nue (tap dive / hold carry) | Data JSON | met | move/nue.json; validate.py OK; numbers match tools/spec/moves.csv |
 | Nue (tap dive / hold carry) | Lang name + desc | met | en_us.json move.jjkcraft.nue + .desc |
 | Nue (tap dive / hold carry) | Animation (antic/contact/recovery) | met | sign_summon 10/-/6 t = summon-with-sign class 10/n/a/6 |
@@ -190,7 +190,7 @@ Checked against Build spec sections 10 and 11 (tools/spec/buildspec.txt), the De
 | Resonance | Hand sign | n/a | none listed |
 | Resonance | VFX in palette, readable, no white-out | partial | 64a-f fine (64d is the intended one-frame invert); 64g "resonance_title" shows the third-person camera against a wall with no title |
 | Resonance | Sounds cast/travel/impact + voice slot | met | sounds/resonance/cast,travel,impact.ogg in sounds.json; voice.resonance present with an empty list |
-| Resonance | Cinematic FULL/SHORT, SP + PvP | partial | cinematics/resonance.json 1.8 s, SHORT 0.25-1.35 s; smoke plays FULL only, SHORT never runs in the scene; PvP: M2ReleaseTests.cinematicsShortInPvp (passed, CI run 50229314084) |
+| Resonance | Cinematic FULL/SHORT, SP + PvP | partial | cinematics/resonance.json 1.8 s, SHORT 0.25-1.35 s; smoke plays FULL only, SHORT never runs in the scene; PvP: M2ReleaseTests.cinematicsShortInPvp (passed in CI run 50229686631, 28/28 GameTests) |
 | Resonance | Yaw 0 / angle / slope | n/a | no direction: hits the Remnant owner through walls |
 | Resonance | Smoke cast + screenshot | **not met** | cast ok x1 (64a-f), but SMOKE FAIL "the Remnant was not spent by Resonance" and "expected a NEEDS refusal" (64h still shows the cinematic); StrawDollTests.resonanceNeedsRemnant passes in GameTests |
 | Resonance | Cleanup: technique change / death / logout | met | fixed here: a cleanup before the impact mark no longer starts the strike; Remnant items stay by design; technique change: CastPipeline.checkTechnique/onTechniqueChanged → cleanup → Owned.clear; death/logout: CastPipeline.onDeath/onLogout → cleanup |
