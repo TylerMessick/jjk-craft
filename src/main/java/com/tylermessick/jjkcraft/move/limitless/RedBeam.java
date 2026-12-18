@@ -65,6 +65,49 @@ final class RedBeam implements MoveExecutor {
         return List.of();
     }
 
+    /**
+     * Clods torn off the ground round where Red hits, thrown out away from the caster to skid along the terrain (lm_debris
+     * SKID; the ground itself is left as it is). Evenly spaced round the hit, none thrown back at the caster.
+     */
+    private static void kickClods(Ctx ctx, ServerLevel level, LivingEntity c, Vec3 hit, Vec3 dir) {
+        BlockPos ground = null;
+        BlockPos.MutableBlockPos m = BlockPos.containing(hit).mutable();
+        for (int i = 0; i < 5; i++, m.move(0, -1, 0)) {
+            if (!level.getBlockState(m).getCollisionShape(level, m).isEmpty()) {
+                ground = m.immutable();
+                break;
+            }
+        }
+        if (ground == null) return;
+        Vec3 ff = new Vec3(dir.x, 0, dir.z);
+        ff = ff.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : ff.normalize();
+        int n = 0;
+        for (int i = 0; i < 12 && n < 8; i++) {
+            double a = (i + 0.35 * ctx.random().nextFloat()) * Math.PI * 2 / 12;
+            Vec3 u = new Vec3(Math.cos(a), 0, Math.sin(a));
+            double fwd = u.dot(ff);
+            if (fwd < -0.3) continue; // nothing thrown back at the caster
+            double rr = 0.8 + 1.4 * ctx.random().nextFloat();
+            BlockPos col = BlockPos.containing(hit.x + u.x * rr, ground.getY(), hit.z + u.z * rr);
+            BlockPos top = null;
+            for (int dy = 2; dy >= -2; dy--) {
+                BlockPos q = col.above(dy);
+                BlockState s = level.getBlockState(q);
+                if (!s.getCollisionShape(level, q).isEmpty() && level.getBlockState(q.above()).getCollisionShape(level, q.above()).isEmpty()) {
+                    top = q;
+                    break;
+                }
+            }
+            if (top == null) continue;
+            BlockState st = level.getBlockState(top);
+            if (st.getRenderShape() != net.minecraft.world.level.block.RenderShape.MODEL || st.getDestroySpeed(level, top) < 0) continue;
+            double sp = (0.32 + 0.22 * ctx.random().nextFloat()) * (1 + 0.35 * Math.max(0, fwd));
+            Vec3 vel = u.scale(sp).add(0, 0.22 + 0.18 * ctx.random().nextFloat(), 0);
+            Debris.spawn(level, c, top, st, Debris.SKID, vel, 0.22f + ctx.random().nextFloat() * 0.12f, 30);
+            n++;
+        }
+    }
+
     private void fire(Ctx ctx) {
         if (charge != null) charge.discard();
         LivingEntity c = ctx.caster();
@@ -131,15 +174,23 @@ final class RedBeam implements MoveExecutor {
         // drawn where it can be seen rather than inside the hole it blasts
         List<LivingEntity> struck = Fx.line(level, origin, end, radius + 0.3, c);
         double hitAt = firstSolid < 0 ? beamLen : Math.min(beamLen, firstSolid);
+        boolean bodyFirst = false;
         for (LivingEntity t : struck) {
             double along = t.getBoundingBox().getCenter().subtract(origin).dot(dir) - t.getBbWidth() * 0.5;
-            if (along > 0.5 && along < hitAt) hitAt = along;
+            if (along > 0.5 && along < hitAt) {
+                hitAt = along;
+                bodyFirst = true;
+            }
         }
+        // a block face takes the blast (style 1: it splashes back off the face); a body lets it carry on forward
+        boolean wall = !bodyFirst && firstSolid >= 0;
+        Vec3 hit = origin.add(dir.scale(hitAt));
+        kickClods(ctx, level, c, hit, dir);
 
         // the shape: the blast cone, the core down the line, the explosion where it first hits
-        ctx.fx("red_beam").at(origin).dir(dir).len((float) beamLen).size(radius).target(origin.add(dir.scale(hitAt))).life(34).spawn();
+        ctx.fx("red_beam").at(origin).dir(dir).len((float) beamLen).size(radius).target(hit).style(wall ? 1 : 0).life(42).spawn();
         ctx.sound("travel", origin, 1.2f, 1f);
-        ctx.sound("impact", origin.add(dir.scale(hitAt)), 1.5f, 0.9f);
+        ctx.sound("impact", hit, 1.5f, 0.9f);
 
         // hits: damage now, a hitstop, then the shove along the beam
         Vec3 d = dir;

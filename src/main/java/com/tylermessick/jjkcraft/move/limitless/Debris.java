@@ -12,7 +12,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Block debris as a SpellFx ("lm_debris"): the client draws the real block model, scaled, moving on a path it
  * computes from the shape's data, so the server sends one spawn and nothing per tick. style = block state id,
- * len = path mode, size = block scale, target = orbit centre (ORBIT, COLUMN) or launch velocity (FLING).
+ * len = path mode, size = block scale, target = orbit centre (ORBIT, COLUMN) or launch velocity (FLING, SKID).
  */
 final class Debris {
     private Debris() {}
@@ -25,6 +25,8 @@ final class Debris {
     static final int FLING = 2;
     /** Thrown like FLING, dissolving in violet noise (Hollow Purple). */
     static final int FLING_PURPLE = 3;
+    /** Kicked up off the ground: a low hop, then skidding out along the terrain under drag (Red's impact). */
+    static final int SKID = 4;
 
     static SpellFx spawn(ServerLevel level, LivingEntity owner, BlockPos from, BlockState state, int mode, Vec3 target,
                          float scale, int life) {

@@ -166,7 +166,9 @@ final class SmokeLimitless {
         add(1, () -> turn(mc, -45));
         add(2, () -> shot("44c_red_fire"));
         add(3, () -> shot("44cc_red_burst"));
-        add(12, () -> shot("44d_red_impact"));
+        add(3, () -> shot("44cd_red_shock_front"));
+        add(3, () -> shot("44ce_red_dust_wave"));
+        add(6, () -> shot("44d_red_impact"));
         add(10, () -> { up("c"); expect("red"); shot("44e_red_aftermath"); });
 
         // ---- Red at an angle into the slope
@@ -175,7 +177,9 @@ final class SmokeLimitless {
         add(21, () -> down("c"));
         add(1, () -> { up("c"); turn(mc, -40); });
         add(3, () -> shot("45_red_angled_slope"));
-        add(16, () -> { expect("red"); shot("45b_red_angled_aftermath"); });
+        add(3, () -> shot("45a_red_slope_splash"));
+        add(4, () -> shot("45ab_red_slope_dust"));
+        add(9, () -> { expect("red"); shot("45b_red_angled_aftermath"); });
 
         // ---- Maximum Blue among mobs at an angle (yaw 125, 35 degrees off west toward north): the well lands 12 blocks
         // out at (10.2, -6.9); lift, churn, crush

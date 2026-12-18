@@ -138,6 +138,16 @@ class Canvas {
     const k = rgba(L, col); if (k[3] <= 0.003) return; const B = BUF[L], w = this.world;
     for (const p of [a, b, c, a, c, d]) pushV(B, p.add(w), k);
   }
+  ring(L, center, radius, width, segs, col, ground) {
+    let pi = null, po = null;
+    for (let i = 0; i <= segs; i++) {
+      const t = i * Math.PI * 2 / segs, cx = Math.cos(t), cz = Math.sin(t);
+      let a = center.add(cx * (radius - width / 2), 0, cz * (radius - width / 2)), b = center.add(cx * (radius + width / 2), 0, cz * (radius + width / 2));
+      if (ground) { a = this.onGround(a, 0.03); b = this.onGround(b, 0.03); }
+      if (pi) this.quad(L, pi, po, b, a, col);
+      pi = a; po = b;
+    }
+  }
   billboard(L, at, half, roll, col) {
     const cr = Math.cos(roll * Math.PI / 180), sr = Math.sin(roll * Math.PI / 180);
     const a = CAMLEFT.scale(cr).add(CAMUP.scale(sr)).scale(half), b = CAMUP.scale(cr).sub(CAMLEFT.scale(sr)).scale(half);
@@ -626,37 +636,154 @@ K.red_beam = (fx, c) => {
   for (let i = 0; i < 18; i++) { const st = hash(seed, i) * H, la = t - tHit * Math.sqrt(st / H); if (la < 0 || la > 9) continue;
     const e = la / 9, ang = hash(seed, i + 50) * Math.PI * 2, q = ux.scale(Math.cos(ang)).add(uy.scale(Math.sin(ang))), base = f.scale(st);
     c.ribbon('GLOW', base.add(q.scale(r * (0.6 + 2.0 * easeOut(e)))), base.add(q.scale(r * (1.0 + 2.6 * easeOut(e)))), 0.07, 0, argb(0.5 * (1 - e), 0xF0C8CC), argb(0, RED)); }
-  // 4. the explosion where it hits: a white-hot flash, a crimson fireball with a dark torn rim, a shock shell racing out,
-  // outlined streaks and embers thrown back toward the caster and sideways, dark smoke rolling off; about 1.5 s
+  // 4. the impact where it first hits (redImpact), drawn short of the surface so it is never hidden in the hole it blasts
   const tb = t - tHit;
-  if (tb >= 0 && tb < 32) {
-    const E = f.scale(Math.max(0.3, H - 0.6)), a = 1 - smooth((tb - 6) / 14), ax = rotate(unit(seed + 9), f, tb * 0.05);
-    const R1 = Math.min(r * (0.6 + 1.0 * easeOut3(tb / 6)) * (1 + 0.15 * smooth((tb - 6) / 16)), 0.3 + 0.55 * H);
-    if (tb > 3) for (let k = 0; k < 5; k++) { // smoke rolls out behind the fire
-      let d = unit(seed * 13 + k); if (d.dot(f) > 0) d = d.sub(f.scale(1.6 * d.dot(f))).norm();
-      const ks = smooth((tb - 3) / 10), sr = r * (0.45 + 0.6 * ks) * (0.8 + 0.4 * hash(seed, k + 3)), sa = 0.3 * ks * (1 - smooth((tb - 10) / 14));
-      globe(c, 'GLOW', E.add(d.scale(R1 * (0.75 + 0.35 * ks))).add(0, 0.5 * ks * r, 0), sr, {in: 0x2A0E10, out: 0x120608, aIn: sa, aOut: sa * 0.8, pow: 1.5, noise: 0.2, lat: 7, lon: 12, axis: unit(seed + k), spin: tb * 0.05}, tb * 0.6, seed + 40 + k);
-    }
-    globe(c, 'GLOW', E, R1 * 1.1, {in: RED_INK, out: RED_INK, aIn: 0.0, aOut: 0.9 * a, pow: 3.5, noise: 0.2, lat: 16, lon: 30, axis: ax, spin: tb * 0.1}, tb, seed + 11);
-    globe(c, 'INK', E, R1, {in: RED, out: RED_DARK, aIn: 0.85 * a * a, aOut: 0.92 * a, pow: 1.2, bands: 5, twist: 7, bandAmt: 0.3, bandSpeed: 1.6, noise: 0.18, lat: 16, lon: 30, axis: ax, spin: tb * 0.15}, tb, seed + 12);
-    globe(c, 'HOT', E, R1 * 0.7, {in: RED_HOT, out: RED, aIn: 0.75 * a * (1 - smooth(tb / 18)), aOut: 0.1 * a, pow: 1.1, noise: 0.15, lat: 12, lon: 22, axis: ax, spin: -tb * 0.2}, tb, seed + 13);
-    if (tb < 5) globe(c, 'HOT', E, r * (0.5 + 1.2 * easeOut(tb / 3)), {in: 0xFFE6EA, out: RED_HOT, aIn: 0.85 * (1 - tb / 5), aOut: 0.2 * (1 - tb / 5), pow: 1, lat: 7, lon: 12}, tb, seed + 14);
-    const sk = tb / 9; // the shock shell: only its rim shows, so it reads as a sphere tearing outward, not a disc
-    if (sk < 1) { const sr = Math.min(r * (1 + 4.2 * easeOut(sk)), 0.85 * c.cam.dist(E));
-      globe(c, 'HOT', E, sr, {in: RED, out: RED_HOT, aIn: 0.0, aOut: 0.55 * (1 - sk), pow: 9, noise: 0.05, lat: 16, lon: 30}, tb, seed + 15); }
-    for (let j = 0; j < 30; j++) { // streaks thrown out, back toward the caster and sideways (the surface takes the rest)
-      let d = unit(seed * 7 + j); if (d.dot(f) > 0.15) d = d.sub(f.scale(1.7 * d.dot(f))).norm();
-      const e = clamp01(tb / 12), go = easeOut(tb / 9), len0 = (1.2 + 2.2 * hash(seed, j + 9)) * r;
-      const head = E.add(d.scale(R1 * 0.5 + len0 * go)).add(0, -0.25 * r * e * e, 0), tail = E.add(d.scale(R1 * 0.4 + len0 * go * 0.45));
-      spike(c, head, tail, 0.2 * (1 - e) + 0.03, j % 3 ? RED_HOT : 0xFFE6EA, 0.9 * (1 - smooth((tb - 6) / 10)), 1);
-    }
-    for (let j = 0; j < 16; j++) { // embers on arcs
-      let d = unit(seed * 3 + j + 200); if (d.dot(f) > 0) d = d.sub(f.scale(1.8 * d.dot(f))).norm();
-      const e = clamp01(tb / 22), q = E.add(d.scale(R1 * 0.6 + (2 + 3 * hash(seed, j)) * r * easeOut(e))).add(0, -1.2 * r * e * e, 0);
-      c.ribbon('HOT', q, q.add(d.scale(-0.18)), 0.05, 0, argb(0.85 * (1 - e), RED_HOT), argb(0, RED));
+  if (tb >= 0 && tb < 40) redImpact(c, f.scale(Math.max(0.3, H - 0.45)), f, r, H, tb, seed, c.style() === 1);
+};
+// directions spread evenly (a golden-angle spiral) over the cap of polar angle up to acos(cmin) round f
+function capDir(b, f, i, n, cmin, spin) {
+  const ct = 1 - (1 - cmin) * (i + 0.5) / n, st = Math.sqrt(Math.max(0, 1 - ct * ct)), ph = i * 2.39996 + spin;
+  return f.scale(ct).add(b[0].scale(Math.cos(ph) * st)).add(b[1].scale(Math.sin(ph) * st));
+}
+// the shock front: a torn shell opening round n out to polar angle thMax, fading toward the lip, lit at its limb, with
+// cracks left open, bright ribs radiating over its outer part (never converging on the pole), and a broken hot lip
+function shockShell(c, E, n, R, alpha, tb, seed, thMax, w) {
+  if (R <= 0.05 || alpha <= 0.01) return;
+  const b = basis(n), vc = toCam(c, E), rings = 9, seg = 30;
+  const P = [], D = [];
+  for (let i = 0; i <= rings; i++) {
+    const th = thMax * i / rings; P.push([]); D.push([]);
+    for (let j = 0; j <= seg; j++) {
+      const ph = j * Math.PI * 2 / seg + seed * 0.37;
+      const d = n.scale(Math.cos(th)).add(b[0].scale(Math.cos(ph) * Math.sin(th))).add(b[1].scale(Math.sin(ph) * Math.sin(th)));
+      const rr = R * (1 + 0.1 * Math.sin(ph * 5 + th * 3 + seed) + 0.05 * Math.sin(ph * 11 - tb * 0.9));
+      D[i].push(d); P[i].push(E.add(d.scale(rr)));
     }
   }
-};
+  for (let i = 0; i < rings; i++) for (let j = 0; j < seg; j++) {
+    if (hash(seed + 7, i * 31 + j) < 0.24) continue; // torn open
+    const dc = D[i][j].add(D[i + 1][j]).add(D[i][j + 1]).add(D[i + 1][j + 1]).norm();
+    const rim = 1 - Math.abs(dc.dot(vc)), u = (i + 0.5) / rings, lip = 1 - smooth((u - 0.55) / 0.45);
+    const a = alpha * (0.03 + 0.72 * Math.pow(rim, 3)) * lip;
+    if (a > 0.004) c.quad('GLOW', P[i][j], P[i][j + 1], P[i + 1][j + 1], P[i + 1][j], argb(a, lerpRgb(RED, RED_DARK, u * 0.8)));
+  }
+  for (let j = 0; j < seg; j++) { // ribs: streaks over the outer shell, alternate ones shorter
+    if (hash(seed, j + 11) < 0.35) continue;
+    const i0 = j % 2 ? 4 : 3, i1 = rings - (j % 3 === 0 ? 2 : 1), pts = [];
+    for (let i = i0; i <= i1; i++) pts.push(P[i][j]);
+    line(c, 'HOT', pts, 0.0, 0.06 * w, RED, RED_HOT, 0, 0.7 * alpha);
+  }
+  for (let j = 0; j < seg; j++) { // the lip: broken hot arcs
+    if (hash(seed, j + 60) < 0.4) continue;
+    c.ribbon('HOT', P[rings - 2][j], P[rings - 2][j + 1], 0.05 * w, 0.05 * w, argb(0.55 * alpha, RED), argb(0.55 * alpha, RED));
+  }
+}
+// Red's impact: a violent outward blast, not a ball. A compact crimson core flashes and collapses in four ticks with a
+// star of thin flare rays; the shock front (a torn ribbed shell, two trailing shells inside it) races out away from
+// the caster; outlined streaks radiate out; a dust wave rolls out along the terrain (short toward the caster) with clods
+// and grit skimming ahead of it and a scorched patch left; embers drift and a little dark smoke rises.
+// Against a body the blast carries on forward; against a block face (style 1) it splashes back off the face and out
+// along it. Nothing comes back further than about 0.45 of the way to the caster, so it never covers the caster's view.
+// Seen from far away (kd) the strokes thicken so it still reads at 20 blocks.
+function redImpact(c, E, f, r, H, tb, seed, wall) {
+  const cap = Math.max(0.7, 0.45 * H), b = basis(f), kd = Math.min(2.4, Math.max(1, c.cam.dist(E) / 9));
+  const self = c.cam.len() < 1.6 ? 0.55 : 1; // the caster's own first-person view: the blast is kept thinner
+  let ff = v3(f.x, 0, f.z); ff = ff.lenSq() < 1e-4 ? c.right() : ff.norm();
+  const G = c.onGround(E, 0), hE = E.y - G.y, grounded = hE > 0.02 && hE < 3.6;
+  // A. the core flash: compact, intensely bright, gone in four ticks; a dark rim so it reads against the sky
+  if (tb < 5) {
+    const k = tb < 1 ? easeOut(tb) : 1 - smooth((tb - 1) / 3.5), rc = Math.min(cap * 0.45, r * (0.15 + 0.3 * k));
+    globe(c, 'INK', E, rc * 1.3, {in: RED_INK, out: RED_INK, aIn: 0, aOut: 0.85 * k, pow: 4, noise: 0.2, lat: 8, lon: 14}, tb, seed + 21);
+    globe(c, 'HOT', E, rc * 1.15, {in: RED, out: RED_DARK, aIn: 0.7 * k, aOut: 0.2 * k, pow: 1, noise: 0.15, lat: 8, lon: 14}, tb, seed + 22);
+    globe(c, 'HOT', E, rc * 0.55, {in: 0xFFE6EA, out: RED_HOT, aIn: 0.85 * k, aOut: 0.4 * k, pow: 1, lat: 6, lon: 10}, tb, seed + 23);
+    const vb = view(c, E);
+    for (let i = 0; i < 6; i++) { // the flare: a star of thin rays, unequal lengths, fixed angles
+      const ang = (i / 6 + 0.04 * hash(seed, i + 300)) * Math.PI * 2 + 0.3, d = vb[0].scale(Math.cos(ang)).add(vb[1].scale(Math.sin(ang)));
+      const len = Math.min(cap * 1.3, r * (0.8 + 1.6 * k) * (i % 2 ? 0.55 : 1)) * Math.sqrt(kd);
+      c.ribbon('HOT', E, E.add(d.scale(len)), (0.07 * k + 0.01) * kd, 0, argb(0.8 * k, RED_HOT), argb(0, RED));
+    }
+  }
+  // B. the shock front and two trailing shells inside it (the internal structure); against a body it is pushed out
+  // ahead of the hit, against a face it is a shallower splash cup back off it
+  if (tb < 12) {
+    const n = wall ? f.scale(-1) : f, thMax = wall ? 1.45 : 2.06, grow = easeOut3(tb / 7);
+    const R = wall ? Math.min(cap, r * (0.35 + 2.0 * grow)) : r * (0.35 + 2.6 * grow);
+    const C = wall ? E : E.add(f.scale(R * 0.3)), al = (1 - smooth((tb - 3) / 8)) * clamp01(tb / 0.6);
+    if (!camInside(c, C, R * 1.3)) {
+      shockShell(c, C, n, R, 0.85 * al * self, tb, seed + 31, thMax, kd);
+      shockShell(c, C, n, R * 0.78, 0.4 * al * self, tb, seed + 32, thMax, kd);
+      shockShell(c, C, n, R * 0.56, 0.22 * al * self * (1 - smooth(tb / 6)), tb, seed + 33, thMax, kd);
+    }
+  }
+  // C. streaks: outlined spikes radiating out (forward and to the sides, or out along the struck face), never back at
+  // the caster; against the ground they turn and skim it
+  if (tb < 13) {
+    const n = 30, e = clamp01(tb / 13);
+    for (let i = 0; i < n; i++) {
+      let d = wall ? capDir(b, f.scale(-1), i, n, -0.3, seed * 0.13) : capDir(b, f, i, n, -0.2, seed * 0.13);
+      if (wall && d.dot(f) < -0.35) d = d.add(f.scale(-d.dot(f) - 0.35)).norm(); // splash flattened onto the face
+      if (grounded && d.y < -0.25) d = v3(d.x, -0.04, d.z).norm();
+      const sp = 0.65 + 0.7 * hash(seed, i + 500), go = easeOut3(tb / 7), len0 = (1.6 + 2.2 * hash(seed, i + 540)) * r;
+      const head = E.add(d.scale(r * 0.25 + len0 * go * sp)), tail = E.add(d.scale(r * 0.2 + len0 * go * sp * 0.4));
+      spike(c, head, tail, (0.13 * (1 - e) + 0.025) * (0.7 + 0.5 * hash(seed, i + 560)) * kd, i % 4 ? RED_HOT : 0xFFD8DC, 0.9 * (1 - smooth((tb - 4) / 9)), 1);
+    }
+  }
+  // D. the ground: a dust wave rolls out along the terrain, lit crimson at its foot early on, clods and grit skim out
+  // ahead of it (the flung blocks are lm_debris), a scorched patch is left
+  if (grounded) {
+    const g0 = smooth(tb / 1.5);
+    const reachAt = (u, k) => { const tc = u.dot(ff); return k * (tc < 0 ? Math.max(0.18, 1 + tc * 0.85) : 1 + 0.3 * tc); };
+    const Rg = r * (0.5 + 3.4 * easeOut3(tb / 14)) * Math.max(0.5, 1 - hE * 0.12);
+    const N = 40, front = [], foot = [];
+    for (let i = 0; i <= N; i++) {
+      const a = i * Math.PI * 2 / N, u = v3(Math.cos(a), 0, Math.sin(a)), rr = Math.min(reachAt(u, Rg), u.dot(ff) < 0 ? cap : 99) * (1 + 0.07 * Math.sin(a * 7 + seed));
+      front.push(c.onGround(G.add(u.scale(rr)).add(0, 2, 0), 0.04)); foot.push(c.onGround(G.add(u.scale(rr * 0.8)).add(0, 2, 0), 0.04));
+    }
+    const wa = g0 * (1 - smooth((tb - 6) / 16)) * self, hgt = (0.3 + 0.25 * wa) * r;
+    for (let i = 0; i < N; i++) { // the wave front: a curling wall of dust, warm and low in front, grey and higher behind
+      const lo0 = front[i].add(0, hgt * 0.45, 0), lo1 = front[i + 1].add(0, hgt * 0.45, 0);
+      const hi0 = foot[i].add(0, hgt, 0), hi1 = foot[i + 1].add(0, hgt, 0);
+      c.quad('GLOW', front[i], front[i + 1], lo1, lo0, argb(0.34 * wa, lerpRgb(0x8A3030, 0x5A443C, clamp01(tb / 8))));
+      c.quad('GLOW', lo0, lo1, hi1, hi0, argb(0.2 * wa, 0x4A3E38));
+    }
+    for (let row = 0; row < 2; row++) { // dust puffs rolling out on the wave, evenly round it, a second row curling behind
+      const M = row === 0 ? 18 : 12;
+      for (let i = 0; i < M; i++) {
+        const a = (i + 0.5 * row + 0.3 * hash(seed, i + row * 50)) * Math.PI * 2 / M, u = v3(Math.cos(a), 0, Math.sin(a));
+        const k = row === 0 ? 0.92 : 0.62, rr = Math.min(reachAt(u, Rg * k), u.dot(ff) < 0 ? cap : 99), lateT = tb - 1 - row * 2;
+        if (lateT < 0) continue;
+        const pr = r * (0.2 + 0.32 * easeOut(lateT / 12)) * (0.75 + 0.5 * hash(seed, i + 90 + row * 40)) * (0.6 + 0.4 * reachAt(u, 1) / 1.3);
+        const pa = 0.5 * self * clamp01(lateT / 2) * (1 - smooth((lateT - 8) / 18)) * (row === 0 ? 1 : 0.8);
+        const p = c.onGround(G.add(u.scale(rr)).add(0, 2, 0), pr * (0.55 + 0.25 * row));
+        const warm = clamp01(1 - lateT / 10);
+        globe(c, 'GLOW', p, pr, {in: lerpRgb(0x4A3C36, 0x8A3A3A, warm * 0.6), out: lerpRgb(0x2A2220, 0x5A1A1C, warm * 0.5), aIn: pa, aOut: pa * 0.7, pow: 1.4, noise: 0.25, lat: 5, lon: 9, axis: unit(seed + i), spin: tb * 0.06}, tb * 0.5, seed + 60 + i + row * 30);
+      }
+    }
+    for (let i = 0; i < 16; i++) { // grit skimming out along the ground: dark specks with short hot tails, hopping
+      const a = (i + 0.4 * hash(seed, i + 700)) * Math.PI * 2 / 16, u = v3(Math.cos(a), 0, Math.sin(a)), k = clamp01((tb - 0.5) / 16);
+      if (k <= 0) continue;
+      const rr = Math.min(reachAt(u, Rg * (0.6 + 0.7 * hash(seed, i + 720))), u.dot(ff) < 0 ? cap : 99) * (0.4 + 0.8 * easeOut(k));
+      const hop = Math.abs(Math.sin(k * Math.PI * 2.2 + i)) * 0.35 * (1 - k);
+      const p = c.onGround(G.add(u.scale(rr)).add(0, 2, 0), 0.08 + hop), tl = p.sub(u.scale(0.35 + 0.4 * (1 - k)));
+      c.ribbon('INK', tl, p, 0, 0.09 * kd, argb(0, 0x1A1210), argb(0.85 * (1 - k * k), 0x1A1210));
+      c.ribbon('HOT', tl, p, 0, 0.04 * kd, argb(0, RED), argb(0.6 * (1 - k), RED_HOT));
+    }
+    const sc = smooth(tb / 3) * (1 - smooth((tb - 24) / 14)); // the scorched patch, darker toward the middle
+    for (let q = 0; q < 4; q++) c.ring('INK', G, (0.2 + q * 0.22) * r * 1.2, 0.26 * r, 24, argb(0.42 * sc * (1 - q * 0.2), RED_INK), true);
+  }
+// E. embers drifting out and up, flickering, and a little dark smoke rising off the blast
+  for (let i = 0; i < 18; i++) {
+    const t0 = 2 + 4 * hash(seed, i + 800), k = clamp01((tb - t0) / 26); if (k <= 0 || k >= 1) continue;
+    const d = capDir(b, f, i, 18, -0.1, seed * 0.29 + 1), p = E.add(d.scale(r * (0.5 + 2.0 * easeOut(k)) * (0.7 + 0.5 * hash(seed, i + 820)))).add(0, 0.9 * r * k, 0);
+    const fl = 0.6 + 0.4 * Math.sin(tb * 1.7 + i * 2.3);
+    c.ribbon('HOT', p, p.sub(d.scale(0.12)).add(0, -0.08, 0), 0.05, 0, argb(0.85 * (1 - k) * fl, RED_HOT), argb(0, RED));
+  }
+  if (tb > 4) for (let k = 0; k < 4; k++) {
+    const d = capDir(b, f, k, 4, 0.2, seed), ks = smooth((tb - 4) / 14), sr = r * (0.3 + 0.35 * ks) * (0.8 + 0.4 * hash(seed, k + 3));
+    const sa = 0.26 * ks * (1 - smooth((tb - 14) / 18));
+    globe(c, 'GLOW', E.add(d.scale(cap * 0.5 * (0.5 + 0.5 * ks))).add(0, 1.2 * r * ks, 0), sr, {in: 0x2A1214, out: 0x120809, aIn: sa, aOut: sa * 0.7, pow: 1.5, noise: 0.22, lat: 6, lon: 10, axis: unit(seed + k), spin: tb * 0.05}, tb * 0.6, seed + 40 + k);
+  }
+}
 
 // ================================================================ Hollow Purple
 K.purple_charge = (fx, c) => {
@@ -746,11 +873,15 @@ function debrisOffset(fx, spawn, age) {
     const rise = v3(tgt.x + Math.cos(aa) * rr, lerp(inn, spawn.y, y), tgt.z + Math.sin(aa) * rr);
     return (inn >= 1 ? col : rise.lerp(col, inn * inn)).sub(spawn);
   }
+  if (mode === 4) { // SKID: a hop, then skidding out over the terrain under heavy drag
+    const v = tgt, k = (1 - Math.pow(0.88, age)) / 0.12, x = v.x * k, z = v.z * k, y = v.y * k - 0.03 * age * age;
+    return v3(x, Math.max(y, groundAt(spawn.x + x, spawn.z + z, spawn.y + 1) - spawn.y + debrisScale(fx, age) * 0.5), z);
+  }
   const v = tgt, k = (1 - Math.pow(0.96, age)) / 0.04; return v3(v.x * k, v.y * k - 0.0225 * age * age, v.z * k);
 }
 function debrisScale(fx, age) { const s = fx.size, life = Math.max(1, fx.life), inn = clamp01(age / 3), m = Math.round(fx.len); return m === 0 ? s * inn * (0.2 + 0.8 * clamp01((life - age) / 8)) : m === 1 ? s * inn * (0.2 + 0.8 * clamp01((life - age) / 10)) : s * inn * clamp01((life - age) / (life * 0.45)); }
 K.lm_debris = (fx, c) => {
-  const m = Math.round(fx.len), col = m <= 1 ? SIX : m === 2 ? RED : PURPLE_LIGHT, t = c.age;
+  const m = Math.round(fx.len), col = m <= 1 ? SIX : m === 2 ? RED : m === 4 ? 0x5A3A34 : PURPLE_LIGHT, t = c.age;
   const p0 = debrisOffset(fx, fx.pos, Math.max(0, t - 3)), p1 = debrisOffset(fx, fx.pos, t), a = 0.35 * clamp01(t / 3) * clamp01((fx.life - t) / 6);
   if (p0.distSq(p1) > 0.01) c.ribbon('GLOW', p0, p1, 0, 0.08, argb(0, col), argb(a, col));
 };
@@ -819,7 +950,7 @@ const MOVES = {
     beats: [['tick 0', 'Held 6 ticks: blue_hold loops; a Blue orb opens 12 blocks out (or short of a wall) and follows your look while held: a navy body with a dark inky rim and bands winding round it, a luminous heart, two orbit ribbons, streaks and grit spiralling in; round it a lens of bent space and five spiral arms streaming in, each in its own tilted plane. Seen from further away the orb, the arms and a soft glow grow so the pull still reads at 15 blocks.'], ['tick 0 to 60', 'Mobs and items within 5 blocks are dragged in and churn on a ring just outside the orb (so they never cover it); loose ground tears free; 4 HP/s. Grass and soil tear free and orbit the core in tilted planes (TerrainChange, restored after 60 s).'], ['tick 54 to 60', 'It implodes: the debris is crushed into the core and everything drops.']],
     notes: 'Params: range 12, radius 5, hold_t 60, dps 4, pull_strength 0.35, swirl 0.35, debris_max 10, lift_hardness 0.8.'},
   red: {name: 'Red', key: 'C charge', total: 56, swatch: [RED, RED_DARK, RED_HOT],
-    beats: [['tick 0 to 16', 'red_charge: the hand draws back; a crimson orb grows at the fingertips: dark outline, plasma body, bright heart, outlined spikes pushing out and heat shimmer rising, its pulse quickening. A glint flares as the charge tops out.'], ['tick 18', 'Contact: the thrust. Red fires from the fingertips: 14 HP along the beam, 5-tick hitstop, then a 20-block shove. The impact frame: the screen inverted for about two game ticks, then a crimson tint (Reduced Flashing: a soft tint only).'], ['tick 18 to 25', 'A repulsive blast, not a beam: a short thick cone of crimson tongues and pressure shells bursts out of the fingertips; a compressed crimson core (dark torn rim, opaque body, white-hot heart) tears down the line under a bow shock with tongues peeling back off it; pressure shells flare along the wake and dust is shoved out; blocks of hardness 3 or less are blasted out and flung.'], ['tick 19 to 50', 'Where it first hits (the nearest body or solid block, so it is never hidden inside the hole it blasts): a white-hot flash, a crimson fireball with a dark torn rim that swells and hollows out, a shock sphere racing out (only its rim shows), outlined streaks and embers thrown back and sideways, smoke rolling off.']],
+    beats: [['tick 0 to 16', 'red_charge: the hand draws back; a crimson orb grows at the fingertips: dark outline, plasma body, bright heart, outlined spikes pushing out and heat shimmer rising, its pulse quickening. A glint flares as the charge tops out.'], ['tick 18', 'Contact: the thrust. Red fires from the fingertips: 14 HP along the beam, 5-tick hitstop, then a 20-block shove. The impact frame: the screen inverted for about two game ticks, then a crimson tint (Reduced Flashing: a soft tint only).'], ['tick 18 to 25', 'A repulsive blast, not a beam: a short thick cone of crimson tongues and pressure shells bursts out of the fingertips; a compressed crimson core (dark torn rim, opaque body, white-hot heart) tears down the line under a bow shock with tongues peeling back off it; pressure shells flare along the wake and dust is shoved out; blocks of hardness 3 or less are blasted out and flung.'], ['tick 19 to 60', 'Where it first hits (the nearest body or solid block, so it is never hidden inside the hole it blasts) it goes off as a violent outward blast, never a ball: a compact crimson core flashes and collapses in four ticks with a star of thin flare rays; a torn, ribbed shock front with two trailing shells inside it races out away from the caster (against a block face it splashes back off the face instead); outlined streaks radiate out and skim the ground; a dust wave rolls out along the terrain, short toward the caster, with clods kicked up to skid over the ground and grit hopping ahead; embers drift up, a scorched patch is left. Nothing reaches back more than 0.45 of the way to the caster.']],
     notes: 'Executor push_beam. Params: damage 14, length 30, radius 1.2, knockback 20, break_hardness 3, break_budget 90, hitstop_t 5.'},
   maximum_blue: {name: 'Maximum Blue', key: 'V', total: 120, swatch: [BLUE_DEEP, BLUE, SIX],
     beats: [['tick 7', 'Contact: arms sweep up. A well opens on the ground under your look (12 blocks), its core rising 4 blocks.'], ['tick 7 to 107', 'Dashed pull lines run inward along the terrain; six spiral arms wind up from the ground into a big Blue core; everything within 6 blocks is lifted into a vortex turning the same way as the arms, wider lower down and faster near the axis: 6 HP/s.'], ['last 12 ticks', 'Everything speeds up and is crushed into the core; the column lets go and drops.']],
@@ -875,7 +1006,12 @@ function scenario(move, t) {
     if (t < 19) shapes.push(fxo('red_charge', 5, pos, fwd, {size: 16, life: 0, age: t, style: t >= 16 ? 1 : 0}));
     const origin = P0.add(0, 1.38, 0).add(v3(0, 0, -0.3)).add(fwd.scale(0.78)), L = 30;
     if (t >= 18) {
-      shapes.push(fxo('red_beam', 6, origin, fwd, {size: 1.2, len: L, life: 34, age: t - 18, target: origin.add(fwd.scale(3.2))}));
+      shapes.push(fxo('red_beam', 6, origin, fwd, {size: 1.2, len: L, life: 42, age: t - 18, target: origin.add(fwd.scale(RED_H)), style: RED_WALL}));
+      // clods kicked off the ground round the hit, thrown away from the caster to skid over the terrain (RedBeam.kickClods)
+      const hit = origin.add(fwd.scale(RED_H)), gy = groundAt(hit.x, hit.z, hit.y);
+      for (let i = 0, k = 0; i < 12 && k < 8; i++) { const a = (i + 0.35 * hash(i, 77)) * Math.PI * 2 / 12, u = v3(Math.cos(a), 0, Math.sin(a)), fw = u.dot(fwd); if (fw < -0.3) continue;
+        const rr = 0.8 + 1.4 * hash(i, 78), bx = Math.floor(hit.x + u.x * rr), bz = Math.floor(hit.z + u.z * rr), sp = (0.32 + 0.22 * hash(i, 79)) * (1 + 0.35 * Math.max(0, fw));
+        debris.push({id: 700 + i, block: 'grass', pos: v3(bx + 0.5, gy - 0.5, bz + 0.5), len: 4, size: 0.22 + 0.12 * hash(i, 80), life: 30, age: t - 18 - 1.2, target: u.scale(sp).add(0, 0.22 + 0.18 * hash(i, 81), 0)}); k++; }
       // blast the slope along the line, fling a few blocks
       let n = 0; for (let s = 0.5; s <= L; s += 0.5) { const q = origin.add(fwd.scale(s)); for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) for (let dz = -2; dz <= 2; dz++) { const bx = Math.floor(q.x) + dx, by = Math.floor(q.y) + dy, bz = Math.floor(q.z) + dz; if (v3(bx + 0.5, by + 0.5, bz + 0.5).distSq(q) > 1.44) continue; const b = blocks.get(key(bx, by, bz)); if (b && b.kind === 'bricks' && b.m.visible) { b.m.visible = false; if (n < 14 && (bx + bz) % 2 === 0) { debris.push({id: 600 + n, block: 'bricks', pos: v3(bx + 0.5, by + 0.5, bz + 0.5), len: 2, size: 0.4, life: 26, age: t - 18, target: v3(0.6 + hash(n, 1) * 0.4, 0.25 + hash(n, 2) * 0.3, (hash(n, 3) - 0.5) * 0.6)}); n++; } } } }
     }
@@ -945,7 +1081,7 @@ function cineCam(sec, pos, fwd) {
 // ---------------------------------------------------------------- UI
 const ui = id => document.getElementById(id);
 const qa = s => document.querySelectorAll ? [...document.querySelectorAll(s)] : [];
-let move = 'hollow_purple', t = 0, playing = true, cine = true, theta = null, phi = null, dist = null, drag = null;
+let RED_WALL = 0, RED_H = 3.2, CAMO = null, move = 'hollow_purple', t = 0, playing = true, cine = true, theta = null, phi = null, dist = null, drag = null;
 const VIEW = {infinity: [2.6, 0.25, 6.5, v3(0.7, 1.2, 0.5)], blue_tap: [-1.9, 0.35, 9, v3(3.5, 1, 2)], blue_hold: [-1.2, 0.18, 9, v3(-6, 1.2, 0.5)], red: [-2.2, 0.25, 9, v3(5, 1.3, 0.5)], maximum_blue: [-1.3, 0.22, 13, v3(-5, 2.2, 0.5)], hollow_purple: [-2.3, 0.22, 11, v3(0.5, 1.4, -4)]};
 function setMove(m) { move = m; t = 0; theta = phi = dist = null; const M = MOVES[m]; ui('scrub').max = M.total;
   ui('mt').textContent = M.name + ' (' + M.key + ')'; ui('beats').innerHTML = M.beats.map(b => `<li><b>${b[0]}</b><span>${b[1]}</span></li>`).join(''); ui('notes').textContent = M.notes;
@@ -974,6 +1110,7 @@ function frame(now) {
   const {pos, fwd} = scenario(move, t);
   const sec = t / 20, cineOn = cine && M.cine && sec < 3.4;
   if (cineOn) cineCam(sec, pos, fwd);
+  else if (CAMO) { cam.position.set(...CAMO.pos); cam.lookAt(...CAMO.look); cam.fov = CAMO.fov || 70; }
   else { const v = VIEW[move], th = theta ?? v[0], ph = phi ?? v[1], d = dist ?? v[2], c = v[3]; cam.position.set(c.x + Math.sin(th) * Math.cos(ph) * d, c.y + Math.sin(ph) * d, c.z + Math.cos(th) * Math.cos(ph) * d); cam.lookAt(c.x, c.y, c.z); cam.fov = 60; }
   cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   CAMPOS = v3(cam.position.x, cam.position.y, cam.position.z);
@@ -997,7 +1134,7 @@ function frame(now) {
 }
 setMove('hollow_purple'); ui('camb').setAttribute('aria-pressed', true);
 size(); requestAnimationFrame(frame);
-window.__jjk = {frame, set(v) { t = v; playing = false; }, opt(o) { if (o.move && o.move !== move) setMove(o.move); cine = o.cine ?? cine; theta = o.theta ?? null; phi = o.phi ?? null; dist = o.dist ?? null; }};
+window.__jjk = {frame, set(v) { t = v; playing = false; }, opt(o) { if (o.move && o.move !== move) setMove(o.move); cine = o.cine ?? cine; theta = o.theta ?? null; phi = o.phi ?? null; dist = o.dist ?? null; CAMO = o.camo || null; RED_H = o.redH ?? 3.2; RED_WALL = o.wall ? 1 : 0; }};
 const shots = window.SHOTS || [];
 ui('shots').innerHTML = shots.map(s => `<figure><img src="${s[0]}" alt=""><figcaption>${s[1]}</figcaption></figure>`).join('');
 }

@@ -9,12 +9,13 @@ import static com.tylermessick.jjkcraft.client.spell.limitless.LmDraw.*;
 /**
  * Where a "lm_debris" block is at a given age, as an offset from the shape's spawn point (the block it was torn from).
  * Computed the same on every client from the shape's id, so the server sends one spawn per block and nothing more.
- * Modes (len): 0 ORBIT round a Blue core, 1 COLUMN a vortex funnel round Maximum Blue's axis, 2/3 FLING thrown and dissolving.
+ * Modes (len): 0 ORBIT round a Blue core, 1 COLUMN a vortex funnel round Maximum Blue's axis, 2/3 FLING thrown and dissolving,
+ * 4 SKID kicked off the ground by Red's impact, skidding out along the terrain.
  */
 public final class DebrisPath {
     private DebrisPath() {}
 
-    public static final int ORBIT = 0, COLUMN = 1, FLING = 2, FLING_PURPLE = 3;
+    public static final int ORBIT = 0, COLUMN = 1, FLING = 2, FLING_PURPLE = 3, SKID = 4;
 
     public static int mode(SpellFx fx) {
         return Math.round(fx.len());
@@ -60,6 +61,17 @@ public final class DebrisPath {
                 double rr = Mth.lerp(in, r0, r);
                 Vec3 rise = new Vec3(tgt.x + Math.cos(aa) * rr, Mth.lerp(in, spawn.y, y), tgt.z + Math.sin(aa) * rr);
                 return (in >= 1 ? col : rise.lerp(col, in * in)).subtract(spawn);
+            }
+            case SKID -> {
+                // target holds the launch velocity; heavy drag, gravity 0.06, never below the terrain under it, so it
+                // hops once and skids out over the ground, up and down slopes
+                Vec3 v = tgt;
+                float drag = 0.88f;
+                double k = (1 - Math.pow(drag, age)) / (1 - drag);
+                double x = v.x * k, z = v.z * k, y = v.y * k - 0.03 * age * age;
+                double floor = com.tylermessick.jjkcraft.client.spell.Terrain.groundY(id, spawn.x + x, spawn.z + z, spawn.y + 1)
+                        - spawn.y + scale(fx, age) * 0.5;
+                return new Vec3(x, Math.max(y, floor), z);
             }
             default -> {
                 // target holds the launch velocity (blocks/tick); light drag, gravity 0.045
