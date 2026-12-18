@@ -1,0 +1,16 @@
+{
+  "id": "domain_expansion",
+  "technique": "any",
+  "slot": "g",
+  "unlock": { "grade": 4, "fingers": 0 },
+  "input": "hold",
+  "ce": 0,
+  "cooldown_t": 0,
+  "executor": "domain_cast",
+  "params": { "hold_t": 12, "ce_from": "domain", "cast_t": 12, "build_t": 20, "collapse_t": 20, "interrupt_hp_fraction": 0.25, "stun_t": 40 },
+  "tags": ["domain"],
+  "anim": { "cast": "jjkcraft:sign_summon" },
+  "vfx": "domain_expansion",
+  "sounds": { "cast": "jjkcraft:domain.cast", "travel": "jjkcraft:domain.barrier_close", "impact": "jjkcraft:domain.barrier_break", "voice": "jjkcraft:voice.domain_expansion" },
+  "pvp": { "damage_mult": 1.0 }
+}

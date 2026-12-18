@@ -55,6 +55,7 @@ public final class JjkCommand {
                                 .executes(c -> technique(c, c.getSource().getPlayerOrException()))
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .executes(c -> technique(c, EntityArgument.getPlayer(c, "player"))))))
+                .then(DomainCommand.node())
                 .then(Commands.literal("debug").requires(s -> s.hasPermission(2))
                         .then(Commands.literal("grade").then(Commands.argument("index", IntegerArgumentType.integer(0, 5))
                                 .executes(c -> grade(c, IntegerArgumentType.getInteger(c, "index")))))

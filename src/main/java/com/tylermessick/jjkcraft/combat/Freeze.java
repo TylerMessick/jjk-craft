@@ -21,9 +21,9 @@ public final class Freeze {
     public enum Kind { HITSTOP, STAGGER, CINEMATIC }
 
     private static final class Entry {
-        final Entity entity;
+        Entity entity;
         long until;
-        final Vec3 pos;
+        Vec3 pos;
         final float yRot, xRot;
         final boolean prevNoAi, prevNoGravity;
         Kind kind;
@@ -57,6 +57,18 @@ public final class Freeze {
             e.setNoGravity(true);
             e.setDeltaMovement(Vec3.ZERO);
         }
+    }
+
+    /**
+     * Re-anchors a hold after {@code from} was moved to another place or dimension (a domain instance moves its
+     * occupants; a mob that changes dimension is a new entity with the same UUID), so the hold keeps {@code to} at its
+     * new spot instead of pulling it back.
+     */
+    public static void moved(Entity from, Entity to) {
+        Entry en = FROZEN.get(from.getUUID());
+        if (en == null) return;
+        en.entity = to;
+        en.pos = to.position();
     }
 
     public static boolean isFrozen(Entity e) {

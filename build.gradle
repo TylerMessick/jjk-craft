@@ -42,6 +42,27 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             gameDirectory = project.file('run-smoke')
         }
+        // CI two-client harness (tools/twoclient): a dedicated server and two clients that join it as smokeA and smokeB
+        twoServer {
+            server()
+            programArgument '--nogui'
+            jvmArguments.addAll '-Xmx2G'
+            gameDirectory = project.file('run-twoclient/server')
+        }
+        twoClientA {
+            client()
+            systemProperty 'jjkcraft.twoclient', 'A'
+            programArguments.addAll '--username', 'smokeA', '--width', '960', '--height', '540'
+            jvmArguments.addAll '-Xmx2G'
+            gameDirectory = project.file('run-twoclient/A')
+        }
+        twoClientB {
+            client()
+            systemProperty 'jjkcraft.twoclient', 'B'
+            programArguments.addAll '--username', 'smokeB', '--width', '960', '--height', '540'
+            jvmArguments.addAll '-Xmx2G'
+            gameDirectory = project.file('run-twoclient/B')
+        }
         server {
             server()
             programArgument '--nogui'
@@ -105,5 +126,39 @@ tasks.register('writeClasspath') {
     doLast {
         def f = file('build/classpath.txt')
         f.text = sourceSets.main.compileClasspath.files.collect { it.absolutePath }.join('\n')
+    }
+}
+
+// Writes build/twoclient/<run>.sh for the two-client harness runs, so the server and both clients can run at the same
+// time outside Gradle (tools/twoclient/run.sh). Each script is exactly what the run's own runX task would launch.
+tasks.register('twoClientScripts') {
+    def names = ['twoServer', 'twoClientA', 'twoClientB']
+    dependsOn 'classes'
+    names.each { n -> dependsOn "prepare${n.capitalize()}Run" }
+    doLast {
+        def q = { String a -> "'" + a.replace("'", "'\\''") + "'" }
+        def outDir = file('build/twoclient')
+        outDir.mkdirs()
+        names.each { n ->
+            def t = tasks.named("run${n.capitalize()}").get()
+            def java = t.javaLauncher.get().executablePath.asFile.absolutePath
+            def jvm = new ArrayList<String>(t.jvmArgs ?: [])
+            t.jvmArgumentProviders.each { p -> p.asArguments().each { jvm.add(it.toString()) } }
+            def cp = t.classpathProvider.files.collect { it.absolutePath }.join(File.pathSeparator)
+            def env = t.environmentProperty.getOrElse([:])
+            def dir = t.gameDirectory.get().asFile
+            def sb = new StringBuilder('#!/usr/bin/env bash\n')
+            sb << 'mkdir -p ' << q(dir.absolutePath) << ' && cd ' << q(dir.absolutePath) << ' || exit 1\n'
+            env.each { k, v -> sb << 'export ' << k << '=' << q(v.toString()) << '\n' }
+            sb << 'exec ' << q(java)
+            jvm.each { sb << ' ' << q(it) }
+            sb << ' -cp ' << q(cp) << ' ' << q(t.mainClass.get())
+            (t.args ?: []).each { sb << ' ' << q(it.toString()) }
+            sb << ' "$@"\n'
+            def f = new File(outDir, "${n}.sh")
+            f.text = sb.toString()
+            f.setExecutable(true)
+            println "wrote ${f} (${jvm.size()} jvm args, ${t.classpathProvider.files.size()} classpath entries)"
+        }
     }
 }

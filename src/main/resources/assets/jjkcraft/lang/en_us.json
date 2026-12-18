@@ -194,5 +194,22 @@
   "subtitles.jjkcraft.domain.csg_ambience": "Shadow drips",
   "subtitles.jjkcraft.domain.csg_pulse": "The shadow floor swells",
   "subtitles.jjkcraft.domain.barrier_crack": "Domain barrier cracks",
-  "subtitles.jjkcraft.domain.barrier_shatter": "Domain barrier shatters"
+  "subtitles.jjkcraft.domain.barrier_shatter": "Barrier shards rain down",
+  "move.jjkcraft.domain_expansion": "Domain Expansion",
+  "move.jjkcraft.domain_expansion.desc": "Hold G: sign your technique's domain and trap everyone around you inside it. Costs the domain's CE; burns your technique out when it ends.",
+  "subtitles.jjkcraft.domain.cast": "Domain sign",
+  "subtitles.jjkcraft.domain.barrier_close": "Barrier closes",
+  "subtitles.jjkcraft.domain.barrier_hit": "Barrier struck",
+  "subtitles.jjkcraft.domain.barrier_break": "Barrier shatters",
+  "subtitles.jjkcraft.domain.collapse": "Domain collapses",
+  "subtitles.jjkcraft.clash.beat": "Domains grind",
+  "subtitles.jjkcraft.clash.clean": "Domain pushes",
+  "subtitles.jjkcraft.clash.miss": "Domain slips",
+  "subtitles.jjkcraft.clash.end": "Domain clash ends",
+  "jjkcraft.clash.title": "Domain Clash",
+  "jjkcraft.clash.hint": "Press G on the beat",
+  "jjkcraft.clash.won": "Your domain prevails",
+  "jjkcraft.clash.lost": "Your domain shatters",
+  "jjkcraft.clash.tie": "Both domains collapse",
+  "jjkcraft.cmd.domain.none": "No domain to expand"
 }
