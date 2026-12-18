@@ -83,8 +83,9 @@ final class SmokeCounters {
         add(6, () -> cmd("summon jjkcraft:training_dummy " + (X + 1.3) + " " + Y + " " + (Z - 0.8) + " {Rotation:[90.0f,0.0f]}"));
         add(8, () -> shot("70h_sd_intruder"));
         // a technique projectile from the dummy: cut in half at the edge
-        add(2, () -> cmd("jjk debug counter strike blue 4"));
-        add(3, () -> shot("70i_sd_cut"));
+        // (a mob's hit is scaled to nothing on peaceful, so the strike lands on easy)
+        add(2, () -> { cmd("difficulty easy"); cmd("jjk debug counter strike blue 4"); });
+        add(3, () -> { shot("70i_sd_cut"); cmd("difficulty peaceful"); });
         add(10, () -> cmd("kill @e[type=jjkcraft:training_dummy]"));
         // on the half-step slope: the field drapes over the slabs and blocks
         add(4, () -> cmd("tp @s " + X + " " + (Y + 1) + " " + (Z + 8.5) + " -90 6"));
