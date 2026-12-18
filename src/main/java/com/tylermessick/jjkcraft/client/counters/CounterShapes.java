@@ -85,15 +85,18 @@ final class CounterShapes {
                 Draw3.ribbon(L.HOT, p0, p1, w0, w1, Draw3.argb(0.8f * k0 * cutFade, SD_LIGHT), Draw3.argb(0.8f * k1 * cutFade, SD_LIGHT));
             }
         }
-        // shards struck off the edge (deflect: what came in is thrown back out)
-        int shards = style == 1 ? 6 : 9;
-        for (int i = 0; i < shards; i++) {
-            double a = dir + (i - (shards - 1) / 2.0) * 0.16;
-            double up = 0.25 + 0.6 * ((i * 37) % 10) / 10.0;
-            Vec3 o = new Vec3(Math.cos(a), up, Math.sin(a)).normalize();
-            float d = 0.15f + 1.2f * Draw3.ease(t * 1.4f);
-            Vec3 p = at.add(o.scale(d)), q = at.add(o.scale(Math.max(0, d - 0.3f)));
-            Draw3.ribbon(L.HOT, q, p, 0.01f, 0.04f, Draw3.argb(0, SD_LIGHT), Draw3.argb(0.7f * fade, SD_LIGHT));
+        // a few short splinters struck off the edge, outward and up, gone within half the life
+        int shards = style == 1 ? 5 : 7;
+        float sf = 1 - Draw3.smooth(t / 0.5f);
+        if (sf > 0) {
+            for (int i = 0; i < shards; i++) {
+                double a = dir + (i - (shards - 1) / 2.0) * 0.2;
+                double up = 0.2 + 0.5 * ((i * 37) % 10) / 10.0;
+                Vec3 o = new Vec3(Math.cos(a), up, Math.sin(a)).normalize();
+                float d = 0.08f + 0.55f * Draw3.ease(t * 2f);
+                Vec3 p = at.add(o.scale(d)), q = at.add(o.scale(Math.max(0, d - 0.18f)));
+                Draw3.ribbon(L.HOT, q, p, 0.006f, 0.022f, Draw3.argb(0, SD_LIGHT), Draw3.argb(0.7f * sf, SD_LIGHT));
+            }
         }
     }
 

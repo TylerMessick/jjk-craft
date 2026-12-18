@@ -231,31 +231,46 @@ public final class CounterFx {
                     Draw3.argb((0.55f * pulse1 + 0.3f * b1) * A, SD_LIGHT), Draw3.argb((0.55f * pulse1 + 0.3f * b1) * A, SD_LIGHT),
                     Draw3.argb((0.55f * pulse0 + 0.3f * b0) * A, SD_LIGHT));
         }
-        // 5. a low curtain standing on the edge, fading upward, taller toward intruders; a thinner bright inner sheet
+        // 5. a low curtain of light standing on the edge: brightest at the ground, fading upward, with striations
+        // of energy climbing it; taller toward intruders. Four rows so the striations can move up the sheet.
+        final int rows = 4;
         for (int j = 0; j < NS; j++) {
             double a0 = j * Math.PI * 2 / NS, a1 = (j + 1) * Math.PI * 2 / NS;
             float hgt0 = curtain(a0, time, inside) * Math.min(1f, open * 1.4f), hgt1 = curtain(a1, time, inside) * Math.min(1f, open * 1.4f);
-            Vec3 e0 = g[NR][j], e1 = g[NR][j + 1];
-            Draw3.quad(L.GLOW, e0, e1, e1.add(0, hgt1, 0), e0.add(0, hgt0, 0), Draw3.argb(0.30f * A, SD_MID), Draw3.argb(0.30f * A, SD_MID),
-                    Draw3.argb(0, SD_DEEP), Draw3.argb(0, SD_DEEP));
-            Vec3 f0 = outward(e0, feet, -0.03), f1 = outward(e1, feet, -0.03);
-            Draw3.quad(L.HOT, f0, f1, f1.add(0, hgt1 * 0.45, 0), f0.add(0, hgt0 * 0.45, 0), Draw3.argb(0.20f * A, SD_LIGHT),
-                    Draw3.argb(0.20f * A, SD_LIGHT), Draw3.argb(0, SD_LIGHT), Draw3.argb(0, SD_LIGHT));
+            Vec3 e0 = outward(g[NR][j], feet, -0.02), e1 = outward(g[NR][j + 1], feet, -0.02);
+            for (int r = 0; r < rows; r++) {
+                float v0 = r / (float) rows, v1 = (r + 1) / (float) rows;
+                int ca = curtainColor(a0, v0, time, A), cb = curtainColor(a1, v0, time, A);
+                int cc = curtainColor(a1, v1, time, A), cd = curtainColor(a0, v1, time, A);
+                Vec3 p00 = e0.add(0, hgt0 * v0, 0), p10 = e1.add(0, hgt1 * v0, 0), p11 = e1.add(0, hgt1 * v1, 0), p01 = e0.add(0, hgt0 * v1, 0);
+                Draw3.quad(L.GLOW, p00, p10, p11, p01, ca, cb, cc, cd);
+                if (r < 2) Draw3.quad(L.HOT, p00, p10, p11, p01, hotOf(ca, v0), hotOf(cb, v0), hotOf(cc, v1), hotOf(cd, v1));
+            }
         }
-        // 6. energy rising off the edge: eighteen streams evenly round the circle, each looping up and curling in
-        int streams = 18;
+        // 6. energy rising off the edge: soft tongues of light evenly round the circle, each swaying as it climbs,
+        // widest a little above the ground, thinning to nothing at the tip, with brightness running up it
+        int streams = 20;
         for (int k = 0; k < streams; k++) {
             double a = k * Math.PI * 2 / streams + time * 0.004;
-            float ph = Draw3.frac(time / 30f + k * 0.618f);
-            float h = 0.15f + ph * (1.0f + 0.25f * ((k * 7) % 3));
-            float al = (float) Math.sin(ph * Math.PI) * A;
-            Vec3 base = onGround(level, feet, y0, a, R - 0.02f, 0.0f);
-            double curl = 0.14 * ph;
-            Vec3 lo = base.add(-Math.cos(a) * curl * 0.5, h - 0.34, -Math.sin(a) * curl * 0.5);
-            Vec3 hi = base.add(-Math.cos(a) * curl, h, -Math.sin(a) * curl);
-            if (lo.y < base.y) lo = new Vec3(lo.x, base.y, lo.z);
-            Draw3.ribbon(L.GLOW, lo, hi, 0.13f, 0.02f, Draw3.argb(0.30f * al, SD_MID), Draw3.argb(0, SD_MID));
-            Draw3.ribbon(L.HOT, lo, hi, 0.045f, 0.008f, Draw3.argb(0.55f * al, SD_LIGHT), Draw3.argb(0.05f * al, SD_LIGHT));
+            float ph = Draw3.frac(time / 46f + k * 0.618f);
+            float life = (float) Math.sin(ph * Math.PI);
+            float tall = (0.45f + 0.35f * (((k * 7) % 5) / 4f)) * (0.6f + 0.4f * life) * Math.min(1f, open * 1.4f);
+            Vec3 base = onGround(level, feet, y0, a, R - 0.03f, 0.0f);
+            Vec3 tangent = new Vec3(-Math.sin(a), 0, Math.cos(a));
+            Vec3 inward = new Vec3(-Math.cos(a), 0, -Math.sin(a));
+            Vec3 prev = base;
+            int segsN = 6;
+            for (int q = 1; q <= segsN; q++) {
+                float u = q / (float) segsN, u0 = (q - 1) / (float) segsN;
+                double sway = 0.07 * Math.sin(u * 4.5 + time * 0.21 + k * 1.3) * u;
+                Vec3 p = base.add(0, tall * u, 0).add(tangent.scale(sway)).add(inward.scale(0.06 * u * u));
+                float wA = width(u0) * 0.22f, wB = width(u) * 0.22f;
+                float run0 = 0.65f + 0.35f * Mth.sin(u0 * 9f - time * 0.45f + k), run1 = 0.65f + 0.35f * Mth.sin(u * 9f - time * 0.45f + k);
+                float al0 = alphaUp(u0) * life * A, al1 = alphaUp(u) * life * A;
+                Draw3.ribbon(L.GLOW, prev, p, wA, wB, Draw3.argb(0.32f * al0, SD_MID), Draw3.argb(0.32f * al1, SD_MID));
+                Draw3.ribbon(L.HOT, prev, p, wA * 0.32f, wB * 0.32f, Draw3.argb(0.5f * al0 * run0, SD_LIGHT), Draw3.argb(0.5f * al1 * run1, SD_LIGHT));
+                prev = p;
+            }
         }
         // 7. the open: a bright band running out from the feet past the edge once
         if (age < 8 && open < 1.01f && alive >= 1) {
@@ -282,6 +297,30 @@ public final class CounterFx {
         }
     }
 
+    /** Curtain colour at angle a, height fraction v: strong at the foot, fading up, striations climbing. */
+    private static int curtainColor(double a, float v, float time, float A) {
+        float fall = (1 - v) * (1 - v);
+        float stria = 0.55f + 0.45f * (float) Math.pow(0.5 + 0.5 * Math.sin(a * 22 + Math.sin(a * 5) * 2), 3)
+                * (0.6f + 0.4f * Mth.sin(v * 8f - time * 0.35f + (float) a * 3));
+        return Draw3.argb(0.46f * fall * stria * A, Draw3.lerp(SD_MID, SD_DEEP, v));
+    }
+
+    /** The hot inner sheet of the curtain: only its lower part, light colour, a share of the glow's alpha. */
+    private static int hotOf(int glow, float v) {
+        float a = ((glow >>> 24) & 255) / 255f;
+        return Draw3.argb(a * 0.55f * (1 - v), SD_LIGHT);
+    }
+
+    /** A rising tongue's width along it: swelling just above the ground, thinning to a point. */
+    private static float width(float u) {
+        return (float) (Math.sin(Math.min(1, u * 1.6 + 0.15) * Math.PI * 0.5 + 0.2) * (1 - u * 0.85));
+    }
+
+    /** A rising tongue's alpha along it: fading in off the ground and out toward the tip. */
+    private static float alphaUp(float u) {
+        return Mth.clamp(u / 0.18f + 0.25f, 0f, 1f) * (1 - Draw3.smooth((u - 0.45f) / 0.55f));
+    }
+
     private static float backOut(float t) {
         float c = 1.6f;
         t = Mth.clamp(t, 0f, 1f) - 1;
@@ -304,7 +343,7 @@ public final class CounterFx {
 
     /** Height of the edge curtain at angle a: a gentle swell travelling round, lifted toward intruders. */
     private static float curtain(double a, float time, List<double[]> inside) {
-        float h = 0.42f + 0.1f * Mth.sin((float) (a * 5 + time * 0.12)) + 0.05f * Mth.sin((float) (a * 11 - time * 0.2));
+        float h = 0.62f + 0.12f * Mth.sin((float) (a * 5 + time * 0.12)) + 0.06f * Mth.sin((float) (a * 11 - time * 0.2));
         for (double[] in : inside) {
             double d = angleDist(a, in[0]);
             if (d < 0.7) h += (float) (0.55 * (1 - d / 0.7) * (1 - d / 0.7));
@@ -482,114 +521,196 @@ public final class CounterFx {
         return n;
     }
 
+    // ================================================================ the body's bones (shared by Amplification and RCT)
+
+    /** A limb segment as drawn: ends, half width, half depth. */
+    record Seg(Vec3 a, Vec3 b, float half, float depth, String part) {}
+
+    /**
+     * The body's limbs this frame: Epic Fight's animated bones when the player has a biped patch (stances, walking and
+     * casts are followed exactly), else a standing figure turned with the body.
+     */
+    static List<Seg> segs(Player pl, float partial) {
+        var bones = com.tylermessick.jjkcraft.anim.EfRig.bones(pl, partial);
+        List<Seg> out = new ArrayList<>();
+        if (bones != null) {
+            for (var b : bones) out.add(new Seg(b.a(), b.b(), b.half(), b.depth(), b.part()));
+            return out;
+        }
+        Vec3 base = pl.getPosition(partial);
+        float h = pl.getBbHeight() / 1.8f;
+        double yaw = Math.toRadians(Mth.rotLerp(partial, pl.yBodyRotO, pl.yBodyRot));
+        Vec3 right = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw));
+        // same order as EfRig: legs right then left, torso, chest, head, arms right then left
+        for (int s = 1; s >= -1; s -= 2) {
+            Vec3 hip = base.add(right.scale(0.125 * s)).add(0, 0.75 * h, 0), knee = hip.add(0, -0.375 * h, 0);
+            out.add(new Seg(hip, knee, 0.135f, 0.135f, "leg"));
+            out.add(new Seg(knee, base.add(right.scale(0.125 * s)), 0.13f, 0.13f, "leg"));
+        }
+        out.add(new Seg(base.add(0, 0.8 * h, 0), base.add(0, 1.1 * h, 0), 0.25f, 0.13f, "torso"));
+        out.add(new Seg(base.add(0, 1.1 * h, 0), base.add(0, 1.5 * h, 0), 0.26f, 0.14f, "torso"));
+        out.add(new Seg(base.add(0, 1.5 * h, 0), base.add(0, 2.0 * h, 0), 0.26f, 0.26f, "head"));
+        for (int s = 1; s >= -1; s -= 2) {
+            Vec3 sh = base.add(right.scale(0.375 * s)).add(0, 1.36 * h, 0), el = sh.add(right.scale(0.03 * s)).add(0, -0.3 * h, 0);
+            out.add(new Seg(sh, el, 0.13f, 0.13f, "arm"));
+            out.add(new Seg(el, el.add(right.scale(0.02 * s)).add(0, -0.32 * h, 0), 0.125f, 0.125f, "arm"));
+        }
+        return out;
+    }
+
+    @FunctionalInterface
+    interface Tint {
+        /** Colour at a point of the wrap; {@code across} is 0 on the bone's axis and 1 at the band's outer edge. */
+        int at(Vec3 p, float across);
+    }
+
+    /**
+     * Wraps one limb as the camera sees it: bands across the bone from {@code inner} to {@code outer} on both sides
+     * (and the middle too when {@code fill}), pushed {@code push} toward the camera, extended past each end by
+     * {@code cap} so neighbouring limbs overlap at the joints. Coloured per vertex by {@code tint}.
+     */
+    static void wrap(L l, Seg s, float inner, float outer, float push, float cap, boolean fill, Tint tint) {
+        Vec3 dir = s.b().subtract(s.a());
+        double len = dir.length();
+        if (len < 1e-4) return;
+        dir = dir.scale(1 / len);
+        Vec3 a = s.a().subtract(dir.scale(cap)), b = s.b().add(dir.scale(cap));
+        Vec3 mid = a.add(b).scale(0.5);
+        Vec3 toCam = Draw3.cam.subtract(mid);
+        Vec3 side = dir.cross(toCam);
+        if (side.lengthSqr() < 1e-8) return;
+        side = side.normalize();
+        Vec3 fwd = toCam.normalize().scale(push);
+        int n = 4;
+        float[] xs = fill ? new float[]{-outer, -inner, inner, outer} : new float[]{-outer, -inner, Float.NaN, inner, outer};
+        for (int k = 0; k < n; k++) {
+            Vec3 p0 = a.add(b.subtract(a).scale(k / (double) n)).add(fwd), p1 = a.add(b.subtract(a).scale((k + 1) / (double) n)).add(fwd);
+            for (int q = 0; q + 1 < xs.length; q++) {
+                float x0 = xs[q], x1 = xs[q + 1];
+                if (Float.isNaN(x0) || Float.isNaN(x1)) continue;
+                Vec3 q00 = p0.add(side.scale(x0)), q01 = p0.add(side.scale(x1)), q11 = p1.add(side.scale(x1)), q10 = p1.add(side.scale(x0));
+                float f0 = Math.abs(x0) / outer, f1 = Math.abs(x1) / outer;
+                Draw3.quad(l, q00, q01, q11, q10, tint.at(q00, f0), tint.at(q01, f1), tint.at(q11, f1), tint.at(q10, f0));
+            }
+        }
+    }
+
     // ================================================================ Domain Amplification
 
     static void amplification(Player pl, float partial, float time, float coat, float alive) {
         if (alive <= 0) return;
-        Body b = new Body(pl, partial, Draw3.cam);
         float A = Draw3.smooth(alive);
-        float upTo = coat >= 1 ? 2f : 0.02f + coat * 1.05f;
-        Vec3 center = b.base.add(0, b.h * 0.5, 0);
-        List<Vec3> c = b.contour(0.035f, 0.04f, upTo);
-        // haze, then the dark coat across the outline, then the cold hairline on its outer edge
-        strip(L.GLOW, c, center, 0.02f, 0.17f, Draw3.argb(0.34f * A, AMP_HAZE), Draw3.argb(0, AMP_HAZE), time, 0.35f, 0.18f);
-        strip(L.INK, c, center, -0.10f, 0.0f, Draw3.argb(0.0f, AMP_INK), Draw3.argb(0.62f * A, AMP_INK), time, 0.3f, 0.25f);
-        strip(L.INK, c, center, 0.0f, 0.035f, Draw3.argb(0.62f * A, AMP_INK), Draw3.argb(0.35f * A, AMP_DEEP), time, 0.3f, 0.25f);
-        strip(L.HOT, c, center, 0.03f, 0.045f, Draw3.argb(0.42f * A, AMP_RIM), Draw3.argb(0.0f, AMP_RIM), time, 0.6f, 0.3f);
-        // the veil over the body: a faint dark sheet just in front of it, slow bands flowing up
-        int n = 22;
-        for (int i = 0; i < n; i++) {
-            float y0 = 0.02f + 0.94f * i / n, y1 = 0.02f + 0.94f * (i + 1) / n;
-            if (y1 > upTo) break;
-            float w0 = b.halfW(y0) - 0.02f, w1 = b.halfW(y1) - 0.02f;
-            float f0 = b.front(y0) + 0.03f, f1 = b.front(y1) + 0.03f;
-            float band0 = 0.12f + 0.1f * (float) Math.pow(Math.max(0, Mth.sin(y0 * 14f - time * 0.16f)), 3);
-            float band1 = 0.12f + 0.1f * (float) Math.pow(Math.max(0, Mth.sin(y1 * 14f - time * 0.16f)), 3);
-            Vec3 l0 = b.at(y0, -w0, f0), r0 = b.at(y0, w0, f0), l1 = b.at(y1, -w1, f1), r1 = b.at(y1, w1, f1);
-            // the sheet fades a little toward its middle so the body still reads through it
-            Vec3 m0 = b.at(y0, 0, f0 + 0.02f), m1 = b.at(y1, 0, f1 + 0.02f);
-            int e0 = Draw3.argb(band0 * A * 1.4f, AMP_INK), e1 = Draw3.argb(band1 * A * 1.4f, AMP_INK);
-            int k0 = Draw3.argb(band0 * A * 0.8f, AMP_DEEP), k1 = Draw3.argb(band1 * A * 0.8f, AMP_DEEP);
-            Draw3.quad(L.INK, l0, m0, m1, l1, e0, k0, k1, e1);
-            Draw3.quad(L.INK, m0, r0, r1, m1, k0, e0, e1, k1);
+        double feet = pl.getPosition(partial).y, h = pl.getBbHeight();
+        // the coat climbs from the feet when it starts
+        float upTo = coat >= 1 ? 9f : coat * 1.15f;
+        for (Seg s : segs(pl, partial)) {
+            Tint cover = (p, across) -> {
+                float y = (float) ((p.y - feet) / h);
+                if (y > upTo) return 0;
+                float flow = 0.78f + 0.22f * Mth.sin(y * 13f - time * 0.17f);
+                // thicker at the outline (where the film is seen edge-on), thinner over the middle
+                float al = Mth.lerp(across, 0.30f, 0.62f) * flow;
+                return Draw3.argb(al * A, Draw3.lerp(AMP_DEEP, AMP_INK, across));
+            };
+            Tint haze = (p, across) -> {
+                float y = (float) ((p.y - feet) / h);
+                if (y > upTo) return 0;
+                float al = (1 - Draw3.smooth((across - 0.55f) / 0.45f)) * 0.42f * (0.8f + 0.2f * Mth.sin(y * 7f - time * 0.12f));
+                return Draw3.argb(al * A, AMP_HAZE);
+            };
+            Tint rim = (p, across) -> {
+                float y = (float) ((p.y - feet) / h);
+                if (y > upTo) return 0;
+                float pulse = 0.7f + 0.3f * Mth.sin(y * 9f - time * 0.3f);
+                return Draw3.argb((across > 0.99f ? 0f : 0.62f) * pulse * A, AMP_RIM);
+            };
+            float cap = s.part().equals("head") ? 0.05f : 0.06f;
+            wrap(L.GLOW, s, s.half() + 0.01f, s.half() + 0.2f, 0f, cap + 0.06f, false, haze);
+            wrap(L.INK, s, s.half() * 0.5f, s.half() + 0.035f, s.depth() + 0.025f, cap, true, cover);
+            wrap(L.HOT, s, s.half() + 0.028f, s.half() + 0.046f, 0f, cap, false, rim);
         }
         // coating on: the leading edge glows where the film is still climbing
         if (coat < 1) {
+            Body b = new Body(pl, partial, Draw3.cam);
             float y = Math.min(0.97f, upTo);
-            float w = b.halfW(y) + 0.04f;
-            Draw3.ribbon(L.HOT, b.at(y, -w, b.front(y) + 0.05f), b.at(y, w, b.front(y) + 0.05f), 0.05f, 0.05f,
-                    Draw3.argb(0.5f * (1 - coat), AMP_RIM), Draw3.argb(0.5f * (1 - coat), AMP_RIM));
+            float w = b.halfW(y) + 0.06f;
+            Draw3.ribbon(L.HOT, b.at(y, -w, b.front(y) + 0.06f), b.at(y, w, b.front(y) + 0.06f), 0.05f, 0.05f,
+                    Draw3.argb(0.6f * (1 - coat), AMP_RIM), Draw3.argb(0.6f * (1 - coat), AMP_RIM));
         }
     }
 
     // ================================================================ Reverse Cursed Technique
 
-    /** Wound anchors on the body front (height fraction, side fraction of the half width, seam tilt degrees). */
-    private static final float[][] WOUNDS = {{0.66f, -0.45f, 35}, {0.55f, 0.35f, -20}, {0.44f, -0.15f, 70}, {0.25f, 0.5f, 10},
-            {0.70f, 0.75f, -60}, {0.15f, -0.55f, 40}};
+    /** Wound anchors: bone index part, position along it, offset across (fraction of half width), seam tilt degrees. */
+    private static final float[][] WOUNDS = {{5, 0.45f, -0.45f, 35}, {4, 0.55f, 0.4f, -20}, {7, 0.5f, 0f, 70}, {0, 0.5f, 0.2f, 10},
+            {9, 0.55f, 0f, -60}, {3, 0.4f, -0.1f, 40}};
 
     static void rctGlow(Player pl, float partial, float time, float k) {
         if (k <= 0) return;
-        Body b = new Body(pl, partial, Draw3.cam);
         float A = Draw3.smooth(k);
-        Vec3 center = b.base.add(0, b.h * 0.5, 0);
-        List<Vec3> c = b.contour(0.03f, 0.05f, 2f);
-        // a warm rim of light round the outline, breathing
+        double feet = pl.getPosition(partial).y, h = pl.getBbHeight();
+        List<Seg> segs = segs(pl, partial);
         float breathe = 0.8f + 0.2f * Mth.sin(time * 0.2f);
-        strip(L.GLOW, c, center, 0.0f, 0.16f, Draw3.argb(0.30f * A * breathe, GOLD), Draw3.argb(0, GOLD_DEEP), time, 0.4f, 0.22f);
-        strip(L.HOT, c, center, -0.01f, 0.025f, Draw3.argb(0.32f * A * breathe, GOLD_LIGHT), Draw3.argb(0.0f, GOLD), time, 0.5f, 0.3f);
-        // soft bands of light climbing the body (two, half a cycle apart)
-        int n = 24;
-        for (int band = 0; band < 2; band++) {
-            float centerY = Draw3.frac(time / 34f + band * 0.5f) * 1.1f - 0.05f;
-            for (int i = 0; i < n; i++) {
-                float y0 = 0.02f + 0.94f * i / n, y1 = 0.02f + 0.94f * (i + 1) / n;
-                float a0 = bandA(y0, centerY), a1 = bandA(y1, centerY);
-                if (a0 < 0.01f && a1 < 0.01f) continue;
-                float w0 = b.halfW(y0), w1 = b.halfW(y1);
-                Vec3 l0 = b.at(y0, -w0, b.front(y0) + 0.04f), r0 = b.at(y0, w0, b.front(y0) + 0.04f);
-                Vec3 l1 = b.at(y1, -w1, b.front(y1) + 0.04f), r1 = b.at(y1, w1, b.front(y1) + 0.04f);
-                Vec3 m0 = b.at(y0, 0, b.front(y0) + 0.05f), m1 = b.at(y1, 0, b.front(y1) + 0.05f);
-                int ce0 = Draw3.argb(0.30f * a0 * A, GOLD_LIGHT), ce1 = Draw3.argb(0.30f * a1 * A, GOLD_LIGHT);
-                int ed0 = Draw3.argb(0.10f * a0 * A, GOLD), ed1 = Draw3.argb(0.10f * a1 * A, GOLD);
-                Draw3.quad(L.HOT, l0, m0, m1, l1, ed0, ce0, ce1, ed1);
-                Draw3.quad(L.HOT, m0, r0, r1, m1, ce0, ed0, ed1, ce1);
-            }
+        // two soft bands of light climbing the body, half a cycle apart
+        float c1 = Draw3.frac(time / 34f) * 1.2f - 0.1f, c2 = Draw3.frac(time / 34f + 0.5f) * 1.2f - 0.1f;
+        for (Seg s : segs) {
+            Tint halo = (p, across) -> Draw3.argb((1 - Draw3.smooth((across - 0.5f) / 0.5f)) * 0.30f * breathe * A, GOLD);
+            Tint rim = (p, across) -> Draw3.argb((across > 0.99f ? 0f : 0.42f) * breathe * A, GOLD_LIGHT);
+            Tint bands = (p, across) -> {
+                float y = (float) ((p.y - feet) / h);
+                float b = Math.max(bandA(y, c1), bandA(y, c2));
+                return Draw3.argb(b * (0.34f - 0.18f * across) * A, Draw3.lerp(GOLD_LIGHT, GOLD, across));
+            };
+            wrap(L.GLOW, s, s.half(), s.half() + 0.17f, 0f, 0.1f, false, halo);
+            wrap(L.HOT, s, s.half() + 0.01f, s.half() + 0.03f, 0f, 0.06f, false, rim);
+            wrap(L.HOT, s, 0.0f, s.half() + 0.02f, s.depth() + 0.03f, 0.04f, true, bands);
         }
-        // seams of light closing at fixed points: two lips meet, glint, fade; staggered round the body
+        // seams of light closing at fixed places on the body: two lips meet, glint, fade; staggered
+        Vec3 view = Draw3.cam;
         for (int i = 0; i < WOUNDS.length; i++) {
             float[] w = WOUNDS[i];
+            int bi = (int) w[0];
+            if (bi >= segs.size()) continue;
+            Seg s = segs.get(bi);
             float ph = Draw3.frac(time / 26f + i * 0.37f);
             if (ph > 0.8f) continue;
             float t = ph / 0.8f;
-            float y = w[0];
-            float x = w[1] * b.halfW(y);
-            Vec3 p = b.at(y, x, b.front(y) + 0.06f);
-            double tilt = Math.toRadians(w[2]);
-            Vec3 along = b.side.scale(Math.cos(tilt)).add(0, Math.sin(tilt), 0).normalize();
-            Vec3 across = b.side.scale(-Math.sin(tilt)).add(0, Math.cos(tilt), 0).normalize();
-            float len = 0.11f * (1 - 0.3f * t);
-            float gap = 0.05f * (1 - Draw3.smooth(t * 1.4f));
+            Vec3 dir = s.b().subtract(s.a());
+            Vec3 at = s.a().add(dir.scale(w[1]));
+            Vec3 toCam = view.subtract(at).normalize();
+            Vec3 side = dir.cross(toCam);
+            if (side.lengthSqr() < 1e-8) continue;
+            side = side.normalize();
+            Vec3 axis = dir.normalize();
+            Vec3 p = at.add(side.scale(w[2] * s.half())).add(toCam.scale(s.depth() + 0.05f));
+            double tilt = Math.toRadians(w[3]);
+            Vec3 along = side.scale(Math.cos(tilt)).add(axis.scale(Math.sin(tilt))).normalize();
+            Vec3 across = side.scale(-Math.sin(tilt)).add(axis.scale(Math.cos(tilt))).normalize();
+            float len = 0.09f * (1 - 0.3f * t);
+            float gap = 0.045f * (1 - Draw3.smooth(t * 1.4f));
             float al = (t < 0.15f ? t / 0.15f : 1f) * (1 - Draw3.smooth((t - 0.6f) / 0.4f)) * A;
-            for (int s = -1; s <= 1; s += 2) {
-                Vec3 o = across.scale(s * gap);
+            for (int sg = -1; sg <= 1; sg += 2) {
+                Vec3 o = across.scale(sg * gap);
                 Draw3.ribbon(L.GLOW, p.add(o).subtract(along.scale(len)), p.add(o).add(along.scale(len)), 0.05f, 0.05f,
                         Draw3.argb(0.35f * al, GOLD), Draw3.argb(0.35f * al, GOLD));
                 Draw3.ribbon(L.HOT, p.add(o).subtract(along.scale(len * 0.9f)), p.add(o).add(along.scale(len * 0.9f)), 0.016f, 0.016f,
-                        Draw3.argb(0.65f * al, GOLD_LIGHT), Draw3.argb(0.65f * al, GOLD_LIGHT));
+                        Draw3.argb(0.7f * al, GOLD_LIGHT), Draw3.argb(0.7f * al, GOLD_LIGHT));
             }
             if (t > 0.45f && t < 0.75f) {
                 float gl = (float) Math.sin((t - 0.45f) / 0.3f * Math.PI);
-                Draw3.blob(L.HOT, p, 0.09f * gl, Draw3.argb(0.6f * gl * A, GOLD_LIGHT));
+                Draw3.blob(L.HOT, p, 0.08f * gl, Draw3.argb(0.6f * gl * A, GOLD_LIGHT));
             }
         }
-        // motes rising off the shoulders and head, evenly placed along the upper outline
-        for (int i = 0; i < 10; i++) {
+        // motes rising off the shoulders and the crown
+        int[] from = {7, 9, 6};
+        for (int i = 0; i < 9; i++) {
+            int bi = from[i % 3];
+            if (bi >= segs.size()) continue;
+            Seg s = segs.get(bi);
+            Vec3 start = bi == 6 ? s.b() : s.a();
             float ph = Draw3.frac(time / 40f + i * 0.618f);
-            float sx = (i / 9f) * 2 - 1;
-            float y = 0.74f + 0.22f * (1 - Math.abs(sx));
-            Vec3 start = b.at(y, sx * (b.halfW(y) + 0.02f), 0.02f);
-            Vec3 p = start.add(0, ph * 0.9, 0).add(b.side.scale(sx * 0.12 * ph));
+            double sway = 0.08 * Math.sin(i * 2.3 + ph * 3);
+            Vec3 p = start.add(sway, 0.1 + ph * 0.85, 0.08 * Math.cos(i * 1.7 + ph * 3));
             float al = (float) Math.sin(ph * Math.PI) * A;
             Draw3.ribbon(L.HOT, p.subtract(0, 0.09, 0), p, 0.03f, 0.008f, Draw3.argb(0.0f, GOLD), Draw3.argb(0.55f * al, GOLD_LIGHT));
             Draw3.blob(L.GLOW, p, 0.06f, Draw3.argb(0.25f * al, GOLD));

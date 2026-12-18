@@ -534,6 +534,11 @@ public final class CounterSystem {
         STATES.clear();
     }
 
+    /** Marks RCT as just used (debug Fatigue changes start from now, not from the last real use). */
+    public static void touchRct(ServerPlayer p) {
+        state(p).rctLastUse = p.level().getGameTime();
+    }
+
     /** For tests: true if a counter state entry exists. */
     public static boolean tracking(Player p) {
         return STATES.containsKey(p.getUUID());

@@ -62,7 +62,7 @@ public final class CounterDebug {
         SorcererData d = p.getData(ModAttachments.SORCERER);
         d.rctFatigue = v;
         if (v < 60) d.rctLockUntil = 0;
-        CounterSystem.state(p);
+        CounterSystem.touchRct(p);
         CeSystem.sync(p, true);
         c.getSource().sendSuccess(() -> Component.literal("RCT fatigue " + v), false);
         return 1;
