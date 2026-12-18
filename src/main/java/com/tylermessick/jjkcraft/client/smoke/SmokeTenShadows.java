@@ -175,6 +175,8 @@ final class SmokeTenShadows {
                 .press(1, "z", 2, "divine_dogs", 20)
                 .shot(6, "52a_dogs_pools_flow").shot(11, "52b_dogs_rising").shot(22, "52c_dogs_out")
                 .view(22, OX, OY, OZ, OX + 9, OY + 1.0, OZ)
+                // once the dogs have their target, step in along the same line (the flank sides stay as they are)
+                .view(26, OX + 4.5, OY, OZ, OX + 9, OY + 1.0, OZ)
                 .shot(28, "52d_dogs_flank");
         for (int k = 26; k < 84; k++) {
             dogs.at(k, () -> {
