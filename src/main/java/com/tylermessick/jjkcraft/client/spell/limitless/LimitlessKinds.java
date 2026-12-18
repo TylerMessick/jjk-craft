@@ -59,7 +59,8 @@ public final class LimitlessKinds {
                         float r = Mth.sqrt(gx * gx + gy * gy) / s;
                         float d = -depth * (float) Math.exp(-r * r * 2.6f) + wave * Mth.sin(r * 9f - c.age * waveSpeed) * (float) Math.exp(-r * 1.8f);
                         p[k] = at.add(b[0].scale(gx)).add(b[1].scale(gy)).add(n.scale(d)).add(shift);
-                        a[k] = alpha * pa * clamp01(1 - r * r);
+                        float e = clamp01(1 - r * r);
+                        a[k] = alpha * pa * e * e;
                     }
                     for (int k = 0; k + 1 < pts; k++) {
                         if (a[k] + a[k + 1] < 0.01f) continue;
@@ -105,7 +106,7 @@ public final class LimitlessKinds {
                 double lat = -Math.PI / 2 + Math.PI * k / seg;
                 pts[k] = ctr.add(Math.cos(lat) * Math.cos(lon) * rh, Math.sin(lat) * rv, Math.cos(lat) * Math.sin(lon) * rh);
                 float dl = (float) Math.toDegrees(lat) - band;
-                al[k] = 0.24f * fade * (float) Math.exp(-dl * dl / (2 * 22 * 22));
+                al[k] = 0.16f * fade * (float) Math.exp(-dl * dl / (2 * 18 * 18));
             }
             for (int k = 0; k < seg; k++) if (al[k] + al[k + 1] > 0.01f)
                 c.ribbon(Layer.GLOW, pts[k], pts[k + 1], 0.02f, 0.02f, argb(al[k], SIX), argb(al[k + 1], SIX));
@@ -113,7 +114,7 @@ public final class LimitlessKinds {
         for (int q = 1; q < par; q++) {
             double lat = -Math.PI / 2 + Math.PI * q / par;
             float dl = (float) Math.toDegrees(lat) - band;
-            float al = 0.26f * fade * (float) Math.exp(-dl * dl / (2 * 16 * 16));
+            float al = 0.18f * fade * (float) Math.exp(-dl * dl / (2 * 14 * 14));
             if (al < 0.01f) continue;
             Vec3 prev = null;
             for (int k = 0; k <= 32; k++) {
@@ -314,7 +315,7 @@ public final class LimitlessKinds {
         // the core
         float cs = (0.9f + 0.15f * Mth.sin(t * 0.5f)) * (0.2f + 0.8f * end) * easeOut3(t / 6f);
         blueSwirl(c, core, cs, 1.1f, t, seed + 7, 18, end, speed);
-        singularity(c, core, 0.42f * cs, BLUE_INK, BLUE, SIX, 1f, t, seed);
+        singularity(c, core, 0.6f * cs, BLUE_INK, BLUE, SIX, 1f, t, seed);
         if (t > life - 4) disk(c, Layer.HOT, core, 1.2f * (life - t) / 4f, argb(0.55f, SIX), 20);
     }
 
@@ -348,7 +349,7 @@ public final class LimitlessKinds {
         disk(c, Layer.GLOW, at, r * 3.4f, argb(0.14f * alpha, RED_DARK), 18);
         disk(c, Layer.GLOW, at, r * 2.0f, argb(0.32f * alpha, RED), 18);
         disk(c, Layer.GLOW, at, r * 1.3f, argb(0.6f * alpha, RED), 18);
-        disk(c, Layer.HOT, at, r * 0.78f, argb(0.85f * alpha, RED_HOT), 16);
+        disk(c, Layer.HOT, at, r * 0.55f, argb(0.8f * alpha, 0xFF6A78), 16);
         Vec3 ax = unit(seed + 3);
         for (int i = 0; i < 12; i++) {
             Vec3 d = rotate(unit(seed * 11 + i), ax, t * 0.15);
@@ -401,9 +402,9 @@ public final class LimitlessKinds {
             for (int i = 0; i < n; i++) {
                 float d0 = reach * i / n, d1 = reach * (i + 1) / n;
                 float k0 = Math.min(1, d0 / 1.2f + 0.15f), k1 = Math.min(1, d1 / 1.2f + 0.15f);
-                c.ribbon(Layer.GLOW, axis[i], axis[i + 1], 2.4f * r * w * k0, 2.4f * r * w * k1, argb(0.30f * vis, RED_DARK), argb(0.30f * vis, RED_DARK));
-                c.ribbon(Layer.GLOW, axis[i], axis[i + 1], 1.1f * r * w * k0, 1.1f * r * w * k1, argb(0.65f * vis, RED), argb(0.65f * vis, RED));
-                c.ribbon(Layer.HOT, axis[i], axis[i + 1], 0.32f * r * w * k0, 0.32f * r * w * k1, argb(0.85f * vis, RED_HOT), argb(0.85f * vis, RED_HOT));
+                c.ribbon(Layer.GLOW, axis[i], axis[i + 1], 1.5f * r * w * k0, 1.5f * r * w * k1, argb(0.30f * vis, RED_DARK), argb(0.30f * vis, RED_DARK));
+                c.ribbon(Layer.GLOW, axis[i], axis[i + 1], 0.75f * r * w * k0, 0.75f * r * w * k1, argb(0.65f * vis, RED), argb(0.65f * vis, RED));
+                c.ribbon(Layer.HOT, axis[i], axis[i + 1], 0.24f * r * w * k0, 0.24f * r * w * k1, argb(0.85f * vis, RED_HOT), argb(0.85f * vis, RED_HOT));
             }
             for (int s = 0; s < 2; s++) {
                 int m = Math.max(4, (int) (reach * 2));
@@ -569,7 +570,7 @@ public final class LimitlessKinds {
         disk(c, Layer.GLOW, at, r * 1.28f, argb(0.22f * alpha, PURPLE_DEEP), 28);
         disk(c, Layer.GLOW, at, r, argb(0.58f * alpha, PURPLE), 28);
         disk(c, Layer.GLOW, at, r * 0.72f, argb(0.42f * alpha, PURPLE_LIGHT), 24);
-        disk(c, Layer.HOT, at, r * 0.36f, argb(0.5f * alpha, 0xC9A8FF), 18);
+        disk(c, Layer.HOT, at, r * 0.36f, argb(0.35f * alpha, 0xC9A8FF), 18);
         rim(c, Layer.INK, at, r * 0.97f, r * 1.06f, argb(0.55f * alpha, PURPLE_INK), 36, 0.05f, t * 1.5f, seed);
         rim(c, Layer.HOT, at, r * 0.9f, r * 0.97f, argb(0.4f * alpha, PURPLE_LIGHT), 36, 0.04f, t * 2f, seed + 3);
         // white noise inside: re-seeded every tick
@@ -579,7 +580,7 @@ public final class LimitlessKinds {
             Vec3 d = unit(tick * 977 + i * 31 + seed);
             float rr = (float) Math.cbrt(hash(tick * 31 + i, seed)) * r * 0.88f;
             float sz = (0.02f + 0.05f * hash(i, tick)) * Math.max(0.6f, r);
-            c.billboard(Layer.HOT, at.add(d.scale(rr)), sz, i * 37, argb(0.75f * hash(i + 7, tick) * alpha, 0xF2EEFF));
+            c.billboard(Layer.HOT, at.add(d.scale(rr)), sz, i * 37, argb(0.6f * hash(i + 7, tick) * alpha, 0xF2EEFF));
         }
         // blue and red arcs swirling over the surface
         for (int i = 0; i < 6; i++) {

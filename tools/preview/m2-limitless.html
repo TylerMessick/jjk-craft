@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jujutsu Craft M2: Limitless</title>
+<meta name="claude:search" content="A 3D preview of the Limitless technique in a Jujutsu Kaisen inspired Minecraft mod: Infinity, Blue (blink and pull), Red, Maximum Blue and Hollow Purple, with the same shapes, timing and palette as the mod. Scrub each move's timeline, switch camera, and compare with in-game screenshots.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07080d;--ink:#ecebe8;--dim:#9a9894;--blue:#2e6bff;--red:#ff2e3f;--purple:#8a3bff;--six:#a8e6ff;--line:#23242c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1{font-weight:300;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 8px}
+h2{font-weight:500;font-size:22px;margin:36px 0 12px}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 64px}
+p{max-width:72ch;color:var(--dim);margin:0 0 12px}
+#stage{position:relative;width:100%;aspect-ratio:16/9;max-height:72vh;background:#000;border-radius:6px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%}
+#moves,#bars{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:500 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:#14151b;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#scrub{width:100%;accent-color:var(--purple);height:44px}
+#tick{font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px;align-self:center}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}
+.sw span{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
+.sw i{width:28px;height:28px;border-radius:4px;display:inline-block;border:1px solid #fff2}
+.beats{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.beats li{display:grid;grid-template-columns:7em 1fr;gap:12px;border-top:1px solid var(--line);padding:8px 0}
+.beats b{color:var(--six);font-weight:500;font-variant-numeric:tabular-nums}
+.notes{color:var(--dim);font-size:15px;max-width:80ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+figure{margin:0}figure img{width:100%;border-radius:6px;display:block}
+figcaption{font-size:14px;color:var(--dim);margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Limitless</h1>
+<p>Milestone 2 of Jujutsu Craft: the five Limitless moves. Each entry replays the move with the same shapes, timing and palette the mod draws in game: Infinity that stops what comes at you, Blue that folds and pulls space, Red that repels it, Maximum Blue's gravity well and the Hollow Purple cinematic.</p>
+<div id="moves"></div>
+<div id="stage"><canvas id="c"></canvas></div>
+<input id="scrub" type="range" min="0" max="100" step="0.05" value="0" aria-label="Timeline in ticks">
+<div id="bars">
+  <button id="play" aria-pressed="true">Pause</button>
+  <button id="camb" aria-pressed="false">Cinematic camera</button>
+  <span id="tick"></span>
+</div>
+<div class="sw" id="swatches"></div>
+<h2 id="mt">Beats</h2>
+<ul class="beats" id="beats"></ul>
+<p class="notes" id="notes"></p>
+<h2>In game (CI smoke run)</h2>
+<div class="grid" id="shots"></div>
+</main>
+<script>window.SHOTS = [];</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+{
+const T = THREE, cv = document.getElementById('c');
+const R = new T.WebGLRenderer({canvas: cv, antialias: true});
+R.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new T.Scene();
+scene.background = new T.Color(0x1d2440);
+scene.fog = new T.Fog(0x1d2440, 26, 70);
+const cam = new T.PerspectiveCamera(60, 16 / 9, 0.05, 160);
+scene.add(new T.HemisphereLight(0x9fb4e8, 0x2a2420, 0.75));
+const sun = new T.DirectionalLight(0xc8d4ff, 0.45); sun.position.set(-4, 9, 5); scene.add(sun);
+
+// ---------------------------------------------------------------- vectors (the mod's Vec3, immutable)
+class V3 {
+  constructor(x, y, z) { this.x = x; this.y = y; this.z = z; }
+  add(o, y, z) { return y === undefined ? new V3(this.x + o.x, this.y + o.y, this.z + o.z) : new V3(this.x + o, this.y + y, this.z + z); }
+  sub(o) { return new V3(this.x - o.x, this.y - o.y, this.z - o.z); }
+  scale(k) { return new V3(this.x * k, this.y * k, this.z * k); }
+  dot(o) { return this.x * o.x + this.y * o.y + this.z * o.z; }
+  cross(o) { return new V3(this.y * o.z - this.z * o.y, this.z * o.x - this.x * o.z, this.x * o.y - this.y * o.x); }
+  lenSq() { return this.dot(this); } len() { return Math.sqrt(this.lenSq()); }
+  norm() { const l = this.len(); return l < 1e-9 ? new V3(0, 0, 0) : this.scale(1 / l); }
+  lerp(o, t) { return new V3(this.x + (o.x - this.x) * t, this.y + (o.y - this.y) * t, this.z + (o.z - this.z) * t); }
+  dist(o) { return this.sub(o).len(); } distSq(o) { return this.sub(o).lenSq(); }
+}
+const v3 = (x, y, z) => new V3(x, y, z), ZERO = v3(0, 0, 0), UP = v3(0, 1, 0);
+
+// ---------------------------------------------------------------- LmDraw port
+const BLUE_INK = 0x030716, BLUE_DEEP = 0x0B1E5C, BLUE = 0x2E6BFF, BLUE_MID = 0x5E8CFF, SIX = 0xA8E6FF;
+const RED_INK = 0x160004, RED_DARK = 0x7A0010, RED = 0xFF2E3F, RED_HOT = 0xFFB0B8;
+const PURPLE_INK = 0x0E0318, PURPLE_DEEP = 0x3A0F8F, PURPLE = 0x8A3BFF, PURPLE_LIGHT = 0xB98AFF, LAVENDER = 0xE6DAFF;
+function imul(a, b) { return Math.imul(a, b); }
+function hash1(n) { n = (n << 13) ^ n; n = (imul(n, (imul(imul(n, n), 15731) + 789221) | 0) + 1376312589) | 0; return (n & 0x7fffffff) / 2147483648; }
+function hash(a, b) { return b === undefined ? hash1(a | 0) : hash1(imul(a | 0, 73856093) ^ imul(b | 0, 19349663)); }
+const clamp01 = t => Math.min(1, Math.max(0, t));
+const smooth = t => { t = clamp01(t); return t * t * (3 - 2 * t); };
+const easeOut = t => { t = clamp01(t); return 1 - (1 - t) * (1 - t); };
+const easeOut3 = t => { t = clamp01(t); const u = 1 - t; return 1 - u * u * u; };
+const easeIn = t => { t = clamp01(t); return t * t; };
+const frac = x => x - Math.floor(x);
+const lerp = (t, a, b) => a + (b - a) * t;
+function lerpRgb(a, b, t) { t = clamp01(t); const c = (s) => Math.round(lerp(t, (a >> s) & 255, (b >> s) & 255)); return (c(16) << 16) | (c(8) << 8) | c(0); }
+function unit(seed) { const z = hash(seed, 1) * 2 - 1, a = hash(seed, 2) * Math.PI * 2, r = Math.sqrt(Math.max(0, 1 - z * z)); return v3(r * Math.cos(a), z, r * Math.sin(a)); }
+function basis(n) { const a = Math.abs(n.y) < 0.9 ? UP : v3(1, 0, 0); const u = a.cross(n).norm(); return [u, n.cross(u).norm()]; }
+function rotate(v, k, a) { const c = Math.cos(a), s = Math.sin(a); return v.scale(c).add(k.cross(v).scale(s)).add(k.scale(k.dot(v) * (1 - c))); }
+
+// buffers: GLOW and INK alpha-blended, HOT additive, capped like FxCanvas
+function dyn(material, order) {
+  const g = new T.BufferGeometry(), N = 240000;
+  const pos = new Float32Array(N * 3), col = new Float32Array(N * 4);
+  g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 4));
+  const m = new T.Mesh(g, material); m.frustumCulled = false; m.renderOrder = order; scene.add(m);
+  return {g, pos, col, n: 0, N};
+}
+const mat = blend => new T.MeshBasicMaterial({vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide, blending: blend, fog: false});
+const BUF = {GLOW: dyn(mat(T.NormalBlending), 10), INK: dyn(mat(T.NormalBlending), 11), HOT: dyn(mat(T.AdditiveBlending), 12)};
+const HOT_MAX = 0.82, HOT_MAX_A = 0.8;
+const argb = (a, rgb) => [clamp01(a), rgb];
+function rgba(L, c) {
+  let r = ((c[1] >> 16) & 255) / 255, g = ((c[1] >> 8) & 255) / 255, b = (c[1] & 255) / 255, a = c[0];
+  if (L === 'HOT') { const mx = Math.max(r, g, b); if (mx > HOT_MAX) { const k = HOT_MAX / mx; r *= k; g *= k; b *= k; } a = Math.min(a, HOT_MAX_A); }
+  return [r, g, b, a];
+}
+function pushV(b, p, c) { if (b.n >= b.N) return; b.pos[b.n * 3] = p.x; b.pos[b.n * 3 + 1] = p.y; b.pos[b.n * 3 + 2] = p.z; b.col.set(c, b.n * 4); b.n++; }
+
+let CAMPOS = v3(0, 0, 0), CAMLEFT = v3(1, 0, 0), CAMUP = v3(0, 1, 0);
+class Canvas {
+  constructor(fx) {
+    this.fx = fx; this.age = fx.age; this.world = fx.pos; this.cam = CAMPOS.sub(fx.pos);
+    const y = fx.yaw * Math.PI / 180, pt = fx.pitch * Math.PI / 180;
+    this._right = v3(Math.cos(y), 0, -Math.sin(y));
+    this._up = v3(Math.sin(y) * Math.sin(pt), Math.cos(pt), Math.cos(y) * Math.sin(pt));
+    this._fwd = v3(Math.sin(y) * Math.cos(pt), -Math.sin(pt), Math.cos(y) * Math.cos(pt));
+  }
+  fwd() { return this._fwd; } right() { return this._right; } up() { return this._up; }
+  size() { return this.fx.size; } len() { return this.fx.len; } style() { return this.fx.style; }
+  progress() { return this.fx.life <= 0 ? 0 : clamp01(this.age / this.fx.life); }
+  groundDy(off) { return groundAt(this.world.x + off.x, this.world.z + off.z, this.world.y + off.y) - this.world.y - off.y + off.y - off.y; }
+  onGround(off, lift) { return v3(off.x, groundAt(this.world.x + off.x, this.world.z + off.z, this.world.y + off.y) - this.world.y + lift, off.z); }
+  quad(L, a, b, c, d, col) {
+    const k = rgba(L, col); if (k[3] <= 0.003) return; const B = BUF[L], w = this.world;
+    for (const p of [a, b, c, a, c, d]) pushV(B, p.add(w), k);
+  }
+  billboard(L, at, half, roll, col) {
+    const cr = Math.cos(roll * Math.PI / 180), sr = Math.sin(roll * Math.PI / 180);
+    const a = CAMLEFT.scale(cr).add(CAMUP.scale(sr)).scale(half), b = CAMUP.scale(cr).sub(CAMLEFT.scale(sr)).scale(half);
+    this.quad(L, at.sub(a).sub(b), at.add(a).sub(b), at.add(a).add(b), at.sub(a).add(b), col);
+  }
+  ribbon(L, a, b, wa, wb, ca, cb) {
+    if (ca === undefined) { ca = wb; cb = wb; wb = wa; }
+    if (cb === undefined) cb = ca;
+    const dir = b.sub(a), mid = a.add(b).scale(0.5);
+    let side = dir.cross(this.cam.sub(mid)); if (side.lenSq() < 1e-8) return; side = side.norm();
+    const sa = side.scale(wa / 2), sb = side.scale(wb / 2);
+    const A = rgba(L, ca), Bc = rgba(L, cb); if (A[3] <= 0.003 && Bc[3] <= 0.003) return;
+    const B = BUF[L], w = this.world;
+    const p0 = a.sub(sa).add(w), p1 = a.add(sa).add(w), p2 = b.add(sb).add(w), p3 = b.sub(sb).add(w);
+    pushV(B, p0, A); pushV(B, p1, A); pushV(B, p2, Bc); pushV(B, p0, A); pushV(B, p2, Bc); pushV(B, p3, Bc);
+  }
+}
+function flatFwd(c) { const y = c.fx.yaw * Math.PI / 180; return v3(Math.sin(y), 0, Math.cos(y)); }
+function body(c, r, up, f) { const fw = flatFwd(c), rt = v3(-fw.z, 0, fw.x); return rt.scale(r).add(0, up, 0).add(fw.scale(f)); }
+function view(c, at) { let v = c.cam.sub(at); if (v.lenSq() < 1e-6) v = v3(0, 0, 1); v = v.norm(); const up = Math.abs(v.y) > 0.98 ? v3(1, 0, 0) : UP; const l = up.cross(v).norm(); return [l, v.cross(l).norm(), v]; }
+const camInside = (c, at, r) => c.cam.distSq(at) < r * r;
+function disk(c, L, at, r, col, seg) {
+  if (r <= 0.002) return; const b = view(c, at); let prev = null;
+  for (let i = 0; i <= seg; i++) { const a = i * Math.PI * 2 / seg; const p = at.add(b[0].scale(Math.cos(a) * r)).add(b[1].scale(Math.sin(a) * r)); if (prev) c.quad(L, at, prev, p, at, col); prev = p; }
+}
+function rim(c, L, at, r0, r1, col, seg, noise, time, seed) {
+  if (r1 <= 0.002) return; const b = view(c, at); let pi = null, po = null;
+  for (let i = 0; i <= seg; i++) {
+    const a = i * Math.PI * 2 / seg, k = i % seg;
+    const n = noise <= 0 ? 0 : (Math.sin(k * 1.7 + time * 0.9 + seed) * 0.5 + Math.sin(k * 3.3 - time * 1.3 + seed * 2) * 0.5) * noise;
+    const dir = b[0].scale(Math.cos(a)).add(b[1].scale(Math.sin(a)));
+    const inn = at.add(dir.scale(r0)), out = at.add(dir.scale(r1 * (1 + n)));
+    if (pi) c.quad(L, pi, po, out, inn, col); pi = inn; po = out;
+  }
+}
+function line(c, L, pts, w0, w1, rgb0, rgb1, a0, a1) {
+  const n = pts.length; if (n < 2) return;
+  for (let i = 0; i + 1 < n; i++) {
+    const t0 = i / (n - 1), t1 = (i + 1) / (n - 1);
+    c.ribbon(L, pts[i], pts[i + 1], lerp(t0, w0, w1), lerp(t1, w0, w1), argb(lerp(t0, a0, a1), lerpRgb(rgb0, rgb1, t0)), argb(lerp(t1, a0, a1), lerpRgb(rgb0, rgb1, t1)));
+  }
+}
+function glint(c, at, len, width, rgb, alpha, rollDeg) {
+  if (alpha <= 0.01 || len <= 0.01) return; const b = view(c, at);
+  for (let k = 0; k < 2; k++) {
+    const a = (rollDeg + k * 90) * Math.PI / 180, d = b[0].scale(Math.cos(a)).add(b[1].scale(Math.sin(a))), l = k === 0 ? len : len * 0.6;
+    c.ribbon('HOT', at, at.add(d.scale(l)), width, 0, argb(alpha, rgb), argb(0, rgb));
+    c.ribbon('HOT', at, at.sub(d.scale(l)), width, 0, argb(alpha, rgb), argb(0, rgb));
+  }
+}
+function singularity(c, at, r, ink, glow, rimc, alpha, time, seed) {
+  if (r <= 0.005 || alpha <= 0.01) return;
+  disk(c, 'GLOW', at, r * 3.0, argb(alpha * 0.10, glow), 20);
+  disk(c, 'GLOW', at, r * 1.9, argb(alpha * 0.22, glow), 20);
+  disk(c, 'GLOW', at, r * 1.32, argb(alpha * 0.42, glow), 20);
+  rim(c, 'HOT', at, r * 0.96, r * 1.13, argb(alpha * 0.75, rimc), 28, 0.07, time, seed);
+  disk(c, 'INK', at, r, argb(alpha * 0.95, ink), 20);
+}
+
+// ---------------------------------------------------------------- LimitlessKinds port
+function spaceGrid(c, at, n, s, depth, wave, waveSpeed, alpha) {
+  if (alpha <= 0.01) return; const b = basis(n), lines = 7, pts = 11, h = 2 * s / (lines - 1);
+  for (let pass = 0; pass < 2; pass++) {
+    const rgb = pass === 0 ? SIX : BLUE, pa = pass === 0 ? 0.30 : 0.16, shift = n.scale(pass === 0 ? 0 : 0.025);
+    for (let dir = 0; dir < 2; dir++) for (let i = 0; i < lines; i++) {
+      const p = [], a = [];
+      for (let k = 0; k < pts; k++) {
+        const x = -s + 2 * s * k / (pts - 1), y = -s + h * i, gx = dir === 0 ? x : y, gy = dir === 0 ? y : x;
+        const r = Math.sqrt(gx * gx + gy * gy) / s;
+        const d = -depth * Math.exp(-r * r * 2.6) + wave * Math.sin(r * 9 - c.age * waveSpeed) * Math.exp(-r * 1.8);
+        p.push(at.add(b[0].scale(gx)).add(b[1].scale(gy)).add(n.scale(d)).add(shift)); a.push(alpha * pa * clamp01(1 - r * r) ** 2);
+      }
+      for (let k = 0; k + 1 < pts; k++) if (a[k] + a[k + 1] >= 0.01) c.ribbon('GLOW', p[k], p[k + 1], 0.018, 0.018, argb(a[k], rgb), argb(a[k + 1], rgb));
+    }
+  }
+  const g = 0.5 + 0.5 * Math.sin(c.age * 1.3);
+  c.billboard('HOT', at.add(n.scale(-depth)), 0.035 + 0.02 * g, c.age * 7, argb(alpha * 0.45, SIX));
+}
+const K = {};
+K.infinity_dimple = (fx, c) => spaceGrid(c, ZERO, c.fwd(), c.size(), 0.16 * c.size(), 0.025, 0.35, clamp01(c.age / 5));
+K.infinity_ripple = (fx, c) => { const t = c.age, a = clamp01(t / 2) * clamp01((fx.life - t) / 6), s = c.size() * (1 + 0.25 * easeOut(t / 10)); spaceGrid(c, ZERO, c.fwd(), s, 0.28 * c.size() * Math.exp(-t / 5), 0.06 * Math.exp(-t / 7), 1.2, a); };
+K.infinity_on = (fx, c) => {
+  const stop = c.size(), rh = 0.32 + stop, rv = 0.92 + stop, ctr = v3(0, 0.92, 0), rel = c.cam.sub(ctr);
+  if ((rel.x * rel.x + rel.z * rel.z) / (rh * rh) + rel.y * rel.y / (rv * rv) < 1.3) return;
+  const p = clamp01(c.age / fx.life), band = -95 + 190 * easeOut(p), fade = clamp01((fx.life - c.age) / 4);
+  for (let m = 0; m < 12; m++) {
+    const lon = m * Math.PI * 2 / 12 + c.age * 0.02, pts = [], al = [];
+    for (let k = 0; k <= 18; k++) { const lat = -Math.PI / 2 + Math.PI * k / 18; pts.push(ctr.add(Math.cos(lat) * Math.cos(lon) * rh, Math.sin(lat) * rv, Math.cos(lat) * Math.sin(lon) * rh)); const dl = lat * 180 / Math.PI - band; al.push(0.16 * fade * Math.exp(-dl * dl / (2 * 18 * 18))); }
+    for (let k = 0; k < 18; k++) if (al[k] + al[k + 1] > 0.01) c.ribbon('GLOW', pts[k], pts[k + 1], 0.02, 0.02, argb(al[k], SIX), argb(al[k + 1], SIX));
+  }
+  for (let q = 1; q < 9; q++) {
+    const lat = -Math.PI / 2 + Math.PI * q / 9, dl = lat * 180 / Math.PI - band, al = 0.18 * fade * Math.exp(-dl * dl / (2 * 14 * 14)); if (al < 0.01) continue;
+    let prev = null; for (let k = 0; k <= 32; k++) { const lon = k * Math.PI * 2 / 32; const pnt = ctr.add(Math.cos(lat) * Math.cos(lon) * rh, Math.sin(lat) * rv, Math.cos(lat) * Math.sin(lon) * rh); if (prev) c.ribbon('GLOW', prev, pnt, 0.02, argb(al, k % 2 === 0 ? SIX : BLUE_MID)); prev = pnt; }
+  }
+};
+K.blue_fold = (fx, c) => {
+  const t = c.age, end = fx.target ? fx.target.sub(c.world) : c.fwd().scale(8), d = end.lenSq() < 1e-4 ? c.fwd() : end.norm(), b = basis(d), seed = fx.id;
+  if (t < 8) {
+    const k = clamp01(t / 6), fade = 1 - clamp01((t - 5) / 3), R = 1.5 * (1 - easeIn(k)) + 0.05;
+    for (let i = 0; i < 14; i++) {
+      const th = i * Math.PI * 2 / 14 + t * 0.45 + hash(seed, i) * 0.3, pts = [];
+      for (let j = 0; j < 6; j++) { const a = th - j * 0.16, r = R * (1 + j * 0.14); pts.push(b[0].scale(Math.cos(a) * r).add(b[1].scale(Math.sin(a) * r)).add(d.scale(-j * 0.05))); }
+      line(c, 'GLOW', pts, 0.03, 0.09, SIX, BLUE, 0.8 * fade, 0);
+    }
+    if (!camInside(c, ZERO, 1.0)) singularity(c, ZERO, 0.32 * (1 - k) + 0.02, BLUE_INK, BLUE, SIX, fade, t, seed);
+  }
+  if (t < 11) {
+    const a = 1 - clamp01(t / 10), n = 20, core = [];
+    for (let k = 0; k <= n; k++) core.push(end.scale(k / n));
+    line(c, 'HOT', core, 0.06 * a, 0.03 * a, SIX, SIX, 0.6 * a, 0.35 * a);
+    for (let s = 0; s < 2; s++) { const h = []; for (let k = 0; k <= n; k++) { const u = k / n, ph = u * 9 + s * Math.PI + t * 0.6, rad = 0.28 * Math.sin(u * Math.PI) * a; h.push(core[k].add(b[0].scale(Math.cos(ph) * rad)).add(b[1].scale(Math.sin(ph) * rad))); } line(c, 'GLOW', h, 0.05, 0.05, BLUE, BLUE_MID, 0.55 * a, 0.55 * a); }
+  }
+  if (t > 1 && t < 11 && !camInside(c, end, 1.3)) {
+    const k = (t - 1) / 10, r = 0.3 * Math.sin(k * Math.PI);
+    singularity(c, end, r, BLUE_INK, BLUE, SIX, 1 - k * 0.5, t, seed + 1);
+    for (let i = 0; i < 10; i++) { const th = i * Math.PI * 2 / 10 - t * 0.3, r0 = 0.25 + 1.2 * easeOut(k), r1 = r0 + 0.5 * (1 - k), u = b[0].scale(Math.cos(th)).add(b[1].scale(Math.sin(th))); c.ribbon('GLOW', end.add(u.scale(r0)), end.add(u.scale(r1)), 0.06 * (1 - k), 0, argb(0.7 * (1 - k), SIX), argb(0, BLUE)); }
+  }
+};
+function blueSwirl(c, at, s, reach, t, seed, n, alpha, speed) {
+  const fw = flatFwd(c), tilt = UP.scale(Math.cos(62 * Math.PI / 180)).add(fw.scale(-Math.sin(62 * Math.PI / 180))), disc = rotate(tilt, UP, t * 0.02);
+  for (let i = 0; i < n; i++) {
+    const nrm = hash(seed, i * 3) < 0.68 ? disc : unit(seed * 17 + i), b = basis(nrm), h0 = hash(seed, i), h1 = hash(seed, i + 100), p = frac(h0 + t * speed / 26), pts = [];
+    for (let j = 0; j < 7; j++) { const pj = Math.max(0, p - j * 0.02), r = lerp(easeIn(pj), 2.6, 0.36) * s * reach, th = h1 * Math.PI * 2 + 3.4 * pj + 1.6 * pj * pj; pts.push(at.add(b[0].scale(Math.cos(th) * r)).add(b[1].scale(Math.sin(th) * r))); }
+    const a = Math.pow(Math.sin(p * Math.PI), 0.7) * 0.85 * alpha;
+    line(c, 'GLOW', pts, 0.03 + 0.07 * (1 - p) * s, 0.01, lerpRgb(BLUE, SIX, p), BLUE_DEEP, a, 0);
+    if (p > 0.55) line(c, 'HOT', [pts[0], pts[1], pts[2]], 0.025 * s, 0.005, SIX, BLUE, a * 0.8, 0);
+  }
+  for (let i = 0; i < 26; i++) {
+    const p = frac(hash(seed, i + 300) + t * speed / 18), dir = unit(seed * 5 + i), r = lerp(p * p, 3.2, 0.3) * s * reach;
+    c.ribbon('HOT', at.add(dir.scale(r)), at.add(dir.scale(r + 0.12 * s + 0.25 * p * s)), 0.03, 0, argb(0.55 * Math.sin(p * Math.PI) * alpha, SIX), argb(0, BLUE));
+  }
+  const v = view(c, at);
+  for (let i = 0; i < 3; i++) { const a0 = i * 2.1 + t * 0.05, r = (0.62 + 0.12 * i) * s, arc = []; for (let j = 0; j < 8; j++) { const a = a0 + j * 0.16; arc.push(at.add(v[0].scale(Math.cos(a) * r)).add(v[1].scale(Math.sin(a) * r))); } line(c, 'GLOW', arc, 0.012 * s + 0.01, 0.012 * s + 0.01, BLUE_MID, SIX, 0, 0.35 * alpha); }
+}
+K.blue_core = (fx, c) => {
+  const t = c.age, life = Math.max(1, fx.life), grow = easeOut3(t / 6), end = clamp01((life - t) / 6), s = c.size() * grow * (0.15 + 0.85 * end), reach = c.len() / 5;
+  if (s <= 0.01) return;
+  blueSwirl(c, ZERO, s, reach, t, fx.id, 22, end, 1);
+  singularity(c, ZERO, 0.34 * s, BLUE_INK, BLUE, SIX, 1, t, fx.id);
+  if (t > life - 3) disk(c, 'HOT', ZERO, 0.6 * (life - t) / 3, argb(0.5, SIX), 16);
+};
+K.maximum_blue = (fx, c) => {
+  const t = c.age, life = Math.max(1, fx.life), R = c.size(), lift = c.len(), seed = fx.id, rise = easeOut3(t / 10), end = clamp01((life - t) / 12), speed = 1 + (1 - end) * 1.5, core = v3(0, lift * rise, 0), inn = clamp01(t / 4);
+  for (let i = 0; i < 18; i++) {
+    const ang = i * Math.PI * 2 / 18 + hash(seed, i) * 0.2, dir = v3(Math.cos(ang), 0, Math.sin(ang));
+    for (let j = 0; j < 3; j++) { const q = frac(hash(seed, i * 7 + j) + j / 3 + t * speed / 22), d0 = lerp(q, R, 0.9), d1 = d0 + 0.7 * (1 - q * 0.6), al = 0.42 * Math.sin(q * Math.PI) * inn * end; c.ribbon('GLOW', c.onGround(dir.scale(d0), 0.06), c.onGround(dir.scale(d1), 0.06), 0.07, 0.03, argb(al, SIX), argb(al * 0.3, BLUE)); }
+  }
+  for (let i = 0; i < 34; i++) {
+    const h0 = hash(seed, i + 50), h1 = hash(seed, i + 90), p = frac(h0 + t * speed / 30), r0 = R * (0.7 + 0.3 * hash(seed, i + 130)), pts = [];
+    for (let j = 0; j < 8; j++) { const pj = Math.max(0, p - j * 0.022), r = lerp(easeIn(pj), r0, 0.5 + 0.3 * rise), th = h1 * Math.PI * 2 + 5.0 * pj + t * 0.05, flat = v3(Math.cos(th) * r, 0, Math.sin(th) * r), gy = c.onGround(flat, 0.1).y; pts.push(v3(flat.x, lerp(Math.pow(pj, 1.3), gy, core.y), flat.z)); }
+    const a = Math.sin(p * Math.PI) * 0.8 * inn;
+    line(c, 'GLOW', pts, 0.05 + 0.12 * (1 - p), 0.02, lerpRgb(BLUE_DEEP, SIX, p), BLUE_DEEP, a, 0);
+    if (p > 0.6) line(c, 'HOT', [pts[0], pts[1], pts[2]], 0.04, 0.01, SIX, BLUE, a * 0.7, 0);
+  }
+  for (let i = 0; i < 5; i++) { const col = []; for (let j = 0; j < 10; j++) { const y = (core.y + 1.4) * j / 9, th = i * Math.PI * 2 / 5 + y * 0.7 - t * 0.14 * speed, r = (1.7 + 0.3 * Math.sin(y * 1.3 + t * 0.1 + i)) * (0.4 + 0.6 * end); col.push(v3(Math.cos(th) * r, y, Math.sin(th) * r)); } line(c, 'GLOW', col, 0.45, 0.25, BLUE_DEEP, BLUE_MID, 0.10 * inn, 0.03 * inn); }
+  const cs = (0.9 + 0.15 * Math.sin(t * 0.5)) * (0.2 + 0.8 * end) * easeOut3(t / 6);
+  blueSwirl(c, core, cs, 1.1, t, seed + 7, 18, end, speed);
+  singularity(c, core, 0.6 * cs, BLUE_INK, BLUE, SIX, 1, t, seed);
+  if (t > life - 4) disk(c, 'HOT', core, 1.2 * (life - t) / 4, argb(0.55, SIX), 20);
+};
+function keyed(k, ease, t) {
+  let seg = k.length - 2, u = 1;
+  for (let i = 0; i + 1 < k.length; i++) if (t <= k[i + 1][0]) { seg = i; u = (t - k[i][0]) / (k[i + 1][0] - k[i][0]); break; }
+  u = [clamp01, easeOut, easeOut3, smooth, easeIn][ease[seg]](u);
+  const a = k[seg], b = k[seg + 1]; return [lerp(u, a[1], b[1]), lerp(u, a[2], b[2]), lerp(u, a[3], b[3])];
+}
+const RED_K = [[0, 0.40, 0.86, 0.00], [5, 0.40, 1.17, -0.20], [16, 0.42, 1.22, -0.25], [18, 0.27, 1.40, 0.86]];
+function redHand(c, t) { const r = keyed(RED_K, [1, 3, 4], t); return body(c, r[0], r[1], r[2]); }
+function redOrb(c, at, r, t, seed, alpha) {
+  if (r <= 0.005) return;
+  disk(c, 'GLOW', at, r * 3.4, argb(0.14 * alpha, RED_DARK), 18); disk(c, 'GLOW', at, r * 2.0, argb(0.32 * alpha, RED), 18);
+  disk(c, 'GLOW', at, r * 1.3, argb(0.6 * alpha, RED), 18); disk(c, 'HOT', at, r * 0.55, argb(0.8 * alpha, 0xFF6A78), 16);
+  const ax = unit(seed + 3);
+  for (let i = 0; i < 12; i++) { const d = rotate(unit(seed * 11 + i), ax, t * 0.15), len = r * (1.5 + hash(seed, i) * 1.1) * (0.6 + 0.4 * Math.sin(t * 0.9 + i * 1.7)); c.ribbon('HOT', at.add(d.scale(r * 0.85)), at.add(d.scale(r * 0.85 + len)), 0.035 + r * 0.08, 0, argb(0.75 * alpha, RED_HOT), argb(0, RED)); }
+  for (let i = 0; i < 14; i++) { const p = frac(hash(seed, i + 40) + t / 10), d = unit(seed * 3 + i + 77), q = at.add(d.scale(r + p * (0.5 + 3 * r))); c.ribbon('HOT', q, q.add(d.scale(0.08 + 0.1 * p)), 0.025, 0, argb(0.7 * (1 - p) * alpha, RED_HOT), argb(0, RED)); }
+}
+K.red_charge = (fx, c) => {
+  const t = c.age, chargeT = Math.max(1, c.size()), released = c.style() === 1;
+  let hand = redHand(c, Math.min(t, 18)); if (!released && t > chargeT) hand = redHand(c, chargeT);
+  const grow = easeOut(t / chargeT), pulse = 1 + 0.08 * Math.sin(t * (0.6 + t * 0.06)); let r = (0.05 + 0.2 * grow) * pulse;
+  if (released && t > chargeT) r *= 1 - clamp01((t - chargeT) / 3) * 0.5;
+  redOrb(c, hand, r, t, fx.id, clamp01(t / 2));
+  const g = clamp01(1 - Math.abs(t - (chargeT - 1)) / 4); glint(c, hand, 0.25 + 0.7 * g, 0.035, RED_HOT, 0.8 * g, 20 + t * 3);
+};
+K.red_beam = (fx, c) => {
+  const t = c.age, L = Math.max(1, c.len()), r = c.size(), seed = fx.id, f = c.fwd(), ux = c.right(), uy = c.up();
+  const vis = 1 - smooth((t - 4) / 9), w = (t < 1.5 ? lerp(t / 1.5, 1.6, 1) : 1) * (1 - 0.6 * smooth((t - 3) / 9));
+  const front = L * smooth(t / 4) + 0.01, reach = Math.min(L, front * 1.3 + 1);
+  if (vis > 0.01) {
+    const n = Math.max(2, Math.floor(reach / 1.5)), axis = []; for (let i = 0; i <= n; i++) axis.push(f.scale(reach * i / n));
+    for (let i = 0; i < n; i++) { const d0 = reach * i / n, d1 = reach * (i + 1) / n, k0 = Math.min(1, d0 / 1.2 + 0.15), k1 = Math.min(1, d1 / 1.2 + 0.15);
+      c.ribbon('GLOW', axis[i], axis[i + 1], 1.5 * r * w * k0, 1.5 * r * w * k1, argb(0.30 * vis, RED_DARK), argb(0.30 * vis, RED_DARK));
+      c.ribbon('GLOW', axis[i], axis[i + 1], 0.75 * r * w * k0, 0.75 * r * w * k1, argb(0.65 * vis, RED), argb(0.65 * vis, RED));
+      c.ribbon('HOT', axis[i], axis[i + 1], 0.24 * r * w * k0, 0.24 * r * w * k1, argb(0.85 * vis, RED_HOT), argb(0.85 * vis, RED_HOT)); }
+    for (let s = 0; s < 2; s++) { const m = Math.max(4, Math.floor(reach * 2)), h = []; for (let i = 0; i <= m; i++) { const d = reach * i / m, ph = d * 2.1 + t * 0.9 + s * Math.PI, rad = 0.55 * r * w * Math.min(1, d / 1.5); h.push(f.scale(d).add(ux.scale(Math.cos(ph) * rad)).add(uy.scale(Math.sin(ph) * rad))); } line(c, 'GLOW', h, 0.09, 0.09, RED_DARK, RED, 0.55 * vis, 0.55 * vis); }
+  }
+  for (let st = 2; st <= L; st += 3) {
+    const la = t - 4 * smooth(st / L) * 0.9; if (la < 0 || la > 7) continue; const e = la / 7, ctr = f.scale(st), a = Math.pow(1 - e, 1.5) * 0.7;
+    for (let j = 0; j < 10; j++) { const ang = j * Math.PI * 2 / 10 + st * 0.3, q = ux.scale(Math.cos(ang)).add(uy.scale(Math.sin(ang))); c.ribbon('GLOW', ctr.add(q.scale(0.4 * r)), ctr.sub(f.scale((0.8 + 1.6 * e) * r)).add(q.scale((0.7 + 1.9 * e) * r)), 0.12 * (1 - e) + 0.03, 0.01, argb(a, RED), argb(0, RED_DARK)); }
+  }
+  for (let i = 0; i < 22; i++) { const st = hash(seed, i) * L, la = t - 4 * smooth(st / L) * 0.9; if (la < 0 || la > 9) continue; const e = la / 9, ang = hash(seed, i + 50) * Math.PI * 2, q = ux.scale(Math.cos(ang)).add(uy.scale(Math.sin(ang))), base = f.scale(st);
+    c.ribbon('GLOW', base.add(q.scale(r * (0.7 + 2.0 * easeOut(e)))), base.add(q.scale(r * (1.0 + 2.6 * easeOut(e)))), 0.06, 0, argb(0.45 * (1 - e), 0xF0C8CC), argb(0, RED)); }
+  if (t < 3) disk(c, 'HOT', ZERO, r * 0.7 * (1 - t / 3), argb(0.7, RED_HOT), 14);
+  const bt = t - 4 * 0.9;
+  if (bt >= 0 && bt < 9) { const e = bt / 9, E = f.scale(L);
+    if (bt < 3) disk(c, 'HOT', E, 1.6 * r * (1 - bt / 3), argb(0.7, RED_HOT), 18);
+    disk(c, 'GLOW', E, 2.6 * r * (0.6 + 0.4 * e), argb(0.3 * (1 - e), RED), 18);
+    for (let j = 0; j < 18; j++) { let d = unit(seed * 7 + j); if (d.dot(f) > 0.2) d = d.sub(f.scale(2 * d.dot(f))); const len = (1.0 + 2.6 * easeOut(e)) * r * (0.7 + 0.6 * hash(seed, j + 9)); c.ribbon('HOT', E.add(d.scale(0.3 * r)), E.add(d.scale(len)), 0.14 * (1 - e) + 0.02, 0, argb(0.8 * (1 - e), RED_HOT), argb(0, RED)); } }
+};
+const PURPLE_R = [[0, 0.40, 0.86, 0.00], [6, 0.16, 1.05, 0.32], [14, 0.93, 1.43, 0.16], [22, 0.92, 1.46, 0.18], [28, 0.06, 1.27, 0.52], [32, 0.12, 1.30, 0.36], [34, 0.27, 1.38, 0.80]];
+const PURPLE_EASE = [3, 2, 3, 1, 3, 0];
+function purpleHandRaw(t, right) {
+  let [rr, up, f] = keyed(PURPLE_R, PURPLE_EASE, t);
+  if (!right) { if (t > 28) { rr = 0.06; up = 1.27; f = 0.52; } rr = -rr; }
+  return [rr, up, f];
+}
+function purpleHand(c, t, right) { const h = purpleHandRaw(t, right); return body(c, h[0], h[1], h[2]); }
+function purpleMass(c, at, r, t, seed, alpha) {
+  if (r <= 0.01 || alpha <= 0.01) return;
+  disk(c, 'GLOW', at, r * 1.28, argb(0.22 * alpha, PURPLE_DEEP), 28); disk(c, 'GLOW', at, r, argb(0.58 * alpha, PURPLE), 28);
+  disk(c, 'GLOW', at, r * 0.72, argb(0.42 * alpha, PURPLE_LIGHT), 24); disk(c, 'HOT', at, r * 0.36, argb(0.35 * alpha, 0xC9A8FF), 18);
+  rim(c, 'INK', at, r * 0.97, r * 1.06, argb(0.55 * alpha, PURPLE_INK), 36, 0.05, t * 1.5, seed);
+  rim(c, 'HOT', at, r * 0.9, r * 0.97, argb(0.4 * alpha, PURPLE_LIGHT), 36, 0.04, t * 2, seed + 3);
+  const tick = Math.floor(t), specks = Math.min(80, 20 + Math.floor(r * 22));
+  for (let i = 0; i < specks; i++) { const d = unit(tick * 977 + i * 31 + seed), rr = Math.cbrt(hash(tick * 31 + i, seed)) * r * 0.88, sz = (0.02 + 0.05 * hash(i, tick)) * Math.max(0.6, r); c.billboard('HOT', at.add(d.scale(rr)), sz, i * 37, argb(0.6 * hash(i + 7, tick) * alpha, 0xF2EEFF)); }
+  for (let i = 0; i < 6; i++) { const n = unit(seed * 13 + i), b = basis(n), a0 = t * (0.45 + 0.1 * i) * (i % 2 === 0 ? 1 : -1) + i, arc = []; for (let j = 0; j < 9; j++) { const a = a0 + j * 0.2, rr = r * (1.04 + 0.04 * Math.sin(j * 1.3 + t)); arc.push(at.add(b[0].scale(Math.cos(a) * rr)).add(b[1].scale(Math.sin(a) * rr))); } const col = i % 2 === 0 ? BLUE_MID : RED; line(c, 'GLOW', arc, 0.03 + 0.05 * r, 0.01, col, col, 0.6 * alpha, 0); }
+}
+K.purple_charge = (fx, c) => {
+  const t = c.age, T2 = Math.max(30, c.size()), seed = fx.id, fuse = 28;
+  const lh = purpleHand(c, t, false).add(body(c, -0.08, 0.04, 0.06)), rh = purpleHand(c, t, true).add(body(c, 0.08, 0.04, 0.06));
+  if (t < fuse) {
+    const bs = easeOut3((t - 6) / 8), rs = easeOut3((t - 10) / 6); let bp = lh, rp = rh;
+    if (t > 23) { const mid = lh.add(rh).scale(0.5), k = (t - 23) / (fuse - 23), ang = k * k * Math.PI * 2.2, sep = lh.dist(rh) * 0.5 * (1 - k * k), ax = flatFwd(c).scale(-1).add(0, 0.6, 0).norm(), arm = rotate(lh.sub(mid).norm(), ax, ang); bp = mid.add(arm.scale(sep)); rp = mid.sub(arm.scale(sep)); }
+    const pulse = 1 + 0.06 * Math.sin(t * 0.8);
+    if (bs > 0) { const r = 0.2 * bs * pulse; blueSwirl(c, bp, r * 1.6, 0.5, t, seed, 12, bs, 1.6); singularity(c, bp, r, BLUE_INK, BLUE, SIX, bs, t, seed); }
+    if (rs > 0) redOrb(c, rp, 0.17 * rs * pulse, t, seed + 5, rs);
+    if (bs > 0.5 && rs > 0.5 && t > 14) { const arc = []; for (let i = 0; i < 12; i++) { const u = i / 11; arc.push(bp.lerp(rp, u).add(0, 0.05 * Math.sin(u * Math.PI * 3 + t * 0.9), 0)); } line(c, 'GLOW', arc, 0.02, 0.02, BLUE_MID, RED, 0.25, 0.25); }
+  }
+  if (t >= fuse - 0.5) {
+    const k = t - fuse, m = lh.add(rh).scale(0.5);
+    if (k < 4) { const kk = clamp01(k / 4); disk(c, 'HOT', m, 0.9 * (1 - kk) + 0.05, argb(0.75 * (1 - kk), LAVENDER), 20);
+      for (let j = 0; j < 16; j++) { const d = unit(seed * 9 + j), len = 0.2 + 1.3 * easeOut(kk); c.ribbon('HOT', m.add(d.scale(len * 0.6)), m.add(d.scale(len)), 0.05 * (1 - kk), 0, argb(0.8 * (1 - kk), j % 2 === 0 ? SIX : RED_HOT), argb(0, PURPLE)); } }
+    purpleMass(c, m, 0.18 + 0.55 * easeOut3(Math.max(0, k) / (T2 - fuse)), t, seed, 1);
+  }
+};
+K.purple_sphere = (fx, c) => {
+  const t = c.age, R = c.size(), L = c.len(), v = Math.max(0.1, fx.speed), seed = fx.id, over = Math.max(0, t * v - L), at = c.fwd().scale(-over), endT = L / v;
+  const fade = clamp01((endT + 3 - t) / 3), grow = 0.35 + 0.65 * easeOut3(t / 2.5), r = R * grow * (0.6 + 0.4 * fade);
+  purpleMass(c, at, r, t, seed, fade);
+  const f = c.fwd(), b = basis(f);
+  for (let i = 0; i < 10; i++) { const a = i * Math.PI * 2 / 10 + t * 0.3, q = b[0].scale(Math.cos(a)).add(b[1].scale(Math.sin(a))), p0 = at.add(q.scale(r * 0.95)), p1 = p0.sub(f.scale(2.5 + 2 * hash(seed, i))).add(q.scale(0.4)); c.ribbon('GLOW', p0, p1, 0.16 * fade, 0, argb(0.45 * fade, PURPLE_LIGHT), argb(0, PURPLE)); }
+  if (t < 3) disk(c, 'HOT', ZERO, 1.4 * (1 - t / 3), argb(0.6, LAVENDER), 20);
+};
+K.purple_wake = (fx, c) => {
+  const t = c.age, R = c.size(), L = c.len(), v = Math.max(0.1, c.style() / 100), seed = fx.id, head = Math.min(L, t * v), tail = clamp01((fx.life - t) / 12), f = c.fwd();
+  for (let d = 0; d + 2 <= head; d += 2) { const a0 = Math.exp(-(t - d / v) / 12) * 0.22 * tail, a1 = Math.exp(-(t - (d + 2) / v) / 12) * 0.22 * tail; if (a0 + a1 < 0.01) continue;
+    c.ribbon('GLOW', f.scale(d), f.scale(d + 2), R * 1.7, R * 1.7, argb(a0 * 0.6, PURPLE_DEEP), argb(a1 * 0.6, PURPLE_DEEP)); c.ribbon('GLOW', f.scale(d), f.scale(d + 2), R * 0.8, R * 0.8, argb(a0, PURPLE), argb(a1, PURPLE)); }
+  const b = basis(f);
+  for (let i = 0; i < 50; i++) { const d = hash(seed, i) * L; if (d > head) continue; const since = t - d / v, a = Math.exp(-since / 16) * tail * (0.5 + 0.5 * Math.sin(t * 0.7 + i)); if (a < 0.02) continue;
+    const ang = hash(seed, i + 70) * Math.PI * 2, rr = Math.sqrt(hash(seed, i + 140)) * R * 0.85; c.billboard('HOT', f.scale(d).add(b[0].scale(Math.cos(ang) * rr)).add(b[1].scale(Math.sin(ang) * rr)).add(0, -0.03 * since, 0), 0.05, i * 20, argb(0.6 * a, LAVENDER)); }
+};
+// DebrisPath port
+function debrisOffset(fx, spawn, age) {
+  const id = fx.id, tgt = fx.target || spawn.add(0, 2, 0), life = Math.max(1, fx.life), mode = Math.round(fx.len);
+  if (mode === 0) {
+    let n = unit(id * 31 + 7); if (Math.abs(n.y) > 0.85) n = v3(n.x + 0.6, n.y * 0.4, n.z).norm(); const b = basis(n);
+    let r = 0.75 + hash(id, 3) * 1.0; const crush = clamp01((life - age) / 8); r *= 0.15 + 0.85 * crush;
+    const w = (0.42 - r * 0.08) * (hash(id, 4) < 0.5 ? 1 : -1), a = hash(id, 5) * Math.PI * 2 + age * w;
+    const orbit = tgt.add(b[0].scale(Math.cos(a) * r)).add(b[1].scale(Math.sin(a) * r)), inn = smooth(age / 14);
+    return spawn.lerp(orbit, inn).add(0, Math.sin(inn * Math.PI) * 1.1, 0).sub(spawn);
+  }
+  if (mode === 1) {
+    let r = 1.4 + hash(id, 3) * 1.2; const band = 0.6 + hash(id, 4) * 1.6, crush = clamp01((life - age) / 10);
+    const a = hash(id, 5) * Math.PI * 2 + age * (0.13 + hash(id, 6) * 0.1) + (1 - crush) * 2.5;
+    let y = tgt.y - band + Math.sin(age * 0.19 + id) * 0.4; r *= 0.1 + 0.9 * crush; y = lerp(1 - crush, y, tgt.y);
+    const col = v3(tgt.x + Math.cos(a) * r, y, tgt.z + Math.sin(a) * r), inn = smooth(age / 18);
+    const a0 = Math.atan2(spawn.z - tgt.z, spawn.x - tgt.x), r0 = Math.hypot(spawn.x - tgt.x, spawn.z - tgt.z), aa = lerp(inn, a0, a0 + 2.2), rr = lerp(inn, r0, r);
+    const rise = v3(tgt.x + Math.cos(aa) * rr, lerp(inn, spawn.y, y), tgt.z + Math.sin(aa) * rr);
+    return (inn >= 1 ? col : rise.lerp(col, inn * inn)).sub(spawn);
+  }
+  const v = tgt, k = (1 - Math.pow(0.96, age)) / 0.04; return v3(v.x * k, v.y * k - 0.0225 * age * age, v.z * k);
+}
+function debrisScale(fx, age) { const s = fx.size, life = Math.max(1, fx.life), inn = clamp01(age / 3), m = Math.round(fx.len); return m === 0 ? s * inn * (0.2 + 0.8 * clamp01((life - age) / 8)) : m === 1 ? s * inn * (0.2 + 0.8 * clamp01((life - age) / 10)) : s * inn * clamp01((life - age) / (life * 0.45)); }
+K.lm_debris = (fx, c) => {
+  const m = Math.round(fx.len), col = m <= 1 ? SIX : m === 2 ? RED : PURPLE_LIGHT, t = c.age;
+  const p0 = debrisOffset(fx, fx.pos, Math.max(0, t - 3)), p1 = debrisOffset(fx, fx.pos, t), a = 0.35 * clamp01(t / 3) * clamp01((fx.life - t) / 6);
+  if (p0.distSq(p1) > 0.01) c.ribbon('GLOW', p0, p1, 0, 0.08, argb(0, col), argb(a, col));
+};
+
+// ---------------------------------------------------------------- world: blocks, figures
+const BOX = new T.BoxGeometry(1, 1, 1);
+const MATS = {grass: [0x86603c, 0x86603c, 0x5f8f43, 0x86603c, 0x86603c, 0x86603c], dirt: 0x86603c, stone: 0x7d7d7d, bricks: 0x6b6b70};
+const matCache = {};
+function blockMat(kind) { if (matCache[kind]) return matCache[kind]; const c = MATS[kind]; matCache[kind] = Array.isArray(c) ? c.map(x => new T.MeshLambertMaterial({color: x})) : new T.MeshLambertMaterial({color: c}); return matCache[kind]; }
+const blocks = new Map();
+const key = (x, y, z) => x + ',' + y + ',' + z;
+function setBlock(x, y, z, kind) { const m = new T.Mesh(BOX, blockMat(kind)); m.position.set(x + 0.5, y + 0.5, z + 0.5); scene.add(m); blocks.set(key(x, y, z), {m, kind}); }
+for (let x = -20; x <= 20; x++) for (let z = -16; z <= 12; z++) setBlock(x, -1, z, 'grass');
+for (let i = 0; i < 5; i++) for (let y = 0; y <= i; y++) for (let z = -8; z <= 8; z++) setBlock(7 + i, y, z, 'bricks');
+for (let x = -7; x <= 7; x++) for (let y = 0; y < 8; y++) for (let z = -15; z <= -13; z++) setBlock(x, y, z, 'stone');
+function solid(x, y, z) { const b = blocks.get(key(Math.floor(x), Math.floor(y), Math.floor(z))); return b && b.m.visible; }
+function groundAt(x, z, nearY) { let y = Math.floor(nearY + 1.5); for (let i = 0; i < 18; i++, y--) if (solid(x, y - 1, z)) return y; return nearY; }
+function resetBlocks() { for (const b of blocks.values()) b.m.visible = true; }
+
+function figure(colors) {
+  const g = new T.Group(), part = (w, h, d, x, y, z, c, parent = g) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), new T.MeshLambertMaterial({color: c})); m.position.set(x, y, z); parent.add(m); return m; };
+  return {g, part};
+}
+// an original blocky sorcerer: dark high-collar uniform, pale hair, a dark band over the eyes
+const sorcerer = (() => {
+  const {g, part} = figure();
+  const uni = 0x161a2a, skin = 0xd8b49a;
+  part(0.25, 0.75, 0.25, 0.125, 0.375, 0, uni); part(0.25, 0.75, 0.25, -0.125, 0.375, 0, uni);
+  part(0.5, 0.75, 0.25, 0, 1.125, 0, uni); part(0.5, 0.12, 0.3, 0, 1.47, 0, uni);
+  part(0.5, 0.5, 0.5, 0, 1.75, 0, skin); part(0.54, 0.2, 0.54, 0, 2.0, 0, 0xe8ecf4); part(0.52, 0.09, 0.05, 0, 1.78, 0.25, 0x0c0d12);
+  const arms = [];
+  for (const s of [1, -1]) { const arm = new T.Mesh(new T.BoxGeometry(0.22, 0.22, 1), new T.MeshLambertMaterial({color: uni})); g.add(arm); arms.push(arm); }
+  scene.add(g);
+  return {g, arms};
+})();
+function faceYaw(g, fwd) { g.rotation.y = Math.atan2(fwd.x, fwd.z); }
+function poseArms(fig, pos, fwd, handR, handL) {
+  const rt = v3(-fwd.z, 0, fwd.x);
+  [[handR, 1], [handL, -1]].forEach(([h, s], i) => {
+    const sh = pos.add(rt.scale(0.375 * s)).add(0, 1.39, 0), hd = pos.add(rt.scale(h[0])).add(0, h[1], 0).add(fwd.scale(h[2]));
+    const arm = fig.arms[i], mid = sh.lerp(hd, 0.5), len = Math.max(0.3, sh.dist(hd));
+    arm.position.set(mid.x, mid.y, mid.z); arm.scale.set(1, 1, len);
+    arm.lookAt(hd.x, hd.y, hd.z);
+  });
+}
+function mob(color, w, h) { const {g, part} = figure(); part(w, h * 0.55, w * 1.4, 0, h * 0.55, 0, color); part(w * 0.7, w * 0.7, w * 0.7, 0, h * 0.85, w * 0.8, color); scene.add(g); return g; }
+function husk() { const {g, part} = figure(); part(0.5, 0.75, 0.25, 0, 1.125, 0, 0x7c6a4e); part(0.5, 0.5, 0.5, 0, 1.75, 0, 0x8a7a5a); part(0.25, 0.75, 0.25, 0.125, 0.375, 0, 0x4c4a5a); part(0.25, 0.75, 0.25, -0.125, 0.375, 0, 0x4c4a5a);
+  part(0.25, 0.25, 0.75, 0.375, 1.4, 0.35, 0x8a7a5a); part(0.25, 0.25, 0.75, -0.375, 1.4, 0.35, 0x8a7a5a); scene.add(g); return g; }
+const dummy = (() => { const {g, part} = figure(); part(0.12, 1.2, 0.12, 0, 0.6, 0, 0x8a6a40); part(0.6, 0.7, 0.3, 0, 1.25, 0, 0xc9b27a); part(0.4, 0.4, 0.4, 0, 1.8, 0, 0xc9b27a); g.position.set(4.5, 0, 1.5); scene.add(g); return g; })();
+const MOBS = {pig: mob(0xe7a0a0, 0.6, 0.9), sheep: mob(0xe8e8e8, 0.7, 1.1), cow: mob(0x5a4030, 0.8, 1.3), husk: husk(), husk2: husk()};
+const arrows = [0, 1, 2].map(() => { const g = new T.Group(); const s = new T.Mesh(new T.BoxGeometry(0.05, 0.05, 0.55), new T.MeshLambertMaterial({color: 0x6b5030})); const tip = new T.Mesh(new T.BoxGeometry(0.08, 0.08, 0.08), new T.MeshLambertMaterial({color: 0xaaaaaa})); tip.position.z = 0.3; const fl = new T.Mesh(new T.BoxGeometry(0.16, 0.01, 0.12), new T.MeshLambertMaterial({color: 0xeeeeee})); fl.position.z = -0.24; g.add(s, tip, fl); scene.add(g); return g; });
+const debrisMeshes = []; for (let i = 0; i < 40; i++) { const m = new T.Mesh(BOX, blockMat('dirt')); m.visible = false; scene.add(m); debrisMeshes.push(m); }
+
+// ---------------------------------------------------------------- moves: data straight from the move JSONs
+const MOVES = {
+  infinity: {name: 'Infinity', key: 'Z', total: 70, swatch: [SIX, BLUE, BLUE_MID],
+    beats: [['tick 0', 'Toggle on (6 CE/s). cast_infinity: right hand rises, two fingers up. A faint lat-long grid of folded space sweeps once up the shell, then is gone (never drawn around your own camera).'],
+      ['tick 4 to 14', 'Arrows from 8 blocks: inside slow_zone (3 + their speed) each tick covers 30% of what is left, so they slow, hang 1 block out, and keep pointing the way they flew. A dimple of bent space grid sits where each presses in.'],
+      ['tick 20+', 'A husk is held melee_gap (0.55) off the body, so its swings stop short; each blocked hit bends a ripple into the shell at the fist.'],
+      ['hang_t 100', 'Held projectiles drop after 5 s or the moment Infinity ends. Black Flash, sure-hit, soul hits, Inverted Spear and Domain Amplification pass through.']],
+    notes: 'Executor infinity_field + InfinitySystem. Params: stop_radius 1, melee_gap 0.55, slow_share 0.3, slow_zone 3, hang_t 100, bypass [amplification, sure_hit, inverted_spear, black_flash, soul].'},
+  blue_tap: {name: 'Blue: blink', key: 'X tap', total: 20, swatch: [BLUE, SIX, BLUE_INK],
+    beats: [['tick 0', 'blue_tap: two fingers point. Released before 6 ticks, the press is a tap.'], ['tick 3', 'Contact: space pinches shut where you stood (streaks wind in across the path), you reappear 8 blocks along the look on the nearest safe footing, here up the slope.'], ['tick 3 to 13', 'A folded seam, a thin line with two strands wound round it, joins the two points and fades; a small singularity lets go where you land.']],
+    notes: 'Executor pull_field, tap = blink. Params: blink_distance 8, max_drop 4 (the landing must have ground within 4 blocks).'},
+  blue_hold: {name: 'Blue: pull', key: 'X hold', total: 72, swatch: [BLUE_INK, BLUE, SIX],
+    beats: [['tick 0', 'Held 6 ticks: blue_hold loops; a singularity opens 12 blocks out (or short of a wall) and follows your look while held.'], ['tick 0 to 60', 'Mobs, items and loose ground within 5 blocks are dragged in and swirl; 4 HP/s. Grass and soil tear free and orbit the core in tilted planes (TerrainChange, restored after 60 s).'], ['tick 54 to 60', 'It implodes: the debris is crushed into the core and everything drops.']],
+    notes: 'Params: range 12, radius 5, hold_t 60, dps 4, pull_strength 0.35, swirl 0.35, debris_max 10, lift_hardness 0.8.'},
+  red: {name: 'Red', key: 'C charge', total: 50, swatch: [RED, RED_DARK, RED_HOT],
+    beats: [['tick 0 to 16', 'red_charge: the hand draws back; a crimson repulsion orb grows at the fingertips, spikes and motes pushed out, its pulse quickening. A glint flares as the charge tops out.'], ['tick 18', 'Contact: the thrust. Red fires from the fingertips: 14 HP along the beam, 5-tick hitstop, then a 20-block shove. One inverted impact frame on screen, then a crimson flash.'], ['tick 18 to 30', 'Conical pressure waves flare back along the path as the front passes; dust is shoved out; blocks of hardness 3 or less are blasted out and thrown; the burst of repulsion spikes where it ends.']],
+    notes: 'Executor push_beam. Params: damage 14, length 30, radius 1.2, knockback 20, break_hardness 3, break_budget 90, hitstop_t 5.'},
+  maximum_blue: {name: 'Maximum Blue', key: 'V', total: 120, swatch: [BLUE_DEEP, BLUE, SIX],
+    beats: [['tick 7', 'Contact: arms sweep up. A well opens on the ground under your look (12 blocks), its core rising 4 blocks.'], ['tick 7 to 107', 'Dashed pull lines run inward along the terrain, a funnel of streaks winds up into the core, and everything within 6 blocks is lifted and churned round the axis in a column: 6 HP/s.'], ['last 12 ticks', 'Everything speeds up and is crushed into the core; the column lets go and drops.']],
+    notes: 'Executor pull_field (tag maximum). Params: range 12, radius 6, dur_t 100, dps 6, lift 4, pull_strength 0.5, swirl 0.55, debris_max 26.'},
+  hollow_purple: {name: 'Hollow Purple', key: 'B', total: 82, cine: true, swatch: [PURPLE, PURPLE_DEEP, LAVENDER],
+    beats: [['0.00 s', 'Letterbox, saturation to 60% with purple kept. Low angle behind the right shoulder; the arms gather.'], ['0.30 to 0.70 s', 'Close on the left hand: Blue grows there as the arms spread, pulling dust in. Then the right: Red, pushing out.'], ['1.05 s', 'Orbit across the front; title 虚式「茈」 / Hollow Purple. The hands come together; the two orbs circle each other.'], ['1.40 s (tick 28)', 'They collide: a flash, then the imaginary mass swells between the hands, white noise inside, blue and red arcs over it. Extreme close-up, chromatic rising; the crossed-fingers sign.'], ['1.65 to 1.70 s', 'One white frame, one inverted frame. Tick 34, the flick: launch and the impact mark.'], ['1.70 to 3.40 s', 'Wide side shot: a 3-block sphere tears 60 blocks down the line at 3 b/t, 40 HP to all it touches (ignores Infinity), erasing a tunnel; a violet haze lingers. Blend back.']],
+    notes: 'Executor beam. Cinematic hollow_purple.json, 3.4 s; SHORT [0, 2.2] for PvP. Params: damage 40, length 60, radius 3, speed 3, erase_max_hardness 100, launch_t 34, hand_sign cross_fingers at 25.'}
+};
+
+// shapes per move at tick t (ages from their spawn), plus figure poses
+const P0 = v3(0.5, 0, 0.5);
+function fxo(kind, id, pos, dir, o) { const a = {kind, id, pos, size: 1, len: 0, style: 0, life: 20, age: 0, speed: 0, target: null, ...o}; const h = Math.sqrt(dir.x * dir.x + dir.z * dir.z); a.yaw = Math.atan2(dir.x, dir.z) * 180 / Math.PI; a.pitch = -Math.atan2(dir.y, h) * 180 / Math.PI; return a; }
+function hideAll() { Object.values(MOBS).forEach(m => m.visible = false); arrows.forEach(a => a.visible = false); debrisMeshes.forEach(m => m.visible = false); dummy.visible = true; }
+let shapes = [], debris = [];
+const REST = [0.40, 0.83, 0.0];
+function scenario(move, t) {
+  hideAll(); resetBlocks(); shapes = []; debris = [];
+  let pos = P0, fwd = v3(1, 0, 0), hr = REST, hl = [-0.40, 0.83, 0.0];
+  const lerpK = (k, tt) => keyed(k, k.map(() => 3), tt);
+  if (move === 'infinity') {
+    fwd = v3(0, 0, -1);
+    if (t < 11) hr = lerpK([[0, ...REST], [3, 0.43, 1.0, -0.1], [4, 0.07, 1.33, 0.27], [7, 0.08, 1.34, 0.27], [11, ...REST]], t);
+    shapes.push(fxo('infinity_on', 1, pos, fwd, {size: 1, life: 18, age: t}));
+    const shellX = pos.x + 0.3 + 1;
+    [[0, 1.3, -0.3], [1, 1.8, 0.35], [2, 0.8, 0.1]].forEach(([i, y, dz], k) => {
+      const t0 = 4 + k * 0.5; if (t < t0) return; const a = arrows[i]; a.visible = true;
+      let x = pos.x + 7.5 + k * 0.5, st = t0, s; // simulate
+      for (let tt = t0; tt < t; tt += 1) { s = x - shellX; if (s <= 3 + 1.5) { x = shellX + s * 0.7; } else x -= 1.5; }
+      const caught = x - shellX <= 3 + 1.5 + 0.01;
+      a.position.set(x, y, pos.z + dz); a.rotation.y = -Math.PI / 2;
+      if (caught && t > t0 + 2) shapes.push(fxo('infinity_dimple', 10 + i, v3(x - 0.25, y, pos.z + dz), v3(1, 0, 0), {size: 0.75, life: 0, age: t - t0 - 2}));
+    });
+    if (t > 18) { const h = MOBS.husk; h.visible = true; const swing = Math.max(0, Math.sin((t - 18) * 0.3)); h.position.set(pos.x - 1.15 - 0.1 * (1 - swing), 0, pos.z); h.rotation.y = Math.PI / 2;
+      const hit = Math.floor((t - 18) / 10); for (let k = 0; k <= hit; k++) { const age = t - 18 - k * 10; if (age >= 0 && age < 12) shapes.push(fxo('infinity_ripple', 30 + k, v3(pos.x - 0.3 - 0.8, 1.35, pos.z), v3(-1, 0.1, 0), {size: 0.9, life: 12, age})); } }
+  } else if (move === 'blue_tap') {
+    fwd = v3(Math.sin(60 * Math.PI / 180), 0, Math.cos(60 * Math.PI / 180));
+    hr = lerpK([[0, ...REST], [2, 0.36, 1.2, 0.1], [3, 0.3, 1.36, 0.56], [8, ...REST]], Math.min(t, 8));
+    const to = v3(7.4, 1, 4.4);
+    if (t >= 3) { shapes.push(fxo('blue_fold', 3, P0.add(0, 0.9, 0), to.sub(P0), {size: 1, life: 12, age: t - 3, target: to.add(0, 0.9, 0)})); pos = to; }
+  } else if (move === 'blue_hold') {
+    fwd = v3(-1, 0, 0); hr = [0.24, 1.33, 0.53]; hl = [0.05, 1.3, 0.45];
+    const ctr = v3(P0.x - 12, 1.62, P0.z), life = 62;
+    if (t < 62) shapes.push(fxo('blue_core', 4, ctr, fwd, {size: 1, len: 5, life, age: t}));
+    [[MOBS.pig, v3(-9, 0, 3)], [MOBS.sheep, v3(-10.5, 0, -2.5)], [MOBS.husk, v3(-8, 0, -1)]].forEach(([m, p], i) => {
+      m.visible = true; const k = smooth((t - 2) / 22) * (t < 60 ? 1 : 0.85), ang = t * 0.25 + i * 2.1, orbit = ctr.add(Math.cos(ang) * 0.8, -0.6 + i * 0.2, Math.sin(ang) * 0.8);
+      const q = p.lerp(orbit, k); m.position.set(q.x, Math.max(0, q.y - (t > 60 ? (t - 60) * 0.4 : 0)), q.z); m.rotation.y = ang;
+    });
+    liftDebris(ctr, 5, 0, t, 3, 8, life, 41, false);
+  } else if (move === 'red') {
+    fwd = v3(1, 0, 0);
+    const rk = [[0, 0.40, 0.86, 0.00], [5, 0.38, 1.09, -0.22], [16, 0.39, 1.14, -0.27], [18, 0.27, 1.36, 0.73], [23, 0.24, 1.3, 0.42], [28, ...REST]];
+    hr = lerpK(rk, Math.min(t, 28)); hl = t < 18 ? lerpK([[0, -0.4, 0.83, 0], [5, -0.12, 1.15, 0.42], [16, -0.12, 1.15, 0.42], [18, -0.4, 0.93, -0.18], [28, -0.4, 0.83, 0]], t) : [-0.4, 0.9, -0.1];
+    if (t < 19) shapes.push(fxo('red_charge', 5, pos, fwd, {size: 16, life: 0, age: t, style: t >= 16 ? 1 : 0}));
+    const origin = P0.add(0, 1.38, 0).add(v3(0, 0, -0.3)).add(fwd.scale(0.78)), L = 30;
+    if (t >= 18) {
+      shapes.push(fxo('red_beam', 6, origin, fwd, {size: 1.2, len: L, life: 16, age: t - 18}));
+      // blast the slope along the line, fling a few blocks
+      let n = 0; for (let s = 0.5; s <= L; s += 0.5) { const q = origin.add(fwd.scale(s)); for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) for (let dz = -2; dz <= 2; dz++) { const bx = Math.floor(q.x) + dx, by = Math.floor(q.y) + dy, bz = Math.floor(q.z) + dz; if (v3(bx + 0.5, by + 0.5, bz + 0.5).distSq(q) > 1.44) continue; const b = blocks.get(key(bx, by, bz)); if (b && b.kind === 'bricks' && b.m.visible) { b.m.visible = false; if (n < 14 && (bx + bz) % 2 === 0) { debris.push({id: 600 + n, block: 'bricks', pos: v3(bx + 0.5, by + 0.5, bz + 0.5), len: 2, size: 0.4, life: 26, age: t - 18, target: v3(0.6 + hash(n, 1) * 0.4, 0.25 + hash(n, 2) * 0.3, (hash(n, 3) - 0.5) * 0.6)}); n++; } } } }
+    }
+  } else if (move === 'maximum_blue') {
+    fwd = v3(-1, 0, 0);
+    hr = lerpK([[0, ...REST], [4, -0.1 + 0.375, 1.0, 0.3], [7, 0.75, 1.75, 0.3], [11, 0.75, 1.2, 0.2], [14, ...REST]], Math.min(t, 14)); hl = [-hr[0], hr[1], hr[2]];
+    const g = v3(P0.x - 8, 0, P0.z), lift = 4, life = 102;
+    if (t >= 7 && t < 7 + life) shapes.push(fxo('maximum_blue', 7, g, fwd, {size: 6, len: lift, life, age: t - 7}));
+    const tf = t - 7;
+    [[MOBS.pig, v3(-7, 0, 1.5)], [MOBS.sheep, v3(-9, 0, -1.5)], [MOBS.cow, v3(-6.5, 0, -2)], [MOBS.husk, v3(-10, 0, 2)], [MOBS.husk2, v3(-7.5, 0, 3.5)]].forEach(([m, p], i) => {
+      m.visible = true; const h = i * 7919 + 13, band = 0.5 + ((h >>> 3) & 7) / 7, r = 1.1 + ((h >>> 7) & 7) / 7 * 1.6, a = ((h >>> 11) & 255) / 255 * Math.PI * 2 + tf * (0.16 + ((h >>> 2) & 3) * 0.02);
+      const slot = v3(g.x + Math.cos(a) * r, g.y + lift - band - 0.6, g.z + Math.sin(a) * r), k = tf < 0 ? 0 : smooth(tf / 20) * (tf < life ? 1 : 0);
+      const q = p.lerp(slot, k); m.position.set(q.x, tf > life ? Math.max(0, slot.y - (tf - life) * 0.5) : q.y, q.z); m.rotation.y = a * 2; m.rotation.z = k * Math.sin(tf * 0.3 + i);
+    });
+    if (tf >= 0) liftDebris(g.add(0, lift, 0), 6, 1, tf, 3, 16, life, 71, true, g);
+  } else if (move === 'hollow_purple') {
+    fwd = v3(0, 0, -1);
+    const hrr = purpleHandRaw(Math.min(t, 34), true), hll = purpleHandRaw(Math.min(t, 34), false);
+    hr = t <= 34 ? hrr : lerpK([[34, 0.27, 1.38, 0.8], [36, 0.27, 1.38, 0.78], [42, ...REST]], Math.min(t, 42));
+    hl = t <= 34 ? hll : lerpK([[34, -0.62, 1.37, 0.3], [42, -0.4, 0.83, 0]], Math.min(t, 42));
+    if (t < 37) shapes.push(fxo('purple_charge', 8, pos, fwd, {size: 34, life: 37, age: t}));
+    const hk = [[MOBS.husk, v3(-1, 0, -7)], [MOBS.husk2, v3(1.5, 0, -8)]];
+    const origin = P0.add(0, 1.32, 0).add(fwd.scale(0.9)), L = 60, v = 3;
+    const reach = t >= 34 ? Math.min(L, (t - 34) * v) : -1;
+    hk.forEach(([m, p]) => { m.visible = reach < 0 || origin.add(fwd.scale(reach)).z > p.z + 1; m.position.set(p.x, 0, p.z); m.rotation.y = 0; });
+    if (t >= 34) {
+      shapes.push(fxo('purple_sphere', 9, origin.add(fwd.scale(Math.min((t - 34) * v, L + 12))), fwd, {size: 3, len: L, speed: v, life: 24, age: t - 34}));
+      shapes.push(fxo('purple_wake', 10, origin, fwd, {size: 3, len: L, style: 300, life: 60, age: t - 34}));
+      let n = 0;
+      for (const [k, b] of blocks) { if (b.kind !== 'stone' && !(b.kind === 'grass' && Math.abs(b.m.position.x - origin.x) < 3.2)) continue; const c = b.m.position; const d = c.z - origin.z; const along = -d; if (along < 0 || along > reach) continue; const q = origin.add(fwd.scale(along)); if (v3(c.x, c.y, c.z).distSq(q) <= 9) { b.m.visible = false; if (b.kind === 'stone' && n < 28 && hash(Math.floor(c.x * 7 + c.y * 13 + c.z * 3)) < 0.12) { debris.push({id: 900 + n, block: 'stone', pos: v3(c.x, c.y, c.z), len: 3, size: 0.4, life: 22, age: t - 34 - along / v, target: v3(Math.sign(c.x - q.x || 1) * 0.5, 0.4, -0.5)}); n++; } } }
+    }
+  }
+  sorcerer.g.position.set(pos.x, pos.y, pos.z); faceYaw(sorcerer.g, fwd); poseArms(sorcerer, pos, fwd, hr, hl);
+  for (const d of debris) if (d.age >= 0) shapes.push(fxo('lm_debris', d.id, d.pos, v3(0, 0, 1), d));
+  return {pos, fwd};
+}
+function liftDebris(center, R, mode, t, every, max, life, seed, maximum, ground) {
+  let n = 0;
+  for (let k = 0; k * every <= Math.min(t, life - 12) && n < max; k++) {
+    const a = hash(seed, k) * Math.PI * 2, rr = Math.sqrt(hash(seed, k + 50)) * R * (maximum ? 0.95 : 0.85), base = ground || center;
+    const bx = Math.floor(base.x + Math.cos(a) * rr), bz = Math.floor(base.z + Math.sin(a) * rr), b = blocks.get(key(bx, -1, bz));
+    if (!b || !b.m.visible) continue; b.m.visible = false;
+    debris.push({id: seed * 100 + k, block: 'grass', pos: v3(bx + 0.5, -0.5, bz + 0.5), len: mode, size: 0.32 + hash(seed, k + 9) * 0.22 + (maximum ? 0.08 : 0), life: life - k * every + 4, age: t - k * every, target: center}); n++;
+  }
+}
+
+// ---------------------------------------------------------------- cinematic camera (hollow_purple.json keys)
+const CINE = [
+  {t: 0.0, pos: [0.85, 1.05, -2.4], look: [0.0, 1.6, 6.0], fov: 62, ease: 'snap'}, {t: 0.3, pos: [0.72, 1.12, -1.95], look: [0.0, 1.55, 6.0], fov: 56, ease: 'in_out'},
+  {t: 0.35, pos: [-1.95, 1.55, 1.75], look: [-0.75, 1.38, 0.15], fov: 42, ease: 'snap'}, {t: 0.68, pos: [-1.7, 1.5, 1.45], look: [-0.9, 1.42, 0.14], fov: 38, ease: 'in_out'},
+  {t: 0.7, pos: [1.95, 1.55, 1.75], look: [0.9, 1.42, 0.14], fov: 42, ease: 'snap'}, {t: 1.03, pos: [1.7, 1.5, 1.45], look: [0.9, 1.42, 0.14], fov: 38, ease: 'in_out'},
+  {t: 1.05, orbit: {deg: 100, radius: 3.0, from: -50, over: 0.35}, look: 'hands', fov: 50, ease: 'snap'},
+  {t: 1.4, pos: [0.55, 1.5, 3.2], look: 'hands', fov: 30, ease: 'snap'}, {t: 1.68, pos: [0.42, 1.45, 2.7], look: 'hands', fov: 26, ease: 'in_out'},
+  {t: 1.7, pos: [-16.0, 5.0, 6.0], look: [0.0, 1.6, 15.0], fov: 58, ease: 'snap'}, {t: 3.0, pos: [-16.0, 5.5, 18.0], look: [0.0, 1.4, 30.0], fov: 60, ease: 'in_out'},
+  {t: 3.4, pos: [-16.0, 5.6, 19.0], look: [0.0, 1.4, 31.0], fov: 60, ease: 'linear'}];
+const POST = [{t: 0, lb: 0.12, sat: 0.6}, {t: 1.4, sat: 0.3}, {t: 3.0, lb: 0, sat: 1}];
+function local(fwd, v) { const rt = v3(-fwd.z, 0, fwd.x); return rt.scale(v[0]).add(0, v[1], 0).add(fwd.scale(v[2])); }
+function cineCam(sec, pos, fwd) {
+  const at = k => { if (k.orbit) { const o = k.orbit, ang = (o.from + o.deg * Math.min(1, (sec - k.t) / o.over)) * Math.PI / 180; return pos.add(0, 1.62, 0).add(local(fwd, [Math.sin(ang) * o.radius, 0.1, Math.cos(ang) * o.radius])); } return pos.add(local(fwd, k.pos)); };
+  const lk = k => k.look === 'hands' ? pos.add(local(fwd, [0, 1.3, 0.45])) : pos.add(local(fwd, k.look));
+  let i = 0; while (i + 1 < CINE.length && CINE[i + 1].t <= sec) i++;
+  const k0 = CINE[i]; let p = at(k0), l = lk(k0), fov = k0.fov;
+  if (i + 1 < CINE.length && CINE[i + 1].ease !== 'snap') { const k1 = CINE[i + 1]; let f = clamp01((sec - k0.t) / (k1.t - k0.t)); if (k1.ease === 'in_out') f = f * f * (3 - 2 * f); p = p.lerp(at(k1), f); l = l.lerp(lk(k1), f); fov = lerp(f, fov, k1.fov); }
+  cam.position.set(p.x, p.y, p.z); cam.lookAt(l.x, l.y, l.z); cam.fov = fov;
+}
+
+// ---------------------------------------------------------------- UI
+const ui = id => document.getElementById(id);
+const qa = s => document.querySelectorAll ? [...document.querySelectorAll(s)] : [];
+let move = 'hollow_purple', t = 0, playing = true, cine = true, theta = null, phi = null, dist = null, drag = null;
+const VIEW = {infinity: [2.6, 0.25, 6.5, v3(0.7, 1.2, 0.5)], blue_tap: [-1.9, 0.35, 9, v3(3.5, 1, 2)], blue_hold: [-1.2, 0.18, 9, v3(-6, 1.2, 0.5)], red: [-2.2, 0.25, 9, v3(5, 1.3, 0.5)], maximum_blue: [-1.3, 0.22, 13, v3(-5, 2.2, 0.5)], hollow_purple: [-2.3, 0.22, 11, v3(0.5, 1.4, -4)]};
+function setMove(m) { move = m; t = 0; theta = phi = dist = null; const M = MOVES[m]; ui('scrub').max = M.total;
+  ui('mt').textContent = M.name + ' (' + M.key + ')'; ui('beats').innerHTML = M.beats.map(b => `<li><b>${b[0]}</b><span>${b[1]}</span></li>`).join(''); ui('notes').textContent = M.notes;
+  ui('swatches').innerHTML = M.swatch.map(c => `<span><i style="background:#${c.toString(16).padStart(6, '0')}"></i>#${c.toString(16).toUpperCase().padStart(6, '0')}</span>`).join('');
+  qa('#moves button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); }
+ui('moves').innerHTML = Object.entries(MOVES).map(([k, M]) => `<button data-m="${k}">${M.name}</button>`).join('');
+qa('#moves button').forEach(b => b.onclick = () => setMove(b.dataset.m));
+ui('play').onclick = () => { playing = !playing; ui('play').textContent = playing ? 'Pause' : 'Play'; ui('play').setAttribute('aria-pressed', playing); };
+ui('camb').onclick = () => { cine = !cine; ui('camb').setAttribute('aria-pressed', cine); };
+ui('scrub').oninput = e => { t = +e.target.value; playing = false; ui('play').textContent = 'Play'; ui('play').setAttribute('aria-pressed', false); };
+cv.addEventListener('pointerdown', e => { const v = VIEW[move]; drag = [e.clientX, e.clientY, theta ?? v[0], phi ?? v[1]]; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => { if (!drag) return; theta = drag[2] - (e.clientX - drag[0]) * 0.01; phi = Math.max(-0.1, Math.min(1.3, drag[3] + (e.clientY - drag[1]) * 0.01)); });
+cv.addEventListener('pointerup', () => drag = null);
+cv.addEventListener('wheel', e => { e.preventDefault(); dist = Math.max(3, Math.min(40, (dist ?? VIEW[move][2]) * (1 + e.deltaY * 0.001))); }, {passive: false});
+function size() { const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+new ResizeObserver(size).observe(cv);
+// letterbox and impact-frame overlays
+const oScene = new T.Scene(), oCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const barM = new T.MeshBasicMaterial({color: 0}), bars = [new T.Mesh(new T.PlaneGeometry(2, 1), barM), new T.Mesh(new T.PlaneGeometry(2, 1), barM)]; bars.forEach(b => oScene.add(b));
+const flashM = new T.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0}); const flash = new T.Mesh(new T.PlaneGeometry(2, 2), flashM); oScene.add(flash);
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now; const M = MOVES[move];
+  if (playing) { t += dt * 20; if (t > M.total) t = 0; }
+  ui('scrub').value = t; ui('tick').textContent = `tick ${t.toFixed(1)} / ${M.total}`;
+  const {pos, fwd} = scenario(move, t);
+  const sec = t / 20, cineOn = cine && M.cine && sec < 3.4;
+  if (cineOn) cineCam(sec, pos, fwd);
+  else { const v = VIEW[move], th = theta ?? v[0], ph = phi ?? v[1], d = dist ?? v[2], c = v[3]; cam.position.set(c.x + Math.sin(th) * Math.cos(ph) * d, c.y + Math.sin(ph) * d, c.z + Math.cos(th) * Math.cos(ph) * d); cam.lookAt(c.x, c.y, c.z); cam.fov = 60; }
+  cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  CAMPOS = v3(cam.position.x, cam.position.y, cam.position.z);
+  const e = cam.matrixWorld.elements; CAMLEFT = v3(-e[0], -e[1], -e[2]); CAMUP = v3(e[4], e[5], e[6]);
+  for (const b of Object.values(BUF)) b.n = 0;
+  // debris blocks (the client draws the real block model on DebrisPath)
+  let di = 0;
+  for (const s of shapes) {
+    if (s.kind === 'lm_debris' && di < debrisMeshes.length) { const m = debrisMeshes[di++], sc = debrisScale(s, s.age); if (sc <= 0.01 || s.age > s.life) continue; const p = s.pos.add(debrisOffset(s, s.pos, s.age)); m.material = blockMat(s.block); m.visible = true; m.position.set(p.x, p.y, p.z); m.scale.setScalar(sc); m.rotation.set(s.age * 0.2 + s.id, s.age * 0.15, 0); }
+    if (s.life > 0 && s.age > s.life) continue;
+    try { K[s.kind](s, new Canvas(s)); } catch (err) { console.error(s.kind, err); }
+  }
+  for (const b of Object.values(BUF)) { b.g.setDrawRange(0, b.n); b.g.attributes.position.needsUpdate = true; b.g.attributes.color.needsUpdate = true; }
+  // grade: a cheap stand-in for the cinematic post (saturation is not simulated here)
+  let lb = 0; if (cineOn) { lb = sec < 3 ? 0.12 : 0.12 * (1 - clamp01((sec - 3) / 0.12)); }
+  bars[0].scale.y = lb * 2; bars[0].position.y = 1 - lb; bars[1].scale.y = lb * 2; bars[1].position.y = -1 + lb;
+  let fl = 0; if (M.cine && sec >= 1.65 && sec < 1.7) fl = 1; if (move === 'red' && t >= 18 && t < 21) fl = (21 - t) / 3 * 0.25;
+  flashM.color.set(move === 'red' ? 0xff2e3f : 0xffffff); flashM.opacity = fl;
+  R.autoClear = true; R.render(scene, cam); R.autoClear = false; R.render(oScene, oCam); R.autoClear = true;
+  requestAnimationFrame(frame);
+}
+setMove('hollow_purple'); ui('camb').setAttribute('aria-pressed', true);
+size(); requestAnimationFrame(frame);
+window.__jjk = {frame, set(v) { t = v; playing = false; }, opt(o) { if (o.move && o.move !== move) setMove(o.move); cine = o.cine ?? cine; theta = o.theta ?? null; phi = o.phi ?? null; dist = o.dist ?? null; }};
+const shots = window.SHOTS || [];
+ui('shots').innerHTML = shots.map(s => `<figure><img src="${s[0]}" alt=""><figcaption>${s[1]}</figcaption></figure>`).join('');
+}
+</script>
+</body>
+</html>

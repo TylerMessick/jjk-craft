@@ -20,7 +20,7 @@
     "lift_blocks": "loose",
     "swirl": 0.55,
     "lift_hardness": 0.8,
-    "debris_max": 26,
+    "debris_max": 16,
     "debris_every_t": 2,
     "hit_every_t": 5
   },

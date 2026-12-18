@@ -42,8 +42,8 @@ public final class DebrisPath {
                 return p.subtract(spawn);
             }
             case COLUMN -> {
-                float r = 1.0f + hash(id, 3) * 2.4f;
-                float band = 0.4f + hash(id, 4) * 2.6f;
+                float r = 1.4f + hash(id, 3) * 1.2f;
+                float band = 0.6f + hash(id, 4) * 1.6f;
                 float crush = clamp01((life - age) / 10f);
                 double a = hash(id, 5) * Mth.TWO_PI + age * (0.13f + hash(id, 6) * 0.1f) + (1 - crush) * 2.5f;
                 float y = (float) tgt.y - band + Mth.sin(age * 0.19f + id) * 0.4f;

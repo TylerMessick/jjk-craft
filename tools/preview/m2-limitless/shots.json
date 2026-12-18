@@ -1,0 +1,8 @@
+[["inf_t08",8,{"move":"infinity"}],["inf_t16",16,{"move":"infinity"}],["inf_t32",32,{"move":"infinity"}],
+ ["tap_t05",5,{"move":"blue_tap"}],["tap_t09",9,{"move":"blue_tap"}],
+ ["hold_t12",12,{"move":"blue_hold"}],["hold_t34",34,{"move":"blue_hold"}],["hold_t58",58,{"move":"blue_hold"}],
+ ["red_t08",8,{"move":"red"}],["red_t15",15,{"move":"red"}],["red_t20",20,{"move":"red"}],["red_t25",25,{"move":"red"}],
+ ["mb_t14",14,{"move":"maximum_blue"}],["mb_t50",50,{"move":"maximum_blue"}],["mb_t100",100,{"move":"maximum_blue"}],
+ ["hp_c08",8,{"move":"hollow_purple","cine":true}],["hp_c16",16,{"move":"hollow_purple","cine":true}],["hp_c24",24,{"move":"hollow_purple","cine":true}],
+ ["hp_c30",30,{"move":"hollow_purple","cine":true}],["hp_c33",33,{"move":"hollow_purple","cine":true}],["hp_c38",38,{"move":"hollow_purple","cine":true}],
+ ["hp_c48",48,{"move":"hollow_purple","cine":true}],["hp_o18",18,{"move":"hollow_purple","cine":false}],["hp_o31",31,{"move":"hollow_purple","cine":false}]]
