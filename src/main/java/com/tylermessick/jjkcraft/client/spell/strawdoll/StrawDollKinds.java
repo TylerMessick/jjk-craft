@@ -67,6 +67,15 @@ public final class StrawDollKinds {
 
     // ---------------------------------------------------------------- nail
 
+    /**
+     * How much a nail's glow grows with camera distance, so a nail still reads at 20 blocks: 1 up to 7 blocks, then
+     * linear (about 2.9 at 20 blocks, capped at 3.4), and shrunk under 2.2 blocks so a nail right at the lens (first
+     * person, a nail in a close target) never bloats. Only the cursed-energy glow scales; the steel nail stays its size.
+     */
+    static float distScale(double dist) {
+        return (float) (Mth.clamp(dist / 7.0, 1.0, 3.4) * Mth.clamp(dist / 2.2, 0.5, 1.0));
+    }
+
     static void nail(SpellFx fx, FxCanvas c) {
         Vec3[] f = frame(fx, c);
         if (f == null) return;
@@ -74,35 +83,71 @@ public final class StrawDollKinds {
         Vec3 tip = f[0], d = f[1].normalize();
         float size = fx.size();
         double len = SdFx.NAIL_LEN * size;
-        int glow = glowOf(c.pal);
+        int glow = glowOf(c.pal), hot = c.pal.light();
         float fade = fx.life() > 0 ? c.fade() : Mth.clamp(c.age / 2f, 0f, 1f);
         Vec3 head = tip.subtract(d.scale(len));
         int style = fx.style();
         boolean flying = (style & (SdFx.NAIL_IN_ENTITY | SdFx.NAIL_IN_BLOCK)) == 0;
+        float k = distScale(c.cam.subtract(tip.subtract(d.scale(len * 0.5))).length());
         if (flying) {
             double speed = fx.getDeltaMovement().length();
-            double trail = Math.min(3.0, 0.4 + speed * 1.15) * size;
+            // the streak: about one tick of travel behind the head, longer the farther away, never back past the
+            // strike point the nail left from
+            double flown = (c.age + 0.6) * Math.max(speed, 1.2);
+            double trail = Math.min(Math.min(3.0, 0.4 + speed * 1.15) * size * (0.8 + 0.3 * k), flown);
             Vec3 end = head.subtract(d.scale(trail));
-            // a sheath of cursed energy around the shaft, and a straight streak behind it
-            p.ribbon(GLOW, tip.add(d.scale(0.05)), head, 0.17 * size, 0.22 * size, argb(0.42f * fade, glow), argb(0.35f * fade, glow));
-            p.ribbon(GLOW, head, end, 0.22 * size, 0.0, argb(0.32f * fade, c.pal.mid()), argb(0f, c.pal.mid()));
-            p.ribbon(HOT, head, end.add(d.scale(trail * 0.3)), 0.07 * size, 0.0, argb(0.7f * fade, c.pal.light()), argb(0f, c.pal.light()));
-            Vec3 side = Painter.basis(d)[0].scale(0.1 * size);
+            double w = 0.2 * size * k;
+            // a sheath of cursed energy round the shaft, a broad gold streak behind it and a hot core down its middle
+            p.ribbon(GLOW, tip.add(d.scale(0.05 * k)), head, w * 0.85, w * 1.1, argb(0.5f * fade, glow), argb(0.45f * fade, glow));
+            p.ribbon(GLOW, head, end, w * 1.15, 0.0, argb(0.5f * fade, Pal.lerp(c.pal.mid(), glow, 0.5f)), argb(0f, c.pal.mid()));
+            p.ribbon(HOT, tip, end.add(d.scale(trail * 0.25)), w * 0.38, 0.0, argb(0.8f * fade, hot), argb(0f, hot));
+            Vec3 side = Painter.basis(d)[0].scale(0.1 * size * Math.min(k, 2f));
             for (int s = -1; s <= 1; s += 2) {
                 Vec3 a = head.add(side.scale(s)).subtract(d.scale(0.15));
-                p.ribbon(HOT, a, a.subtract(d.scale(trail * 0.65)), 0.025 * size, 0.0, argb(0.45f * fade, c.pal.light()), argb(0f, c.pal.light()));
+                p.ribbon(HOT, a, a.subtract(d.scale(trail * 0.65)), 0.03 * size * k, 0.0, argb(0.45f * fade, hot), argb(0f, hot));
             }
+            // the glint: a turning four-point star on the steel, flickering as the nail spins
+            float flick = 0.75f + 0.25f * Mth.sin(c.age * 2.1f + fx.getId());
+            Vec3 at = tip.subtract(d.scale(len * 0.35));
+            p.glow(at, 0.26 * size * k, argb(0.32f * fade, glow));
+            p.star(HOT, at, 0.24 * size * k * flick, 0.022 * size * k, 45 + c.age * 38, argb(0.8f * fade, hot));
         } else {
             boolean primed = (style & SdFx.NAIL_PRIMED) != 0;
             float pulse = 0.5f + 0.5f * Mth.sin(c.age * 0.32f + fx.getId());
-            float a = primed ? 0.85f : 0.16f + 0.14f * pulse;
-            p.ribbon(primed ? HOT : GLOW, tip, head.subtract(d.scale(0.04)), (primed ? 0.2 : 0.11) * size, (primed ? 0.26 : 0.15) * size,
-                    argb(a * fade, primed ? c.pal.light() : glow), argb(a * 0.8f * fade, glow));
-            p.star(HOT, head.subtract(d.scale(0.04)), (primed ? 0.34 : 0.1 + 0.05 * pulse) * size, 0.02 * size, 45 + c.age * (primed ? 9 : 1),
-                    argb((primed ? 0.8f : 0.4f) * fade, c.pal.light()));
-            if (primed) p.glow(tip.subtract(d.scale(len * 0.5)), 0.42 * size, argb(0.28f, glow));
+            float a = primed ? 0.85f : 0.24f + 0.16f * pulse;
+            float kw = Math.min(k, 1.8f);
+            Vec3 knot = head.subtract(d.scale(0.04));
+            p.ribbon(primed ? HOT : GLOW, tip, knot, (primed ? 0.2 : 0.11) * size * kw, (primed ? 0.26 : 0.15) * size * kw,
+                    argb(a * fade, primed ? hot : glow), argb(a * 0.8f * fade, glow));
+            // the pulse: a soft glow round the head breathing with the nail's own rhythm, a hot core in it (so it
+            // still shows on dark stone far off) and the glint
+            p.glow(knot, ((primed ? 0.42 : 0.19 + 0.1 * pulse) * size) * k, argb((primed ? 0.32f : 0.34f + 0.18f * pulse) * fade, glow));
+            if (!primed) p.star(HOT, knot, 0.07 * size * k, 0.035 * size * k, 0, argb((0.45f + 0.3f * pulse) * fade, hot));
+            p.star(HOT, knot, (primed ? 0.34 : 0.13 + 0.07 * pulse) * size * k, 0.016 * size * k, 45 + c.age * (primed ? 9 : 1),
+                    argb((primed ? 0.8f : 0.6f) * fade, hot));
+            if (primed) p.glow(tip.subtract(d.scale(len * 0.5)), 0.42 * size * kw, argb(0.28f, glow));
+            else wisp(p, c, knot, size * (0.5f + 0.5f * k), fx.getId(), pulse, fade, glow, hot);
         }
         p.nail(tip, d, len, size, c.pal.accent(), STEEL_DARK, fade);
+    }
+
+    /** A small cursed-energy wisp curling up off an embedded nail's head, swaying and tapering as it rises. */
+    static void wisp(Painter p, FxCanvas c, Vec3 base, float s, int seed, float pulse, float fade, int glow, int hot) {
+        Vec3 view = p.eye.subtract(base);
+        Vec3 side = new Vec3(view.z, 0, -view.x);
+        side = side.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : side.normalize();
+        double h = 0.42 * s * (0.85 + 0.15 * pulse);
+        int n = 6;
+        Vec3 prev = base;
+        for (int i = 1; i <= n; i++) {
+            float u = i / (float) n;
+            double sway = Mth.sin(c.age * 0.21f + u * 4.2f + seed * 0.7f) * 0.07 * s * u;
+            Vec3 at = base.add(0, h * u, 0).add(side.scale(sway));
+            float a0 = 0.42f * (1 - (u - 1f / n)), a1 = 0.42f * (1 - u);
+            p.ribbon(GLOW, prev, at, 0.09 * s * (1.15 - u + 1f / n), 0.09 * s * (1.15 - u), argb(a0 * 1.3f * fade, glow), argb(a1 * 1.3f * fade, glow));
+            p.ribbon(HOT, prev, at, 0.025 * s, 0.02 * s, argb(a0 * 0.8f * fade, hot), argb(a1 * 0.8f * fade, hot));
+            prev = at;
+        }
     }
 
     // ---------------------------------------------------------------- launch flash and embed sparks

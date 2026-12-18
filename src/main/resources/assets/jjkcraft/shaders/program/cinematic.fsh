@@ -1,6 +1,6 @@
 #version 150
 
-// Jujutsu Craft cinematic grade: one-hue keep over desaturation, radial blur, chromatic split,
+// Jujutsu Craft cinematic grade: up to two kept hues over desaturation, radial blur, chromatic split,
 // inverted impact frame with black outlines, vignette and white flash.
 uniform sampler2D DiffuseSampler;
 
@@ -13,6 +13,10 @@ uniform float KeepAmount;
 uniform float KeepR;
 uniform float KeepG;
 uniform float KeepB;
+uniform float Keep2Amount;
+uniform float Keep2R;
+uniform float Keep2G;
+uniform float Keep2B;
 uniform float Invert;
 uniform float Chromatic;
 uniform float RadialBlur;
@@ -42,13 +46,16 @@ void main() {
     }
     col /= wsum;
 
-    // desaturate everything except the kept hue
+    // desaturate everything except the kept hues (one or two)
     float lum = dot(col, LUMA);
-    vec3 keep = vec3(KeepR, KeepG, KeepB);
     vec3 chroma = col - vec3(lum);
-    vec3 keepChroma = keep - vec3(dot(keep, LUMA));
-    float sim = dot(normalize(chroma + 1e-4), normalize(keepChroma + 1e-4));
-    float kept = KeepAmount * smoothstep(0.75, 0.95, sim) * smoothstep(0.04, 0.15, length(chroma));
+    vec3 cdir = normalize(chroma + 1e-4);
+    float vivid = smoothstep(0.04, 0.15, length(chroma));
+    vec3 keep = vec3(KeepR, KeepG, KeepB);
+    vec3 keep2 = vec3(Keep2R, Keep2G, Keep2B);
+    float sim = dot(cdir, normalize(keep - vec3(dot(keep, LUMA)) + 1e-4));
+    float sim2 = dot(cdir, normalize(keep2 - vec3(dot(keep2, LUMA)) + 1e-4));
+    float kept = max(KeepAmount * smoothstep(0.75, 0.95, sim), Keep2Amount * smoothstep(0.75, 0.95, sim2)) * vivid;
     float sat = mix(Saturation, 1.0, kept);
     col = mix(vec3(lum), col, sat);
 
