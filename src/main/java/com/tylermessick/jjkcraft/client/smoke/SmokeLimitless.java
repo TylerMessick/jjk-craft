@@ -164,16 +164,18 @@ final class SmokeLimitless {
         add(6, () -> shot("44a_red_charge"));
         add(2, () -> shot("44b_red_charge_glint"));
         // turn once it has fired so the beam shows beside the player rather than behind the head
-        redShots(mc, 40, () -> turn(mc, -45), 2, "44c_red_fire", 4, "44cc_red_burst", 6, "44cd_red_shock_front",
+        // (age 2 is still inside the inverted impact frame, so the first shot is at 3)
+        redShots(mc, 40, () -> turn(mc, -45), 3, "44c_red_fire", 4, "44cc_red_burst", 6, "44cd_red_shock_front",
                 9, "44ce_red_dust_wave", 18, "44d_red_impact");
         add(10, () -> { up("c"); expect("red"); shot("44e_red_aftermath"); });
 
-        // ---- Red at an angle into the slope
-        add(4, () -> { ready(); place(mc, 20, 0, -60, 0, BACK); });
-        add(4, () -> face(mc, -60, 0));
+        // ---- Red at an angle into the slope (yaw -110 passes north of the dummy, so the slope's face takes it and the
+        // blast splashes back off the face); the camera turns once it has fired
+        add(4, () -> { ready(); place(mc, 20, 0, -110, 0, BACK); });
+        add(4, () -> face(mc, -110, 0));
         add(21, () -> { redMark(mc); down("c"); });
         add(0, () -> up("c"));
-        redShots(mc, 34, () -> turn(mc, -40), 3, "45_red_angled_slope", 5, "45a_red_slope_splash", 9, "45ab_red_slope_dust",
+        redShots(mc, 34, () -> turn(mc, -35), 3, "45_red_angled_slope", 5, "45a_red_slope_splash", 9, "45ab_red_slope_dust",
                 24, "45b_red_angled_aftermath");
         add(2, () -> expect("red"));
 
@@ -184,7 +186,7 @@ final class SmokeLimitless {
         add(21, () -> { redMark(mc); down("c"); });
         add(0, () -> up("c"));
         Runnable stepOff = () -> cmd("tp @s 24.5 -60 -19 0 4");
-        redShots(mc, 30, () -> {}, 2, "45c_red_first_person", 3, stepOff, 5, "45d_red_from_20_blocks", 9, "45e_red_from_20_blocks_late");
+        redShots(mc, 30, () -> {}, 0, "45c_red_first_person", 1, stepOff, 5, "45d_red_from_20_blocks", 10, "45e_red_from_20_blocks_late");
         add(2, () -> { expect("red"); mc.options.setCameraType(BACK); });
 
         // ---- Maximum Blue among mobs at an angle (yaw 125, 35 degrees off west toward north): the well lands 12 blocks
