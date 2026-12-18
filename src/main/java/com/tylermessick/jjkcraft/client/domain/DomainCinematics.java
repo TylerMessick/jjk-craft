@@ -160,7 +160,7 @@ public final class DomainCinematics {
             int rgb = Integer.parseInt(eyes.get("color").getAsString().substring(1), 16);
             PoseStack pose = new PoseStack();
             if (new Matrix4f(RenderSystem.getModelViewMatrix()).equals(new Matrix4f(), 1e-5f)) pose.mulPose(e.getModelViewMatrix());
-            MultiBufferSource.BufferSource buf = mc.renderBuffers().bufferSource();
+            MultiBufferSource.BufferSource buf = com.tylermessick.jjkcraft.client.fx.ClientFx.own();
             if (le != mc.player || e.getCamera().isDetached() || CinematicDirector.locked()) {
                 head(pose, buf, le, cam, partial, t - t0, rgb);
                 buf.endBatch();

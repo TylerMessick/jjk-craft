@@ -39,7 +39,7 @@ final class SmokeDomainContent {
             cmd("jjk debug burnout 0");
             cmd("difficulty easy");
             cmd("time set 6000");
-            cmd(String.format(Locale.ROOT, "tp @s %.1f %.1f %.1f 35 4", UX, UY, UZ));
+            cmd(String.format(Locale.ROOT, "execute in minecraft:overworld run tp @s %.1f %.1f %.1f 35 4", UX, UY, UZ));
             mc.options.setCameraType(FP);
         });
         // a husk and a training dummy inside the radius, on the cast's diagonal and beside it
@@ -95,7 +95,7 @@ final class SmokeDomainContent {
         SmokeTenShadows.TL ov = new SmokeTenShadows.TL();
         ov.at(0, () -> {
             cmd("kill @e[tag=jjk_dc]");
-            cmd(String.format(Locale.ROOT, "tp @s %.1f %.1f %.1f 90 0", UX, UY, UZ));
+            cmd(String.format(Locale.ROOT, "execute in minecraft:overworld run tp @s %.1f %.1f %.1f 90 0", UX, UY, UZ));
             cmd(String.format(Locale.ROOT, "jjk domain dummy unlimited_void 3 %.1f %.1f %.1f 270", UX - 5, UY, UZ));
             mc.options.setCameraType(FP);
             mc.options.hideGui = false;
@@ -120,7 +120,7 @@ final class SmokeDomainContent {
         SmokeTenShadows.TL br = new SmokeTenShadows.TL();
         br.at(0, () -> {
             cmd("kill @e[type=jjkcraft:training_dummy]");
-            cmd(String.format(Locale.ROOT, "tp @s %.1f %.1f %.1f 90 -8", BX + 52, UY, BZ));
+            cmd(String.format(Locale.ROOT, "execute in minecraft:overworld run tp @s %.1f %.1f %.1f 90 -8", BX + 52, UY, BZ));
             mc.options.setCameraType(FP);
             mc.options.hideGui = true;
         });
@@ -130,7 +130,7 @@ final class SmokeDomainContent {
         br.shot(80, "92c_barrier_closed");
         br.at(82, () -> {
             // at an angle, from the south-east, and struck from outside
-            cmd(String.format(Locale.ROOT, "tp @s %.1f %.1f %.1f 135 -10", BX + 38, UY, BZ + 38));
+            cmd(String.format(Locale.ROOT, "execute in minecraft:overworld run tp @s %.1f %.1f %.1f 135 -10", BX + 38, UY, BZ + 38));
             cmd("jjk domain barrier outer 60");
         });
         br.shot(90, "92d_barrier_cracked_angled");
@@ -158,7 +158,7 @@ final class SmokeDomainContent {
             // a bank stepping up toward +X ahead-right of the cast, so the ink pours down its risers
             for (int i = 0; i < 4; i++)
                 cmd(String.format(Locale.ROOT, "fill %d %d %d %d %d %d minecraft:stone_bricks", (int) CX + 4 + i, (int) UY, (int) CZ - 2, (int) CX + 4 + i, (int) UY + i, (int) CZ + 10));
-            cmd(String.format(Locale.ROOT, "tp @s %.1f %.1f %.1f -35 4", CX, UY, CZ));
+            cmd(String.format(Locale.ROOT, "execute in minecraft:overworld run tp @s %.1f %.1f %.1f -35 4", CX, UY, CZ));
             cmd(String.format(Locale.ROOT, "summon minecraft:husk %.1f %.1f %.1f {NoAI:1b,PersistenceRequired:1b,Rotation:[145f,0f],Tags:[\"jjk_dc\"],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
                     CX + 3.0, UY, CZ + 7.0));
             mc.options.setCameraType(FRONT);
@@ -187,12 +187,12 @@ final class SmokeDomainContent {
         });
         cs.shot(134, "93f_csg_dogs_doubled");
         cs.at(136, () -> {
-            cmd(String.format(Locale.ROOT, "tp @s %.1f %.1f %.1f %.1f 22", CX - 8, UY, CZ - 6, SmokeTenShadows.yawTo(CX - 8, CZ - 6, CX + 2, CZ + 4)));
+            cmd(String.format(Locale.ROOT, "execute in minecraft:overworld run tp @s %.1f %.1f %.1f %.1f 22", CX - 8, UY, CZ - 6, SmokeTenShadows.yawTo(CX - 8, CZ - 6, CX + 2, CZ + 4)));
             mc.options.setCameraType(FP);
             mc.options.hideGui = true;
         });
         cs.shot(142, "93g_csg_floor_angled");
-        cs.at(144, () -> cmd(String.format(Locale.ROOT, "tp @s %.1f %.1f %.1f %.1f 14", CX + 1, UY, CZ - 3, SmokeTenShadows.yawTo(CX + 1, CZ - 3, CX + 6, CZ + 4))));
+        cs.at(144, () -> cmd(String.format(Locale.ROOT, "execute in minecraft:overworld run tp @s %.1f %.1f %.1f %.1f 14", CX + 1, UY, CZ - 3, SmokeTenShadows.yawTo(CX + 1, CZ - 3, CX + 6, CZ + 4))));
         cs.shot(150, "93h_csg_ink_over_steps");
         cs.at(152, () -> { mc.options.hideGui = false; mc.options.setCameraType(BACK); });
         // Shadow Travel in broad daylight: the garden's floor is shadow whatever the light
@@ -212,7 +212,7 @@ final class SmokeDomainContent {
             cmd("time set 13000");
             cmd("jjk debug burnout 0");
             cmd("jjk technique jjkcraft:limitless");
-            cmd("tp @s 20 -60 0 -90 0");
+            cmd("execute in minecraft:overworld run tp @s 20 -60 0 -90 0");
             mc.options.setCameraType(FP);
             mc.options.hideGui = false;
         });
