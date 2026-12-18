@@ -276,3 +276,7 @@ CLIPS = {
         K(16, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), chest=S(0, 0, 0), head=S(0, 0, 0)),
     ]),
 }
+
+# M5 (m5-c): Blood Manipulation, Disaster Flames, Idle Transfiguration (tools/anim/clips_m5c.py)
+from clips_m5c import CLIPS_M5C  # noqa: E402
+CLIPS.update(CLIPS_M5C)

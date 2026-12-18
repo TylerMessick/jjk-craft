@@ -1,6 +1,9 @@
 package com.tylermessick.jjkcraft.client.spell;
 
 import com.tylermessick.jjkcraft.JjkCraft;
+import com.tylermessick.jjkcraft.client.spell.blood.BloodKinds;
+import com.tylermessick.jjkcraft.client.spell.flames.FlameKinds;
+import com.tylermessick.jjkcraft.client.spell.idle.IdleKinds;
 import com.tylermessick.jjkcraft.client.spell.limitless.LimitlessKinds;
 import com.tylermessick.jjkcraft.client.spell.strawdoll.StrawDollKinds;
 import com.tylermessick.jjkcraft.client.spell.tenshadows.TenShadowsKinds;
@@ -20,6 +23,9 @@ public final class TechniqueKindsBootstrap {
             LimitlessKinds.register();
             TenShadowsKinds.register();
             StrawDollKinds.register();
+            BloodKinds.register();
+            FlameKinds.register();
+            IdleKinds.register();
         });
     }
 }

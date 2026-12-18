@@ -1,0 +1,37 @@
+{
+  "id": "slicing_exorcism",
+  "technique": "blood_manipulation",
+  "slot": "x",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 30,
+  "hp_cost": 1,
+  "cooldown_t": 80,
+  "executor": "projectile",
+  "params": {
+    "damage": 7,
+    "count": 2,
+    "speed": 1.25,
+    "range": 24,
+    "bounce": 1,
+    "radius": 0.85,
+    "spread_deg": 8,
+    "seek_r": 10
+  },
+  "tags": [
+    "projectile"
+  ],
+  "anim": {
+    "cast": "jjkcraft:slicing_exorcism"
+  },
+  "vfx": "slicing_exorcism",
+  "sounds": {
+    "cast": "jjkcraft:slicing_exorcism.cast",
+    "travel": "jjkcraft:slicing_exorcism.travel",
+    "impact": "jjkcraft:slicing_exorcism.impact",
+    "voice": "jjkcraft:voice.slicing_exorcism"
+  }
+}

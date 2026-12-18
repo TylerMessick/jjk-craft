@@ -1,0 +1,34 @@
+{
+  "id": "flowing_red_scale",
+  "technique": "blood_manipulation",
+  "slot": "c",
+  "unlock": {
+    "grade": 1,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 40,
+  "hp_cost": 2,
+  "cooldown_t": 600,
+  "executor": "buff",
+  "params": {
+    "dur_t": 200,
+    "speed": 0.3,
+    "melee": 0.4,
+    "immune": [
+      "slowness",
+      "poison"
+    ]
+  },
+  "tags": [],
+  "anim": {
+    "cast": "jjkcraft:flowing_red_scale"
+  },
+  "vfx": "flowing_red_scale",
+  "sounds": {
+    "cast": "jjkcraft:flowing_red_scale.cast",
+    "travel": "jjkcraft:flowing_red_scale.travel",
+    "impact": "jjkcraft:flowing_red_scale.impact",
+    "voice": "jjkcraft:voice.flowing_red_scale"
+  }
+}
