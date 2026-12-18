@@ -159,20 +159,6 @@ function flatFwd(c) { const y = c.fx.yaw * Math.PI / 180; return v3(Math.sin(y),
 function body(c, r, up, f) { const fw = flatFwd(c), rt = v3(-fw.z, 0, fw.x); return rt.scale(r).add(0, up, 0).add(fw.scale(f)); }
 function view(c, at) { let v = c.cam.sub(at); if (v.lenSq() < 1e-6) v = v3(0, 0, 1); v = v.norm(); const up = Math.abs(v.y) > 0.98 ? v3(1, 0, 0) : UP; const l = up.cross(v).norm(); return [l, v.cross(l).norm(), v]; }
 const camInside = (c, at, r) => c.cam.distSq(at) < r * r;
-function disk(c, L, at, r, col, seg) {
-  if (r <= 0.002) return; const b = view(c, at); let prev = null;
-  for (let i = 0; i <= seg; i++) { const a = i * Math.PI * 2 / seg; const p = at.add(b[0].scale(Math.cos(a) * r)).add(b[1].scale(Math.sin(a) * r)); if (prev) c.quad(L, at, prev, p, at, col); prev = p; }
-}
-function rim(c, L, at, r0, r1, col, seg, noise, time, seed) {
-  if (r1 <= 0.002) return; const b = view(c, at); let pi = null, po = null;
-  for (let i = 0; i <= seg; i++) {
-    const a = i * Math.PI * 2 / seg, k = i % seg;
-    const n = noise <= 0 ? 0 : (Math.sin(k * 1.7 + time * 0.9 + seed) * 0.5 + Math.sin(k * 3.3 - time * 1.3 + seed * 2) * 0.5) * noise;
-    const dir = b[0].scale(Math.cos(a)).add(b[1].scale(Math.sin(a)));
-    const inn = at.add(dir.scale(r0)), out = at.add(dir.scale(r1 * (1 + n)));
-    if (pi) c.quad(L, pi, po, out, inn, col); pi = inn; po = out;
-  }
-}
 function line(c, L, pts, w0, w1, rgb0, rgb1, a0, a1) {
   const n = pts.length; if (n < 2) return;
   for (let i = 0; i + 1 < n; i++) {
@@ -188,15 +174,6 @@ function glint(c, at, len, width, rgb, alpha, rollDeg) {
     c.ribbon('HOT', at, at.sub(d.scale(l)), width, 0, argb(alpha, rgb), argb(0, rgb));
   }
 }
-function singularity(c, at, r, ink, glow, rimc, alpha, time, seed) {
-  if (r <= 0.005 || alpha <= 0.01) return;
-  disk(c, 'GLOW', at, r * 3.0, argb(alpha * 0.10, glow), 20);
-  disk(c, 'GLOW', at, r * 1.9, argb(alpha * 0.22, glow), 20);
-  disk(c, 'GLOW', at, r * 1.32, argb(alpha * 0.42, glow), 20);
-  rim(c, 'HOT', at, r * 0.96, r * 1.13, argb(alpha * 0.75, rimc), 28, 0.07, time, seed);
-  disk(c, 'INK', at, r, argb(alpha * 0.95, ink), 20);
-}
-
 // ---------------------------------------------------------------- LimitlessKinds port
 function spaceGrid(c, at, n, s, depth, wave, waveSpeed, alpha) {
   if (alpha <= 0.01) return; const b = basis(n), lines = 7, pts = 11, h = 2 * s / (lines - 1);
@@ -219,85 +196,6 @@ function spaceGrid(c, at, n, s, depth, wave, waveSpeed, alpha) {
 const K = {};
 K.infinity_dimple = (fx, c) => spaceGrid(c, ZERO, c.fwd(), c.size(), 0.16 * c.size(), 0.025, 0.35, clamp01(c.age / 5));
 K.infinity_ripple = (fx, c) => { const t = c.age, a = clamp01(t / 2) * clamp01((fx.life - t) / 6), s = c.size() * (1 + 0.25 * easeOut(t / 10)); spaceGrid(c, ZERO, c.fwd(), s, 0.28 * c.size() * Math.exp(-t / 5), 0.06 * Math.exp(-t / 7), 1.2, a); };
-K.infinity_on = (fx, c) => {
-  const stop = c.size(), rh = 0.32 + stop, rv = 0.92 + stop, ctr = v3(0, 0.92, 0), rel = c.cam.sub(ctr);
-  if ((rel.x * rel.x + rel.z * rel.z) / (rh * rh) + rel.y * rel.y / (rv * rv) < 1.3) return;
-  const p = clamp01(c.age / fx.life), band = -95 + 190 * easeOut(p), fade = clamp01((fx.life - c.age) / 4);
-  for (let m = 0; m < 12; m++) {
-    const lon = m * Math.PI * 2 / 12 + c.age * 0.02, pts = [], al = [];
-    for (let k = 0; k <= 18; k++) { const lat = -Math.PI / 2 + Math.PI * k / 18; pts.push(ctr.add(Math.cos(lat) * Math.cos(lon) * rh, Math.sin(lat) * rv, Math.cos(lat) * Math.sin(lon) * rh)); const dl = lat * 180 / Math.PI - band; al.push(0.16 * fade * Math.exp(-dl * dl / (2 * 18 * 18))); }
-    for (let k = 0; k < 18; k++) if (al[k] + al[k + 1] > 0.01) c.ribbon('GLOW', pts[k], pts[k + 1], 0.02, 0.02, argb(al[k], SIX), argb(al[k + 1], SIX));
-  }
-  for (let q = 1; q < 9; q++) {
-    const lat = -Math.PI / 2 + Math.PI * q / 9, dl = lat * 180 / Math.PI - band, al = 0.18 * fade * Math.exp(-dl * dl / (2 * 14 * 14)); if (al < 0.01) continue;
-    let prev = null; for (let k = 0; k <= 32; k++) { const lon = k * Math.PI * 2 / 32; const pnt = ctr.add(Math.cos(lat) * Math.cos(lon) * rh, Math.sin(lat) * rv, Math.cos(lat) * Math.sin(lon) * rh); if (prev) c.ribbon('GLOW', prev, pnt, 0.02, argb(al, k % 2 === 0 ? SIX : BLUE_MID)); prev = pnt; }
-  }
-};
-K.blue_fold = (fx, c) => {
-  const t = c.age, end = fx.target ? fx.target.sub(c.world) : c.fwd().scale(8), d = end.lenSq() < 1e-4 ? c.fwd() : end.norm(), b = basis(d), seed = fx.id;
-  if (t < 8) {
-    const k = clamp01(t / 6), fade = 1 - clamp01((t - 5) / 3), R = 1.5 * (1 - easeIn(k)) + 0.05;
-    for (let i = 0; i < 14; i++) {
-      const th = i * Math.PI * 2 / 14 + t * 0.45 + hash(seed, i) * 0.3, pts = [];
-      for (let j = 0; j < 6; j++) { const a = th - j * 0.16, r = R * (1 + j * 0.14); pts.push(b[0].scale(Math.cos(a) * r).add(b[1].scale(Math.sin(a) * r)).add(d.scale(-j * 0.05))); }
-      line(c, 'GLOW', pts, 0.03, 0.09, SIX, BLUE, 0.8 * fade, 0);
-    }
-    if (!camInside(c, ZERO, 1.0)) singularity(c, ZERO, 0.32 * (1 - k) + 0.02, BLUE_INK, BLUE, SIX, fade, t, seed);
-  }
-  if (t < 11) {
-    const a = 1 - clamp01(t / 10), n = 20, core = [];
-    for (let k = 0; k <= n; k++) core.push(end.scale(k / n));
-    line(c, 'HOT', core, 0.06 * a, 0.03 * a, SIX, SIX, 0.6 * a, 0.35 * a);
-    for (let s = 0; s < 2; s++) { const h = []; for (let k = 0; k <= n; k++) { const u = k / n, ph = u * 9 + s * Math.PI + t * 0.6, rad = 0.28 * Math.sin(u * Math.PI) * a; h.push(core[k].add(b[0].scale(Math.cos(ph) * rad)).add(b[1].scale(Math.sin(ph) * rad))); } line(c, 'GLOW', h, 0.05, 0.05, BLUE, BLUE_MID, 0.55 * a, 0.55 * a); }
-  }
-  if (t > 1 && t < 11 && !camInside(c, end, 1.3)) {
-    const k = (t - 1) / 10, r = 0.3 * Math.sin(k * Math.PI);
-    singularity(c, end, r, BLUE_INK, BLUE, SIX, 1 - k * 0.5, t, seed + 1);
-    for (let i = 0; i < 10; i++) { const th = i * Math.PI * 2 / 10 - t * 0.3, r0 = 0.25 + 1.2 * easeOut(k), r1 = r0 + 0.5 * (1 - k), u = b[0].scale(Math.cos(th)).add(b[1].scale(Math.sin(th))); c.ribbon('GLOW', end.add(u.scale(r0)), end.add(u.scale(r1)), 0.06 * (1 - k), 0, argb(0.7 * (1 - k), SIX), argb(0, BLUE)); }
-  }
-};
-function blueSwirl(c, at, s, reach, t, seed, n, alpha, speed) {
-  const fw = flatFwd(c), tilt = UP.scale(Math.cos(62 * Math.PI / 180)).add(fw.scale(-Math.sin(62 * Math.PI / 180))), disc = rotate(tilt, UP, t * 0.02);
-  for (let i = 0; i < n; i++) {
-    const nrm = hash(seed, i * 3) < 0.68 ? disc : unit(seed * 17 + i), b = basis(nrm), h0 = hash(seed, i), h1 = hash(seed, i + 100), p = frac(h0 + t * speed / 26), pts = [];
-    for (let j = 0; j < 7; j++) { const pj = Math.max(0, p - j * 0.02), r = lerp(easeIn(pj), 2.6, 0.36) * s * reach, th = h1 * Math.PI * 2 + 3.4 * pj + 1.6 * pj * pj; pts.push(at.add(b[0].scale(Math.cos(th) * r)).add(b[1].scale(Math.sin(th) * r))); }
-    const a = Math.pow(Math.sin(p * Math.PI), 0.7) * 0.85 * alpha;
-    line(c, 'GLOW', pts, 0.03 + 0.07 * (1 - p) * s, 0.01, lerpRgb(BLUE, SIX, p), BLUE_DEEP, a, 0);
-    if (p > 0.55) line(c, 'HOT', [pts[0], pts[1], pts[2]], 0.025 * s, 0.005, SIX, BLUE, a * 0.8, 0);
-  }
-  for (let i = 0; i < 26; i++) {
-    const p = frac(hash(seed, i + 300) + t * speed / 18), dir = unit(seed * 5 + i), r = lerp(p * p, 3.2, 0.3) * s * reach;
-    c.ribbon('HOT', at.add(dir.scale(r)), at.add(dir.scale(r + 0.12 * s + 0.25 * p * s)), 0.03, 0, argb(0.55 * Math.sin(p * Math.PI) * alpha, SIX), argb(0, BLUE));
-  }
-  const v = view(c, at);
-  for (let i = 0; i < 3; i++) { const a0 = i * 2.1 + t * 0.05, r = (0.62 + 0.12 * i) * s, arc = []; for (let j = 0; j < 8; j++) { const a = a0 + j * 0.16; arc.push(at.add(v[0].scale(Math.cos(a) * r)).add(v[1].scale(Math.sin(a) * r))); } line(c, 'GLOW', arc, 0.012 * s + 0.01, 0.012 * s + 0.01, BLUE_MID, SIX, 0, 0.35 * alpha); }
-}
-K.blue_core = (fx, c) => {
-  const t = c.age, life = Math.max(1, fx.life), grow = easeOut3(t / 6), end = clamp01((life - t) / 6), s = c.size() * grow * (0.15 + 0.85 * end), reach = c.len() / 5;
-  if (s <= 0.01) return;
-  blueSwirl(c, ZERO, s, reach, t, fx.id, 22, end, 1);
-  singularity(c, ZERO, 0.34 * s, BLUE_INK, BLUE, SIX, 1, t, fx.id);
-  if (t > life - 3) disk(c, 'HOT', ZERO, 0.6 * (life - t) / 3, argb(0.5, SIX), 16);
-};
-K.maximum_blue = (fx, c) => {
-  const t = c.age, life = Math.max(1, fx.life), R = c.size(), lift = c.len(), seed = fx.id, rise = easeOut3(t / 10), end = clamp01((life - t) / 12), speed = 1 + (1 - end) * 1.5, core = v3(0, lift * rise, 0), inn = clamp01(t / 4);
-  for (let i = 0; i < 18; i++) {
-    const ang = i * Math.PI * 2 / 18 + hash(seed, i) * 0.2, dir = v3(Math.cos(ang), 0, Math.sin(ang));
-    for (let j = 0; j < 3; j++) { const q = frac(hash(seed, i * 7 + j) + j / 3 + t * speed / 22), d0 = lerp(q, R, 0.9), d1 = d0 + 0.7 * (1 - q * 0.6), al = 0.42 * Math.sin(q * Math.PI) * inn * end; c.ribbon('GLOW', c.onGround(dir.scale(d0), 0.06), c.onGround(dir.scale(d1), 0.06), 0.07, 0.03, argb(al, SIX), argb(al * 0.3, BLUE)); }
-  }
-  for (let i = 0; i < 34; i++) {
-    const h0 = hash(seed, i + 50), h1 = hash(seed, i + 90), p = frac(h0 + t * speed / 30), r0 = R * (0.7 + 0.3 * hash(seed, i + 130)), pts = [];
-    for (let j = 0; j < 8; j++) { const pj = Math.max(0, p - j * 0.022), r = lerp(easeIn(pj), r0, 0.5 + 0.3 * rise), th = h1 * Math.PI * 2 + 5.0 * pj + t * 0.05, flat = v3(Math.cos(th) * r, 0, Math.sin(th) * r), gy = c.onGround(flat, 0.1).y; pts.push(v3(flat.x, lerp(Math.pow(pj, 1.3), gy, core.y), flat.z)); }
-    const a = Math.sin(p * Math.PI) * 0.8 * inn;
-    line(c, 'GLOW', pts, 0.05 + 0.12 * (1 - p), 0.02, lerpRgb(BLUE_DEEP, SIX, p), BLUE_DEEP, a, 0);
-    if (p > 0.6) line(c, 'HOT', [pts[0], pts[1], pts[2]], 0.04, 0.01, SIX, BLUE, a * 0.7, 0);
-  }
-  for (let i = 0; i < 5; i++) { const col = []; for (let j = 0; j < 10; j++) { const y = (core.y + 1.4) * j / 9, th = i * Math.PI * 2 / 5 + y * 0.7 - t * 0.14 * speed, r = (1.7 + 0.3 * Math.sin(y * 1.3 + t * 0.1 + i)) * (0.4 + 0.6 * end); col.push(v3(Math.cos(th) * r, y, Math.sin(th) * r)); } line(c, 'GLOW', col, 0.45, 0.25, BLUE_DEEP, BLUE_MID, 0.10 * inn, 0.03 * inn); }
-  const cs = (0.9 + 0.15 * Math.sin(t * 0.5)) * (0.2 + 0.8 * end) * easeOut3(t / 6);
-  blueSwirl(c, core, cs, 1.1, t, seed + 7, 18, end, speed);
-  singularity(c, core, 0.6 * cs, BLUE_INK, BLUE, SIX, 1, t, seed);
-  if (t > life - 4) disk(c, 'HOT', core, 1.2 * (life - t) / 4, argb(0.55, SIX), 20);
-};
 function keyed(k, ease, t) {
   let seg = k.length - 2, u = 1;
   for (let i = 0; i + 1 < k.length; i++) if (t <= k[i + 1][0]) { seg = i; u = (t - k[i][0]) / (k[i + 1][0] - k[i][0]); break; }
@@ -306,47 +204,6 @@ function keyed(k, ease, t) {
 }
 const RED_K = [[0, 0.40, 0.86, 0.00], [5, 0.40, 1.17, -0.20], [16, 0.42, 1.22, -0.25], [18, 0.27, 1.40, 0.86]];
 function redHand(c, t) { const r = keyed(RED_K, [1, 3, 4], t); return body(c, r[0], r[1], r[2]); }
-function redOrb(c, at, r, t, seed, alpha) {
-  if (r <= 0.005) return;
-  disk(c, 'GLOW', at, r * 3.4, argb(0.14 * alpha, RED_DARK), 18); disk(c, 'GLOW', at, r * 2.0, argb(0.32 * alpha, RED), 18);
-  disk(c, 'GLOW', at, r * 1.3, argb(0.6 * alpha, RED), 18); disk(c, 'HOT', at, r * 0.55, argb(0.8 * alpha, 0xFF6A78), 16);
-  const ax = unit(seed + 3);
-  for (let i = 0; i < 12; i++) { const d = rotate(unit(seed * 11 + i), ax, t * 0.15), len = r * (1.5 + hash(seed, i) * 1.1) * (0.6 + 0.4 * Math.sin(t * 0.9 + i * 1.7)); c.ribbon('HOT', at.add(d.scale(r * 0.85)), at.add(d.scale(r * 0.85 + len)), 0.035 + r * 0.08, 0, argb(0.75 * alpha, RED_HOT), argb(0, RED)); }
-  for (let i = 0; i < 14; i++) { const p = frac(hash(seed, i + 40) + t / 10), d = unit(seed * 3 + i + 77), q = at.add(d.scale(r + p * (0.5 + 3 * r))); c.ribbon('HOT', q, q.add(d.scale(0.08 + 0.1 * p)), 0.025, 0, argb(0.7 * (1 - p) * alpha, RED_HOT), argb(0, RED)); }
-}
-K.red_charge = (fx, c) => {
-  const t = c.age, chargeT = Math.max(1, c.size()), released = c.style() === 1;
-  let hand = redHand(c, Math.min(t, 18)); if (!released && t > chargeT) hand = redHand(c, chargeT);
-  const grow = easeOut(t / chargeT), pulse = 1 + 0.08 * Math.sin(t * (0.6 + t * 0.06)); let r = (0.05 + 0.2 * grow) * pulse;
-  if (released && t > chargeT) r *= 1 - clamp01((t - chargeT) / 3) * 0.5;
-  redOrb(c, hand, r, t, fx.id, clamp01(t / 2));
-  const g = clamp01(1 - Math.abs(t - (chargeT - 1)) / 4); glint(c, hand, 0.25 + 0.7 * g, 0.035, RED_HOT, 0.8 * g, 20 + t * 3);
-};
-K.red_beam = (fx, c) => {
-  const t = c.age, L = Math.max(1, c.len()), r = c.size(), seed = fx.id, f = c.fwd(), ux = c.right(), uy = c.up();
-  const vis = 1 - smooth((t - 4) / 9), w = (t < 1.5 ? lerp(t / 1.5, 1.6, 1) : 1) * (1 - 0.6 * smooth((t - 3) / 9));
-  const front = L * smooth(t / 4) + 0.01, reach = Math.min(L, front * 1.3 + 1);
-  if (vis > 0.01) {
-    const n = Math.max(2, Math.floor(reach / 1.5)), axis = []; for (let i = 0; i <= n; i++) axis.push(f.scale(reach * i / n));
-    for (let i = 0; i < n; i++) { const d0 = reach * i / n, d1 = reach * (i + 1) / n, k0 = Math.min(1, d0 / 1.2 + 0.15), k1 = Math.min(1, d1 / 1.2 + 0.15);
-      c.ribbon('GLOW', axis[i], axis[i + 1], 1.5 * r * w * k0, 1.5 * r * w * k1, argb(0.30 * vis, RED_DARK), argb(0.30 * vis, RED_DARK));
-      c.ribbon('GLOW', axis[i], axis[i + 1], 0.75 * r * w * k0, 0.75 * r * w * k1, argb(0.65 * vis, RED), argb(0.65 * vis, RED));
-      c.ribbon('HOT', axis[i], axis[i + 1], 0.24 * r * w * k0, 0.24 * r * w * k1, argb(0.85 * vis, RED_HOT), argb(0.85 * vis, RED_HOT)); }
-    for (let s = 0; s < 2; s++) { const m = Math.max(4, Math.floor(reach * 2)), h = []; for (let i = 0; i <= m; i++) { const d = reach * i / m, ph = d * 2.1 + t * 0.9 + s * Math.PI, rad = 0.55 * r * w * Math.min(1, d / 1.5); h.push(f.scale(d).add(ux.scale(Math.cos(ph) * rad)).add(uy.scale(Math.sin(ph) * rad))); } line(c, 'GLOW', h, 0.09, 0.09, RED_DARK, RED, 0.55 * vis, 0.55 * vis); }
-  }
-  for (let st = 2; st <= L; st += 3) {
-    const la = t - 4 * smooth(st / L) * 0.9; if (la < 0 || la > 7) continue; const e = la / 7, ctr = f.scale(st), a = Math.pow(1 - e, 1.5) * 0.7;
-    for (let j = 0; j < 10; j++) { const ang = j * Math.PI * 2 / 10 + st * 0.3, q = ux.scale(Math.cos(ang)).add(uy.scale(Math.sin(ang))); c.ribbon('GLOW', ctr.add(q.scale(0.4 * r)), ctr.sub(f.scale((0.8 + 1.6 * e) * r)).add(q.scale((0.7 + 1.9 * e) * r)), 0.12 * (1 - e) + 0.03, 0.01, argb(a, RED), argb(0, RED_DARK)); }
-  }
-  for (let i = 0; i < 22; i++) { const st = hash(seed, i) * L, la = t - 4 * smooth(st / L) * 0.9; if (la < 0 || la > 9) continue; const e = la / 9, ang = hash(seed, i + 50) * Math.PI * 2, q = ux.scale(Math.cos(ang)).add(uy.scale(Math.sin(ang))), base = f.scale(st);
-    c.ribbon('GLOW', base.add(q.scale(r * (0.7 + 2.0 * easeOut(e)))), base.add(q.scale(r * (1.0 + 2.6 * easeOut(e)))), 0.06, 0, argb(0.45 * (1 - e), 0xF0C8CC), argb(0, RED)); }
-  if (t < 3) disk(c, 'HOT', ZERO, r * 0.7 * (1 - t / 3), argb(0.7, RED_HOT), 14);
-  const bt = t - 4 * 0.9;
-  if (bt >= 0 && bt < 9) { const e = bt / 9, E = f.scale(L);
-    if (bt < 3) disk(c, 'HOT', E, 1.6 * r * (1 - bt / 3), argb(0.7, RED_HOT), 18);
-    disk(c, 'GLOW', E, 2.6 * r * (0.6 + 0.4 * e), argb(0.3 * (1 - e), RED), 18);
-    for (let j = 0; j < 18; j++) { let d = unit(seed * 7 + j); if (d.dot(f) > 0.2) d = d.sub(f.scale(2 * d.dot(f))); const len = (1.0 + 2.6 * easeOut(e)) * r * (0.7 + 0.6 * hash(seed, j + 9)); c.ribbon('HOT', E.add(d.scale(0.3 * r)), E.add(d.scale(len)), 0.14 * (1 - e) + 0.02, 0, argb(0.8 * (1 - e), RED_HOT), argb(0, RED)); } }
-};
 const PURPLE_R = [[0, 0.40, 0.86, 0.00], [6, 0.16, 1.05, 0.32], [14, 0.93, 1.43, 0.16], [22, 0.92, 1.46, 0.18], [28, 0.06, 1.27, 0.52], [32, 0.12, 1.30, 0.36], [34, 0.27, 1.38, 0.80]];
 const PURPLE_EASE = [3, 2, 3, 1, 3, 0];
 function purpleHandRaw(t, right) {
@@ -355,16 +212,369 @@ function purpleHandRaw(t, right) {
   return [rr, up, f];
 }
 function purpleHand(c, t, right) { const h = purpleHandRaw(t, right); return body(c, h[0], h[1], h[2]); }
+// ---------------------------------------------------------------- volumetric primitives (LmDraw port)
+const PURPLE_MID = 0x6A22E0, DUST = 0x2A2420;
+function toCam(c, at) { const v = c.cam.sub(at); return v.lenSq() < 1e-6 ? v3(0, 0, 1) : v.norm(); }
+// smooth 3D wobble in [-1, 1] over a direction (three seeded sine waves)
+function wob(d, t, k1, k2, k3) {
+  return (Math.sin(d.dot(k1) * 3.1 + t * 0.55) + Math.sin(d.dot(k2) * 5.3 - t * 0.8) * 0.6 + Math.sin(d.dot(k3) * 8.7 + t * 1.3) * 0.35) / 1.95;
+}
+// A sphere mesh shaded per facet: colour and alpha run from the centre of the view (in) to the limb (out), latitude
+// bands about a spinning axis modulate it, and noise displaces the surface. Only facets facing the camera draw.
+function globe(c, L, at, r, o, t, seed) {
+  if (r <= 0.004) return;
+  const lat = o.lat || 9, lon = o.lon || 16, axis = o.axis || UP, spin = o.spin || 0, noise = o.noise || 0;
+  const b = basis(axis), vc = toCam(c, at), k1 = unit(seed * 7 + 1), k2 = unit(seed * 7 + 2), k3 = unit(seed * 7 + 3);
+  const P = [], D = [];
+  for (let i = 0; i <= lat; i++) {
+    const th = -Math.PI / 2 + Math.PI * i / lat, ct = Math.cos(th), st = Math.sin(th); P.push([]); D.push([]);
+    for (let j = 0; j <= lon; j++) {
+      const ph = j * Math.PI * 2 / lon + spin;
+      const d = b[0].scale(ct * Math.cos(ph)).add(b[1].scale(ct * Math.sin(ph))).add(axis.scale(st));
+      const rr = r * (1 + (noise > 0 ? noise * wob(d, t, k1, k2, k3) : 0));
+      D[i].push(d); P[i].push(at.add(d.scale(rr)));
+    }
+  }
+  const pow = o.pow ?? 2, bands = o.bands || 0, twist = o.twist || 0, bandAmt = o.bandAmt || 0, bs = o.bandSpeed || 0;
+  for (let i = 0; i < lat; i++) for (let j = 0; j < lon; j++) {
+    const dc = D[i][j].add(D[i + 1][j]).add(D[i][j + 1]).add(D[i + 1][j + 1]).norm(), f = dc.dot(vc);
+    if (f <= 0.02) continue;
+    const w = Math.pow(1 - f, pow);
+    const thc = -Math.PI / 2 + Math.PI * (i + 0.5) / lat, phc = (j + 0.5) * Math.PI * 2 / lon;
+    const bv = bandAmt > 0 ? 0.5 + 0.5 * Math.sin(thc * bands + phc * twist + t * bs) : 1;
+    const a = lerp(w, o.aIn, o.aOut) * (1 - bandAmt * (1 - bv));
+    if (a <= 0.004) continue;
+    c.quad(L, P[i][j], P[i][j + 1], P[i + 1][j + 1], P[i + 1][j], argb(a, lerpRgb(o.in, o.out, w)));
+  }
+}
+// A great-circle ribbon round `at` in the plane normal to n: bright on the near side, faint behind the body (r0), with a
+// brighter head running round it.
+function orbit(c, L, at, r, n, head, w, rgbF, rgbB, aF, aB, occ) {
+  const b = basis(n), vc = toCam(c, at), seg = 28; let pp = null, pa = 0, pc = 0, pw = 0;
+  for (let i = 0; i <= seg; i++) {
+    const a = i * Math.PI * 2 / seg, d = b[0].scale(Math.cos(a)).add(b[1].scale(Math.sin(a))), p = at.add(d.scale(r));
+    const depth = d.dot(vc);
+    let al = depth >= 0 ? aF : aB;
+    if (depth < 0 && occ > 0) { const side = d.sub(vc.scale(depth)).len() * r; if (side < occ) al *= 0.15; }
+    let da = ((head - a) % (Math.PI * 2) + Math.PI * 4) % (Math.PI * 2);
+    const hk = Math.max(0, 1 - da / 2.2); al *= 0.35 + 0.65 * hk * hk;
+    const col = depth >= 0 ? lerpRgb(rgbF, rgbB, 0.3 * (1 - hk)) : rgbB;
+    const ww = w * (0.6 + 0.4 * hk);
+    if (pp) c.ribbon(L, pp, p, pw, ww, argb(pa, pc), argb(al, col));
+    pp = p; pa = al; pc = col; pw = ww;
+  }
+}
+// A spike with a dark outline under a hot core (outline in GLOW so it sits under later glow and the HOT core).
+function spike(c, from, to, w, rgb, a, outline) {
+  if (outline > 0) c.ribbon('GLOW', from, to, w * 1.9, 0, argb(a * outline, RED_INK), argb(0, RED_INK));
+  c.ribbon('HOT', from, to, w, 0, argb(a, rgb), argb(0, rgb));
+}
+
+// ---------------------------------------------------------------- orbs
+// Blue: a navy body with lighter bands winding toward the poles, a luminous blue heart, a cyan limb, two orbit
+// ribbons and inward spiralling streaks with tiny debris converging.
+function blueOrb(c, at, r, t, seed, alpha, swirl) {
+  if (r <= 0.01 || alpha <= 0.01) return;
+  const ax = rotate(unit(seed * 3 + 1).add(0, 1.6, 0).norm(), UP, t * 0.03);
+  if (swirl > 0) blueStreaks(c, at, r, t, seed, alpha * swirl);
+  globe(c, 'GLOW', at, r * 1.16, {in: BLUE_DEEP, out: BLUE, aIn: 0.0, aOut: 0.55 * alpha, pow: 2.4, bands: 6, twist: 3, bandAmt: 0.55, bandSpeed: -0.5, noise: 0.05, axis: ax, spin: t * 0.12}, t, seed);
+  globe(c, 'INK', at, r, {in: BLUE_INK, out: BLUE_DEEP, aIn: 0.92 * alpha, aOut: 0.8 * alpha, pow: 1.4, bands: 5, twist: 4, bandAmt: 0.35, bandSpeed: -0.7, noise: 0.03, axis: ax, spin: t * 0.2}, t, seed + 1);
+  globe(c, 'HOT', at, r * 0.98, {in: BLUE_DEEP, out: BLUE_MID, aIn: 0.14 * alpha, aOut: 0.65 * alpha, pow: 1.6, bands: 5, twist: 4, bandAmt: 0.85, bandSpeed: -0.7, noise: 0.03, axis: ax, spin: t * 0.2}, t, seed + 1);
+  const pul = 1 + 0.1 * Math.sin(t * 0.9);
+  globe(c, 'HOT', at, r * 0.5 * pul, {in: BLUE_MID, out: BLUE, aIn: 0.35 * alpha, aOut: 0.0, pow: 0.7, lat: 7, lon: 12}, t, seed + 2);
+  globe(c, 'HOT', at, r * 0.26 * pul, {in: SIX, out: BLUE_MID, aIn: 0.7 * alpha, aOut: 0.0, pow: 0.8, lat: 6, lon: 10}, t, seed + 3);
+  for (let i = 0; i < 2; i++) {
+    const n = rotate(unit(seed * 5 + i * 11 + 4), ax, t * (0.05 + 0.03 * i));
+    orbit(c, 'HOT', at, r * (1.22 + 0.1 * i), n, t * (0.35 - 0.12 * i) + i * 2, 0.035 + 0.05 * r, SIX, BLUE, 0.7 * alpha, 0.25 * alpha, r);
+  }
+}
+function blueStreaks(c, at, r, t, seed, alpha) {
+  const ax = unit(seed * 9 + 5).add(0, 2, 0).norm(), b0 = basis(ax);
+  for (let i = 0; i < 16; i++) {
+    const p = frac(hash(seed, i) + t / 22), tilt = (hash(seed, i + 30) - 0.5) * 1.6;
+    const n = ax.add(b0[0].scale(tilt)).norm(), b = basis(n), th0 = hash(seed, i + 60) * Math.PI * 2, pts = [];
+    for (let j = 0; j < 10; j++) {
+      const pj = Math.max(0, p - j * 0.03), rad = lerp(easeIn(pj), 3.1, 1.0) * r, th = th0 + 3.2 * pj + 2.2 * pj * pj;
+      pts.push(at.add(b[0].scale(Math.cos(th) * rad)).add(b[1].scale(Math.sin(th) * rad)));
+    }
+    const a = Math.pow(Math.sin(p * Math.PI), 0.8) * 0.8 * alpha;
+    line(c, 'GLOW', pts, 0.025 + 0.06 * r, 0.0, lerpRgb(BLUE, SIX, p), BLUE_DEEP, a, 0);
+    line(c, 'HOT', pts.slice(0, 4), 0.012 + 0.03 * r, 0.0, SIX, BLUE, a * 0.75, 0);
+  }
+  for (let i = 0; i < 12; i++) {
+    const p = frac(hash(seed, i + 300) + t / 16), d = unit(seed * 5 + i), sw = rotate(d, UP, p * 2.2), rad = lerp(p * p, 3.4, 1.0) * r;
+    const q = at.add(sw.scale(rad)), s = (0.025 + 0.035 * hash(seed, i + 9)) * (0.6 + 0.6 * r) * (1 - 0.6 * p);
+    c.billboard('GLOW', q, s, i * 41 + t * 9, argb(0.85 * Math.sin(p * Math.PI) * alpha, DUST));
+  }
+}
+// Red: a dark crimson outline, a plasma body, a bright crimson heart, outward spikes with dark outlines, heat shimmer
+// rising off it and motes driven away.
+function redOrb(c, at, r, t, seed, alpha) {
+  if (r <= 0.005 || alpha <= 0.01) return;
+  const ax = rotate(unit(seed + 3), UP, t * 0.05);
+  // heat shimmer: wavy threads rising and spreading off the top
+  const vv = view(c, at);
+  for (let i = 0; i < 6; i++) {
+    const p = frac(hash(seed, i + 90) + t / 14), x0 = (hash(seed, i + 91) - 0.5) * 1.6 * r, pts = [];
+    for (let j = 0; j < 7; j++) {
+      const u = j / 6, y = r * (0.6 + 2.4 * (p * 0.7 + u * 0.5)), x = x0 * (1 + u) + Math.sin(u * 7 + t * 0.6 + i) * 0.12 * r;
+      pts.push(at.add(vv[0].scale(x)).add(vv[1].scale(y)));
+    }
+    line(c, 'GLOW', pts, 0.05 * r + 0.02, 0.01, RED, RED_DARK, 0.28 * alpha * Math.sin(p * Math.PI), 0);
+  }
+  globe(c, 'GLOW', at, r * 1.12, {in: RED_INK, out: RED_INK, aIn: 0.0, aOut: 0.95 * alpha, pow: 5, noise: 0.04, axis: ax, spin: t * 0.1}, t, seed);
+  globe(c, 'GLOW', at, r, {in: RED, out: RED_DARK, aIn: 0.95 * alpha, aOut: 0.95 * alpha, pow: 1.3, bands: 4, twist: 3, bandAmt: 0.3, bandSpeed: 0.8, noise: 0.05, axis: ax, spin: t * 0.25}, t, seed + 1);
+  globe(c, 'HOT', at, r * 0.7, {in: RED_HOT, out: RED, aIn: 0.75 * alpha, aOut: 0.0, pow: 1, lat: 6, lon: 10}, t, seed + 2);
+  // spikes
+  const sp = [];
+  for (let i = 0; i < 14; i++) {
+    const d = rotate(unit(seed * 11 + i), ax, t * 0.12), len = r * (0.9 + hash(seed, i) * 1.4) * (0.65 + 0.35 * Math.sin(t * 0.9 + i * 1.7));
+    sp.push([at.add(d.scale(r * 0.8)), at.add(d.scale(r * 0.95 + len))]);
+  }
+  for (const [a, b] of sp) c.ribbon('GLOW', a, b, (0.05 + r * 0.2) * 1.9, 0, argb(0.85 * alpha, RED_INK), argb(0, RED_INK));
+  for (const [a, b] of sp) c.ribbon('HOT', a, b, 0.05 + r * 0.2, 0, argb(0.85 * alpha, RED_HOT), argb(0, RED));
+  for (let i = 0; i < 12; i++) {
+    const p = frac(hash(seed, i + 40) + t / 10), d = unit(seed * 3 + i + 77), q = at.add(d.scale(r * 1.05 + p * (0.4 + 2.6 * r)));
+    c.ribbon('HOT', q, q.add(d.scale(0.06 + 0.12 * p)), 0.03, 0, argb(0.75 * (1 - p) * alpha, RED_HOT), argb(0, RED));
+  }
+}
+// Purple: a churning violet mass with a dark torn outline, a lavender heart, blue and red filaments still twisting inside,
+// white noise and crackling arcs on its surface.
 function purpleMass(c, at, r, t, seed, alpha) {
   if (r <= 0.01 || alpha <= 0.01) return;
-  disk(c, 'GLOW', at, r * 1.28, argb(0.22 * alpha, PURPLE_DEEP), 28); disk(c, 'GLOW', at, r, argb(0.58 * alpha, PURPLE), 28);
-  disk(c, 'GLOW', at, r * 0.72, argb(0.42 * alpha, PURPLE_LIGHT), 24); disk(c, 'HOT', at, r * 0.36, argb(0.35 * alpha, 0xC9A8FF), 18);
-  rim(c, 'INK', at, r * 0.97, r * 1.06, argb(0.55 * alpha, PURPLE_INK), 36, 0.05, t * 1.5, seed);
-  rim(c, 'HOT', at, r * 0.9, r * 0.97, argb(0.4 * alpha, PURPLE_LIGHT), 36, 0.04, t * 2, seed + 3);
-  const tick = Math.floor(t), specks = Math.min(80, 20 + Math.floor(r * 22));
-  for (let i = 0; i < specks; i++) { const d = unit(tick * 977 + i * 31 + seed), rr = Math.cbrt(hash(tick * 31 + i, seed)) * r * 0.88, sz = (0.015 + 0.03 * hash(i, tick)) * Math.max(0.6, r); c.billboard('HOT', at.add(d.scale(rr)), sz, i * 37, argb(0.6 * hash(i + 7, tick) * alpha, 0xF2EEFF)); }
-  for (let i = 0; i < 6; i++) { const n = unit(seed * 13 + i), b = basis(n), a0 = t * (0.45 + 0.1 * i) * (i % 2 === 0 ? 1 : -1) + i, arc = []; for (let j = 0; j < 9; j++) { const a = a0 + j * 0.2, rr = r * (1.04 + 0.04 * Math.sin(j * 1.3 + t)); arc.push(at.add(b[0].scale(Math.cos(a) * rr)).add(b[1].scale(Math.sin(a) * rr))); } const col = i % 2 === 0 ? BLUE_MID : RED; line(c, 'GLOW', arc, 0.03 + 0.05 * r, 0.01, col, col, 0.6 * alpha, 0); }
+  const ax = rotate(v3(0.3, 1, 0.2).norm(), UP, t * 0.04);
+  globe(c, 'GLOW', at, r * 1.07, {in: PURPLE_INK, out: PURPLE_INK, aIn: 0.0, aOut: 0.9 * alpha, pow: 4.5, noise: 0.07, lat: 11, lon: 20, axis: ax, spin: t * 0.15}, t * 1.4, seed);
+  globe(c, 'GLOW', at, r, {in: PURPLE, out: PURPLE_DEEP, aIn: 0.9 * alpha, aOut: 0.95 * alpha, pow: 1.4, bands: 3, twist: 5, bandAmt: 0.4, bandSpeed: 1.1, noise: 0.06, lat: 11, lon: 20, axis: ax, spin: t * 0.3}, t * 1.4, seed + 1);
+  globe(c, 'HOT', at, r * 0.96, {in: PURPLE_MID, out: PURPLE_LIGHT, aIn: 0.0, aOut: 0.45 * alpha, pow: 2.5, bands: 4, twist: -3, bandAmt: 0.6, bandSpeed: -1.3, noise: 0.06, lat: 11, lon: 20, axis: ax, spin: -t * 0.2}, t * 1.4, seed + 1);
+  globe(c, 'HOT', at, r * 0.55 * (1 + 0.06 * Math.sin(t * 1.3)), {in: LAVENDER, out: PURPLE, aIn: 0.5 * alpha, aOut: 0.0, pow: 1, lat: 7, lon: 12}, t, seed + 2);
+  // blue and red filaments twisting inside
+  for (let k = 0; k < 4; k++) {
+    const n = rotate(unit(seed * 17 + k), ax, t * (0.12 + 0.05 * k) * (k % 2 ? -1 : 1)), b = basis(n), pts = [];
+    const rr = r * (0.38 + 0.12 * k);
+    for (let j = 0; j <= 16; j++) {
+      const a = j / 16 * Math.PI * 1.6 + t * 0.35 * (k % 2 ? 1 : -1) + k;
+      const wv = Math.sin(a * 3 + t * 0.8 + k) * 0.25 * rr;
+      pts.push(at.add(b[0].scale(Math.cos(a) * rr)).add(b[1].scale(Math.sin(a) * rr)).add(n.scale(wv)));
+    }
+    line(c, 'HOT', pts, 0.02 + 0.05 * r, 0.02 + 0.05 * r, k % 2 ? RED : BLUE_MID, k % 2 ? RED_HOT : SIX, 0.0, 0.7 * alpha);
+  }
+  // white noise inside, re-seeded every tick
+  const tick = Math.floor(t), specks = Math.min(70, 16 + Math.floor(r * 18));
+  for (let i = 0; i < specks; i++) {
+    const d = unit(tick * 977 + i * 31 + seed), rr = Math.cbrt(hash(tick * 31 + i, seed)) * r * 0.85, sz = (0.012 + 0.025 * hash(i, tick)) * Math.max(0.6, r);
+    c.billboard('HOT', at.add(d.scale(rr)), sz, i * 37, argb(0.55 * hash(i + 7, tick) * alpha, 0xF2EEFF));
+  }
+  // crackling arcs on the near surface, re-seeded every 2 ticks
+  const slot = Math.floor(t / 2), vc = toCam(c, at);
+  for (let i = 0; i < 5; i++) {
+    let d = unit(slot * 131 + i * 7 + seed); if (d.dot(vc) < 0.1) d = d.sub(vc.scale(2 * d.dot(vc) - 0.2)).norm();
+    const tan = basis(d)[hash(slot, i) < 0.5 ? 0 : 1], pts = [];
+    for (let j = 0; j < 6; j++) {
+      const q = d.add(tan.scale((j - 2.5) * 0.14)).add(basis(d)[1].scale((hash(slot * 7 + i, j) - 0.5) * 0.12)).norm();
+      pts.push(at.add(q.scale(r * (1.03 + 0.06 * hash(slot + i, j)))));
+    }
+    const al = (0.5 + 0.5 * hash(slot, i + 3)) * alpha;
+    line(c, 'GLOW', pts, 0.06 + 0.04 * r, 0.06 + 0.04 * r, PURPLE_INK, PURPLE_INK, 0.6 * al, 0.6 * al);
+    line(c, 'HOT', pts, 0.025 + 0.02 * r, 0.025 + 0.02 * r, i % 2 ? SIX : LAVENDER, LAVENDER, 0.85 * al, 0.6 * al);
+  }
 }
+
+// ================================================================ Infinity: the switch-on shimmer along the body outline
+function bodyHalfWidth(y) { return y < 0.40 ? 0.24 : y < 0.48 ? lerp((y - 0.40) / 0.08, 0.24, 0.40) : y < 0.72 ? 0.40 : y < 0.78 ? lerp((y - 0.72) / 0.06, 0.40, 0.27) : 0.27; }
+function bodyHalfDepth(y) { return y < 0.76 ? 0.14 : 0.27; }
+function silhouette(y, side, yawDeg) { const yaw = yawDeg * Math.PI / 180, rx = -Math.cos(yaw), rz = -Math.sin(yaw), across = Math.abs(side.x * rx + side.z * rz); return bodyHalfWidth(y) * across + bodyHalfDepth(y) * Math.sqrt(Math.max(0, 1 - across * across)); }
+function infinityOutline(c, h, bodyYaw, p, fade, t) {
+  const eye = v3(0, h * 0.9, 0); if (c.cam.distSq(eye) < 0.36) return;
+  const vw = v3(0, h * 0.5, 0).sub(c.cam); let side = v3(vw.z, 0, -vw.x); side = side.lenSq() < 1e-6 ? v3(1, 0, 0) : side.norm();
+  const ys = -0.15 + 1.3 * easeOut(p), n = 20;
+  const prof = y => (0.10 * fade + 0.75 * Math.exp(-(y - ys) * (y - ys) / (2 * 0.06 * 0.06))) * fade;
+  const pt = (sgn, y, off) => { const hw = silhouette(y, side, bodyYaw) + 0.07 + off + 0.02 * Math.sin(y * 23 + t * 1.1 + sgn); return side.scale(sgn * hw).add(0, y * h, 0); };
+  for (const pass of [0, 1]) for (const sgn of [-1, 1]) {
+    for (let i = 0; i < n; i++) {
+      const y0 = 0.02 + 0.92 * i / n, y1 = 0.02 + 0.92 * (i + 1) / n, a0 = prof(y0), a1 = prof(y1); if (a0 + a1 < 0.01) continue;
+      if (pass === 0) c.ribbon('GLOW', pt(sgn, y0, 0.03), pt(sgn, y1, 0.03), 0.16, 0.16, argb(a0 * 0.35, BLUE_MID), argb(a1 * 0.35, BLUE_MID));
+      else c.ribbon('HOT', pt(sgn, y0, 0), pt(sgn, y1, 0), 0.03, 0.03, argb(a0 * 0.8, SIX), argb(a1 * 0.8, SIX));
+    }
+  }
+  // over the head
+  const hy = 0.94, hw = silhouette(hy, side, bodyYaw) + 0.07, ah = prof(1.0);
+  if (ah > 0.01) { const arc = []; for (let k = 0; k <= 10; k++) { const a = Math.PI * k / 10; arc.push(side.scale(Math.cos(a) * hw).add(0, hy * h + Math.sin(a) * 0.16, 0)); }
+    line(c, 'GLOW', arc, 0.16, 0.16, BLUE_MID, BLUE_MID, ah * 0.35, ah * 0.35); line(c, 'HOT', arc, 0.03, 0.03, SIX, SIX, ah * 0.8, ah * 0.8); }
+  // ripples across the body at the band
+  for (let k = 0; k < 3; k++) {
+    const y = ys + (k - 1) * 0.035; if (y < 0.02 || y > 0.95) continue; const a = prof(y) * 0.3, w = silhouette(y, side, bodyYaw) + 0.07, pts = [];
+    for (let j = 0; j <= 8; j++) { const u = j / 8 * 2 - 1; pts.push(side.scale(u * w).add(0, y * h + 0.02 * Math.sin(u * 9 + t * 1.4 + k), 0).add(vw.norm().scale(-0.2 * Math.sqrt(Math.max(0, 1 - u * u))))); }
+    line(c, 'GLOW', pts, 0.03, 0.03, SIX, SIX, a, a);
+  }
+  // glints riding the band on each side
+  for (const sgn of [-1, 1]) { const y = clamp01(ys); if (ys < 0 || ys > 1) continue; glint(c, pt(sgn, Math.min(0.93, y), 0.02), 0.18, 0.03, SIX, 0.7 * fade, 20 + t * 9 * sgn); }
+}
+K.infinity_on = (fx, c) => {
+  const p = clamp01(c.age / fx.life), fade = clamp01((fx.life - c.age) / 5) * clamp01(c.age / 1.5);
+  infinityOutline(c, 1.8, Math.atan2(-flatFwd(c).x, flatFwd(c).z) * 180 / Math.PI, p, fade, c.age);
+};
+
+// ================================================================ Blue
+// pinch: streaks on a sphere collapse (k: 0 -> 1) into `at`, twisting as they go
+function pinch(c, at, R, k, t, seed, alpha) {
+  if (alpha <= 0.01) return;
+  for (let i = 0; i < 18; i++) {
+    const d = unit(seed * 13 + i), ax = unit(seed * 13 + i + 50), pts = [];
+    for (let j = 0; j < 6; j++) {
+      const kk = clamp01(k - j * 0.05), rad = R * (1 - easeIn(kk)) * (1 + j * 0.12) + 0.04;
+      pts.push(at.add(rotate(d, ax, kk * 1.6 + j * 0.1).scale(rad)));
+    }
+    line(c, 'GLOW', pts, 0.09, 0.02, BLUE_MID, BLUE_DEEP, 0.55 * alpha, 0);
+    line(c, 'HOT', pts.slice(0, 3), 0.035, 0.01, SIX, BLUE, 0.85 * alpha, 0);
+  }
+}
+K.blue_fold = (fx, c) => {
+  const t = c.age, life = Math.max(1, fx.life), tgt = fx.target, end = tgt ? tgt.sub(c.world) : c.fwd().scale(8);
+  const d = end.lenSq() < 1e-4 ? c.fwd() : end.norm(), b = basis(d), seed = fx.id, L = end.len();
+  // departure: space pinches shut round where they stood
+  if (t < 9 && !camInside(c, ZERO, 1.0)) {
+    const k = clamp01(t / 6), fade = 1 - clamp01((t - 6) / 3);
+    pinch(c, ZERO, 1.7, k, t, seed, fade);
+    blueOrb(c, ZERO, 0.36 * (1 - easeIn(k)) + 0.03, t, seed, fade, 0);
+    if (t > 5 && t < 8) glint(c, ZERO, 0.9 * (1 - (t - 5) / 3), 0.05, SIX, 0.8, 30);
+  }
+  // the after-image line: a compressed seam with a dark sheath and speed lines round it
+  if (t < life) {
+    const a = 1 - smooth(t / life), head = Math.min(1, (t + 1) / 2), n = 16, core = [];
+    for (let k = 0; k <= n; k++) core.push(end.scale(head * k / n));
+    line(c, 'GLOW', core, 0.55 * a, 0.35 * a, BLUE_DEEP, BLUE, 0.4 * a, 0.3 * a);
+    line(c, 'HOT', core, 0.11 * a, 0.08 * a, SIX, SIX, 0.8 * a, 0.65 * a);
+    for (let s = 0; s < 8; s++) {
+      const ang = s * Math.PI * 2 / 8 + hash(seed, s) * 0.5, q = b[0].scale(Math.cos(ang)).add(b[1].scale(Math.sin(ang))).scale(0.25 + 0.2 * hash(seed, s + 8));
+      const u0 = hash(seed, s + 16) * 0.5, u1 = u0 + 0.3 + 0.2 * hash(seed, s + 24);
+      c.ribbon('HOT', end.scale(u0 * head).add(q), end.scale(Math.min(1, u1) * head).add(q), 0.0, 0.05 * a, argb(0, BLUE), argb(0.6 * a, SIX));
+    }
+  }
+  // arrival: space pinches in round where they reappear
+  if (t < 10 && !camInside(c, end, 1.3)) {
+    const k = clamp01((t - 0.5) / 6), fade = clamp01(t / 1.5) * (1 - clamp01((t - 7) / 3));
+    pinch(c, end, 1.5, k, t, seed + 3, fade);
+    blueOrb(c, end, 0.3 * Math.sin(Math.min(1, t / 8) * Math.PI) + 0.02, t, seed + 1, fade, 0);
+  }
+};
+K.blue_core = (fx, c) => {
+  const t = c.age, life = Math.max(1, fx.life), grow = easeOut3(t / 6), end = clamp01((life - t) / 6), s = c.size() * grow * (0.15 + 0.85 * end);
+  if (s <= 0.01) return;
+  blueOrb(c, ZERO, 0.55 * s, t, fx.id, 1, 1);
+  if (t > life - 3) glint(c, ZERO, 1.2 * (life - t) / 3, 0.06, SIX, 0.8, 45);
+};
+
+// ================================================================ Maximum Blue
+K.maximum_blue = (fx, c) => {
+  const t = c.age, life = Math.max(1, fx.life), R = c.size(), lift = c.len(), seed = fx.id, rise = easeOut3(t / 10), end = clamp01((life - t) / 12);
+  const speed = 1 + (1 - end) * 1.5, core = v3(0, lift * rise, 0), inn = clamp01(t / 4);
+  // ground pull lines, dashed, flowing inward along the terrain
+  for (let i = 0; i < 16; i++) {
+    const ang = i * Math.PI * 2 / 16 + hash(seed, i) * 0.2, dir = v3(Math.cos(ang), 0, Math.sin(ang));
+    for (let j = 0; j < 3; j++) {
+      const q = frac(hash(seed, i * 7 + j) + j / 3 + t * speed / 22), d0 = lerp(q, R, 0.9), d1 = d0 + 0.7 * (1 - q * 0.6), al = 0.42 * Math.sin(q * Math.PI) * inn * end;
+      c.ribbon('GLOW', c.onGround(dir.scale(d0), 0.06), c.onGround(dir.scale(d1), 0.06), 0.07, 0.03, argb(al, SIX), argb(al * 0.3, BLUE));
+    }
+  }
+  // the vortex: six spiral arms winding up from the ground into the core, turning the same way the debris orbits
+  const arms = 6, m = 22;
+  for (let pass = 0; pass < 2; pass++) for (let i = 0; i < arms; i++) {
+    const pts = [], al = [];
+    for (let j = 0; j <= m; j++) {
+      const u = j / m, rad = lerp(Math.pow(u, 0.8), R * 0.92, 0.9 * (0.4 + 0.6 * end)), th = i * Math.PI * 2 / arms + u * 4.2 + t * 0.16 * speed;
+      const flat = v3(Math.cos(th) * rad, 0, Math.sin(th) * rad), gy = c.onGround(flat, 0.12).y;
+      pts.push(v3(flat.x, lerp(Math.pow(u, 1.5), gy, core.y), flat.z));
+      al.push(Math.sin(Math.PI * Math.min(1, u * 1.15)) * inn);
+    }
+    for (let j = 0; j < m; j++) {
+      const u = j / m, col = lerpRgb(BLUE_DEEP, BLUE_MID, u);
+      if (pass === 0) c.ribbon('GLOW', pts[j], pts[j + 1], 0.42 * (1 - 0.5 * u), 0.42 * (1 - 0.5 * (u + 1 / m)), argb(0.3 * al[j], col), argb(0.3 * al[j + 1], col));
+      else c.ribbon('HOT', pts[j], pts[j + 1], 0.07, 0.07, argb(0.55 * al[j], lerpRgb(BLUE, SIX, u)), argb(0.55 * al[j + 1], lerpRgb(BLUE, SIX, u)));
+    }
+  }
+  // streaks riding the funnel
+  for (let i = 0; i < 20; i++) {
+    const p = frac(hash(seed, i + 50) + t * speed / 26), th0 = hash(seed, i + 90) * Math.PI * 2, pts = [];
+    for (let j = 0; j < 6; j++) {
+      const pj = Math.max(0, p - j * 0.025), rad = lerp(Math.pow(pj, 0.8), R * (0.75 + 0.2 * hash(seed, i + 130)), 0.9), th = th0 + pj * 4.2 + t * 0.16 * speed;
+      const flat = v3(Math.cos(th) * rad, 0, Math.sin(th) * rad), gy = c.onGround(flat, 0.15).y;
+      pts.push(v3(flat.x, lerp(Math.pow(pj, 1.5), gy, core.y), flat.z));
+    }
+    const a = Math.sin(p * Math.PI) * 0.8 * inn;
+    line(c, 'HOT', pts, 0.06, 0.0, SIX, BLUE, a, 0);
+  }
+  // the core: a big singularity, its swirl reaching down the funnel
+  const cs = (1.0 + 0.08 * Math.sin(t * 0.5)) * (0.2 + 0.8 * end) * easeOut3(t / 6);
+  blueOrb(c, core, 1.05 * cs, t, seed, 1, 1);
+  if (t > life - 4) glint(c, core, 2.4 * (life - t) / 4, 0.1, SIX, 0.8, 30);
+};
+
+// ================================================================ Red
+K.red_charge = (fx, c) => {
+  const t = c.age, chargeT = Math.max(1, c.size()), released = c.style() === 1;
+  let hand = redHand(c, Math.min(t, 18)); if (!released && t > chargeT) hand = redHand(c, chargeT);
+  const grow = easeOut(t / chargeT), pulse = 1 + 0.08 * Math.sin(t * (0.6 + t * 0.06)); let r = (0.06 + 0.26 * grow) * pulse;
+  if (released && t > chargeT) r *= 1 - clamp01((t - chargeT) / 3) * 0.5;
+  redOrb(c, hand, r, t, fx.id, clamp01(t / 2));
+  const g = clamp01(1 - Math.abs(t - (chargeT - 1)) / 4); glint(c, hand, 0.3 + 0.9 * g, 0.045, RED_HOT, 0.8 * g, 20 + t * 3);
+};
+// a cone shell along `f` (apex at `apex`, opening backward), half-angle and length given, shaded by facing
+function coneShell(c, apex, f, len, rad, alpha, t, seed) {
+  const b = basis(f), seg = 16, rings = 4, vc = toCam(c, apex.sub(f.scale(len * 0.5)));
+  const P = [];
+  for (let i = 0; i <= rings; i++) { const u = i / rings, row = []; for (let j = 0; j <= seg; j++) { const a = j * Math.PI * 2 / seg + seed; const q = b[0].scale(Math.cos(a)).add(b[1].scale(Math.sin(a))); row.push(apex.sub(f.scale(len * u)).add(q.scale(rad * Math.pow(u, 0.75) * (1 + 0.06 * Math.sin(a * 3 + t))))); } P.push(row); }
+  for (let i = 0; i < rings; i++) for (let j = 0; j < seg; j++) {
+    const a = (j + 0.5) * Math.PI * 2 / seg + seed, q = b[0].scale(Math.cos(a)).add(b[1].scale(Math.sin(a)));
+    const nrm = q.scale(len).add(f.scale(rad)).norm(), face = Math.abs(nrm.dot(vc)), rim = 1 - face;
+    const u = (i + 0.5) / rings, al = alpha * (0.2 + 0.8 * rim * rim) * Math.sin(Math.PI * Math.min(1, u * 1.2 + 0.1));
+    if (al > 0.004) c.quad('GLOW', P[i][j], P[i][j + 1], P[i + 1][j + 1], P[i + 1][j], argb(al, lerpRgb(RED, RED_DARK, u)));
+  }
+}
+K.red_beam = (fx, c) => {
+  const t = c.age, L = Math.max(1, c.len()), r = c.size(), seed = fx.id, f = c.fwd(), ux = c.right(), uy = c.up();
+  const vis = 1 - smooth((t - 5) / 9), w = (t < 1.5 ? lerp(t / 1.5, 1.6, 1) : 1) * (1 - 0.55 * smooth((t - 4) / 9));
+  const front = L * smooth(t / 4) + 0.01, reach = Math.min(L, front * 1.3 + 1);
+  // pressure waves: cone shells flaring back toward the caster as the front passes
+  for (let st = 2.5; st <= L; st += 3.5) {
+    const la = t - 4 * smooth(st / L) * 0.9; if (la < 0 || la > 8) continue; const e = la / 8;
+    coneShell(c, f.scale(st + 0.4), f, (1.0 + 2.2 * easeOut(e)) * r, (0.7 + 2.0 * easeOut(e)) * r, 0.55 * Math.pow(1 - e, 1.3), t, st);
+  }
+  if (vis > 0.01) {
+    const n = Math.max(2, Math.floor(reach / 1.5)), axis = []; for (let i = 0; i <= n; i++) axis.push(f.scale(reach * i / n));
+    const k = d => Math.min(1, d / 1.2 + 0.15);
+    for (let i = 0; i < n; i++) { const d0 = reach * i / n, d1 = reach * (i + 1) / n;
+      c.ribbon('GLOW', axis[i], axis[i + 1], 2.2 * r * w * k(d0), 2.2 * r * w * k(d1), argb(0.22 * vis, RED_DARK), argb(0.22 * vis, RED_DARK)); }
+    for (let i = 0; i < n; i++) { const d0 = reach * i / n, d1 = reach * (i + 1) / n;
+      c.ribbon('GLOW', axis[i], axis[i + 1], 1.15 * r * w * k(d0), 1.15 * r * w * k(d1), argb(0.9 * vis, RED_INK), argb(0.9 * vis, RED_INK)); }
+    for (let i = 0; i < n; i++) { const d0 = reach * i / n, d1 = reach * (i + 1) / n;
+      c.ribbon('GLOW', axis[i], axis[i + 1], 0.85 * r * w * k(d0), 0.85 * r * w * k(d1), argb(0.97 * vis, RED), argb(0.97 * vis, RED)); }
+    for (let s = 0; s < 2; s++) { const m = Math.max(4, Math.floor(reach * 2)), h = [];
+      for (let i = 0; i <= m; i++) { const d = reach * i / m, ph = d * 2.1 + t * 0.9 + s * Math.PI, rad = 0.5 * r * w * Math.min(1, d / 1.5); h.push(f.scale(d).add(ux.scale(Math.cos(ph) * rad)).add(uy.scale(Math.sin(ph) * rad))); }
+      line(c, 'GLOW', h, 0.1, 0.1, RED_INK, RED_DARK, 0.7 * vis, 0.7 * vis); }
+    for (let i = 0; i < n; i++) { const d0 = reach * i / n, d1 = reach * (i + 1) / n;
+      c.ribbon('HOT', axis[i], axis[i + 1], 0.32 * r * w * k(d0), 0.32 * r * w * k(d1), argb(0.8 * vis, RED_HOT), argb(0.8 * vis, RED_HOT)); }
+    // a bright crimson head with spikes riding the front while it travels
+    if (front < L) redOrb(c, f.scale(front), 0.6 * r, t, seed + 4, 1);
+  }
+  // dust shoved out from the path
+  for (let i = 0; i < 22; i++) { const st = hash(seed, i) * L, la = t - 4 * smooth(st / L) * 0.9; if (la < 0 || la > 9) continue;
+    const e = la / 9, ang = hash(seed, i + 50) * Math.PI * 2, q = ux.scale(Math.cos(ang)).add(uy.scale(Math.sin(ang))), base = f.scale(st);
+    c.ribbon('GLOW', base.add(q.scale(r * (0.7 + 2.0 * easeOut(e)))), base.add(q.scale(r * (1.0 + 2.6 * easeOut(e)))), 0.06, 0, argb(0.45 * (1 - e), 0xF0C8CC), argb(0, RED)); }
+  // muzzle
+  if (t < 4) redOrb(c, ZERO, 0.55 * r * (1 - t / 4), t, seed + 2, 1);
+  // the burst where it stops: a swelling red shell, spikes thrown out, held a moment
+  const bt = t - 4 * 0.9;
+  if (bt >= 0 && bt < 13) {
+    const e = bt / 13, E = f.scale(L), a = 1 - smooth((bt - 4) / 9);
+    globe(c, 'GLOW', E, r * (1.2 + 2.4 * easeOut3(bt / 6)), {in: RED_DARK, out: RED, aIn: 0.12 * a, aOut: 0.55 * a, pow: 1.8, noise: 0.12, bands: 3, twist: 4, bandAmt: 0.4, bandSpeed: 1}, t, seed + 8);
+    if (bt < 8) redOrb(c, E, r * 1.1 * (1 - bt / 8) + 0.1, t, seed + 9, 1);
+    for (let j = 0; j < 16; j++) { let d = unit(seed * 7 + j); if (d.dot(f) > 0.2) d = d.sub(f.scale(2 * d.dot(f)));
+      const len = (1.2 + 3.0 * easeOut(e)) * r * (0.7 + 0.6 * hash(seed, j + 9));
+      spike(c, E.add(d.scale(0.4 * r)), E.add(d.scale(len)), (0.16 * (1 - e) + 0.03), RED_HOT, 0.85 * a, 1); }
+  }
+};
+
+// ================================================================ Hollow Purple
 K.purple_charge = (fx, c) => {
   const t = c.age, T2 = Math.max(30, c.size()), seed = fx.id, fuse = 28;
   const lh = purpleHand(c, t, false).add(body(c, -0.08, 0.04, 0.06)), rh = purpleHand(c, t, true).add(body(c, 0.08, 0.04, 0.06));
@@ -372,32 +582,66 @@ K.purple_charge = (fx, c) => {
     const bs = easeOut3((t - 6) / 8), rs = easeOut3((t - 10) / 6); let bp = lh, rp = rh;
     if (t > 23) { const mid = lh.add(rh).scale(0.5), k = (t - 23) / (fuse - 23), ang = k * k * Math.PI * 2.2, sep = lh.dist(rh) * 0.5 * (1 - k * k), ax = flatFwd(c).scale(-1).add(0, 0.6, 0).norm(), arm = rotate(lh.sub(mid).norm(), ax, ang); bp = mid.add(arm.scale(sep)); rp = mid.sub(arm.scale(sep)); }
     const pulse = 1 + 0.06 * Math.sin(t * 0.8);
-    if (bs > 0) { const r = 0.2 * bs * pulse; blueSwirl(c, bp, r * 1.6, 0.5, t, seed, 12, bs, 1.6); singularity(c, bp, r, BLUE_INK, BLUE, SIX, bs, t, seed); }
-    if (rs > 0) redOrb(c, rp, 0.17 * rs * pulse, t, seed + 5, rs);
-    if (bs > 0.5 && rs > 0.5 && t > 14) { const arc = []; for (let i = 0; i < 12; i++) { const u = i / 11; arc.push(bp.lerp(rp, u).add(0, 0.05 * Math.sin(u * Math.PI * 3 + t * 0.9), 0)); } line(c, 'GLOW', arc, 0.02, 0.02, BLUE_MID, RED, 0.25, 0.25); }
+    if (bs > 0) blueOrb(c, bp, 0.17 * bs * pulse, t, seed, bs, 1);
+    if (rs > 0) redOrb(c, rp, 0.15 * rs * pulse, t, seed + 5, rs);
+    if (bs > 0.5 && rs > 0.5 && t > 14) { const arc = []; for (let i = 0; i < 12; i++) { const u = i / 11; arc.push(bp.lerp(rp, u).add(0, 0.05 * Math.sin(u * Math.PI * 3 + t * 0.9), 0)); } line(c, 'HOT', arc, 0.02, 0.02, BLUE_MID, RED, 0.35, 0.35); }
   }
   if (t >= fuse - 0.5) {
     const k = t - fuse, m = lh.add(rh).scale(0.5);
-    if (k < 4) { const kk = clamp01(k / 4); disk(c, 'HOT', m, 0.9 * (1 - kk) + 0.05, argb(0.75 * (1 - kk), LAVENDER), 20);
-      for (let j = 0; j < 16; j++) { const d = unit(seed * 9 + j), len = 0.2 + 1.3 * easeOut(kk); c.ribbon('HOT', m.add(d.scale(len * 0.6)), m.add(d.scale(len)), 0.05 * (1 - kk), 0, argb(0.8 * (1 - kk), j % 2 === 0 ? SIX : RED_HOT), argb(0, PURPLE)); } }
-    purpleMass(c, m, 0.16 + 0.3 * easeOut3(Math.max(0, k) / (T2 - fuse)), t, seed, 1);
+    const r = 0.1 + 0.17 * easeOut3(Math.max(0, k) / (T2 - fuse));
+    // the collision: blue and red sparks thrown out along crossing lines, a bright pulse in the middle
+    if (k < 6) { const kk = clamp01(k / 6);
+      for (let j = 0; j < 16; j++) { const d = unit(seed * 9 + j), len = 0.25 + 1.1 * easeOut(kk); spike(c, m.add(d.scale(len * 0.45)), m.add(d.scale(len)), 0.05 * (1 - kk) + 0.01, j % 2 ? RED_HOT : SIX, 0.9 * (1 - kk), 0); }
+      glint(c, m, 0.9 * (1 - kk) + 0.2, 0.05, LAVENDER, 0.8 * (1 - kk), 15 + t * 4); }
+    purpleMass(c, m, r, t, seed, 1);
   }
 };
 K.purple_sphere = (fx, c) => {
-  const t = c.age, R = c.size(), L = c.len(), v = Math.max(0.1, fx.speed), seed = fx.id, over = Math.max(0, t * v - L), at = c.fwd().scale(-over), endT = L / v;
-  const fade = clamp01((endT + 3 - t) / 3), grow = 0.35 + 0.65 * easeOut3(t / 2.5), r = R * grow * (0.6 + 0.4 * fade);
+  const t = c.age, R = c.size(), L = c.len(), v = Math.max(0.1, fx.speed), seed = fx.id, over = Math.max(0, t * v - L), f = c.fwd(), at = f.scale(-over), endT = L / v;
+  const fade = clamp01((endT + 3 - t) / 3), grow = 0.4 + 0.6 * easeOut3(t / 2.5), r = R * 1.05 * grow * (0.6 + 0.4 * fade);
+  const b = basis(f), travelled = Math.min(t * v, L);
+  // erased space behind it: a dark gash with lavender edges, and sheared streaks peeling back off the rim
+  const tl = Math.min(travelled, 14), tail = [];
+  for (let k = 0; k <= 8; k++) tail.push(at.sub(f.scale(tl * k / 8)));
+  line(c, 'GLOW', tail, r * 1.5, r * 0.5, PURPLE_DEEP, PURPLE_DEEP, 0.35 * fade, 0);
+  line(c, 'INK', tail, r * 1.0, r * 0.3, PURPLE_INK, PURPLE_INK, 0.75 * fade, 0);
+  for (let i = 0; i < 18; i++) {
+    const ang = i * Math.PI * 2 / 18 + hash(seed, i) * 0.4 + t * 0.25, q = b[0].scale(Math.cos(ang)).add(b[1].scale(Math.sin(ang)));
+    const len = Math.min(tl, (4 + 7 * hash(seed, i + 20)) * (0.7 + 0.3 * Math.sin(t * 0.9 + i))), pts = [];
+    for (let k = 0; k <= 5; k++) { const u = k / 5, sw = rotate(q, f, u * 0.6); pts.push(at.add(sw.scale(r * (0.95 - 0.35 * u))).sub(f.scale(len * u))); }
+    line(c, 'HOT', pts, 0.12 + 0.05 * r, 0, i % 3 === 0 ? SIX : i % 3 === 1 ? RED_HOT : LAVENDER, PURPLE, 0.6 * fade, 0);
+  }
   purpleMass(c, at, r, t, seed, fade);
-  const f = c.fwd(), b = basis(f);
-  for (let i = 0; i < 10; i++) { const a = i * Math.PI * 2 / 10 + t * 0.3, q = b[0].scale(Math.cos(a)).add(b[1].scale(Math.sin(a))), p0 = at.add(q.scale(r * 0.95)), p1 = p0.sub(f.scale(2.5 + 2 * hash(seed, i))).add(q.scale(0.4)); c.ribbon('GLOW', p0, p1, 0.16 * fade, 0, argb(0.45 * fade, PURPLE_LIGHT), argb(0, PURPLE)); }
-  if (t < 3) disk(c, 'HOT', ZERO, 1.4 * (1 - t / 3), argb(0.6, LAVENDER), 20);
+  if (t < 3) globe(c, 'HOT', ZERO, 1.6 * (0.5 + t / 3), {in: PURPLE, out: LAVENDER, aIn: 0.0, aOut: 0.6 * (1 - t / 3), pow: 2, lat: 8, lon: 14, noise: 0.1}, t, seed + 3);
 };
+// the erased tunnel: rims lit where the cut meets the ground, a violet haze down it, motes drifting up out of it
 K.purple_wake = (fx, c) => {
-  const t = c.age, R = c.size(), L = c.len(), v = Math.max(0.1, c.style() / 100), seed = fx.id, head = Math.min(L, t * v), tail = clamp01((fx.life - t) / 12), f = c.fwd();
-  for (let d = 0; d + 2 <= head; d += 2) { const a0 = Math.exp(-(t - d / v) / 12) * 0.22 * tail, a1 = Math.exp(-(t - (d + 2) / v) / 12) * 0.22 * tail; if (a0 + a1 < 0.01) continue;
-    c.ribbon('GLOW', f.scale(d), f.scale(d + 2), R * 1.7, R * 1.7, argb(a0 * 0.6, PURPLE_DEEP), argb(a1 * 0.6, PURPLE_DEEP)); c.ribbon('GLOW', f.scale(d), f.scale(d + 2), R * 0.8, R * 0.8, argb(a0, PURPLE), argb(a1, PURPLE)); }
+  const t = c.age, R = c.size(), L = c.len(), v = Math.max(0.1, c.style() / 100), seed = fx.id, head = Math.min(L, t * v), tail = clamp01((fx.life - t) / 14), f = c.fwd();
+  const rt = v3(-f.z, 0, f.x).norm(), step = 2;
+  const glowAt = d => Math.exp(-Math.max(0, t - d / v) / 26) * tail;
+  for (let d = 0; d + step <= head; d += step) {
+    const a0 = glowAt(d) * 0.18, a1 = glowAt(d + step) * 0.18; if (a0 + a1 < 0.01) continue;
+    c.ribbon('GLOW', f.scale(d), f.scale(d + step), R * 1.4, R * 1.4, argb(a0, PURPLE_DEEP), argb(a1, PURPLE_DEEP));
+  }
+  // lit edges: where the cylinder of radius R meets the ground on each side
+  for (const sgn of [-1, 1]) for (const pass of [0, 1]) {
+    let prev = null, pa = 0;
+    for (let d = 0; d <= head + 0.01; d += 1) {
+      const fd = f.scale(d), out = fd.add(rt.scale(sgn * R * 1.12)), g = c.onGround(out, 0).y;
+      const gc = Math.max(-R * 0.95, Math.min(R * 0.95, g - fd.y)), lat = Math.sqrt(R * R - gc * gc), q = fd.add(rt.scale(sgn * lat)), p = v3(q.x, fd.y + gc + 0.04, q.z);
+      const a = glowAt(d) * (0.4 + 0.6 * Math.exp(-Math.max(0, t - d / v) / 6));
+      if (prev) { if (pass === 0) c.ribbon('GLOW', prev, p, 0.38, 0.38, argb(pa * 0.45, PURPLE), argb(a * 0.45, PURPLE)); else c.ribbon('HOT', prev, p, 0.09, 0.09, argb(pa * 0.85, PURPLE_LIGHT), argb(a * 0.85, PURPLE_LIGHT)); }
+      prev = p; pa = a;
+    }
+  }
+  // motes drifting up out of the cut
   const b = basis(f);
-  for (let i = 0; i < 50; i++) { const d = hash(seed, i) * L; if (d > head) continue; const since = t - d / v, a = Math.exp(-since / 16) * tail * (0.5 + 0.5 * Math.sin(t * 0.7 + i)); if (a < 0.02) continue;
-    const ang = hash(seed, i + 70) * Math.PI * 2, rr = Math.sqrt(hash(seed, i + 140)) * R * 0.85; c.billboard('HOT', f.scale(d).add(b[0].scale(Math.cos(ang) * rr)).add(b[1].scale(Math.sin(ang) * rr)).add(0, -0.03 * since, 0), 0.05, i * 20, argb(0.6 * a, LAVENDER)); }
+  for (let i = 0; i < 90; i++) {
+    const d = hash(seed, i) * L; if (d > head) continue; const since = t - d / v, a = Math.exp(-since / 22) * tail * (0.55 + 0.45 * Math.sin(t * 0.7 + i)); if (a < 0.02) continue;
+    const ang = hash(seed, i + 70) * Math.PI * 2, rr = Math.sqrt(hash(seed, i + 140)) * R * 0.9;
+    const p = f.scale(d).add(b[0].scale(Math.cos(ang) * rr)).add(b[1].scale(Math.sin(ang) * rr)).add(0, 0.035 * since, 0).add(rt.scale(0.25 * Math.sin(since * 0.15 + i)));
+    c.billboard('HOT', p, 0.05 + 0.05 * hash(seed, i + 200), i * 20 + t * 4, argb(0.75 * a, i % 4 === 0 ? LAVENDER : PURPLE_LIGHT));
+  }
 };
 // DebrisPath port
 function debrisOffset(fx, spawn, age) {
@@ -410,9 +654,9 @@ function debrisOffset(fx, spawn, age) {
     return spawn.lerp(orbit, inn).add(0, Math.sin(inn * Math.PI) * 1.1, 0).sub(spawn);
   }
   if (mode === 1) {
-    let r = 1.4 + hash(id, 3) * 1.2; const band = 0.6 + hash(id, 4) * 1.6, crush = clamp01((life - age) / 10);
-    const a = hash(id, 5) * Math.PI * 2 + age * (0.13 + hash(id, 6) * 0.1) + (1 - crush) * 2.5;
-    let y = tgt.y - band + Math.sin(age * 0.19 + id) * 0.4; r *= 0.1 + 0.9 * crush; y = lerp(1 - crush, y, tgt.y);
+    const band = 0.5 + hash(id, 4) * 1.9; let r = 1.0 + band * 0.85; const crush = clamp01((life - age) / 10);
+    const a = hash(id, 5) * Math.PI * 2 + age * (0.15 + 0.35 / r) + (1 - crush) * 2.5;
+    let y = tgt.y - band + Math.sin(age * 0.19 + id) * 0.25; r *= 0.1 + 0.9 * crush; y = lerp(1 - crush, y, tgt.y);
     const col = v3(tgt.x + Math.cos(a) * r, y, tgt.z + Math.sin(a) * r), inn = smooth(age / 18);
     const a0 = Math.atan2(spawn.z - tgt.z, spawn.x - tgt.x), r0 = Math.hypot(spawn.x - tgt.x, spawn.z - tgt.z), aa = lerp(inn, a0, a0 + 2.2), rr = lerp(inn, r0, r);
     const rise = v3(tgt.x + Math.cos(aa) * rr, lerp(inn, spawn.y, y), tgt.z + Math.sin(aa) * rr);
@@ -479,25 +723,25 @@ const debrisMeshes = []; for (let i = 0; i < 40; i++) { const m = new T.Mesh(BOX
 // ---------------------------------------------------------------- moves: data straight from the move JSONs
 const MOVES = {
   infinity: {name: 'Infinity', key: 'Z', total: 70, swatch: [SIX, BLUE, BLUE_MID],
-    beats: [['tick 0', 'Toggle on (6 CE/s). cast_infinity: right hand rises, two fingers up. A faint lat-long grid of folded space sweeps once up the shell, then is gone (never drawn around your own camera).'],
+    beats: [['tick 0', 'Toggle on (6 CE/s). cast_infinity: right hand rises, two fingers up. A shimmer of bent light hugs your outline (measured like the CE aura) and one bright band sweeps up the body and over the head, then is gone. No dome; never drawn around your own camera.'],
       ['tick 4 to 14', 'Arrows from 8 blocks: inside slow_zone (3 + their speed) each tick covers 30% of what is left, so they slow, hang 1 block out, and keep pointing the way they flew. A dimple of bent space grid sits where each presses in.'],
       ['tick 20+', 'A husk is held melee_gap (0.55) off the body, so its swings stop short; each blocked hit bends a ripple into the shell at the fist.'],
       ['hang_t 100', 'Held projectiles drop after 5 s or the moment Infinity ends. Black Flash, sure-hit, soul hits, Inverted Spear and Domain Amplification pass through.']],
     notes: 'Executor infinity_field + InfinitySystem. Params: stop_radius 1, melee_gap 0.55, slow_share 0.3, slow_zone 3, hang_t 100, bypass [amplification, sure_hit, inverted_spear, black_flash, soul].'},
   blue_tap: {name: 'Blue: blink', key: 'X tap', total: 20, swatch: [BLUE, SIX, BLUE_INK],
-    beats: [['tick 0', 'blue_tap: two fingers point. Released before 6 ticks, the press is a tap.'], ['tick 3', 'Contact: space pinches shut where you stood (streaks wind in across the path), you reappear 8 blocks along the look on the nearest safe footing, here up the slope.'], ['tick 3 to 13', 'A folded seam, a thin line with two strands wound round it, joins the two points and fades; a small singularity lets go where you land.']],
+    beats: [['tick 0', 'blue_tap: two fingers point. Released before 6 ticks, the press is a tap.'], ['tick 3', 'Contact: space pinches shut where you stood (streaks on a sphere collapse into a shrinking Blue orb, then a glint), you reappear 8 blocks along the look on the nearest safe footing, here up the slope.'], ['tick 3 to 13', 'A compressed after-image line (bright core, dark-blue sheath, speed lines round it) joins the two points and fades over 12 ticks; space pinches in round you where you land.']],
     notes: 'Executor pull_field, tap = blink. Params: blink_distance 8, max_drop 4 (the landing must have ground within 4 blocks).'},
   blue_hold: {name: 'Blue: pull', key: 'X hold', total: 72, swatch: [BLUE_INK, BLUE, SIX],
-    beats: [['tick 0', 'Held 6 ticks: blue_hold loops; a singularity opens 12 blocks out (or short of a wall) and follows your look while held.'], ['tick 0 to 60', 'Mobs, items and loose ground within 5 blocks are dragged in and swirl; 4 HP/s. Grass and soil tear free and orbit the core in tilted planes (TerrainChange, restored after 60 s).'], ['tick 54 to 60', 'It implodes: the debris is crushed into the core and everything drops.']],
+    beats: [['tick 0', 'Held 6 ticks: blue_hold loops; a Blue orb opens 12 blocks out (or short of a wall) and follows your look while held: a navy body with bands winding round it, a luminous heart, a cyan limb, two orbit ribbons, streaks and grit spiralling in.'], ['tick 0 to 60', 'Mobs, items and loose ground within 5 blocks are dragged in and swirl; 4 HP/s. Grass and soil tear free and orbit the core in tilted planes (TerrainChange, restored after 60 s).'], ['tick 54 to 60', 'It implodes: the debris is crushed into the core and everything drops.']],
     notes: 'Params: range 12, radius 5, hold_t 60, dps 4, pull_strength 0.35, swirl 0.35, debris_max 10, lift_hardness 0.8.'},
   red: {name: 'Red', key: 'C charge', total: 50, swatch: [RED, RED_DARK, RED_HOT],
-    beats: [['tick 0 to 16', 'red_charge: the hand draws back; a crimson repulsion orb grows at the fingertips, spikes and motes pushed out, its pulse quickening. A glint flares as the charge tops out.'], ['tick 18', 'Contact: the thrust. Red fires from the fingertips: 14 HP along the beam, 5-tick hitstop, then a 20-block shove. One inverted impact frame on screen, then a crimson flash.'], ['tick 18 to 30', 'Conical pressure waves flare back along the path as the front passes; dust is shoved out; blocks of hardness 3 or less are blasted out and thrown; the burst of repulsion spikes where it ends.']],
+    beats: [['tick 0 to 16', 'red_charge: the hand draws back; a crimson orb grows at the fingertips: dark outline, plasma body, bright heart, outlined spikes pushing out and heat shimmer rising, its pulse quickening. A glint flares as the charge tops out.'], ['tick 18', 'Contact: the thrust. Red fires from the fingertips: 14 HP along the beam, 5-tick hitstop, then a 20-block shove. The impact frame: the screen inverted for about two game ticks, then a crimson tint (Reduced Flashing: a soft tint only).'], ['tick 18 to 30', 'The lance: a dark outline, a crimson body and a hot core, a spiked head riding the front. Cone-shaped pressure shells flare back along the path as it passes; dust is shoved out; blocks of hardness 3 or less are blasted out and thrown; a red shell swells where it ends and throws outlined spikes, held about half a second.']],
     notes: 'Executor push_beam. Params: damage 14, length 30, radius 1.2, knockback 20, break_hardness 3, break_budget 90, hitstop_t 5.'},
   maximum_blue: {name: 'Maximum Blue', key: 'V', total: 120, swatch: [BLUE_DEEP, BLUE, SIX],
-    beats: [['tick 7', 'Contact: arms sweep up. A well opens on the ground under your look (12 blocks), its core rising 4 blocks.'], ['tick 7 to 107', 'Dashed pull lines run inward along the terrain, a funnel of streaks winds up into the core, and everything within 6 blocks is lifted and churned round the axis in a column: 6 HP/s.'], ['last 12 ticks', 'Everything speeds up and is crushed into the core; the column lets go and drops.']],
+    beats: [['tick 7', 'Contact: arms sweep up. A well opens on the ground under your look (12 blocks), its core rising 4 blocks.'], ['tick 7 to 107', 'Dashed pull lines run inward along the terrain; six spiral arms wind up from the ground into a big Blue core; everything within 6 blocks is lifted into a vortex turning the same way as the arms, wider lower down and faster near the axis: 6 HP/s.'], ['last 12 ticks', 'Everything speeds up and is crushed into the core; the column lets go and drops.']],
     notes: 'Executor pull_field (tag maximum). Params: range 12, radius 6, dur_t 100, dps 6, lift 4, pull_strength 0.5, swirl 0.55, debris_max 26.'},
   hollow_purple: {name: 'Hollow Purple', key: 'B', total: 82, cine: true, swatch: [PURPLE, PURPLE_DEEP, LAVENDER],
-    beats: [['0.00 s', 'Letterbox, saturation to 60% with purple kept. Low angle behind the right shoulder; the arms gather.'], ['0.30 to 0.70 s', 'Close on the left hand: Blue grows there as the arms spread, pulling dust in. Then the right: Red, pushing out.'], ['1.05 s', 'Orbit across the front; title 虚式「茈」 / Hollow Purple. The hands come together; the two orbs circle each other.'], ['1.40 s (tick 28)', 'They collide: a flash, then the imaginary mass swells between the hands, white noise inside, blue and red arcs over it. Extreme close-up, chromatic rising; the crossed-fingers sign.'], ['1.65 to 1.70 s', 'One white frame, one inverted frame. Tick 34, the flick: launch and the impact mark.'], ['1.70 to 3.40 s', 'Wide side shot: a 3-block sphere tears 60 blocks down the line at 3 b/t, 40 HP to all it touches (ignores Infinity), erasing a tunnel; a violet haze lingers. Blend back.']],
+    beats: [['0.00 s', 'Letterbox, saturation to 60% with purple kept. Low angle behind the right shoulder; the arms gather.'], ['0.30 to 0.70 s', 'Close on the left hand: Blue grows there as the arms spread, pulling dust in. Then the right: Red, pushing out.'], ['1.05 s', 'Orbit across the front; title 虚式「茈」 (light brush strokes, dark outline) / Hollow Purple. The hands come together; the two orbs circle each other.'], ['1.40 s (tick 28)', 'They collide in a spray of blue and red sparks, then the imaginary mass swells between the hands (kept under 0.3 blocks): a churning violet sphere with a dark torn outline, blue and red filaments twisting inside, white noise and crackling arcs. Close-up framed from further back so the hands and face stay in view; the crossed-fingers sign.'], ['1.65 to 1.70 s', 'One white frame, one inverted frame. Tick 34, the flick: launch and the impact mark.'], ['1.70 to 3.40 s', 'Wide side shot: a 3-block sphere tears 60 blocks down the line at 3 b/t, 40 HP to all it touches (ignores Infinity), trailing a dark gash of erased space and sheared streaks; the tunnel's rims glow where the cut meets the ground and violet motes drift up out of it. Blend back.']],
     notes: 'Executor beam. Cinematic hollow_purple.json, 3.4 s; SHORT [0, 2.2] for PvP. Params: damage 40, length 60, radius 3, speed 3, erase_max_hardness 100, launch_t 34, hand_sign cross_fingers at 25.'}
 };
 
@@ -558,7 +802,7 @@ function scenario(move, t) {
     if (t >= 7 && t < 7 + life) shapes.push(fxo('maximum_blue', 7, g, fwd, {size: 6, len: lift, life, age: t - 7}));
     const tf = t - 7;
     [[MOBS.pig, v3(-7, 0, 1.5)], [MOBS.sheep, v3(-9, 0, -1.5)], [MOBS.cow, v3(-6.5, 0, -2)], [MOBS.husk, v3(-10, 0, 2)], [MOBS.husk2, v3(-7.5, 0, 3.5)]].forEach(([m, p], i) => {
-      m.visible = true; const h = i * 7919 + 13, band = 0.5 + ((h >>> 3) & 7) / 7, r = 1.1 + ((h >>> 7) & 7) / 7 * 1.6, a = ((h >>> 11) & 255) / 255 * Math.PI * 2 + tf * (0.16 + ((h >>> 2) & 3) * 0.02);
+      m.visible = true; const h = i * 7919 + 13, band = 0.5 + ((h >>> 3) & 7) / 7, r = 0.9 + band * 1.2, a = ((h >>> 11) & 255) / 255 * Math.PI * 2 + tf * (0.15 + 0.3 / r);
       const slot = v3(g.x + Math.cos(a) * r, g.y + lift - band - 0.6, g.z + Math.sin(a) * r), k = tf < 0 ? 0 : smooth(tf / 20) * (tf < life ? 1 : 0);
       const q = p.lerp(slot, k); m.position.set(q.x, tf > life ? Math.max(0, slot.y - (tf - life) * 0.5) : q.y, q.z); m.rotation.y = a * 2; m.rotation.z = k * Math.sin(tf * 0.3 + i);
     });
@@ -600,7 +844,7 @@ const CINE = [
   {t: 0.35, pos: [-2.9, 1.6, 2.6], look: [-0.7, 1.4, 0.15], fov: 44, ease: 'snap'}, {t: 0.68, pos: [-2.6, 1.55, 2.3], look: [-0.85, 1.42, 0.14], fov: 40, ease: 'in_out'},
   {t: 0.7, pos: [2.9, 1.6, 2.6], look: [0.7, 1.4, 0.15], fov: 44, ease: 'snap'}, {t: 1.03, pos: [2.6, 1.55, 2.3], look: [0.85, 1.42, 0.14], fov: 40, ease: 'in_out'},
   {t: 1.05, orbit: {deg: 100, radius: 3.0, from: -50, over: 0.35}, look: 'hands', fov: 50, ease: 'snap'},
-  {t: 1.4, pos: [0.55, 1.5, 3.2], look: 'hands', fov: 40, ease: 'snap'}, {t: 1.68, pos: [0.42, 1.45, 2.7], look: 'hands', fov: 34, ease: 'in_out'},
+  {t: 1.4, pos: [0.75, 1.55, 4.4], look: 'hands', fov: 38, ease: 'snap'}, {t: 1.68, pos: [0.6, 1.5, 3.9], look: 'hands', fov: 34, ease: 'in_out'},
   {t: 1.7, pos: [-22.0, 7.0, 2.0], look: [0.0, 2.0, 14.0], fov: 56, ease: 'snap'}, {t: 3.0, pos: [-22.0, 7.5, 12.0], look: [0.0, 1.6, 28.0], fov: 58, ease: 'in_out'},
   {t: 3.4, pos: [-22.0, 7.6, 13.0], look: [0.0, 1.6, 29.0], fov: 58, ease: 'linear'}];
 const POST = [{t: 0, lb: 0.12, sat: 0.6}, {t: 1.4, sat: 0.3}, {t: 3.0, lb: 0, sat: 1}];

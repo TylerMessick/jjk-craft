@@ -6,6 +6,8 @@ import com.tylermessick.jjkcraft.client.spell.Pal;
 import com.tylermessick.jjkcraft.client.spell.SpellKinds;
 import com.tylermessick.jjkcraft.entity.SpellFx;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 import static com.tylermessick.jjkcraft.client.spell.FxCanvas.argb;
@@ -14,7 +16,9 @@ import static com.tylermessick.jjkcraft.client.spell.limitless.LmDraw.*;
 /**
  * Limitless technique: client-only drawing (SpellKinds.register calls), run in client setup.
  * Every shape is authored: it has one centre or one path (the hands, the beam, the well's axis), its own timing, and the
- * technique palette. Nothing is scattered at random: seeded streaks follow spirals, cones and great circles.
+ * technique palette. Orbs are volumes (shaded sphere meshes, orbit ribbons, spikes), never flat discs or rings; nothing
+ * is scattered at random: seeded streaks follow spirals, cones and great circles. tools/preview/m2-limitless.html is a
+ * line-for-line port of this file, so tune there and keep the two in step.
  */
 public final class LimitlessKinds {
     private LimitlessKinds() {}
@@ -32,6 +36,146 @@ public final class LimitlessKinds {
         SpellKinds.register("purple_sphere", LimitlessKinds::purpleSphere);
         SpellKinds.register("purple_wake", LimitlessKinds::purpleWake);
         SpellKinds.register("lm_debris", LimitlessKinds::debrisTrail);
+    }
+
+    // ================================================================ orbs
+
+    /**
+     * Blue: a navy body with lighter bands winding round it, a luminous blue heart, a cyan limb, two orbit ribbons, and
+     * (with {@code swirl}) streaks spiralling inward with tiny debris converging on it.
+     */
+    static void blueOrb(FxCanvas c, Vec3 at, float r, float t, int seed, float alpha, float swirl) {
+        if (r <= 0.01f || alpha <= 0.01f) return;
+        Vec3 ax = rotate(unit(seed * 3 + 1).add(0, 1.6, 0).normalize(), UP, t * 0.03);
+        if (swirl > 0) blueStreaks(c, at, r, t, seed, alpha * swirl);
+        globe(c, Layer.GLOW, at, r * 1.16f, g(BLUE_DEEP, BLUE, 0f, 0.55f * alpha, 2.4f).bands(6, 3, 0.55f, -0.5f).noise(0.05f).axis(ax, t * 0.12f), t, seed);
+        globe(c, Layer.INK, at, r, g(BLUE_INK, BLUE_DEEP, 0.92f * alpha, 0.8f * alpha, 1.4f).bands(5, 4, 0.35f, -0.7f).noise(0.03f).axis(ax, t * 0.2f), t, seed + 1);
+        globe(c, Layer.HOT, at, r * 0.98f, g(BLUE_DEEP, BLUE_MID, 0.14f * alpha, 0.65f * alpha, 1.6f).bands(5, 4, 0.85f, -0.7f).noise(0.03f).axis(ax, t * 0.2f), t, seed + 1);
+        float pul = 1 + 0.1f * Mth.sin(t * 0.9f);
+        globe(c, Layer.HOT, at, r * 0.5f * pul, g(BLUE_MID, BLUE, 0.35f * alpha, 0f, 0.7f).grid(7, 12), t, seed + 2);
+        globe(c, Layer.HOT, at, r * 0.26f * pul, g(SIX, BLUE_MID, 0.7f * alpha, 0f, 0.8f).grid(6, 10), t, seed + 3);
+        for (int i = 0; i < 2; i++) {
+            Vec3 n = rotate(unit(seed * 5 + i * 11 + 4), ax, t * (0.05f + 0.03f * i));
+            orbit(c, Layer.HOT, at, r * (1.22f + 0.1f * i), n, t * (0.35f - 0.12f * i) + i * 2, 0.035f + 0.05f * r, SIX, BLUE, 0.7f * alpha, 0.25f * alpha, r);
+        }
+    }
+
+    static void blueStreaks(FxCanvas c, Vec3 at, float r, float t, int seed, float alpha) {
+        Vec3 ax = unit(seed * 9 + 5).add(0, 2, 0).normalize();
+        Vec3[] b0 = basis(ax);
+        for (int i = 0; i < 16; i++) {
+            float p = frac(hash(seed, i) + t / 22f), tilt = (hash(seed, i + 30) - 0.5f) * 1.6f;
+            Vec3 n = ax.add(b0[0].scale(tilt)).normalize();
+            Vec3[] b = basis(n);
+            float th0 = hash(seed, i + 60) * Mth.TWO_PI;
+            Vec3[] pts = new Vec3[10];
+            for (int j = 0; j < 10; j++) {
+                float pj = Math.max(0, p - j * 0.03f), rad = Mth.lerp(easeIn(pj), 3.1f, 1.0f) * r;
+                double th = th0 + 3.2 * pj + 2.2 * pj * pj;
+                pts[j] = at.add(b[0].scale(Math.cos(th) * rad)).add(b[1].scale(Math.sin(th) * rad));
+            }
+            float a = (float) Math.pow(Mth.sin(p * Mth.PI), 0.8) * 0.8f * alpha;
+            line(c, Layer.GLOW, pts, 0.025f + 0.06f * r, 0f, Pal.lerp(BLUE, SIX, p), BLUE_DEEP, a, 0f);
+            line(c, Layer.HOT, new Vec3[]{pts[0], pts[1], pts[2], pts[3]}, 0.012f + 0.03f * r, 0f, SIX, BLUE, a * 0.75f, 0f);
+        }
+        for (int i = 0; i < 12; i++) {
+            float p = frac(hash(seed, i + 300) + t / 16f);
+            Vec3 sw = rotate(unit(seed * 5 + i), UP, p * 2.2);
+            float rad = Mth.lerp(p * p, 3.4f, 1.0f) * r;
+            float s = (0.025f + 0.035f * hash(seed, i + 9)) * (0.6f + 0.6f * r) * (1 - 0.6f * p);
+            c.billboard(Layer.GLOW, at.add(sw.scale(rad)), s, i * 41 + t * 9, argb(0.85f * Mth.sin(p * Mth.PI) * alpha, DUST));
+        }
+    }
+
+    /**
+     * Red: a dark crimson outline, a plasma body, a bright crimson heart, outward spikes with dark outlines, heat
+     * shimmer rising off it and motes driven away.
+     */
+    static void redOrb(FxCanvas c, Vec3 at, float r, float t, int seed, float alpha) {
+        if (r <= 0.005f || alpha <= 0.01f) return;
+        Vec3 ax = rotate(unit(seed + 3), UP, t * 0.05);
+        Vec3[] vv = view(c, at);
+        for (int i = 0; i < 6; i++) {
+            float p = frac(hash(seed, i + 90) + t / 14f), x0 = (hash(seed, i + 91) - 0.5f) * 1.6f * r;
+            Vec3[] pts = new Vec3[7];
+            for (int j = 0; j < 7; j++) {
+                float u = j / 6f, y = r * (0.6f + 2.4f * (p * 0.7f + u * 0.5f));
+                float x = x0 * (1 + u) + Mth.sin(u * 7 + t * 0.6f + i) * 0.12f * r;
+                pts[j] = at.add(vv[0].scale(x)).add(vv[1].scale(y));
+            }
+            line(c, Layer.GLOW, pts, 0.05f * r + 0.02f, 0.01f, RED, RED_DARK, 0.28f * alpha * Mth.sin(p * Mth.PI), 0f);
+        }
+        globe(c, Layer.GLOW, at, r * 1.12f, g(RED_INK, RED_INK, 0f, 0.95f * alpha, 5f).noise(0.04f).axis(ax, t * 0.1f), t, seed);
+        globe(c, Layer.GLOW, at, r, g(RED, RED_DARK, 0.95f * alpha, 0.95f * alpha, 1.3f).bands(4, 3, 0.3f, 0.8f).noise(0.05f).axis(ax, t * 0.25f), t, seed + 1);
+        globe(c, Layer.HOT, at, r * 0.7f, g(RED_HOT, RED, 0.75f * alpha, 0f, 1f).grid(6, 10), t, seed + 2);
+        Vec3[][] sp = new Vec3[14][];
+        for (int i = 0; i < 14; i++) {
+            Vec3 d = rotate(unit(seed * 11 + i), ax, t * 0.12);
+            float len = r * (0.9f + hash(seed, i) * 1.4f) * (0.65f + 0.35f * Mth.sin(t * 0.9f + i * 1.7f));
+            sp[i] = new Vec3[]{at.add(d.scale(r * 0.8f)), at.add(d.scale(r * 0.95f + len))};
+        }
+        float sw = 0.05f + r * 0.2f;
+        for (Vec3[] s : sp) c.ribbon(Layer.GLOW, s[0], s[1], sw * 1.9f, 0f, argb(0.85f * alpha, RED_INK), argb(0f, RED_INK));
+        for (Vec3[] s : sp) c.ribbon(Layer.HOT, s[0], s[1], sw, 0f, argb(0.85f * alpha, RED_HOT), argb(0f, RED));
+        for (int i = 0; i < 12; i++) {
+            float p = frac(hash(seed, i + 40) + t / 10f);
+            Vec3 d = unit(seed * 3 + i + 77);
+            Vec3 q = at.add(d.scale(r * 1.05f + p * (0.4f + 2.6f * r)));
+            c.ribbon(Layer.HOT, q, q.add(d.scale(0.06f + 0.12f * p)), 0.03f, 0f, argb(0.75f * (1 - p) * alpha, RED_HOT), argb(0f, RED));
+        }
+    }
+
+    /**
+     * Purple: a churning violet mass with a dark torn outline, a lavender heart, blue and red filaments still twisting
+     * inside it, white noise (Design tab: purple always has white noise inside) and crackling arcs on its surface.
+     */
+    static void purpleMass(FxCanvas c, Vec3 at, float r, float t, int seed, float alpha) {
+        if (r <= 0.01f || alpha <= 0.01f) return;
+        Vec3 ax = rotate(new Vec3(0.3, 1, 0.2).normalize(), UP, t * 0.04);
+        globe(c, Layer.GLOW, at, r * 1.07f, g(PURPLE_INK, PURPLE_INK, 0f, 0.9f * alpha, 4.5f).noise(0.07f).grid(11, 20).axis(ax, t * 0.15f), t * 1.4f, seed);
+        globe(c, Layer.GLOW, at, r, g(PURPLE, PURPLE_DEEP, 0.9f * alpha, 0.95f * alpha, 1.4f).bands(3, 5, 0.4f, 1.1f).noise(0.06f).grid(11, 20).axis(ax, t * 0.3f), t * 1.4f, seed + 1);
+        globe(c, Layer.HOT, at, r * 0.96f, g(PURPLE_MID, PURPLE_LIGHT, 0f, 0.45f * alpha, 2.5f).bands(4, -3, 0.6f, -1.3f).noise(0.06f).grid(11, 20).axis(ax, -t * 0.2f), t * 1.4f, seed + 1);
+        globe(c, Layer.HOT, at, r * 0.55f * (1 + 0.06f * Mth.sin(t * 1.3f)), g(LAVENDER, PURPLE, 0.5f * alpha, 0f, 1f).grid(7, 12), t, seed + 2);
+        // blue and red filaments twisting inside
+        for (int k = 0; k < 4; k++) {
+            Vec3 n = rotate(unit(seed * 17 + k), ax, t * (0.12f + 0.05f * k) * (k % 2 == 1 ? -1 : 1));
+            Vec3[] b = basis(n);
+            float rr = r * (0.38f + 0.12f * k);
+            Vec3[] pts = new Vec3[17];
+            for (int j = 0; j <= 16; j++) {
+                double a = j / 16.0 * Math.PI * 1.6 + t * 0.35 * (k % 2 == 1 ? 1 : -1) + k;
+                double wv = Math.sin(a * 3 + t * 0.8 + k) * 0.25 * rr;
+                pts[j] = at.add(b[0].scale(Math.cos(a) * rr)).add(b[1].scale(Math.sin(a) * rr)).add(n.scale(wv));
+            }
+            boolean red = k % 2 == 1;
+            line(c, Layer.HOT, pts, 0.02f + 0.05f * r, 0.02f + 0.05f * r, red ? RED : BLUE_MID, red ? RED_HOT : SIX, 0f, 0.7f * alpha);
+        }
+        // white noise inside, re-seeded every tick
+        int tick = (int) t;
+        int specks = Math.min(70, 16 + (int) (r * 18));
+        for (int i = 0; i < specks; i++) {
+            Vec3 d = unit(tick * 977 + i * 31 + seed);
+            float rr = (float) Math.cbrt(hash(tick * 31 + i, seed)) * r * 0.85f;
+            float sz = (0.012f + 0.025f * hash(i, tick)) * Math.max(0.6f, r);
+            c.billboard(Layer.HOT, at.add(d.scale(rr)), sz, i * 37, argb(0.55f * hash(i + 7, tick) * alpha, 0xF2EEFF));
+        }
+        // crackling arcs on the near surface, re-seeded every 2 ticks
+        int slot = (int) (t / 2);
+        Vec3 vc = toCam(c, at);
+        for (int i = 0; i < 5; i++) {
+            Vec3 d = unit(slot * 131 + i * 7 + seed);
+            if (d.dot(vc) < 0.1) d = d.subtract(vc.scale(2 * d.dot(vc) - 0.2)).normalize();
+            Vec3[] bd = basis(d);
+            Vec3 tan = bd[hash(slot, i) < 0.5f ? 0 : 1];
+            Vec3[] pts = new Vec3[6];
+            for (int j = 0; j < 6; j++) {
+                Vec3 q = d.add(tan.scale((j - 2.5) * 0.14)).add(bd[1].scale((hash(slot * 7 + i, j) - 0.5) * 0.12)).normalize();
+                pts[j] = at.add(q.scale(r * (1.03f + 0.06f * hash(slot + i, j))));
+            }
+            float al = (0.5f + 0.5f * hash(slot, i + 3)) * alpha;
+            line(c, Layer.GLOW, pts, 0.06f + 0.04f * r, 0.06f + 0.04f * r, PURPLE_INK, PURPLE_INK, 0.6f * al, 0.6f * al);
+            line(c, Layer.HOT, pts, 0.025f + 0.02f * r, 0.025f + 0.02f * r, i % 2 == 1 ? SIX : LAVENDER, LAVENDER, 0.85f * al, 0.6f * al);
+        }
     }
 
     // ================================================================ Infinity
@@ -86,237 +230,217 @@ public final class LimitlessKinds {
         spaceGrid(c, Vec3.ZERO, c.fwd(), s, 0.28f * c.size() * (float) Math.exp(-t / 5f), 0.06f * (float) Math.exp(-t / 7f), 1.2f, a);
     }
 
-    /** On switch-on: the shell's grid of latitude and longitude lines shows in one band sweeping up, then is gone. */
+    /**
+     * On switch-on: a shimmer of bent light hugs the holder's outline (measured like the CE aura's silhouette) and one
+     * bright band sweeps up the body and over the head, then it is gone. Never drawn round the holder's own camera.
+     */
     static void infinityOn(SpellFx fx, FxCanvas c) {
-        float stop = c.size();
-        float rh = 0.32f + stop, rv = 0.92f + stop;
-        Vec3 ctr = new Vec3(0, 0.92, 0);
-        Vec3 rel = c.cam.subtract(ctr);
-        double inside = (rel.x * rel.x + rel.z * rel.z) / (rh * rh) + rel.y * rel.y / (rv * rv);
-        if (inside < 1.3) return; // never draw it around the camera
-        float p = clamp01(c.age / fx.life());
-        float band = -95 + 190 * easeOut(p);
-        float fade = clamp01((fx.life() - c.age) / 4f);
-        int merid = 12, par = 9, seg = 18;
-        for (int m = 0; m < merid; m++) {
-            double lon = m * Math.PI * 2 / merid + c.age * 0.02;
-            Vec3[] pts = new Vec3[seg + 1];
-            float[] al = new float[seg + 1];
-            for (int k = 0; k <= seg; k++) {
-                double lat = -Math.PI / 2 + Math.PI * k / seg;
-                pts[k] = ctr.add(Math.cos(lat) * Math.cos(lon) * rh, Math.sin(lat) * rv, Math.cos(lat) * Math.sin(lon) * rh);
-                float dl = (float) Math.toDegrees(lat) - band;
-                al[k] = 0.16f * fade * (float) Math.exp(-dl * dl / (2 * 18 * 18));
-            }
-            for (int k = 0; k < seg; k++) if (al[k] + al[k + 1] > 0.01f)
-                c.ribbon(Layer.GLOW, pts[k], pts[k + 1], 0.02f, 0.02f, argb(al[k], SIX), argb(al[k + 1], SIX));
-        }
-        for (int q = 1; q < par; q++) {
-            double lat = -Math.PI / 2 + Math.PI * q / par;
-            float dl = (float) Math.toDegrees(lat) - band;
-            float al = 0.18f * fade * (float) Math.exp(-dl * dl / (2 * 14 * 14));
-            if (al < 0.01f) continue;
-            Vec3 prev = null;
-            for (int k = 0; k <= 32; k++) {
-                double lon = k * Math.PI * 2 / 32;
-                Vec3 pnt = ctr.add(Math.cos(lat) * Math.cos(lon) * rh, Math.sin(lat) * rv, Math.cos(lat) * Math.sin(lon) * rh);
-                if (prev != null) c.ribbon(Layer.GLOW, prev, pnt, 0.02f, argb(al, k % 2 == 0 ? SIX : BLUE_MID));
-                prev = pnt;
+        float life = Math.max(1, fx.life());
+        float p = clamp01(c.age / life), fade = clamp01((life - c.age) / 5f) * clamp01(c.age / 1.5f);
+        if (fade <= 0.01f) return;
+        Entity holder = fx.follow();
+        float h = holder != null ? holder.getBbHeight() : 1.8f;
+        float yaw = holder instanceof LivingEntity le ? Mth.rotLerp(c.partial, le.yBodyRotO, le.yBodyRot) : -fx.aimYaw();
+        Vec3 eye = new Vec3(0, h * 0.9, 0);
+        if (c.cam.distanceToSqr(eye) < 0.36) return;
+        Vec3 vw = new Vec3(0, h * 0.5, 0).subtract(c.cam);
+        Vec3 side = new Vec3(vw.z, 0, -vw.x);
+        side = side.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : side.normalize();
+        Vec3 back = vw.normalize().scale(-0.2);
+        float t = c.age, ys = -0.15f + 1.3f * easeOut(p);
+        int n = 20;
+        for (int pass = 0; pass < 2; pass++) {
+            for (int sgn = -1; sgn <= 1; sgn += 2) {
+                for (int i = 0; i < n; i++) {
+                    float y0 = 0.02f + 0.92f * i / n, y1 = 0.02f + 0.92f * (i + 1) / n;
+                    float a0 = outlineBand(y0, ys, fade), a1 = outlineBand(y1, ys, fade);
+                    if (a0 + a1 < 0.01f) continue;
+                    if (pass == 0) {
+                        c.ribbon(Layer.GLOW, outlinePt(side, sgn, y0, 0.03f, h, yaw, t), outlinePt(side, sgn, y1, 0.03f, h, yaw, t), 0.16f, 0.16f,
+                                argb(a0 * 0.35f, BLUE_MID), argb(a1 * 0.35f, BLUE_MID));
+                    } else {
+                        c.ribbon(Layer.HOT, outlinePt(side, sgn, y0, 0, h, yaw, t), outlinePt(side, sgn, y1, 0, h, yaw, t), 0.03f, 0.03f,
+                                argb(a0 * 0.8f, SIX), argb(a1 * 0.8f, SIX));
+                    }
+                }
             }
         }
+        // over the head
+        float hy = 0.94f, hw = silhouette(hy, side, yaw) + 0.07f, ah = outlineBand(1.0f, ys, fade);
+        if (ah > 0.01f) {
+            Vec3[] arc = new Vec3[11];
+            for (int k = 0; k <= 10; k++) {
+                double a = Math.PI * k / 10;
+                arc[k] = side.scale(Math.cos(a) * hw).add(0, hy * h + Math.sin(a) * 0.16, 0);
+            }
+            line(c, Layer.GLOW, arc, 0.16f, 0.16f, BLUE_MID, BLUE_MID, ah * 0.35f, ah * 0.35f);
+            line(c, Layer.HOT, arc, 0.03f, 0.03f, SIX, SIX, ah * 0.8f, ah * 0.8f);
+        }
+        // ripples across the body at the band
+        for (int k = 0; k < 3; k++) {
+            float y = ys + (k - 1) * 0.035f;
+            if (y < 0.02f || y > 0.95f) continue;
+            float a = outlineBand(y, ys, fade) * 0.3f, w = silhouette(y, side, yaw) + 0.07f;
+            Vec3[] pts = new Vec3[9];
+            for (int j = 0; j <= 8; j++) {
+                float u = j / 8f * 2 - 1;
+                pts[j] = side.scale(u * w).add(0, y * h + 0.02f * Mth.sin(u * 9 + t * 1.4f + k), 0).add(back.scale(Math.sqrt(Math.max(0, 1 - u * u))));
+            }
+            line(c, Layer.GLOW, pts, 0.03f, 0.03f, SIX, SIX, a, a);
+        }
+        // glints riding the band on each side
+        if (ys >= 0 && ys <= 1) {
+            for (int sgn = -1; sgn <= 1; sgn += 2)
+                glint(c, outlinePt(side, sgn, Math.min(0.93f, ys), 0.02f, h, yaw, t), 0.18f, 0.03f, SIX, 0.7f * fade, 20 + t * 9 * sgn);
+        }
+    }
+
+    /** Alpha of the outline at height y: a faint whole outline plus the bright band at ys. */
+    private static float outlineBand(float y, float ys, float fade) {
+        float d = y - ys;
+        return (0.10f * fade + 0.75f * (float) Math.exp(-d * d / (2 * 0.06f * 0.06f))) * fade;
+    }
+
+    private static Vec3 outlinePt(Vec3 side, int sgn, float y, float off, float h, float yaw, float t) {
+        float hw = silhouette(y, side, yaw) + 0.07f + off + 0.02f * Mth.sin(y * 23 + t * 1.1f + sgn);
+        return side.scale(sgn * hw).add(0, y * h, 0);
     }
 
     // ================================================================ Blue
 
-    /** Blink: space pinches shut where the caster stood, a folded seam runs to where they reappear. */
+    /** Space pinching shut: streaks on a sphere collapse into {@code at} as k runs 0 to 1, twisting as they go. */
+    static void pinch(FxCanvas c, Vec3 at, float R, float k, float t, int seed, float alpha) {
+        if (alpha <= 0.01f) return;
+        for (int i = 0; i < 18; i++) {
+            Vec3 d = unit(seed * 13 + i), ax = unit(seed * 13 + i + 50);
+            Vec3[] pts = new Vec3[6];
+            for (int j = 0; j < 6; j++) {
+                float kk = clamp01(k - j * 0.05f), rad = R * (1 - easeIn(kk)) * (1 + j * 0.12f) + 0.04f;
+                pts[j] = at.add(rotate(d, ax, kk * 1.6f + j * 0.1f).scale(rad));
+            }
+            line(c, Layer.GLOW, pts, 0.09f, 0.02f, BLUE_MID, BLUE_DEEP, 0.55f * alpha, 0f);
+            line(c, Layer.HOT, new Vec3[]{pts[0], pts[1], pts[2]}, 0.035f, 0.01f, SIX, BLUE, 0.85f * alpha, 0f);
+        }
+    }
+
+    /**
+     * Blink: space pinches shut round where the caster stood, a compressed after-image line with speed lines runs to
+     * where they reappear, and space pinches in round them there.
+     */
     static void blueFold(SpellFx fx, FxCanvas c) {
-        float t = c.age;
+        float t = c.age, life = Math.max(1, fx.life());
         Vec3 tgt = fx.target();
         Vec3 end = tgt == null ? c.fwd().scale(8) : tgt.subtract(c.world);
         Vec3 d = end.lengthSqr() < 1e-4 ? c.fwd() : end.normalize();
         Vec3[] b = basis(d);
         int seed = fx.getId();
-        // pinch at the start: streaks wind inward on the plane across the path
-        if (t < 8) {
-            float k = clamp01(t / 6f);
-            float fade = 1 - clamp01((t - 5) / 3f);
-            float R = 1.5f * (1 - easeIn(k)) + 0.05f;
-            for (int i = 0; i < 14; i++) {
-                double th = i * Math.PI * 2 / 14 + t * 0.45 + hash(seed, i) * 0.3;
-                Vec3[] pts = new Vec3[6];
-                for (int j = 0; j < 6; j++) {
-                    double a = th - j * 0.16;
-                    double r = R * (1 + j * 0.14);
-                    pts[j] = b[0].scale(Math.cos(a) * r).add(b[1].scale(Math.sin(a) * r)).add(d.scale(-j * 0.05));
-                }
-                line(c, Layer.GLOW, pts, 0.03f, 0.09f, SIX, BLUE, 0.8f * fade, 0f);
-            }
-            if (!camInside(c, Vec3.ZERO, 1.0))
-                singularity(c, Vec3.ZERO, 0.32f * (1 - k) + 0.02f, BLUE_INK, BLUE, SIX, fade, t, seed);
+        if (t < 9 && !camInside(c, Vec3.ZERO, 1.0)) {
+            float k = clamp01(t / 6f), fade = 1 - clamp01((t - 6) / 3f);
+            pinch(c, Vec3.ZERO, 1.7f, k, t, seed, fade);
+            blueOrb(c, Vec3.ZERO, 0.36f * (1 - easeIn(k)) + 0.03f, t, seed, fade, 0);
+            if (t > 5 && t < 8) glint(c, Vec3.ZERO, 0.9f * (1 - (t - 5) / 3f), 0.05f, SIX, 0.8f, 30);
         }
-        // the seam: a thin compressed line with two strands wound round it, gone in half a second
-        if (t < 11) {
-            float a = 1 - clamp01(t / 10f);
-            int n = 20;
+        if (t < life) {
+            float a = 1 - smooth(t / life), head = Math.min(1, (t + 1) / 2f);
+            int n = 16;
             Vec3[] core = new Vec3[n + 1];
-            for (int k = 0; k <= n; k++) core[k] = end.scale(k / (float) n);
-            line(c, Layer.HOT, core, 0.06f * a, 0.03f * a, SIX, SIX, 0.6f * a, 0.35f * a);
-            for (int s = 0; s < 2; s++) {
-                Vec3[] h = new Vec3[n + 1];
-                for (int k = 0; k <= n; k++) {
-                    float u = k / (float) n;
-                    double ph = u * 9 + s * Math.PI + t * 0.6;
-                    float rad = 0.28f * Mth.sin(u * Mth.PI) * a;
-                    h[k] = core[k].add(b[0].scale(Math.cos(ph) * rad)).add(b[1].scale(Math.sin(ph) * rad));
-                }
-                line(c, Layer.GLOW, h, 0.05f, 0.05f, BLUE, BLUE_MID, 0.55f * a, 0.55f * a);
+            for (int k = 0; k <= n; k++) core[k] = end.scale(head * k / n);
+            line(c, Layer.GLOW, core, 0.55f * a, 0.35f * a, BLUE_DEEP, BLUE, 0.4f * a, 0.3f * a);
+            line(c, Layer.HOT, core, 0.11f * a, 0.08f * a, SIX, SIX, 0.8f * a, 0.65f * a);
+            for (int s = 0; s < 8; s++) {
+                double ang = s * Math.PI * 2 / 8 + hash(seed, s) * 0.5;
+                Vec3 q = b[0].scale(Math.cos(ang)).add(b[1].scale(Math.sin(ang))).scale(0.25f + 0.2f * hash(seed, s + 8));
+                float u0 = hash(seed, s + 16) * 0.5f, u1 = Math.min(1, u0 + 0.3f + 0.2f * hash(seed, s + 24));
+                c.ribbon(Layer.HOT, end.scale(u0 * head).add(q), end.scale(u1 * head).add(q), 0f, 0.05f * a, argb(0f, BLUE), argb(0.6f * a, SIX));
             }
         }
-        // the release where they reappear (skipped in their own first-person view)
-        if (t > 1 && t < 11 && !camInside(c, end, 1.3)) {
-            float k = (t - 1) / 10f;
-            float r = 0.3f * Mth.sin(k * Mth.PI);
-            singularity(c, end, r, BLUE_INK, BLUE, SIX, 1 - k * 0.5f, t, seed + 1);
-            for (int i = 0; i < 10; i++) {
-                double th = i * Math.PI * 2 / 10 - t * 0.3;
-                float r0 = 0.25f + 1.2f * easeOut(k), r1 = r0 + 0.5f * (1 - k);
-                Vec3 u = b[0].scale(Math.cos(th)).add(b[1].scale(Math.sin(th)));
-                c.ribbon(Layer.GLOW, end.add(u.scale(r0)), end.add(u.scale(r1)), 0.06f * (1 - k), 0.0f, argb(0.7f * (1 - k), SIX), argb(0f, BLUE));
-            }
+        if (t < 10 && !camInside(c, end, 1.3)) {
+            float k = clamp01((t - 0.5f) / 6f), fade = clamp01(t / 1.5f) * (1 - clamp01((t - 7) / 3f));
+            pinch(c, end, 1.5f, k, t, seed + 3, fade);
+            blueOrb(c, end, 0.3f * Mth.sin(Math.min(1, t / 8f) * Mth.PI) + 0.02f, t, seed + 1, fade, 0);
         }
     }
 
-    /**
-     * Blue's core: a dense singularity with an accretion of streaks winding inward on a tilted disc (a few on their own
-     * planes), dust drawn straight in, and faint bent-light arcs. Grows in over 6 ticks, implodes over the last 6.
-     * size = scale, len = the field radius.
-     */
+    /** Blue's pull point: a Blue orb with its inward swirl; grows in over 6 ticks, implodes over the last 6. size = scale. */
     static void blueCore(SpellFx fx, FxCanvas c) {
         float t = c.age, life = Math.max(1, fx.life());
-        float grow = easeOut3(t / 6f);
-        float end = clamp01((life - t) / 6f);
+        float grow = easeOut3(t / 6f), end = clamp01((life - t) / 6f);
         float s = c.size() * grow * (0.15f + 0.85f * end);
-        float reach = c.len() / 5f;
-        int seed = fx.getId();
         if (s <= 0.01f) return;
-        blueSwirl(c, Vec3.ZERO, s, reach, t, seed, 22, end, 1f);
-        singularity(c, Vec3.ZERO, 0.34f * s, BLUE_INK, BLUE, SIX, 1f, t, seed);
-        if (t > life - 3) disk(c, Layer.HOT, Vec3.ZERO, 0.6f * (life - t) / 3f, argb(0.5f, SIX), 16);
-    }
-
-    /** Inward-winding accretion streaks, dust and bent-light arcs around a Blue centre. */
-    static void blueSwirl(FxCanvas c, Vec3 at, float s, float reach, float t, int seed, int n, float alpha, float speed) {
-        Vec3 fw = flatFwd(c);
-        Vec3 tilt = new Vec3(0, 1, 0).scale(Math.cos(Math.toRadians(62))).add(fw.scale(-Math.sin(Math.toRadians(62))));
-        Vec3 disc = rotate(tilt, new Vec3(0, 1, 0), t * 0.02);
-        for (int i = 0; i < n; i++) {
-            Vec3 nrm = hash(seed, i * 3) < 0.68f ? disc : unit(seed * 17 + i);
-            Vec3[] b = basis(nrm);
-            float h0 = hash(seed, i), h1 = hash(seed, i + 100);
-            float p = frac(h0 + t * speed / 26f);
-            int k = 7;
-            Vec3[] pts = new Vec3[k];
-            for (int j = 0; j < k; j++) {
-                float pj = Math.max(0, p - j * 0.02f);
-                float r = Mth.lerp(easeIn(pj), 2.6f, 0.36f) * s * reach;
-                double th = h1 * Math.PI * 2 + 3.4 * pj + 1.6 * pj * pj;
-                pts[j] = at.add(b[0].scale(Math.cos(th) * r)).add(b[1].scale(Math.sin(th) * r));
-            }
-            float a = (float) Math.pow(Mth.sin(p * Mth.PI), 0.7) * 0.85f * alpha;
-            int head = Pal.lerp(BLUE, SIX, p);
-            line(c, Layer.GLOW, pts, 0.03f + 0.07f * (1 - p) * s, 0.01f, head, BLUE_DEEP, a, 0f);
-            if (p > 0.55f) line(c, Layer.HOT, new Vec3[]{pts[0], pts[1], pts[2]}, 0.025f * s, 0.005f, SIX, BLUE, a * 0.8f, 0f);
-        }
-        // dust drawn straight in
-        for (int i = 0; i < 26; i++) {
-            float p = frac(hash(seed, i + 300) + t * speed / 18f);
-            Vec3 dir = unit(seed * 5 + i);
-            float r = Mth.lerp(p * p, 3.2f, 0.3f) * s * reach;
-            Vec3 q = at.add(dir.scale(r));
-            Vec3 q2 = at.add(dir.scale(r + 0.12f * s + 0.25f * p * s));
-            c.ribbon(Layer.HOT, q, q2, 0.03f, 0.0f, argb(0.55f * Mth.sin(p * Mth.PI) * alpha, SIX), argb(0f, BLUE));
-        }
-        // light bending round it: three short arcs in the view plane
-        Vec3[] v = view(c, at);
-        for (int i = 0; i < 3; i++) {
-            double a0 = i * 2.1 + t * 0.05;
-            float r = (0.62f + 0.12f * i) * s;
-            Vec3[] arc = new Vec3[8];
-            for (int j = 0; j < 8; j++) {
-                double a = a0 + j * 0.16;
-                arc[j] = at.add(v[0].scale(Math.cos(a) * r)).add(v[1].scale(Math.sin(a) * r));
-            }
-            line(c, Layer.GLOW, arc, 0.012f * s + 0.01f, 0.012f * s + 0.01f, BLUE_MID, SIX, 0f, 0.35f * alpha);
-        }
+        blueOrb(c, Vec3.ZERO, 0.55f * s, t, fx.getId(), 1f, 1f);
+        if (t > life - 3) glint(c, Vec3.ZERO, 1.2f * (life - t) / 3f, 0.06f, SIX, 0.8f, 45);
     }
 
     // ================================================================ Maximum Blue
 
     /**
-     * Maximum Blue, drawn from the well's ground point: the core rises to {@code len}; a funnel of streaks winds up from
-     * the ground (each starts on the real surface) into it; dashed pull lines run inward along the terrain; a faint
-     * twisting column shows the churn. The last 12 ticks speed everything up and crush it into the core.
+     * Maximum Blue, drawn from the well's ground point: the core (a big Blue orb) rises to {@code len}; six spiral arms
+     * wind up from the ground into it, turning the way the debris and the caught mobs orbit, with streaks riding them;
+     * dashed pull lines run inward along the terrain. The last 12 ticks speed everything up and crush it into the core.
      */
     static void maximumBlue(SpellFx fx, FxCanvas c) {
         float t = c.age, life = Math.max(1, fx.life());
         float R = c.size(), lift = c.len();
         int seed = fx.getId();
-        float rise = easeOut3(t / 10f);
-        float end = clamp01((life - t) / 12f);
-        float speed = 1 + (1 - end) * 1.5f;
+        float rise = easeOut3(t / 10f), end = clamp01((life - t) / 12f);
+        float speed = 1 + (1 - end) * 1.5f, in = clamp01(t / 4f);
         Vec3 core = new Vec3(0, lift * rise, 0);
-        float in = clamp01(t / 4f);
-
-        // ground pull lines, dashed, flowing inward and hugging the terrain
-        for (int i = 0; i < 18; i++) {
-            double ang = i * Math.PI * 2 / 18 + hash(seed, i) * 0.2;
+        for (int i = 0; i < 16; i++) {
+            double ang = i * Math.PI * 2 / 16 + hash(seed, i) * 0.2;
             Vec3 dir = new Vec3(Math.cos(ang), 0, Math.sin(ang));
             for (int j = 0; j < 3; j++) {
                 float q = frac(hash(seed, i * 7 + j) + j / 3f + t * speed / 22f);
                 float d0 = Mth.lerp(q, R, 0.9f), d1 = d0 + 0.7f * (1 - q * 0.6f);
-                Vec3 a = c.onGround(dir.scale(d0), 0.06f), b = c.onGround(dir.scale(d1), 0.06f);
                 float al = 0.42f * Mth.sin(q * Mth.PI) * in * end;
-                c.ribbon(Layer.GLOW, a, b, 0.07f, 0.03f, argb(al, SIX), argb(al * 0.3f, BLUE));
+                c.ribbon(Layer.GLOW, c.onGround(dir.scale(d0), 0.06f), c.onGround(dir.scale(d1), 0.06f), 0.07f, 0.03f, argb(al, SIX), argb(al * 0.3f, BLUE));
             }
         }
-        // the funnel
-        int n = 34;
-        for (int i = 0; i < n; i++) {
-            float h0 = hash(seed, i + 50), h1 = hash(seed, i + 90);
-            float p = frac(h0 + t * speed / 30f);
-            float r0 = R * (0.7f + 0.3f * hash(seed, i + 130));
-            int k = 8;
-            Vec3[] pts = new Vec3[k];
-            for (int j = 0; j < k; j++) {
-                float pj = Math.max(0, p - j * 0.022f);
-                float r = Mth.lerp(easeIn(pj), r0, 0.5f + 0.3f * rise);
-                double th = h1 * Math.PI * 2 + 5.0 * pj + t * 0.05;
-                Vec3 flat = new Vec3(Math.cos(th) * r, 0, Math.sin(th) * r);
-                float gy = c.groundDy(flat) + 0.1f;
-                float y = Mth.lerp((float) Math.pow(pj, 1.3), gy, (float) core.y);
-                pts[j] = new Vec3(flat.x, y, flat.z);
+        // the vortex arms
+        int arms = 6, m = 22;
+        Vec3[][] pts = new Vec3[arms][m + 1];
+        float[][] al = new float[arms][m + 1];
+        for (int i = 0; i < arms; i++) {
+            for (int j = 0; j <= m; j++) {
+                float u = j / (float) m;
+                float rad = Mth.lerp((float) Math.pow(u, 0.8), R * 0.92f, 0.9f * (0.4f + 0.6f * end));
+                double th = i * Math.PI * 2 / arms + u * 4.2 + t * 0.16 * speed;
+                Vec3 flat = new Vec3(Math.cos(th) * rad, 0, Math.sin(th) * rad);
+                double gy = c.onGround(flat, 0.12f).y;
+                pts[i][j] = new Vec3(flat.x, Mth.lerp((float) Math.pow(u, 1.5), (float) gy, (float) core.y), flat.z);
+                al[i][j] = Mth.sin(Mth.PI * Math.min(1, u * 1.15f)) * in;
             }
-            float a = Mth.sin(p * Mth.PI) * 0.8f * in;
-            int head = Pal.lerp(BLUE_DEEP, SIX, p);
-            line(c, Layer.GLOW, pts, 0.05f + 0.12f * (1 - p), 0.02f, head, BLUE_DEEP, a, 0f);
-            if (p > 0.6f) line(c, Layer.HOT, new Vec3[]{pts[0], pts[1], pts[2]}, 0.04f, 0.01f, SIX, BLUE, a * 0.7f, 0f);
         }
-        // the churning column
-        for (int i = 0; i < 5; i++) {
-            Vec3[] col = new Vec3[10];
-            for (int j = 0; j < 10; j++) {
-                float y = (float) (core.y + 1.4f) * j / 9f;
-                double th = i * Math.PI * 2 / 5 + y * 0.7 - t * 0.14 * speed;
-                float r = (1.7f + 0.3f * Mth.sin(y * 1.3f + t * 0.1f + i)) * (0.4f + 0.6f * end);
-                col[j] = new Vec3(Math.cos(th) * r, y, Math.sin(th) * r);
+        for (int i = 0; i < arms; i++) {
+            for (int j = 0; j < m; j++) {
+                float u = j / (float) m, u1 = (j + 1) / (float) m;
+                int col = Pal.lerp(BLUE_DEEP, BLUE_MID, u);
+                c.ribbon(Layer.GLOW, pts[i][j], pts[i][j + 1], 0.42f * (1 - 0.5f * u), 0.42f * (1 - 0.5f * u1), argb(0.3f * al[i][j], col), argb(0.3f * al[i][j + 1], col));
             }
-            line(c, Layer.GLOW, col, 0.45f, 0.25f, BLUE_DEEP, BLUE_MID, 0.10f * in, 0.03f * in);
         }
-        // the core
-        float cs = (0.9f + 0.15f * Mth.sin(t * 0.5f)) * (0.2f + 0.8f * end) * easeOut3(t / 6f);
-        blueSwirl(c, core, cs, 1.1f, t, seed + 7, 18, end, speed);
-        singularity(c, core, 0.6f * cs, BLUE_INK, BLUE, SIX, 1f, t, seed);
-        if (t > life - 4) disk(c, Layer.HOT, core, 1.2f * (life - t) / 4f, argb(0.55f, SIX), 20);
+        for (int i = 0; i < arms; i++) {
+            for (int j = 0; j < m; j++) {
+                int col = Pal.lerp(BLUE, SIX, j / (float) m);
+                c.ribbon(Layer.HOT, pts[i][j], pts[i][j + 1], 0.07f, 0.07f, argb(0.55f * al[i][j], col), argb(0.55f * al[i][j + 1], col));
+            }
+        }
+        // streaks riding the funnel
+        for (int i = 0; i < 20; i++) {
+            float p = frac(hash(seed, i + 50) + t * speed / 26f);
+            float th0 = hash(seed, i + 90) * Mth.TWO_PI, r0 = R * (0.75f + 0.2f * hash(seed, i + 130));
+            Vec3[] s = new Vec3[6];
+            for (int j = 0; j < 6; j++) {
+                float pj = Math.max(0, p - j * 0.025f);
+                float rad = Mth.lerp((float) Math.pow(pj, 0.8), r0, 0.9f);
+                double th = th0 + pj * 4.2 + t * 0.16 * speed;
+                Vec3 flat = new Vec3(Math.cos(th) * rad, 0, Math.sin(th) * rad);
+                double gy = c.onGround(flat, 0.15f).y;
+                s[j] = new Vec3(flat.x, Mth.lerp((float) Math.pow(pj, 1.5), (float) gy, (float) core.y), flat.z);
+            }
+            line(c, Layer.HOT, s, 0.06f, 0f, SIX, BLUE, Mth.sin(p * Mth.PI) * 0.8f * in, 0f);
+        }
+        float cs = (1.0f + 0.08f * Mth.sin(t * 0.5f)) * (0.2f + 0.8f * end) * easeOut3(t / 6f);
+        blueOrb(c, core, 1.05f * cs, t, seed, 1f, 1f);
+        if (t > life - 4) glint(c, core, 2.4f * (life - t) / 4f, 0.1f, SIX, 0.8f, 30);
     }
 
     // ================================================================ Red
@@ -343,28 +467,6 @@ public final class LimitlessKinds {
         return body(c, Mth.lerp(u, a[1], b[1]), Mth.lerp(u, a[2], b[2]), Mth.lerp(u, a[3], b[3]));
     }
 
-    /** A crimson repulsion orb: hot core, shells, spikes pushing out, motes driven away. */
-    static void redOrb(FxCanvas c, Vec3 at, float r, float t, int seed, float alpha) {
-        if (r <= 0.005f) return;
-        disk(c, Layer.GLOW, at, r * 3.4f, argb(0.14f * alpha, RED_DARK), 18);
-        disk(c, Layer.GLOW, at, r * 2.0f, argb(0.32f * alpha, RED), 18);
-        disk(c, Layer.GLOW, at, r * 1.3f, argb(0.6f * alpha, RED), 18);
-        disk(c, Layer.HOT, at, r * 0.55f, argb(0.8f * alpha, 0xFF6A78), 16);
-        Vec3 ax = unit(seed + 3);
-        for (int i = 0; i < 12; i++) {
-            Vec3 d = rotate(unit(seed * 11 + i), ax, t * 0.15);
-            float len = r * (1.5f + hash(seed, i) * 1.1f) * (0.6f + 0.4f * Mth.sin(t * 0.9f + i * 1.7f));
-            c.ribbon(Layer.HOT, at.add(d.scale(r * 0.85f)), at.add(d.scale(r * 0.85f + len)), 0.035f + r * 0.08f, 0f,
-                    argb(0.75f * alpha, RED_HOT), argb(0f, RED));
-        }
-        for (int i = 0; i < 14; i++) {
-            float p = frac(hash(seed, i + 40) + t / 10f);
-            Vec3 d = unit(seed * 3 + i + 77);
-            Vec3 q = at.add(d.scale(r + p * (0.5f + 3 * r)));
-            c.ribbon(Layer.HOT, q, q.add(d.scale(0.08f + 0.1f * p)), 0.025f, 0f, argb(0.7f * (1 - p) * alpha, RED_HOT), argb(0f, RED));
-        }
-    }
-
     /** Red charging at the drawn-back fingertips; style 1 = released, the orb rides the thrust in. */
     static void redCharge(SpellFx fx, FxCanvas c) {
         float t = c.age;
@@ -374,65 +476,85 @@ public final class LimitlessKinds {
         if (!released && t > chargeT) hand = redHand(c, chargeT); // held at full charge until the thrust
         float grow = easeOut(t / chargeT);
         float pulse = 1 + 0.08f * Mth.sin(t * (0.6f + t * 0.06f));
-        float r = (0.05f + 0.2f * grow) * pulse;
+        float r = (0.06f + 0.26f * grow) * pulse;
         if (released && t > chargeT) r *= 1 - clamp01((t - chargeT) / 3f) * 0.5f;
         redOrb(c, hand, r, t, fx.getId(), clamp01(t / 2f));
         // the anticipation glint as the charge tops out
         float g = clamp01(1 - Math.abs(t - (chargeT - 1)) / 4f);
-        glint(c, hand, 0.25f + 0.7f * g, 0.035f, RED_HOT, 0.8f * g, 20 + t * 3);
+        glint(c, hand, 0.3f + 0.9f * g, 0.045f, RED_HOT, 0.8f * g, 20 + t * 3);
+    }
+
+    /** A cone shell along {@code f}, apex at {@code apex} and opening backward, shaded brighter where seen edge-on. */
+    static void coneShell(FxCanvas c, Vec3 apex, Vec3 f, float len, float rad, float alpha, float t, float seed) {
+        Vec3[] b = basis(f);
+        int seg = 16, rings = 4;
+        Vec3 vc = toCam(c, apex.subtract(f.scale(len * 0.5f)));
+        Vec3[][] P = new Vec3[rings + 1][seg + 1];
+        for (int i = 0; i <= rings; i++) {
+            float u = i / (float) rings;
+            for (int j = 0; j <= seg; j++) {
+                double a = j * Math.PI * 2 / seg + seed;
+                Vec3 q = b[0].scale(Math.cos(a)).add(b[1].scale(Math.sin(a)));
+                P[i][j] = apex.subtract(f.scale(len * u)).add(q.scale(rad * Math.pow(u, 0.75) * (1 + 0.06 * Math.sin(a * 3 + t))));
+            }
+        }
+        for (int i = 0; i < rings; i++) {
+            float u = (i + 0.5f) / rings;
+            int col = Pal.lerp(RED, RED_DARK, u);
+            for (int j = 0; j < seg; j++) {
+                double a = (j + 0.5) * Math.PI * 2 / seg + seed;
+                Vec3 q = b[0].scale(Math.cos(a)).add(b[1].scale(Math.sin(a)));
+                Vec3 nrm = q.scale(len).add(f.scale(rad)).normalize();
+                float rim = 1 - (float) Math.abs(nrm.dot(vc));
+                float al = alpha * (0.2f + 0.8f * rim * rim) * Mth.sin(Mth.PI * Math.min(1, u * 1.2f + 0.1f));
+                if (al > 0.004f) c.quad(Layer.GLOW, P[i][j], P[i][j + 1], P[i + 1][j + 1], P[i + 1][j], argb(al, col));
+            }
+        }
     }
 
     /**
-     * Red fired: a crimson lance from the fingertips (len blocks along the aim), two dark strands twisting round it,
-     * conical pressure waves flaring back along the path as the front passes, dust shoved outward, and a burst of
-     * repulsion spikes where it stops. size = radius.
+     * Red fired: a crimson lance from the fingertips (len blocks along the aim) with a dark outline and a hot core, two
+     * dark strands twisting round it, a spiked head riding the front, cone-shaped pressure shells flaring back along the
+     * path as the front passes, dust shoved outward, and a swelling burst of spikes where it stops. size = radius.
      */
     static void redBeam(SpellFx fx, FxCanvas c) {
         float t = c.age, L = Math.max(1, c.len()), r = c.size();
         int seed = fx.getId();
         Vec3 f = c.fwd(), ux = c.right(), uy = c.up();
-        float vis = 1 - smooth((t - 4) / 9f);
-        float w = (t < 1.5f ? Mth.lerp(t / 1.5f, 1.6f, 1f) : 1f) * (1 - 0.6f * smooth((t - 3) / 9f));
+        float vis = 1 - smooth((t - 5) / 9f);
+        float w = (t < 1.5f ? Mth.lerp(t / 1.5f, 1.6f, 1f) : 1f) * (1 - 0.55f * smooth((t - 4) / 9f));
         float front = L * smooth(t / 4f) + 0.01f;
         float reach = Math.min(L, front * 1.3f + 1);
+        for (float st = 2.5f; st <= L; st += 3.5f) {
+            float la = t - 4 * smooth(st / L) * 0.9f;
+            if (la < 0 || la > 8) continue;
+            float e = la / 8f;
+            coneShell(c, f.scale(st + 0.4f), f, (1.0f + 2.2f * easeOut(e)) * r, (0.7f + 2.0f * easeOut(e)) * r, 0.55f * (float) Math.pow(1 - e, 1.3), t, st);
+        }
         if (vis > 0.01f) {
             int n = Math.max(2, (int) (reach / 1.5f));
             Vec3[] axis = new Vec3[n + 1];
-            for (int i = 0; i <= n; i++) axis[i] = f.scale(reach * i / n);
-            for (int i = 0; i < n; i++) {
-                float d0 = reach * i / n, d1 = reach * (i + 1) / n;
-                float k0 = Math.min(1, d0 / 1.2f + 0.15f), k1 = Math.min(1, d1 / 1.2f + 0.15f);
-                c.ribbon(Layer.GLOW, axis[i], axis[i + 1], 1.5f * r * w * k0, 1.5f * r * w * k1, argb(0.30f * vis, RED_DARK), argb(0.30f * vis, RED_DARK));
-                c.ribbon(Layer.GLOW, axis[i], axis[i + 1], 0.75f * r * w * k0, 0.75f * r * w * k1, argb(0.65f * vis, RED), argb(0.65f * vis, RED));
-                c.ribbon(Layer.HOT, axis[i], axis[i + 1], 0.24f * r * w * k0, 0.24f * r * w * k1, argb(0.85f * vis, RED_HOT), argb(0.85f * vis, RED_HOT));
+            float[] k = new float[n + 1];
+            for (int i = 0; i <= n; i++) {
+                axis[i] = f.scale(reach * i / n);
+                k[i] = Math.min(1, reach * i / n / 1.2f + 0.15f) * r * w;
             }
+            for (int i = 0; i < n; i++) c.ribbon(Layer.GLOW, axis[i], axis[i + 1], 2.2f * k[i], 2.2f * k[i + 1], argb(0.22f * vis, RED_DARK), argb(0.22f * vis, RED_DARK));
+            for (int i = 0; i < n; i++) c.ribbon(Layer.GLOW, axis[i], axis[i + 1], 1.15f * k[i], 1.15f * k[i + 1], argb(0.9f * vis, RED_INK), argb(0.9f * vis, RED_INK));
+            for (int i = 0; i < n; i++) c.ribbon(Layer.GLOW, axis[i], axis[i + 1], 0.85f * k[i], 0.85f * k[i + 1], argb(0.97f * vis, RED), argb(0.97f * vis, RED));
             for (int s = 0; s < 2; s++) {
                 int m = Math.max(4, (int) (reach * 2));
                 Vec3[] h = new Vec3[m + 1];
                 for (int i = 0; i <= m; i++) {
                     float d = reach * i / m;
                     double ph = d * 2.1 + t * 0.9 + s * Math.PI;
-                    float rad = 0.55f * r * w * Math.min(1, d / 1.5f);
+                    float rad = 0.5f * r * w * Math.min(1, d / 1.5f);
                     h[i] = f.scale(d).add(ux.scale(Math.cos(ph) * rad)).add(uy.scale(Math.sin(ph) * rad));
                 }
-                line(c, Layer.GLOW, h, 0.09f, 0.09f, RED_DARK, RED, 0.55f * vis, 0.55f * vis);
+                line(c, Layer.GLOW, h, 0.1f, 0.1f, RED_INK, RED_DARK, 0.7f * vis, 0.7f * vis);
             }
-        }
-        // pressure cones, one every 3 blocks, flaring back toward the caster as the front passes
-        for (float st = 2; st <= L; st += 3) {
-            float la = t - 4 * smooth(st / L) * 0.9f;
-            if (la < 0 || la > 7) continue;
-            float e = la / 7f;
-            Vec3 ctr = f.scale(st);
-            int spokes = 10;
-            float a = (float) Math.pow(1 - e, 1.5) * 0.7f;
-            for (int j = 0; j < spokes; j++) {
-                double ang = j * Math.PI * 2 / spokes + st * 0.3;
-                Vec3 q = ux.scale(Math.cos(ang)).add(uy.scale(Math.sin(ang)));
-                Vec3 p0 = ctr.add(q.scale(0.4f * r));
-                Vec3 p1 = ctr.subtract(f.scale((0.8f + 1.6f * e) * r)).add(q.scale((0.7f + 1.9f * e) * r));
-                c.ribbon(Layer.GLOW, p0, p1, 0.12f * (1 - e) + 0.03f, 0.01f, argb(a, RED), argb(0f, RED_DARK));
-            }
+            for (int i = 0; i < n; i++) c.ribbon(Layer.HOT, axis[i], axis[i + 1], 0.32f * k[i], 0.32f * k[i + 1], argb(0.8f * vis, RED_HOT), argb(0.8f * vis, RED_HOT));
+            if (front < L) redOrb(c, f.scale(front), 0.6f * r, t, seed + 4, 1f);
         }
         // dust shoved out from the path
         for (int i = 0; i < 22; i++) {
@@ -446,20 +568,20 @@ public final class LimitlessKinds {
             c.ribbon(Layer.GLOW, base.add(q.scale(r * (0.7f + 2.0f * easeOut(e)))), base.add(q.scale(r * (1.0f + 2.6f * easeOut(e)))),
                     0.06f, 0.0f, argb(0.45f * (1 - e), 0xF0C8CC), argb(0f, RED));
         }
-        // muzzle flash and the burst where it stops
-        if (t < 3) disk(c, Layer.HOT, Vec3.ZERO, r * 0.7f * (1 - t / 3f), argb(0.7f, RED_HOT), 14);
+        // muzzle
+        if (t < 4) redOrb(c, Vec3.ZERO, 0.55f * r * (1 - t / 4f), t, seed + 2, 1f);
+        // the burst where it stops: a swelling red shell, spikes thrown out, held a moment
         float bt = t - 4 * 0.9f;
-        if (bt >= 0 && bt < 9) {
-            float e = bt / 9f;
+        if (bt >= 0 && bt < 13) {
+            float e = bt / 13f, a = 1 - smooth((bt - 4) / 9f);
             Vec3 E = f.scale(L);
-            if (bt < 3) disk(c, Layer.HOT, E, 1.6f * r * (1 - bt / 3f), argb(0.7f, RED_HOT), 18);
-            disk(c, Layer.GLOW, E, 2.6f * r * (0.6f + 0.4f * e), argb(0.3f * (1 - e), RED), 18);
-            for (int j = 0; j < 18; j++) {
+            globe(c, Layer.GLOW, E, r * (1.2f + 2.4f * easeOut3(bt / 6f)), g(RED_DARK, RED, 0.12f * a, 0.55f * a, 1.8f).noise(0.12f).bands(3, 4, 0.4f, 1f), t, seed + 8);
+            if (bt < 8) redOrb(c, E, r * 1.1f * (1 - bt / 8f) + 0.1f, t, seed + 9, 1f);
+            for (int j = 0; j < 16; j++) {
                 Vec3 d = unit(seed * 7 + j);
                 if (d.dot(f) > 0.2) d = d.subtract(f.scale(2 * d.dot(f)));
-                float len = (1.0f + 2.6f * easeOut(e)) * r * (0.7f + 0.6f * hash(seed, j + 9));
-                c.ribbon(Layer.HOT, E.add(d.scale(0.3f * r)), E.add(d.scale(len)), 0.14f * (1 - e) + 0.02f, 0f,
-                        argb(0.8f * (1 - e), RED_HOT), argb(0f, RED));
+                float len = (1.2f + 3.0f * easeOut(e)) * r * (0.7f + 0.6f * hash(seed, j + 9));
+                spike(c, E.add(d.scale(0.4f * r)), E.add(d.scale(len)), 0.16f * (1 - e) + 0.03f, RED_HOT, 0.85f * a, 1f);
             }
         }
     }
@@ -501,8 +623,9 @@ public final class LimitlessKinds {
 
     /**
      * Hollow Purple wind-up, timed to the clip: Blue grows at the left hand as the arms spread (6-14), Red at the right
-     * (10-16); they pulse held apart, the hands come together and the two orbit each other (24-28) and collide; the
-     * fused imaginary mass swells between the hands, crackling with both colours, until the flick (size = launch tick).
+     * (10-16); they pulse held apart, the hands come together and the two orbit each other (24-28) and collide in a
+     * spray of blue and red sparks; the fused imaginary mass swells between the hands until the flick (size = launch
+     * tick). The mass stays small (under 0.3 blocks) so the close-up keeps the hands and face in view.
      */
     static void purpleCharge(SpellFx fx, FxCanvas c) {
         float t = c.age;
@@ -526,12 +649,8 @@ public final class LimitlessKinds {
                 rp = mid.subtract(arm.scale(sep));
             }
             float pulse = 1 + 0.06f * Mth.sin(t * 0.8f);
-            if (bs > 0) {
-                float r = 0.2f * bs * pulse;
-                blueSwirl(c, bp, r * 1.6f, 0.5f, t, seed, 12, bs, 1.6f);
-                singularity(c, bp, r, BLUE_INK, BLUE, SIX, bs, t, seed);
-            }
-            if (rs > 0) redOrb(c, rp, 0.17f * rs * pulse, t, seed + 5, rs);
+            if (bs > 0) blueOrb(c, bp, 0.17f * bs * pulse, t, seed, bs, 1f);
+            if (rs > 0) redOrb(c, rp, 0.15f * rs * pulse, t, seed + 5, rs);
             // a thin tension line between them once both are out
             if (bs > 0.5f && rs > 0.5f && t > 14) {
                 Vec3[] arc = new Vec3[12];
@@ -539,115 +658,117 @@ public final class LimitlessKinds {
                     float u = i / 11f;
                     arc[i] = bp.lerp(rp, u).add(0, 0.05f * Mth.sin(u * Mth.PI * 3 + t * 0.9f), 0);
                 }
-                line(c, Layer.GLOW, arc, 0.02f, 0.02f, BLUE_MID, RED, 0.25f, 0.25f);
+                line(c, Layer.HOT, arc, 0.02f, 0.02f, BLUE_MID, RED, 0.35f, 0.35f);
             }
         }
-        // fusion: flash, then the purple mass between the hands
         if (t >= fuse - 0.5f) {
             float k = t - fuse;
             Vec3 m = lh.add(rh).scale(0.5);
-            if (k < 4) {
-                float kk = clamp01(k / 4f);
-                disk(c, Layer.HOT, m, 0.9f * (1 - kk) + 0.05f, argb(0.75f * (1 - kk), LAVENDER), 20);
+            float r = 0.1f + 0.17f * easeOut3(Math.max(0, k) / (T - fuse));
+            // the collision: blue and red sparks thrown out along crossing lines, a bright pulse in the middle
+            if (k < 6) {
+                float kk = clamp01(k / 6f);
                 for (int j = 0; j < 16; j++) {
                     Vec3 d = unit(seed * 9 + j);
-                    float len = 0.2f + 1.3f * easeOut(kk);
-                    c.ribbon(Layer.HOT, m.add(d.scale(len * 0.6f)), m.add(d.scale(len)), 0.05f * (1 - kk), 0f,
-                            argb(0.8f * (1 - kk), j % 2 == 0 ? SIX : RED_HOT), argb(0f, PURPLE));
+                    float len = 0.25f + 1.1f * easeOut(kk);
+                    spike(c, m.add(d.scale(len * 0.45f)), m.add(d.scale(len)), 0.05f * (1 - kk) + 0.01f, j % 2 == 1 ? RED_HOT : SIX, 0.9f * (1 - kk), 0f);
                 }
+                glint(c, m, 0.9f * (1 - kk) + 0.2f, 0.05f, LAVENDER, 0.8f * (1 - kk), 15 + t * 4);
             }
-            float r = 0.16f + 0.3f * easeOut3(Math.max(0, k) / (T - fuse));
             purpleMass(c, m, r, t, seed, 1f);
         }
     }
 
     /**
-     * The imaginary mass: violet body with a dark torn outline, a hot core, white noise churning inside, and arcs of
-     * blue and red swirling over its surface.
+     * The launched sphere, large and travelling with the shape (stops at len and fades): behind it a dark gash of erased
+     * space with violet edges, and blue, red and lavender streaks sheared back off its rim.
      */
-    static void purpleMass(FxCanvas c, Vec3 at, float r, float t, int seed, float alpha) {
-        if (r <= 0.01f || alpha <= 0.01f) return;
-        disk(c, Layer.GLOW, at, r * 1.28f, argb(0.22f * alpha, PURPLE_DEEP), 28);
-        disk(c, Layer.GLOW, at, r, argb(0.58f * alpha, PURPLE), 28);
-        disk(c, Layer.GLOW, at, r * 0.72f, argb(0.42f * alpha, PURPLE_LIGHT), 24);
-        disk(c, Layer.HOT, at, r * 0.36f, argb(0.35f * alpha, 0xC9A8FF), 18);
-        rim(c, Layer.INK, at, r * 0.97f, r * 1.06f, argb(0.55f * alpha, PURPLE_INK), 36, 0.05f, t * 1.5f, seed);
-        rim(c, Layer.HOT, at, r * 0.9f, r * 0.97f, argb(0.4f * alpha, PURPLE_LIGHT), 36, 0.04f, t * 2f, seed + 3);
-        // white noise inside: re-seeded every tick
-        int tick = (int) t;
-        int specks = Math.min(80, 20 + (int) (r * 22));
-        for (int i = 0; i < specks; i++) {
-            Vec3 d = unit(tick * 977 + i * 31 + seed);
-            float rr = (float) Math.cbrt(hash(tick * 31 + i, seed)) * r * 0.88f;
-            float sz = (0.015f + 0.03f * hash(i, tick)) * Math.max(0.6f, r);
-            c.billboard(Layer.HOT, at.add(d.scale(rr)), sz, i * 37, argb(0.6f * hash(i + 7, tick) * alpha, 0xF2EEFF));
-        }
-        // blue and red arcs swirling over the surface
-        for (int i = 0; i < 6; i++) {
-            Vec3 n = unit(seed * 13 + i);
-            Vec3[] b = basis(n);
-            double a0 = t * (0.45f + 0.1f * i) * (i % 2 == 0 ? 1 : -1) + i;
-            Vec3[] arc = new Vec3[9];
-            for (int j = 0; j < 9; j++) {
-                double a = a0 + j * 0.2;
-                float rr = r * (1.04f + 0.04f * Mth.sin(j * 1.3f + t));
-                arc[j] = at.add(b[0].scale(Math.cos(a) * rr)).add(b[1].scale(Math.sin(a) * rr));
-            }
-            int col = i % 2 == 0 ? BLUE_MID : RED;
-            line(c, Layer.GLOW, arc, 0.03f + 0.05f * r, 0.01f, col, col, 0.6f * alpha, 0f);
-        }
-    }
-
-    /** The launched sphere: travels with the shape, stops at len and fades; a short wake of streaks peels off its rim. */
     static void purpleSphere(SpellFx fx, FxCanvas c) {
         float t = c.age, R = c.size(), L = c.len(), v = Math.max(0.1f, fx.speed());
         int seed = fx.getId();
+        Vec3 f = c.fwd();
         float over = Math.max(0, t * v - L);
-        Vec3 at = c.fwd().scale(-over);
+        Vec3 at = f.scale(-over);
         float endT = L / v;
         float fade = clamp01((endT + 3 - t) / 3f);
-        float grow = 0.35f + 0.65f * easeOut3(t / 2.5f);
-        float r = R * grow * (0.6f + 0.4f * fade);
-        purpleMass(c, at, r, t, seed, fade);
-        Vec3 f = c.fwd();
+        float r = R * 1.05f * (0.4f + 0.6f * easeOut3(t / 2.5f)) * (0.6f + 0.4f * fade);
         Vec3[] b = basis(f);
-        for (int i = 0; i < 10; i++) {
-            double a = i * Math.PI * 2 / 10 + t * 0.3;
-            Vec3 q = b[0].scale(Math.cos(a)).add(b[1].scale(Math.sin(a)));
-            Vec3 p0 = at.add(q.scale(r * 0.95f));
-            Vec3 p1 = p0.subtract(f.scale(2.5f + 2 * hash(seed, i))).add(q.scale(0.4f));
-            c.ribbon(Layer.GLOW, p0, p1, 0.16f * fade, 0f, argb(0.45f * fade, PURPLE_LIGHT), argb(0f, PURPLE));
+        float tl = Math.min(Math.min(t * v, L), 14);
+        Vec3[] tail = new Vec3[9];
+        for (int k = 0; k <= 8; k++) tail[k] = at.subtract(f.scale(tl * k / 8f));
+        line(c, Layer.GLOW, tail, r * 1.5f, r * 0.5f, PURPLE_DEEP, PURPLE_DEEP, 0.35f * fade, 0f);
+        line(c, Layer.INK, tail, r * 1.0f, r * 0.3f, PURPLE_INK, PURPLE_INK, 0.75f * fade, 0f);
+        for (int i = 0; i < 18; i++) {
+            double ang = i * Math.PI * 2 / 18 + hash(seed, i) * 0.4 + t * 0.25;
+            Vec3 q = b[0].scale(Math.cos(ang)).add(b[1].scale(Math.sin(ang)));
+            float len = Math.min(tl, (4 + 7 * hash(seed, i + 20)) * (0.7f + 0.3f * Mth.sin(t * 0.9f + i)));
+            Vec3[] pts = new Vec3[6];
+            for (int k = 0; k <= 5; k++) {
+                float u = k / 5f;
+                pts[k] = at.add(rotate(q, f, u * 0.6f).scale(r * (0.95f - 0.35f * u))).subtract(f.scale(len * u));
+            }
+            int col = i % 3 == 0 ? SIX : i % 3 == 1 ? RED_HOT : LAVENDER;
+            line(c, Layer.HOT, pts, 0.12f + 0.05f * r, 0f, col, PURPLE, 0.6f * fade, 0f);
         }
-        if (t < 3) disk(c, Layer.HOT, Vec3.ZERO, 1.4f * (1 - t / 3f), argb(0.6f, LAVENDER), 20);
+        purpleMass(c, at, r, t, seed, fade);
+        if (t < 3) globe(c, Layer.HOT, Vec3.ZERO, 1.6f * (0.5f + t / 3f), g(PURPLE, LAVENDER, 0f, 0.6f * (1 - t / 3f), 2f).grid(8, 14).noise(0.1f), t, seed + 3);
     }
 
-    /** What is left behind: a violet haze down the erased tunnel, fading from the start, with specks settling. */
+    /**
+     * What is left behind: the rims of the erased tunnel lit where the cut (radius size round the line) meets the ground
+     * on each side, a violet haze down it, and motes drifting up out of the cut for a couple of seconds.
+     */
     static void purpleWake(SpellFx fx, FxCanvas c) {
         float t = c.age, R = c.size(), L = c.len(), v = Math.max(0.1f, c.style() / 100f);
         int seed = fx.getId();
         float head = Math.min(L, t * v);
-        float tail = clamp01((fx.life() - t) / 12f);
+        float tail = clamp01((fx.life() - t) / 14f);
         Vec3 f = c.fwd();
+        Vec3 rt = new Vec3(-f.z, 0, f.x);
+        rt = rt.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : rt.normalize();
         float step = 2;
         for (float d = 0; d + step <= head; d += step) {
-            float a0 = (float) Math.exp(-(t - d / v) / 12f) * 0.22f * tail;
-            float a1 = (float) Math.exp(-(t - (d + step) / v) / 12f) * 0.22f * tail;
+            float a0 = wakeGlow(t, d, v, tail) * 0.18f, a1 = wakeGlow(t, d + step, v, tail) * 0.18f;
             if (a0 + a1 < 0.01f) continue;
-            c.ribbon(Layer.GLOW, f.scale(d), f.scale(d + step), R * 1.7f, R * 1.7f, argb(a0 * 0.6f, PURPLE_DEEP), argb(a1 * 0.6f, PURPLE_DEEP));
-            c.ribbon(Layer.GLOW, f.scale(d), f.scale(d + step), R * 0.8f, R * 0.8f, argb(a0, PURPLE), argb(a1, PURPLE));
+            c.ribbon(Layer.GLOW, f.scale(d), f.scale(d + step), R * 1.4f, R * 1.4f, argb(a0, PURPLE_DEEP), argb(a1, PURPLE_DEEP));
         }
+        // lit edges, sampled once a block along the cut
+        int nE = (int) head + 1;
+        for (int sgn = -1; sgn <= 1; sgn += 2) {
+            Vec3[] e = new Vec3[nE + 1];
+            float[] ea = new float[nE + 1];
+            for (int i = 0; i <= nE; i++) {
+                float d = Math.min(head, i);
+                Vec3 fd = f.scale(d);
+                double g = c.onGround(fd.add(rt.scale(sgn * R * 1.12f)), 0f).y;
+                double gc = Mth.clamp(g - fd.y, -R * 0.95, R * 0.95);
+                double lat = Math.sqrt(R * R - gc * gc);
+                Vec3 q = fd.add(rt.scale(sgn * lat));
+                e[i] = new Vec3(q.x, fd.y + gc + 0.04, q.z);
+                ea[i] = wakeGlow(t, d, v, 1f) * tail * (0.4f + 0.6f * (float) Math.exp(-Math.max(0, t - d / v) / 6f));
+            }
+            for (int i = 0; i < nE; i++) c.ribbon(Layer.GLOW, e[i], e[i + 1], 0.38f, 0.38f, argb(ea[i] * 0.45f, PURPLE), argb(ea[i + 1] * 0.45f, PURPLE));
+            for (int i = 0; i < nE; i++) c.ribbon(Layer.HOT, e[i], e[i + 1], 0.09f, 0.09f, argb(ea[i] * 0.85f, PURPLE_LIGHT), argb(ea[i + 1] * 0.85f, PURPLE_LIGHT));
+        }
+        // motes drifting up out of the cut
         Vec3[] b = basis(f);
-        for (int i = 0; i < 50; i++) {
+        for (int i = 0; i < 90; i++) {
             float d = hash(seed, i) * L;
             if (d > head) continue;
             float since = t - d / v;
-            float a = (float) Math.exp(-since / 16f) * tail * (0.5f + 0.5f * Mth.sin(t * 0.7f + i));
+            float a = (float) Math.exp(-since / 22f) * tail * (0.55f + 0.45f * Mth.sin(t * 0.7f + i));
             if (a < 0.02f) continue;
             double ang = hash(seed, i + 70) * Math.PI * 2;
-            float rr = (float) Math.sqrt(hash(seed, i + 140)) * R * 0.85f;
-            Vec3 p = f.scale(d).add(b[0].scale(Math.cos(ang) * rr)).add(b[1].scale(Math.sin(ang) * rr)).add(0, -0.03f * since, 0);
-            c.billboard(Layer.HOT, p, 0.05f, i * 20, argb(0.6f * a, LAVENDER));
+            float rr = (float) Math.sqrt(hash(seed, i + 140)) * R * 0.9f;
+            Vec3 p = f.scale(d).add(b[0].scale(Math.cos(ang) * rr)).add(b[1].scale(Math.sin(ang) * rr))
+                    .add(0, 0.035f * since, 0).add(rt.scale(0.25f * Mth.sin(since * 0.15f + i)));
+            c.billboard(Layer.HOT, p, 0.05f + 0.05f * hash(seed, i + 200), i * 20 + t * 4, argb(0.75f * a, i % 4 == 0 ? LAVENDER : PURPLE_LIGHT));
         }
+    }
+
+    /** How lit the wake is at distance d along it: bright as the sphere passes, fading over about a second and a half. */
+    private static float wakeGlow(float t, float d, float v, float tail) {
+        return (float) Math.exp(-Math.max(0, t - d / v) / 26f) * tail;
     }
 
     // ================================================================ debris

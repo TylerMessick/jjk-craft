@@ -48,8 +48,8 @@ import java.util.Set;
  * <li>real block models for "lm_debris" (lifted by Blue, torn out by Red and Hollow Purple), drawn after entities;</li>
  * <li>Hollow Purple's crossed-fingers hand sign started when the clip's hands meet (move param hand_sign_t), not at
  *     cast start, since the clip spreads the arms first;</li>
- * <li>Red's impact frame (one inverted frame, then a crimson flash; Reduced Flashing keeps only a soft tint) and a
- *     camera shake for anyone near the shot.</li>
+ * <li>Red's impact frame (one inversion held about two game ticks, then a crimson tint; Reduced Flashing keeps only a
+ *     soft tint) and a camera shake for anyone near the shot.</li>
  * </ul>
  */
 @EventBusSubscriber(modid = JjkCraft.MOD_ID, value = Dist.CLIENT)
@@ -58,6 +58,8 @@ public final class LimitlessClient {
 
     private static final Set<Integer> SEEN = new HashSet<>();
     private static long impactAtMs = -1;
+    /** Red's impact frame: one held inversion (a single flash, about two game ticks), then a crimson tint fading out. */
+    private static final long INVERT_MS = 100, TINT_MS = 280;
     private static float impactStrength;
 
     // ---------------------------------------------------------------- ticking: hand sign, impact frame, shake
@@ -157,7 +159,7 @@ public final class LimitlessClient {
     static void onGui(RenderGuiEvent.Pre e) {
         if (impactAtMs < 0) return;
         long dt = net.minecraft.Util.getMillis() - impactAtMs;
-        if (dt > 220) {
+        if (dt > INVERT_MS + TINT_MS) {
             impactAtMs = -1;
             return;
         }
@@ -168,13 +170,13 @@ public final class LimitlessClient {
         RenderSystem.enableBlend();
         RenderSystem.disableDepthTest();
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
-        if (!reduced && dt < 60 && impactStrength > 0.15f) {
-            // the impact frame: everything inverted for one frame
+        if (!reduced && dt < INVERT_MS && impactStrength > 0.15f) {
+            // the impact frame: everything inverted, held for about two game ticks
             RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE_MINUS_DST_COLOR, GlStateManager.DestFactor.ZERO,
                     GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.ONE);
             quad(m, w, h, 1f, 1f, 1f, 1f);
         } else {
-            float a = (1 - Math.max(0, dt - 60) / 160f) * (reduced ? 0.12f : 0.28f) * Math.min(1, impactStrength + 0.3f);
+            float a = (1 - Math.max(0, dt - INVERT_MS) / (float) TINT_MS) * (reduced ? 0.12f : 0.3f) * Math.min(1, impactStrength + 0.3f);
             RenderSystem.defaultBlendFunc();
             quad(m, w, h, 1f, 0.18f, 0.25f, Math.max(0, a));
         }

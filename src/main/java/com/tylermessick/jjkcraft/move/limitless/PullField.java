@@ -218,12 +218,15 @@ final class PullField implements MoveExecutor {
             }
         }
 
-        /** Where entity e churns in the Maximum Blue column: round the axis, in a band below the core. */
+        /**
+         * Where entity e churns in the Maximum Blue column: round the axis in a band below the core, on a funnel that is
+         * wider lower down, all turning the same way as the shape's spiral arms and the debris (inner rings faster).
+         */
         private Vec3 columnSlot(Entity e, int t) {
             int h = e.getId() * 7919;
             double band = 0.5 + ((h >>> 3) & 7) / 7.0;              // 0.5 .. 1.5
-            double r = 1.1 + ((h >>> 7) & 7) / 7.0 * 1.6;           // 1.1 .. 2.7
-            double a = ((h >>> 11) & 255) / 255.0 * Math.PI * 2 + t * (0.16 + ((h >>> 2) & 3) * 0.02);
+            double r = 0.9 + band * 1.2;                            // 1.5 .. 2.7
+            double a = ((h >>> 11) & 255) / 255.0 * Math.PI * 2 + t * (0.15 + 0.3 / r);
             double y = ground.y + lift - band + Math.sin(t * 0.21 + h) * 0.35 - e.getBbHeight() * 0.3;
             return new Vec3(ground.x + Math.cos(a) * r, y, ground.z + Math.sin(a) * r);
         }

@@ -68,7 +68,8 @@ final class SmokeLimitless {
         // ---- Infinity: arrows fired from the east hang a block out; a husk's fists stop short on the west
         add(2, () -> down("z"));
         add(4, () -> up("z"));
-        add(6, () -> {
+        add(3, () -> shot("41a_infinity_on_shimmer"));
+        add(3, () -> {
             expect("infinity");
             cmd("summon arrow 11.5 -58.7 -0.3 {Motion:[1.5d,0.06d,0.0d]}");
             cmd("summon arrow 11 -58.2 0.35 {Motion:[1.5d,0.08d,0.0d]}");

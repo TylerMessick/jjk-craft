@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hollow Purple title card: 虚式「茈」 brushed in ink with a violet swipe (our own art, glyph outlines from IPA Gothic,
+"""Hollow Purple title card: 虚式「茈」 in light dry-brush strokes with a dark outline and a violet swipe (our own art, glyph outlines from IPA Gothic,
 the same dry-brush restyle as the Black Flash card). Writes assets/jjkcraft/textures/title/hollow_purple.png (2:1)."""
 import math, os, random
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -48,13 +48,16 @@ def card(out, w=1024, h=512, seed=11):
     swipe = swipe.filter(ImageFilter.GaussianBlur(1.2))
     img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     img.paste(Image.new('RGBA', (w, h), (112, 40, 214, 255)), (0, 0), swipe.point(lambda v: int(v * 0.85)))
-    rim = ink.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(1.8))
-    img.paste(Image.new('RGBA', (w, h), (190, 150, 255, 255)), (0, 0), rim.point(lambda v: int(v * 0.85)))
-    img.paste(Image.new('RGBA', (w, h), (8, 4, 14, 255)), (0, 0), ink)
+    # light brush strokes inside a thick dark outline, so the title reads over the purple mass and over dark scenes
+    glow = ink.filter(ImageFilter.MaxFilter(17)).filter(ImageFilter.GaussianBlur(4))
+    img.paste(Image.new('RGBA', (w, h), (150, 90, 255, 255)), (0, 0), glow.point(lambda v: int(v * 0.55)))
+    rim = ink.filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.GaussianBlur(1.2))
+    img.paste(Image.new('RGBA', (w, h), (10, 4, 20, 255)), (0, 0), rim.point(lambda v: 255 if v > 60 else int(v * 4)))
+    img.paste(Image.new('RGBA', (w, h), (240, 234, 255, 255)), (0, 0), ink)
     sd = ImageDraw.Draw(img)
     for _ in range(22):
         cx, cy, r = rnd.randint(int(w * 0.5), w - 30), rnd.randint(30, h - 30), rnd.choice([2, 3, 4, 5])
-        sd.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(8, 4, 14, 255))
+        sd.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(150, 90, 255, 255))
     img.resize((w // 2, h // 2), Image.LANCZOS).save(out)
 
 card(os.path.join(ROOT, 'textures', 'title', 'hollow_purple.png'))

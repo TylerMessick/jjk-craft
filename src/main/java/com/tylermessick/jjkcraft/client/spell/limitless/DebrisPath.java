@@ -9,7 +9,7 @@ import static com.tylermessick.jjkcraft.client.spell.limitless.LmDraw.*;
 /**
  * Where a "lm_debris" block is at a given age, as an offset from the shape's spawn point (the block it was torn from).
  * Computed the same on every client from the shape's id, so the server sends one spawn per block and nothing more.
- * Modes (len): 0 ORBIT round a Blue core, 1 COLUMN churning round Maximum Blue's axis, 2/3 FLING thrown and dissolving.
+ * Modes (len): 0 ORBIT round a Blue core, 1 COLUMN a vortex funnel round Maximum Blue's axis, 2/3 FLING thrown and dissolving.
  */
 public final class DebrisPath {
     private DebrisPath() {}
@@ -42,11 +42,13 @@ public final class DebrisPath {
                 return p.subtract(spawn);
             }
             case COLUMN -> {
-                float r = 1.4f + hash(id, 3) * 1.2f;
-                float band = 0.6f + hash(id, 4) * 1.6f;
+                // a vortex: every block turns the same way as the shape's spiral arms and the caught mobs, in a funnel
+                // that is wider lower down, the inner rings turning faster
+                float band = 0.5f + hash(id, 4) * 1.9f;
+                float r = 1.0f + band * 0.85f;
                 float crush = clamp01((life - age) / 10f);
-                double a = hash(id, 5) * Mth.TWO_PI + age * (0.13f + hash(id, 6) * 0.1f) + (1 - crush) * 2.5f;
-                float y = (float) tgt.y - band + Mth.sin(age * 0.19f + id) * 0.4f;
+                double a = hash(id, 5) * Mth.TWO_PI + age * (0.15f + 0.35f / r) + (1 - crush) * 2.5f;
+                float y = (float) tgt.y - band + Mth.sin(age * 0.19f + id) * 0.25f;
                 r *= 0.1f + 0.9f * crush;
                 y = Mth.lerp(1 - crush, y, (float) tgt.y);
                 Vec3 col = new Vec3(tgt.x + Math.cos(a) * r, y, tgt.z + Math.sin(a) * r);
