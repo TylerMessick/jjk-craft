@@ -160,7 +160,9 @@ public final class SummonExec implements MoveExecutor {
         }
         LivingEntity target = carry ? null : target(ctx, ctx.f("range"));
         Vec3 from = Shadows.feet(ctx);
-        Vec3 at = carry ? Shadows.spot(ctx, -1.4, 0.6, 1.6f) : Shadows.spot(ctx, 0.6, 1.7, 1.6f);
+        // hold: it rises beside the caster (right and a little behind), not behind them, so a third-person camera keeps the
+        // caster in view while it climbs over
+        Vec3 at = carry ? Shadows.spot(ctx, -0.5, 1.8, 1.6f) : Shadows.spot(ctx, 0.6, 1.7, 1.6f);
         int carryT = ctx.i("carry_t");
         int life = carry ? carryT + 120 : ctx.params().i("dur_t", 1200);
         ctx.schedule(POOL_T, () -> Shadows.pool(ctx, at, 1.9f, 32, from, at.subtract(from)));

@@ -824,11 +824,11 @@ const MOVES = [
 },
 {
   id: 'nue_carry', name: 'Nue hold (X)', len: 72,
-  beats: [[2, 'A pool behind the caster.'], [6, 'Nue rises (13 t).'], [19, 'It climbs over the caster.'], [30, 'The caster grabs its talons and hangs under it (Epic Fight loop nue_hang: hands up on the talons, legs swinging), steering with their look for 15 s; a short hint replaces vanilla\'s dismount message.'],
+  beats: [[2, 'A pool beside the caster (right, a little behind), so the camera keeps them in view.'], [6, 'Nue rises (13 t).'], [19, 'It climbs over the caster.'], [30, 'The caster grabs its talons and hangs under it (Epic Fight loop nue_hang: hands up on the talons, legs swinging), steering with their look for 15 s; a short hint replaces vanilla\'s dismount message.'],
     [72, 'Sneak or time up: let go with slow falling, so the landing is safe; the Nue lands and sinks.']],
   run(t, F, fx) {
     poseCaster(t, signPose(t));
-    const at = F.P(-1.4, 0.6);
+    const at = F.P(-0.5, 1.8);
     fx.push({kind: 'ts_pool', pos: at, t0: 2, life: 32, size: 1.9, style: 41, yaw: F.yaw, target: F.C});
     const e = riser('nue2', 'nue', 'nue', at, F.yaw, t, 6);
     let cpos = F.C;
