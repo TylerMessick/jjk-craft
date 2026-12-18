@@ -88,7 +88,7 @@ public final class ClientFx {
             TrackedState ts = ClientNet.tracked(pl.getId());
             if (ts == null) continue;
             boolean firstPersonSelf = pl == mc.player && !cam.isDetached();
-            if ((ts.flags() & TrackedState.REINFORCING) != 0 && !firstPersonSelf) aura(buf, m, cam, pl, partial, time, ts.auraScale());
+            if ((ts.flags() & TrackedState.REINFORCING) != 0 && !firstPersonSelf && !com.tylermessick.jjkcraft.client.cinematic.CinematicDirector.active()) aura(buf, m, cam, pl, partial, time, ts.auraScale());
             if ((ts.flags() & TrackedState.ZONE) != 0) zoneCrackle(buf, m, camPos, pl, partial, now);
         }
 
@@ -106,9 +106,11 @@ public final class ClientFx {
                 default -> {}
             }
         }
-        buf.endBatch(RenderType.lightning());
-        buf.endBatch(RenderType.debugQuads());
-        buf.endBatch(RenderType.entityTranslucentEmissive(FLAME));
+        buf.endBatch(FxRenderTypes.AURA_BODY);
+        buf.endBatch(FxRenderTypes.AURA_RIM);
+        buf.endBatch(FxRenderTypes.GLOW);
+        buf.endBatch(FxRenderTypes.INK);
+        buf.endBatch(FxRenderTypes.HOT);
         buf.endBatch();
         FLASH_UNTIL.values().removeIf(t -> t < now - 20);
     }
@@ -119,9 +121,11 @@ public final class ClientFx {
     private static MultiBufferSource.BufferSource own() {
         if (OWN == null) {
             java.util.SequencedMap<RenderType, com.mojang.blaze3d.vertex.ByteBufferBuilder> fixed = new java.util.LinkedHashMap<>();
-            fixed.put(RenderType.lightning(), new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 18));
-            fixed.put(RenderType.debugQuads(), new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 18));
-            fixed.put(RenderType.entityTranslucentEmissive(FLAME), new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 18));
+            fixed.put(FxRenderTypes.GLOW, new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 18));
+            fixed.put(FxRenderTypes.INK, new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 18));
+            fixed.put(FxRenderTypes.HOT, new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 16));
+            fixed.put(FxRenderTypes.AURA_BODY, new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 16));
+            fixed.put(FxRenderTypes.AURA_RIM, new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 16));
             OWN = MultiBufferSource.immediateWithBuffers(fixed, new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 16));
         }
         return OWN;
@@ -133,8 +137,8 @@ public final class ClientFx {
         S2CFxSpawn p = fx.p();
         Vec3 c = new Vec3(p.x(), p.y(), p.z());
         Vec3 push = new Vec3(p.a(), 0, p.b());
-        VertexConsumer glow = buf.getBuffer(RenderType.lightning());
-        VertexConsumer ink = buf.getBuffer(RenderType.debugQuads());
+        VertexConsumer glow = buf.getBuffer(FxRenderTypes.GLOW);
+        VertexConsumer ink = buf.getBuffer(FxRenderTypes.INK);
         float life = fx.life();
         float fade = 1f - Mth.clamp((age - 6f) / (life - 6f), 0f, 1f);
 
@@ -147,6 +151,16 @@ public final class ClientFx {
             float len = (age < 4 ? 1.6f : 1.1f) + r.nextFloat() * 1.3f;
             Vec3 from = c.add(randomDir(r).scale(0.15));
             bolt(glow, ink, m, cam, from, dir, len, 7, r, 0.07f * (0.6f + 0.4f * fade), fade, 0);
+        }
+
+        // hot core at the point of impact for the first ticks
+        if (age < 4) {
+            VertexConsumer hot = buf.getBuffer(FxRenderTypes.HOT);
+            float k = 1f - age / 4f;
+            for (int i = 0; i < 6; i++) {
+                Vec3 d = randomDir(r).scale(0.35 + 0.5 * k);
+                ribbon(hot, m, cam, c.subtract(d), c.add(d), 0.25f * k + 0.05f, 1f, 0.35f, 0.3f, 0.8f * k);
+            }
         }
 
         // shock ring facing the camera, expanding over 8 ticks
@@ -166,9 +180,9 @@ public final class ClientFx {
             Vec3 pos = c.add(v.scale(t * (1f - t / 40f)));
             float size = (0.05f + sr.nextFloat() * 0.07f) * (1f - t / fx.life());
             if (size <= 0.005f) continue;
-            Vec3 tail = pos.subtract(v.scale(0.6));
-            ribbon(glow, m, cam, tail, pos, size * 2.4f, 1f, 0.12f, 0.12f, 0.9f * fade);
-            ribbon(ink, m, cam, tail, pos, size, 0f, 0f, 0f, fade);
+            Vec3 tail = pos.subtract(v.scale(1.3));
+            ribbon(glow, m, cam, tail, pos, size * 1.1f, 1f, 0.12f, 0.12f, 0.9f * fade);
+            ribbon(ink, m, cam, tail, pos, size * 0.45f, 0f, 0f, 0f, fade);
         }
     }
 
@@ -215,31 +229,32 @@ public final class ClientFx {
     // ---------------------------------------------------------------- auras
 
     private static void aura(MultiBufferSource buf, Matrix4f m, Camera cam, Player pl, float partial, float time, float scale) {
-        VertexConsumer vc = buf.getBuffer(RenderType.entityTranslucentEmissive(FLAME));
+        VertexConsumer body = buf.getBuffer(FxRenderTypes.AURA_BODY);
+        VertexConsumer rim = buf.getBuffer(FxRenderTypes.AURA_RIM);
         Vec3 base = pl.getPosition(partial);
         Vec3 camPos = cam.getPosition();
         Vector3f left = cam.getLeftVector(), up = cam.getUpVector();
-        float s = 0.75f + 0.25f * Mth.clamp(scale, 1f, 2.2f);
+        float s = 0.8f + 0.3f * Mth.clamp(scale, 1f, 2.2f);
         float h = pl.getBbHeight();
-        int layers = 3, per = 7;
+        int layers = 3, per = 9;
         for (int L = 0; L < layers; L++) {
-            float speed = 0.45f + L * 0.2f;
+            float speed = 0.5f + L * 0.2f;
             for (int i = 0; i < per; i++) {
-                float ang = (float) (Math.PI * 2 * i / per) + L * 0.7f + time * 0.02f * (L % 2 == 0 ? 1 : -1);
-                float rad = (0.32f + 0.08f * L) * s;
-                float y = h * (0.12f + 0.62f * ((i * 0.37f + L * 0.21f) % 1f));
+                float ang = (float) (Math.PI * 2 * i / per) + L * 0.7f + time * 0.025f * (L % 2 == 0 ? 1 : -1);
+                float rad = (0.30f + 0.09f * L) * s;
+                float y = h * (0.02f + 0.7f * ((i * 0.37f + L * 0.21f) % 1f));
                 Vec3 at = base.add(Mth.cos(ang) * rad, y, Mth.sin(ang) * rad);
                 int frame = Math.floorMod((int) (time * speed) + i * 3 + L, FLAME_FRAMES);
-                float w = (0.28f + 0.06f * L) * s, hh = w * 2f;
-                float alpha = 0.55f - 0.12f * L;
-                billboard(vc, m, camPos, at, left, up, w, hh, frame, alpha);
+                float w = (0.36f + 0.07f * L) * s, hh = w * 2.1f;
+                billboard(body, m, camPos, at, left, up, w, hh, frame, 0.8f - 0.15f * L);
+                billboard(rim, m, camPos, at, left, up, w, hh, frame, 0.75f - 0.15f * L);
             }
         }
     }
 
     private static void zoneCrackle(MultiBufferSource buf, Matrix4f m, Vec3 cam, Player pl, float partial, long now) {
-        VertexConsumer glow = buf.getBuffer(RenderType.lightning());
-        VertexConsumer ink = buf.getBuffer(RenderType.debugQuads());
+        VertexConsumer glow = buf.getBuffer(FxRenderTypes.GLOW);
+        VertexConsumer ink = buf.getBuffer(FxRenderTypes.INK);
         long slot = now / 3;
         RandomSource r = RandomSource.create(slot * 7919L + pl.getId());
         if (r.nextFloat() > 0.65f) return;

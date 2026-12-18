@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jujutsu Craft M1: combat core</title>
+<meta name="claude:search" content="A 3D preview of the combat core of a Jujutsu Kaisen inspired Minecraft mod: the Black Flash hit with its black lightning, shock ring and cinematic grade, the cursed energy reinforcement aura, The Zone crackle and the training dummy. Scrub the timeline, switch between the cinematic camera and a free orbit, and compare with in-game screenshots.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0d;--ink:#ecebe8;--dim:#9a9894;--red:#ff1e1e;--line:#26262b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1{font-weight:300;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 8px}
+h2{font-weight:500;font-size:22px;margin:40px 0 12px}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 64px}
+p{max-width:70ch;color:var(--dim);margin:0 0 12px}
+#stage{position:relative;width:100%;aspect-ratio:16/9;max-height:72vh;background:#000;border-radius:6px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%}
+#bars{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:500 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:#16161a;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#scrub{width:100%;accent-color:var(--red);height:44px}
+#tick{font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+figure{margin:0}figure img{width:100%;border-radius:6px;display:block;image-rendering:pixelated}
+figcaption{font-size:14px;color:var(--dim);margin-top:6px}
+.beats{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.beats li{display:grid;grid-template-columns:5.5em 1fr;gap:12px;border-top:1px solid var(--line);padding:8px 0}
+.beats b{color:var(--red);font-weight:500;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+<h1>Black Flash, the Zone and reinforcement</h1>
+<p>Milestone 1 of Jujutsu Craft: the combat core. Hold Left Alt to reinforce with cursed energy, hit the training dummy, and click again inside the 3-tick window after contact to land a Black Flash. This preview replays the hit with the same geometry, timing and cinematic grade the mod uses.</p>
+<div id="stage"><canvas id="c"></canvas></div>
+<input id="scrub" type="range" min="0" max="40" step="0.05" value="0" aria-label="Timeline in ticks">
+<div id="bars">
+  <button id="play" aria-pressed="true">Pause</button>
+  <button id="replay">Replay hit</button>
+  <button id="camb" aria-pressed="true">Cinematic camera</button>
+  <button id="aurab" aria-pressed="true">Reinforcement aura</button>
+  <button id="zoneb" aria-pressed="true">The Zone</button>
+  <span id="tick"></span>
+</div>
+<h2>Beats</h2>
+<ul class="beats">
+  <li><b>tick 0</b><span>Contact. The attack stamp lands inside the window: Black Flash fires, every participant freezes, letterbox closes, colour drains to one kept red.</span></li>
+  <li><b>tick 1</b><span>Impact. Damage x2.5 lands on the cinematic's impact mark. Two inverted frames with inked edges, chromatic split and radial blur peak, the dummy flashes white.</span></li>
+  <li><b>tick 1 to 9</b><span>Black lightning re-forks every tick, a shock ring expands to 2.7 blocks, red-black sparks spray along the hit direction. The camera pushes in on the target.</span></li>
+  <li><b>tick 2 to 14</b><span>黒閃 brush title holds. Screen shake decays.</span></li>
+  <li><b>tick 16</b><span>Release: knockback 1.6, 30-tick stagger, colour returns. You enter The Zone: CE regen keeps running in combat and the next window is wider.</span></li>
+</ul>
+<h2>In game (CI smoke run)</h2>
+<div class="grid" id="shots"></div>
+</main>
+<script>window.SHOTS = [];</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+{
+const T = THREE, cv = document.getElementById('c');
+const R = new T.WebGLRenderer({canvas: cv, antialias: true});
+R.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new T.Scene();
+scene.background = new T.Color(0x8fb8e8);
+scene.fog = new T.Fog(0x8fb8e8, 18, 40);
+const cam = new T.PerspectiveCamera(60, 16 / 9, 0.05, 100);
+scene.add(new T.HemisphereLight(0xdfefff, 0x5a4a35, 0.9));
+const sun = new T.DirectionalLight(0xffffff, 0.7); sun.position.set(3, 8, -4); scene.add(sun);
+const loader = new T.TextureLoader();
+const px = t => { t.magFilter = T.NearestFilter; t.minFilter = T.NearestFilter; return t; };
+
+// ground: grass blocks
+{
+  const g = new T.Group();
+  const top = new T.MeshLambertMaterial({color: 0x6aa84f}), side = new T.MeshLambertMaterial({color: 0x86603c});
+  for (let x = -8; x <= 8; x++) for (let z = -8; z <= 8; z++) {
+    const m = new T.Mesh(new T.BoxGeometry(1, 1, 1), [side, side, top, side, side, side]);
+    m.position.set(x, -0.5, z);
+    const k = ((x * 73856093) ^ (z * 19349663)) & 7;
+    if (k < 2) m.material = [side, side, new T.MeshLambertMaterial({color: k ? 0x5f9b45 : 0x73b356}), side, side, side];
+    g.add(m);
+  }
+  scene.add(g);
+}
+
+// bedrock box UV for a cube of size (w,h,d) at uv (u,v) on a 64x64 sheet
+function boxUV(geo, u, v, w, h, d) {
+  const S = 64, f = [
+    [u, v + d, d, h], [u + d + w, v + d, d, h], [u + d, v, w, d], [u + d + w, v, w, d], [u + 2 * d + w, v + d, w, h], [u + d, v + d, w, h]];
+  const uv = geo.attributes.uv;
+  f.forEach(([x, y, fw, fh], i) => {
+    const x0 = x / S, x1 = (x + fw) / S, y0 = 1 - y / S, y1 = 1 - (y + fh) / S;
+    uv.setXY(i * 4, x0, y0); uv.setXY(i * 4 + 1, x1, y0); uv.setXY(i * 4 + 2, x0, y1); uv.setXY(i * 4 + 3, x1, y1);
+  });
+  uv.needsUpdate = true;
+}
+const dummyTex = px(loader.load('m1/dummy.png'));
+const dummyMat = new T.MeshLambertMaterial({map: dummyTex, transparent: true, alphaTest: 0.1, emissive: 0xffffff, emissiveIntensity: 0});
+const cubes = [[[-4, 0, -4], [8, 1, 8], [16, 40]], [[-1, 1, -1], [2, 13, 2], [0, 40]], [[-5, 13, -3], [10, 12, 6], [0, 16]],
+  [[-2, 15, -3.15], [4, 6, 0.01], [40, 34]], [[-6.5, 21, -1.5], [13, 3, 3], [32, 16]], [[-4, 25, -4], [8, 8, 8], [0, 0]]];
+const dummy = new T.Group(), dummyBody = new T.Group();
+cubes.forEach(([o, s, uv], i) => {
+  const g = new T.BoxGeometry(s[0] / 16, s[1] / 16, s[2] / 16);
+  boxUV(g, uv[0], uv[1], s[0], s[1], Math.max(s[2], 0));
+  const m = new T.Mesh(g, dummyMat);
+  m.position.set((o[0] + s[0] / 2) / 16, (o[1] + s[1] / 2) / 16, (o[2] + s[2] / 2) / 16);
+  (i < 2 ? dummy : dummyBody).add(m);
+});
+dummy.add(dummyBody);
+dummy.position.set(1.3, 0, 0); dummy.rotation.y = -Math.PI / 2;
+scene.add(dummy);
+
+// an original blocky sorcerer: dark uniform, no face
+const player = new T.Group();
+{
+  const uni = new T.MeshLambertMaterial({color: 0x1c1f2b}), skin = new T.MeshLambertMaterial({color: 0xc99a76}), hair = new T.MeshLambertMaterial({color: 0x2b2420});
+  const part = (w, h, d, x, y, z, m, g = player) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; };
+  part(0.25, 0.75, 0.25, 0, 0.375, -0.125, uni); part(0.25, 0.75, 0.25, 0, 0.375, 0.125, uni);
+  part(0.25, 0.75, 0.5, 0, 1.125, 0, uni);
+  part(0.5, 0.5, 0.5, 0, 1.75, 0, skin); part(0.52, 0.16, 0.52, 0, 1.94, 0, hair);
+  const armR = new T.Group(); armR.position.set(0, 1.45, 0.375); player.add(armR);
+  part(0.25, 0.75, 0.25, 0, -0.3, 0, uni, armR).material = uni;
+  part(0.25, 0.75, 0.25, 0, 1.125, -0.375, uni);
+  player.userData.arm = armR;
+}
+player.position.set(-0.15, 0, 0);
+scene.add(player);
+
+// ---- seeded random mirroring the mod's per-tick reseed
+function rng(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+const V = (x, y, z) => new T.Vector3(x, y, z);
+function randomDir(r) { const u = r() * 2 - 1, a = r() * Math.PI * 2, s = Math.sqrt(1 - u * u); return V(s * Math.cos(a), u, s * Math.sin(a)); }
+
+// dynamic ribbon meshes: glow (additive red) and ink (black)
+function dyn(material) {
+  const g = new T.BufferGeometry();
+  const pos = new Float32Array(60000 * 3), col = new Float32Array(60000 * 4);
+  g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 4));
+  const m = new T.Mesh(g, material); m.frustumCulled = false; m.renderOrder = 10 + scene.children.length; m.layers.set(1); scene.add(m);
+  return {g, pos, col, n: 0};
+}
+const glow = dyn(new T.MeshBasicMaterial({vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide}));
+const ink0 = null;
+const ink = dyn(new T.MeshBasicMaterial({vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide}));
+const hot = dyn(new T.MeshBasicMaterial({vertexColors: true, transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide}));
+hot.g.attributes.color.itemSize = 4;
+ink.g.attributes.color.itemSize = 4; glow.g.attributes.color.itemSize = 4;
+function quad(b, p0, p1, p2, p3, c) {
+  for (const p of [p0, p1, p2, p0, p2, p3]) {
+    if (b.n >= 60000) return;
+    b.pos.set([p.x, p.y, p.z], b.n * 3); b.col.set(c, b.n * 4); b.n++;
+  }
+}
+function ribbon(b, a, e, w, c) {
+  const dir = e.clone().sub(a), view = a.clone().add(e).multiplyScalar(0.5).sub(cam.position);
+  const side = dir.clone().cross(view); if (side.lengthSq() < 1e-8) return;
+  side.normalize().multiplyScalar(w / 2);
+  quad(b, a.clone().sub(side), a.clone().add(side), e.clone().add(side), e.clone().sub(side), c);
+}
+function bolt(from, dir, len, segs, r, width, alpha, depth) {
+  let prev = from.clone();
+  let side = dir.clone().cross(V(0, 1, 0)); if (side.lengthSq() < 1e-4) side = V(1, 0, 0); side.normalize();
+  const up = side.clone().cross(dir).normalize(), step = len / segs;
+  for (let s = 1; s <= segs; s++) {
+    const j = step * 0.55;
+    const next = from.clone().add(dir.clone().multiplyScalar(step * s)).add(side.clone().multiplyScalar((r() - 0.5) * 2 * j)).add(up.clone().multiplyScalar((r() - 0.5) * 2 * j));
+    const w = width * (1 - s / (segs + 1));
+    ribbon(glow, prev, next, w * 3.2, [1, 0.12, 0.12, 0.85 * alpha]);
+    ribbon(ink, prev, next, w, [0.02, 0, 0, alpha]);
+    if (depth === 0 && r() < 0.28) bolt(next, dir.clone().add(randomDir(r).multiplyScalar(0.9)).normalize(), len * 0.4, 3, r, w * 0.7, alpha, 1);
+    prev = next;
+  }
+}
+function ring(c, radius, width, alpha) {
+  const view = c.clone().sub(cam.position).normalize();
+  let a = view.clone().cross(V(0, 1, 0)); if (a.lengthSq() < 1e-4) a = V(1, 0, 0); a.normalize();
+  const b = a.clone().cross(view).normalize(), n = 40;
+  for (let i = 0; i < n; i++) {
+    const t0 = Math.PI * 2 * i / n, t1 = Math.PI * 2 * (i + 1) / n;
+    const d0 = a.clone().multiplyScalar(Math.cos(t0)).add(b.clone().multiplyScalar(Math.sin(t0)));
+    const d1 = a.clone().multiplyScalar(Math.cos(t1)).add(b.clone().multiplyScalar(Math.sin(t1)));
+    const P = (d, k) => c.clone().add(d.clone().multiplyScalar(k));
+    quad(glow, P(d0, radius), P(d1, radius), P(d1, radius + width * 1.8), P(d0, radius + width * 1.8), [1, 0.1, 0.1, 0.7 * alpha]);
+    quad(ink, P(d0, radius - width), P(d1, radius - width), P(d1, radius), P(d0, radius), [0, 0, 0, 0.95 * alpha]);
+  }
+}
+const easeOut = t => { t = Math.min(1, Math.max(0, t)); return 1 - (1 - t) * (1 - t); };
+const SEED = 4242, LIFE = 18, HIT = V(1.3, 1.25, 0), PUSH = V(1, 0, 0);
+function blackFlash(age) {
+  if (age < 0 || age > LIFE) return;
+  const fade = 1 - Math.min(1, Math.max(0, (age - 6) / (LIFE - 6)));
+  const frame = Math.floor(age), bolts = age < 4 ? 9 : age < 10 ? 6 : 3, r = rng(SEED * 31 + frame * 977);
+  for (let i = 0; i < bolts; i++) {
+    const dir = randomDir(r).add(PUSH.clone().multiplyScalar(0.6)).normalize();
+    const len = (age < 4 ? 1.6 : 1.1) + r() * 1.3;
+    bolt(HIT.clone().add(randomDir(r).multiplyScalar(0.15)), dir, len, 7, r, 0.07 * (0.6 + 0.4 * fade), fade, 0);
+  }
+  if (age < 4) { const k = 1 - age / 4; for (let i = 0; i < 6; i++) { const d = randomDir(r).multiplyScalar(0.35 + 0.5 * k); ribbon(hot, HIT.clone().sub(d), HIT.clone().add(d), 0.25 * k + 0.05, [1, 0.35, 0.3, 0.8 * k]); } }
+  if (age < 9) { const t = age / 9; ring(HIT, 0.3 + 2.4 * easeOut(t), 0.18 * (1 - t) + 0.04, 1 - t); }
+  const sr = rng(SEED * 131);
+  for (let i = 0; i < 26; i++) {
+    const v = randomDir(sr).add(PUSH.clone().multiplyScalar(1.4)).normalize().multiplyScalar(0.25 + sr() * 0.35);
+    const t = Math.max(0, age - sr() * 2), sz0 = 0.05 + sr() * 0.07;
+    if (t <= 0) continue;
+    const pos = HIT.clone().add(v.clone().multiplyScalar(t * (1 - t / 40))), size = sz0 * (1 - t / LIFE);
+    if (size <= 0.005) continue;
+    const tail = pos.clone().sub(v.clone().multiplyScalar(1.3));
+    ribbon(glow, tail, pos, size * 1.1, [1, 0.12, 0.12, 0.9 * fade]);
+    ribbon(ink, tail, pos, size * 0.45, [0, 0, 0, fade]);
+  }
+}
+function zoneCrackle(now) {
+  const slot = Math.floor(now / 3), r = rng(slot * 7919 + 7);
+  if (r() > 0.65) return;
+  const base = player.position.clone().add(V(0, 1.8 * (0.3 + r() * 0.6), 0));
+  for (let i = 0; i < 2; i++) bolt(base.clone().add(randomDir(r).multiplyScalar(0.35)), randomDir(r), 0.35 + r() * 0.4, 4, r, 0.035, 0.9, 1);
+}
+
+// aura: flipbook flame billboards in three counter-rotating layers
+const flameTex = px(loader.load('m1/flame.png'));
+const auraSprites = [];
+for (let L = 0; L < 3; L++) for (let i = 0; i < 9; i++) for (const add of [false, true]) {
+  const tex = flameTex.clone(); tex.needsUpdate = true; tex.repeat.set(1 / 8, 1);
+  const m = new T.Sprite(new T.SpriteMaterial({map: tex, transparent: true, depthWrite: false,
+    opacity: (add ? 0.75 : 0.8) - 0.15 * L, blending: add ? T.AdditiveBlending : T.NormalBlending}));
+  m.center.set(0.5, 0); m.layers.set(1); m.userData = {L, i, tex}; scene.add(m); auraSprites.push(m);
+}
+function aura(time, on) {
+  for (const s of auraSprites) {
+    s.visible = on; if (!on) continue;
+    const {L, i, tex} = s.userData, per = 9, sc = 1.1;
+    const ang = Math.PI * 2 * i / per + L * 0.7 + time * 0.025 * (L % 2 === 0 ? 1 : -1), rad = (0.30 + 0.09 * L) * sc;
+    const y = 1.8 * (0.02 + 0.7 * ((i * 0.37 + L * 0.21) % 1));
+    s.position.set(player.position.x + Math.cos(ang) * rad, y, player.position.z + Math.sin(ang) * rad);
+    const w = (0.36 + 0.07 * L) * sc; s.scale.set(w, w * 2.1, 1);
+    const frame = ((Math.floor(time * (0.5 + L * 0.2)) + i * 3 + L) % 8 + 8) % 8;
+    tex.offset.set(frame / 8, 0);
+  }
+}
+
+// post: the mod's cinematic grade, ported to WebGL
+const rt = new T.WebGLRenderTarget(4, 4);
+const post = new T.ShaderMaterial({
+  uniforms: {D: {value: rt.texture}, One: {value: new T.Vector2()}, Sat: {value: 1}, Keep: {value: 0}, KeepC: {value: new T.Vector3(1, 0.118, 0.118)},
+    Inv: {value: 0}, Chr: {value: 0}, Rad: {value: 0}, Vig: {value: 0}, Flash: {value: 0}, Box: {value: 0}},
+  depthTest: false, depthWrite: false,
+  vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader: `uniform sampler2D D;uniform vec2 One;uniform float Sat,Keep,Inv,Chr,Rad,Vig,Flash,Box;uniform vec3 KeepC;varying vec2 vUv;
+const vec3 L=vec3(.299,.587,.114);
+vec3 sp(vec2 uv){vec2 o=(uv-.5)*One*Chr*18.;return vec3(texture2D(D,uv+o).r,texture2D(D,uv).g,texture2D(D,uv-o).b);}
+float lu(vec2 o){return dot(texture2D(D,vUv+o*One).rgb,L);}
+void main(){vec2 c=vUv-.5;vec3 col=vec3(0.);float ws=0.;
+for(int i=0;i<10;i++){float k=1.-Rad*.012*float(i);float w=1.-float(i)/10.;col+=sp(.5+c*k)*w;ws+=w;}col/=ws;
+float l=dot(col,L);vec3 ch=col-vec3(l);vec3 kc=KeepC-vec3(dot(KeepC,L));
+float sim=dot(normalize(ch+1e-4),normalize(kc+1e-4));float kept=Keep*smoothstep(.75,.95,sim)*smoothstep(.04,.15,length(ch));
+col=mix(vec3(l),col,mix(Sat,1.,kept));
+if(Inv>.5){float gx=-lu(vec2(-1,-1))-2.*lu(vec2(-1,0))-lu(vec2(-1,1))+lu(vec2(1,-1))+2.*lu(vec2(1,0))+lu(vec2(1,1));
+float gy=-lu(vec2(-1,-1))-2.*lu(vec2(0,-1))-lu(vec2(1,-1))+lu(vec2(-1,1))+2.*lu(vec2(0,1))+lu(vec2(1,1));
+col=vec3(1.)-col;col=mix(col,vec3(0.),smoothstep(.12,.35,sqrt(gx*gx+gy*gy)));}
+col*=1.-Vig*smoothstep(.35,.95,length(c)*1.25);col=mix(col,vec3(1.),Flash);
+if(abs(c.y)>.5-Box)col=vec3(0.);gl_FragColor=vec4(col,1.);}`
+});
+const pScene = new T.Scene(), pCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+pScene.add(new T.Mesh(new T.PlaneGeometry(2, 2), post));
+
+// title overlay drawn into a sprite in screen space
+const titleTex = loader.load('m1/title.png');
+const titleMat = new T.SpriteMaterial({map: titleTex, transparent: true, depthTest: false, opacity: 0});
+const title = new T.Sprite(titleMat); const tScene = new T.Scene(); tScene.add(title);
+
+// cinematic camera keys (seconds) from black_flash.json, anchored at the midpoint of the pair
+const KEYS = [{t: 0, p: [3.3, 0.45, -0.35], f: 54, look: 'mid'}, {t: 0.1, p: [3.0, 0.3, 0], f: 50, look: 'mid'}, {t: 0.5, p: [2.9, 0.3, 0.3], f: 48, look: 'target'}, {t: 0.8, p: [2.8, 0.3, 0.4], f: 47, look: 'target'}];
+const TARGET = V(1.3, 1.17, 0);
+const POST = [{t: 0, box: 0.1, sat: 0.18, keep: 1, vig: 0.55, chr: 0, rad: 0}, {t: 0.05, chr: 1, rad: 0.8}, {t: 0.15, chr: 0.55, rad: 0.35}, {t: 0.5, chr: 0.2, rad: 0.1}, {t: 0.72, box: 0, sat: 1, keep: 0, chr: 0, rad: 0, vig: 0}];
+const ease = t => t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+function postAt(sec) {
+  const s = {box: 0, sat: 1, keep: 0, vig: 0, chr: 0, rad: 0};
+  if (sec < 0 || sec > 0.8) return s;
+  let prev = {...s};
+  for (const k of POST) {
+    const next = {...prev, ...k};
+    if (sec >= k.t) prev = next;
+    else { const a = (sec - (POST[POST.indexOf(k) - 1]?.t ?? 0)) / (k.t - (POST[POST.indexOf(k) - 1]?.t ?? 0)); for (const q in s) s[q] = prev[q] + (next[q] - prev[q]) * a; return s; }
+  }
+  return prev;
+}
+const mid = V(0.575, 1.1, 0);
+function cineCam(sec) {
+  let i = 0; while (i < KEYS.length - 1 && sec > KEYS[i + 1].t) i++;
+  const a = KEYS[i], b = KEYS[Math.min(i + 1, KEYS.length - 1)];
+  const k = b === a ? 0 : ease(Math.min(1, (sec - a.t) / (b.t - a.t)));
+  const p = V(...a.p).lerp(V(...b.p), k);
+  // the mod's frame: +x right of the caster, +z forward (toward the target)
+  cam.position.set(mid.x + p.z, mid.y + p.y, mid.z + p.x);
+  const la = a.look === 'target' ? TARGET : mid, lb = b.look === 'target' ? TARGET : mid;
+  cam.lookAt(la.clone().lerp(lb, k));
+  cam.fov = a.f + (b.f - a.f) * k;
+}
+
+// state
+const ui = id => document.getElementById(id);
+let t = -14, playing = true, cine = true, auraOn = true, zoneOn = true, theta = 0.6, phi = 0.25, drag = null;
+const TOTAL = 40;
+function toggle(btn, v) { btn.setAttribute('aria-pressed', v); return v; }
+ui('play').onclick = () => { playing = !playing; ui('play').textContent = playing ? 'Pause' : 'Play'; toggle(ui('play'), playing); };
+ui('replay').onclick = () => { t = -14; playing = true; ui('play').textContent = 'Pause'; toggle(ui('play'), true); };
+ui('camb').onclick = () => { cine = toggle(ui('camb'), !cine); };
+ui('aurab').onclick = () => { auraOn = toggle(ui('aurab'), !auraOn); };
+ui('zoneb').onclick = () => { zoneOn = toggle(ui('zoneb'), !zoneOn); };
+ui('scrub').oninput = e => { t = +e.target.value - 14; playing = false; ui('play').textContent = 'Play'; toggle(ui('play'), false); };
+cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, theta, phi]; cv.setPointerCapture(e.pointerId); if (cine) cine = toggle(ui('camb'), false); });
+cv.addEventListener('pointermove', e => { if (!drag) return; theta = drag[2] - (e.clientX - drag[0]) * 0.01; phi = Math.max(-0.2, Math.min(1.2, drag[3] + (e.clientY - drag[1]) * 0.01)); });
+cv.addEventListener('pointerup', () => drag = null);
+
+function size() {
+  const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false);
+  const pr = R.getPixelRatio(); rt.setSize(w * pr, h * pr); post.uniforms.One.value.set(1 / (w * pr), 1 / (h * pr));
+  cam.aspect = w / h; cam.updateProjectionMatrix();
+}
+new ResizeObserver(size).observe(cv);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last = performance.now(), clock = 0;
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (playing) { t += dt * 20; if (t > TOTAL - 14) t = -14; }
+  clock += dt * 20;
+  ui('scrub').value = t + 14;
+  const age = t, sec = age / 20, locked = age >= 0 && age < 16;
+  ui('tick').textContent = age < 0 ? 'wind-up' : locked ? `tick ${age.toFixed(1)} of the lock` : 'released';
+  // swing: arm comes forward to contact at tick 0
+  const swing = age < -6 ? 0 : age < 0 ? (age + 6) / 6 : locked ? 1 : Math.max(0, 1 - (age - 16) / 6);
+  player.userData.arm.rotation.z = -swing * 1.5;
+  // dummy: frozen during lock, then knocked and wobbling
+  const after = age - 16;
+  dummyBody.rotation.z = after > 0 ? -Math.sin(after * 0.5) * Math.exp(-after * 0.12) * 0.5 : age >= 0 ? -0.08 : 0;
+  dummyMat.emissiveIntensity = age >= 0 && age < 2 ? 1 : 0;
+  glow.n = 0; ink.n = 0; hot.n = 0;
+  if (cine && locked) cineCam(sec);
+  else {
+    const c = cine ? clock * 0.004 + 0.6 : theta, r = 4.2;
+    cam.position.set(mid.x + Math.sin(c) * Math.cos(phi) * r, mid.y + Math.sin(phi) * r + 0.3, mid.z - Math.cos(c) * Math.cos(phi) * r);
+    cam.lookAt(mid); cam.fov = 60;
+  }
+  if (!reduce && locked && age < 10) { const tr = 0.6 * Math.exp(-age * 0.09); cam.position.add(V((Math.random() - .5) * tr * 0.05, (Math.random() - .5) * tr * 0.05, 0)); }
+  cam.updateProjectionMatrix();
+  blackFlash(age);
+  if (zoneOn && age > 16) zoneCrackle(clock);
+  aura(clock, auraOn && !(age >= 0 && age < 16));
+  for (const b of [glow, ink, hot]) { b.g.setDrawRange(0, b.n); b.g.attributes.position.needsUpdate = true; b.g.attributes.color.needsUpdate = true; }
+  const P = postAt(sec), U = post.uniforms;
+  U.Sat.value = P.sat; U.Keep.value = P.keep; U.Vig.value = P.vig; U.Chr.value = P.chr; U.Rad.value = P.rad; U.Box.value = P.box;
+  U.Inv.value = age >= 1 && age < 3 ? 1 : 0; U.Flash.value = 0;
+  R.setRenderTarget(rt); R.render(scene, cam);
+  R.setRenderTarget(null); R.autoClear = true; R.render(pScene, pCam);
+  // world fx draw after the grade, as in the mod
+  const bg = scene.background; scene.background = null; cam.layers.set(1); R.autoClear = false; R.clearDepth(); R.render(scene, cam); scene.background = bg; R.autoClear = true; cam.layers.set(0);
+  // title: brush 黒閃 holds from 0.1 s for 0.62 s
+  const ta = sec >= 0.1 && sec < 0.72 ? Math.min(1, (sec - 0.1) / 0.05) * Math.min(1, (0.72 - sec) / 0.08) : 0;
+  if (ta > 0) {
+    titleMat.opacity = ta; const tc = new T.OrthographicCamera(-cam.aspect, cam.aspect, 1, -1, 0, 1);
+    title.scale.set(0.9, 0.45, 1); title.position.set(cam.aspect - 0.6, -0.55, 0);
+    R.autoClear = false; R.render(tScene, tc); R.autoClear = true;
+  }
+  requestAnimationFrame(frame);
+}
+size(); requestAnimationFrame(frame);
+window.__jjk = {frame, set(v) { t = v; playing = false; }, opt(o) { cine = o.cine ?? cine; auraOn = o.aura ?? auraOn; zoneOn = o.zone ?? zoneOn; theta = o.theta ?? theta; phi = o.phi ?? phi; }};
+
+const shots = window.SHOTS || [];
+ui('shots').innerHTML = shots.map(s => `<figure><img src="${s[0]}" alt=""><figcaption>${s[1]}</figcaption></figure>`).join('');
+}
+</script>
+</body>
+</html>

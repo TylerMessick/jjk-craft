@@ -14,48 +14,48 @@
       "t": 0.0,
       "anchor": "mid",
       "pos": [
-        2.3,
-        0.35,
-        0.0
+        3.3,
+        0.45,
+        -0.35
       ],
       "look": "mid",
-      "fov": 40,
+      "fov": 54,
       "ease": "snap"
     },
     {
       "t": 0.1,
       "anchor": "mid",
       "pos": [
-        2.1,
+        3.0,
         0.3,
-        -0.15
+        0.0
       ],
-      "look": "target",
-      "fov": 38,
+      "look": "mid",
+      "fov": 50,
       "ease": "in_out"
     },
     {
       "t": 0.5,
       "anchor": "mid",
       "pos": [
-        1.6,
-        0.25,
-        0.35
+        2.9,
+        0.3,
+        0.3
       ],
       "look": "target",
-      "fov": 34,
+      "fov": 48,
       "ease": "in_out"
     },
     {
       "t": 0.8,
       "anchor": "mid",
       "pos": [
-        1.45,
-        0.25,
-        0.45
+        2.8,
+        0.3,
+        0.4
       ],
       "look": "target",
-      "fov": 33,
+      "fov": 47,
       "ease": "linear"
     }
   ],
