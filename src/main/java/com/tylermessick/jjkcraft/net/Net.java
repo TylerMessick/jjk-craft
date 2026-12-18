@@ -27,6 +27,15 @@ public final class Net {
                 (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.jjkcraft.client.ClientNet.onCinematicStart(p)));
         r.playToClient(S2CCinematicEnd.TYPE, S2CCinematicEnd.STREAM_CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.jjkcraft.client.ClientNet.onCinematicEnd(p)));
+        r.playToClient(S2CCastStart.TYPE, S2CCastStart.STREAM_CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.jjkcraft.client.cast.CastClient.onStart(p)));
+        r.playToClient(S2CCastEnd.TYPE, S2CCastEnd.STREAM_CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.jjkcraft.client.cast.CastClient.onEnd(p)));
+        r.playToClient(S2CCastRejected.TYPE, S2CCastRejected.STREAM_CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.jjkcraft.client.cast.CastClient.onRejected(p)));
+        r.playToServer(C2SCastRequest.TYPE, C2SCastRequest.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) com.tylermessick.jjkcraft.move.CastPipeline.handle(sp, p);
+        }));
         r.playToServer(C2SToggleState.TYPE, C2SToggleState.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp && p.state() == C2SToggleState.REINFORCE) Reinforcement.set(sp, p.on());
         }));

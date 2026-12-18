@@ -18,6 +18,8 @@ public final class ClientNet {
     private ClientNet() {}
 
     public static float maxCe;
+    /** The owner's grade Control (move cost reduction), from the last sync. */
+    public static float control;
     public static long serverTimeAtSync;
     public static long clientTickAtSync;
     public static final Map<Integer, TrackedState> TRACKED = new HashMap<>();
@@ -27,6 +29,7 @@ public final class ClientNet {
         if (mc.player == null) return;
         mc.player.getData(ModAttachments.SORCERER).deserializeNBT(mc.player.registryAccess(), p.data());
         maxCe = p.maxCe();
+        control = p.control();
         serverTimeAtSync = p.serverTime();
         clientTickAtSync = mc.level == null ? 0 : mc.level.getGameTime();
     }

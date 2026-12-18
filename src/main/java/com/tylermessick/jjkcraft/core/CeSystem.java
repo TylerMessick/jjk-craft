@@ -54,6 +54,6 @@ public final class CeSystem {
         if (!force && !ceMoved && hash == d.sentHash) return;
         d.sentCe = d.ce;
         d.sentHash = hash;
-        PacketDistributor.sendToPlayer(p, new SorcererSync(d.serializeNBT(p.registryAccess()), maxCe(d), now));
+        PacketDistributor.sendToPlayer(p, new SorcererSync(d.serializeNBT(p.registryAccess()), maxCe(d), GameData.grade(d.gradeIndex).control(), now));
     }
 }

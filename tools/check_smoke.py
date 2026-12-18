@@ -2,8 +2,9 @@
 """CI gate for the client smoke scene (Build spec section 2):
 - WorldTests.noExperimentalPrompt: the client must get past world creation ("Loaded advancements") and reach SMOKE OK.
 - every registered move cast in the scene (the driver logs SMOKE FAIL for any it missed),
-- no SMOKE FAIL line, no crash report."""
-import os, sys
+- no SMOKE FAIL line, no crash report,
+- no exception thrown through jjkcraft code and no ERROR logged by a jjkcraft logger in the client log."""
+import os, re, sys
 
 run = sys.argv[1]
 problems = []
@@ -18,6 +19,19 @@ if 'SMOKE OK' not in text:
 for line in text.splitlines():
     if 'SMOKE FAIL' in line:
         problems.append(line.strip())
+# exceptions with a jjkcraft frame, and ERROR lines from our own loggers
+lines = log.splitlines()
+seen_traces = set()
+for i, line in enumerate(lines):
+    if re.search(r'/ERROR\] \[com\.tylermessick\.jjkcraft', line):
+        problems.append('jjkcraft error: ' + line.strip()[:240])
+    if line.lstrip().startswith('at com.tylermessick.jjkcraft.'):
+        j = i
+        while j > 0 and (lines[j].startswith('\t') or lines[j].lstrip().startswith(('at ', '...', 'Caused by', 'Suppressed'))):
+            j -= 1
+        if j not in seen_traces:
+            seen_traces.add(j)
+            problems.append('exception through jjkcraft code: ' + lines[j].strip()[:200] + ' / ' + line.strip()[:160])
 if os.path.isdir(os.path.join(run, 'crash-reports')) and os.listdir(os.path.join(run, 'crash-reports')):
     problems.append('crash report written')
 shots = os.listdir(os.path.join(run, 'screenshots')) if os.path.isdir(os.path.join(run, 'screenshots')) else []

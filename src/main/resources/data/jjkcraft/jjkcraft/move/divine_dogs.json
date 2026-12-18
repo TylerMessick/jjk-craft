@@ -1,0 +1,38 @@
+{
+  "id": "divine_dogs",
+  "technique": "ten_shadows",
+  "slot": "z",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap|hold",
+  "ce": 50,
+  "cooldown_t": 400,
+  "executor": "summon",
+  "params": {
+    "entity": "jjkcraft:divine_dog",
+    "count": 2,
+    "hp": 30,
+    "bite_damage": 5,
+    "range": 24,
+    "dur_t": 1200,
+    "hold": "merge_totality_if_one_dead",
+    "totality_entity": "jjkcraft:divine_dog_totality"
+  },
+  "tags": [
+    "summon",
+    "shikigami"
+  ],
+  "anim": {
+    "cast": "jjkcraft:sign_summon",
+    "hand_sign": "dog"
+  },
+  "vfx": "divine_dogs",
+  "sounds": {
+    "cast": "jjkcraft:divine_dogs.cast",
+    "travel": "jjkcraft:divine_dogs.travel",
+    "impact": "jjkcraft:divine_dogs.impact",
+    "voice": "jjkcraft:voice.divine_dogs"
+  }
+}

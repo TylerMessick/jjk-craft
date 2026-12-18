@@ -97,8 +97,10 @@ public final class Awakening {
     public static void setTechnique(ServerPlayer player, SorcererData d, @Nullable ResourceLocation id) {
         TechniqueHolders holders = TechniqueHolders.get(player.server);
         holders.release(player.getUUID());
+        boolean changed = !java.util.Objects.equals(d.technique, id);
         d.technique = id;
         if (id != null) holders.claim(id.getPath(), player.getUUID());
+        if (changed) com.tylermessick.jjkcraft.move.CastPipeline.onTechniqueChanged(player);
     }
 
     private static void announce(ServerPlayer p, SorcererData d) {

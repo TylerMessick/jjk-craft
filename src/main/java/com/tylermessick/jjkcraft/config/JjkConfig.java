@@ -34,6 +34,7 @@ public final class JjkConfig {
     public static ModConfigSpec.DoubleValue SCREEN_SHAKE_SCALE;
     public static ModConfigSpec.DoubleValue HUD_SCALE;
     public static ModConfigSpec.BooleanValue CE_COLORBLIND_PALETTE;
+    public static ModConfigSpec.IntValue HOLD_THRESHOLD_T;
 
     private static final List<String> OFF_TEMP_PERM = java.util.Arrays.asList("off", "temporary", "permanent");
     private static final List<String> CINE = java.util.Arrays.asList("full", "short", "off");
@@ -64,11 +65,17 @@ public final class JjkConfig {
         SCREEN_SHAKE_SCALE = c.defineInRange("screen_shake_scale", 1.0, 0.0, 1.5);
         HUD_SCALE = c.defineInRange("hud_scale", 1.0, 0.5, 2.0);
         CE_COLORBLIND_PALETTE = c.comment("Yellow-black CE bar instead of blue-black.").define("ce_colorblind_palette", false);
+        HOLD_THRESHOLD_T = c.comment("Ticks a technique key must be held to count as a hold (Blue hold, Rabbit Escape, ...) instead of a tap.")
+                .defineInRange("hold_threshold_t", 6, 2, 20);
         CLIENT_SPEC = c.build();
     }
 
     public static boolean uniqueTechniques() {
         return SERVER_SPEC.isLoaded() ? UNIQUE_TECHNIQUES.get() : true;
+    }
+
+    public static int holdThreshold() {
+        return CLIENT_SPEC.isLoaded() ? HOLD_THRESHOLD_T.get() : 6;
     }
 
     public static String techniqueAssignment() {

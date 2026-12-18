@@ -32,7 +32,7 @@ SCHEMAS = {
         'input': (True, ('tap', 'hold', 'toggle', 'charge', 'tap|hold')), 'charge_t': (False, int),
         'ce': (False, NUM), 'ce_per_s': (False, NUM), 'hp_cost': (False, NUM), 'cooldown_t': (True, int),
         'executor': (True, str), 'params': (False, dict), 'tags': (False, list),
-        'anim': (True, obj({'cast': (True, 'rl'), 'hand_sign': (False, str)})), 'cinematic': (False, 'rl'),
+        'anim': (True, obj({'cast': (True, 'rl'), 'hold': (False, 'rl'), 'hand_sign': (False, str)})), 'cinematic': (False, 'rl'),
         'vfx': (True, str),
         'sounds': (True, obj({'cast': (True, 'rl'), 'travel': (True, 'rl'), 'impact': (True, 'rl'), 'voice': (True, 'rl')})),
         'pvp': (False, obj({'damage_mult': (False, NUM)})),
@@ -133,6 +133,35 @@ for tid, (p, t) in techs.items():
     for slot, move in (t.get('slots') or {}).items():
         if move in content['move'] and content['move'][move][1].get('technique') != tid:
             err(t and p, f'slot {slot} points at {move}, which belongs to another technique')
+
+# technique moves: cast clips exist (tools/anim/manifest.json), hand signs exist (hand_sign.animation.json),
+# the technique's slot table points back at the move, and the HUD icon exists (textures/gui/move/<id>.png)
+MANIFEST = os.path.join(os.path.dirname(__file__), 'anim', 'manifest.json')
+clips = load(MANIFEST) or {}
+signs = (load(os.path.join(ROOT, 'assets', 'jjkcraft', 'animations', 'hand_sign.animation.json')) or {}).get('animations', {})
+for mid, (p, m) in content['move'].items():
+    tech = m.get('technique')
+    if tech == 'any':
+        continue
+    anim = m.get('anim') or {}
+    for k in ('cast', 'hold'):
+        v = anim.get(k)
+        if isinstance(v, str) and ':' in v and v.split(':', 1)[1] not in clips:
+            err(p, f'anim.{k} {v} is not a clip in tools/anim/manifest.json')
+    if 'hand_sign' in anim and anim['hand_sign'] not in signs:
+        err(p, f'anim.hand_sign {anim["hand_sign"]!r} is not a clip in hand_sign.animation.json')
+    if m.get('input') == 'charge' and not m.get('charge_t'):
+        err(p, 'charge moves need charge_t > 0')
+    if m.get('input') == 'toggle' and 'ce_per_s' not in m:
+        err(p, 'toggle moves need ce_per_s')
+    if tech in techs:
+        slots = techs[tech][1].get('slots') or {}
+        if mid not in slots.values():
+            err(p, f'technique {tech} has no slot for this move')
+        elif not any(k.split('_')[0] == m.get('slot') for k, v in slots.items() if v == mid):
+            err(p, f'slot {m.get("slot")!r} does not match the technique slot table')
+    if not os.path.exists(os.path.join(ROOT, 'assets', 'jjkcraft', 'textures', 'gui', 'move', mid + '.png')):
+        err(p, f'missing HUD icon textures/gui/move/{mid}.png')
 
 # every sound a move names must exist in sounds.json
 SOUNDS = os.path.join(ROOT, 'assets', 'jjkcraft', 'sounds.json')

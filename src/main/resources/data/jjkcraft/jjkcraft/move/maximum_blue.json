@@ -1,0 +1,35 @@
+{
+  "id": "maximum_blue",
+  "technique": "limitless",
+  "slot": "v",
+  "unlock": {
+    "grade": 2,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 120,
+  "cooldown_t": 500,
+  "executor": "pull_field",
+  "params": {
+    "range": 12,
+    "radius": 6,
+    "dur_t": 100,
+    "dps": 6,
+    "lift": 4,
+    "pull_strength": 0.5,
+    "lift_blocks": "loose"
+  },
+  "tags": [
+    "maximum"
+  ],
+  "anim": {
+    "cast": "jjkcraft:maximum_blue"
+  },
+  "vfx": "maximum_blue",
+  "sounds": {
+    "cast": "jjkcraft:maximum_blue.cast",
+    "travel": "jjkcraft:maximum_blue.travel",
+    "impact": "jjkcraft:maximum_blue.impact",
+    "voice": "jjkcraft:voice.maximum_blue"
+  }
+}

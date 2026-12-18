@@ -29,6 +29,12 @@ public final class ModRegistries {
             () -> EntityType.Builder.<TrainingDummy>of(TrainingDummy::new, MobCategory.MISC).sized(0.7f, 1.95f).clientTrackingRange(10)
                     .build(JjkCraft.id("training_dummy").toString()));
 
+    /** The synced technique shape (Build spec section 8). Never saved; tracked every tick so projectiles stay smooth. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.tylermessick.jjkcraft.entity.SpellFx>> SPELL_FX = ENTITIES.register("spell_fx",
+            () -> EntityType.Builder.<com.tylermessick.jjkcraft.entity.SpellFx>of(com.tylermessick.jjkcraft.entity.SpellFx::new, MobCategory.MISC)
+                    .sized(0.25f, 0.25f).clientTrackingRange(10).updateInterval(1).noSave().noSummon().fireImmune()
+                    .build(JjkCraft.id("spell_fx").toString()));
+
     public static final DeferredHolder<Item, TrainingDummyItem> TRAINING_DUMMY_ITEM = ITEMS.register("training_dummy",
             () -> new TrainingDummyItem(new Item.Properties().stacksTo(16)));
 

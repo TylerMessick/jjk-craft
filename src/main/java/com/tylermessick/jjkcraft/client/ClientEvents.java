@@ -28,6 +28,7 @@ public final class ClientEvents {
         e.getPoseStack().pushPose();
         e.getPoseStack().mulPose(e.getModelViewMatrix());
         ClientFx.render(e.getPoseStack(), e.getCamera(), partial);
+        com.tylermessick.jjkcraft.client.handsign.HandSigns.renderWorld(e.getPoseStack(), e.getCamera(), partial);
         e.getPoseStack().popPose();
     }
 
@@ -61,6 +62,9 @@ public final class ClientEvents {
         CinematicDirector.reset();
         ClientFx.clear();
         ClientNet.clear();
+        com.tylermessick.jjkcraft.client.cast.CastClient.clear();
+        com.tylermessick.jjkcraft.client.spell.Pal.clearCache();
+        com.tylermessick.jjkcraft.client.spell.Terrain.clear();
     }
 
     /** Last camera values the Camera mixin applied, shared with the FOV hook. */

@@ -120,6 +120,10 @@ jobs:
             mkdir -p /tmp/logs/hud && for f in /tmp/logs/screenshots/*.png; do convert "$f" -gravity South -crop 46%x22%+12%+0 +repage -filter point -resize 300% "/tmp/logs/hud/$(basename "$f")"; done
             montage /tmp/logs/hud/*.png -tile 3x -geometry +4+4 /tmp/logs/hud-montage.png || true
           fi
+          if ls /tmp/logs/screenshots/*techbar*.png >/dev/null 2>&1; then
+            mkdir -p /tmp/logs/techbar && for f in /tmp/logs/screenshots/*techbar*.png /tmp/logs/screenshots/*fizzle*.png; do [ -f "$f" ] && convert "$f" -crop 400x150+880+570 +repage -filter point -resize 300% "/tmp/logs/techbar/$(basename "$f")"; done
+            montage /tmp/logs/techbar/*.png -tile 2x -geometry +4+4 /tmp/logs/techbar-montage.png || true
+          fi
           if ls /tmp/logs/screenshots/*.png >/dev/null 2>&1; then montage /tmp/logs/screenshots/*.png -tile 3x -geometry 640x360+4+4 -title "${GITHUB_SHA::8}" /tmp/logs/montage.png || true; fi
           git config user.name ci && git config user.email ci@users.noreply.github.com
           git checkout --orphan smoke-log

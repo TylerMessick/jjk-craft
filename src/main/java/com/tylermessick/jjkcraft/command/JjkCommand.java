@@ -61,6 +61,9 @@ public final class JjkCommand {
                         .then(Commands.literal("ce").then(Commands.argument("percent", FloatArgumentType.floatArg(0, 100))
                                 .executes(c -> cePercent(c, FloatArgumentType.getFloat(c, "percent")))))
                         .then(Commands.literal("combat").executes(JjkCommand::combat))
+                        .then(Commands.literal("cooldowns").executes(JjkCommand::clearCooldowns))
+                        .then(Commands.literal("burnout").then(Commands.argument("ticks", IntegerArgumentType.integer(0, 72000))
+                                .executes(c -> burnout(c, IntegerArgumentType.getInteger(c, "ticks")))))
                         .then(Commands.literal("origin").then(Commands.argument("origin", com.mojang.brigadier.arguments.StringArgumentType.word())
                                 .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(Origin.values()).map(Origin::key), b))
                                 .executes(c -> origin(c, com.mojang.brigadier.arguments.StringArgumentType.getString(c, "origin")))))));
@@ -95,6 +98,7 @@ public final class JjkCommand {
     private static int reset(CommandContext<CommandSourceStack> c, ServerPlayer p) {
         TechniqueHolders.get(p.server).release(p.getUUID());
         data(p).reset();
+        com.tylermessick.jjkcraft.move.CastPipeline.onTechniqueChanged(p);
         Stats.apply(p);
         CeSystem.sync(p, true);
         c.getSource().sendSuccess(() -> Component.translatable("jjkcraft.cmd.reset", p.getDisplayName()), true);
@@ -141,6 +145,20 @@ public final class JjkCommand {
     private static int combat(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         CeSystem.markCombat(p, p.level().getGameTime());
+        CeSystem.sync(p, true);
+        return 1;
+    }
+
+    private static int clearCooldowns(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        data(p).cooldowns.clear();
+        CeSystem.sync(p, true);
+        return 1;
+    }
+
+    private static int burnout(CommandContext<CommandSourceStack> c, int ticks) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        data(p).burnoutUntil = p.level().getGameTime() + ticks;
         CeSystem.sync(p, true);
         return 1;
     }
