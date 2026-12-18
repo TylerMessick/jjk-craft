@@ -149,7 +149,11 @@ final class SmokeCursesHigh {
                 if (c == null) return;
                 c.moveTo(CX, cy, CZ, 180f, 0f);        // fast movers (the conductor's rush) can leave the frame: bring it back first
                 TrainingDummy d = dummy(srv);
-                if (d != null) c.setTarget(d);
+                if (d != null) {                        // knockback attacks (the last train) can throw the dummy out of frame too
+                    d.setDeltaMovement(0, 0, 0);
+                    d.moveTo(CX, CY, dz, 0f, 0f);
+                    c.setTarget(d);
+                }
                 c.hurt(c.damageSources().generic(), c.getMaxHealth() * 0.9f);
             }));
             add(17, () -> {});
@@ -157,6 +161,8 @@ final class SmokeCursesHigh {
             add(4, () -> server(mc, srv -> {
                 CurseEntity c = curse(srv);
                 if (c != null && c.distanceToSqr(CX, cy, CZ) > 36) c.moveTo(CX, cy, CZ, 180f, 0f);
+                TrainingDummy d = dummy(srv);
+                if (d != null && d.distanceToSqr(CX, CY, dz) > 4) d.moveTo(CX, CY, dz, 0f, 0f);
             }));
             add(4, () -> shot(pre + "e_phase_two_aura"));
         }
