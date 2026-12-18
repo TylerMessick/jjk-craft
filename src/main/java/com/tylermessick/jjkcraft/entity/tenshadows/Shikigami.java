@@ -377,16 +377,46 @@ public abstract class Shikigami extends PathfinderMob implements GeoEntity {
     }
 
     protected PlayState basePredicate(AnimationState<Shikigami> st) {
-        if (state() == DISPEL || isDeadOrDying()) return st.setAndContinue(DISPEL_ANIM);
-        if (state() == EMERGE || (tickCount < summonAnimTicks() && !st.isMoving() && actionId() == 0)) return st.setAndContinue(SUMMON);
-        return st.setAndContinue(moveAnim(st));
+        if (state() == DISPEL || isDeadOrDying()) return cycle(st, DISPEL_ANIM, 1.0);
+        if (state() == EMERGE || (tickCount < summonAnimTicks() && !st.isMoving() && actionId() == 0)) return cycle(st, SUMMON, 1.0);
+        RawAnimation a = moveAnim(st);
+        // feet keep pace with the ground: the walk/run cycle plays faster at a higher ground speed (no sliding)
+        double v = groundSpeed();
+        double want = a == RUN ? Mth.clamp(v / strideRun(), 0.8, 2.4) : a == WALK ? Mth.clamp(v / strideWalk(), 0.7, 1.8) : 1.0;
+        return cycle(st, a, want);
     }
+
+    /** Client: the base clip's playback speed now. GeckoLib scales the whole elapsed time by it, so it only changes in
+     *  steps of a quarter (and with the clip), never every frame, or the cycle would jump. */
+    private double baseSpeed = 1.0;
+    @Nullable private RawAnimation baseClip;
+
+    private PlayState cycle(AnimationState<Shikigami> st, RawAnimation a, double want) {
+        double q = Math.round(want * 4) / 4.0;
+        if (a != baseClip) {
+            baseClip = a;
+            baseSpeed = q;
+        } else if (Math.abs(q - baseSpeed) >= 0.5) {
+            baseSpeed = q;
+        }
+        st.getController().setAnimationSpeed(baseSpeed);
+        return st.setAndContinue(a);
+    }
+
+    /** Horizontal blocks moved this tick, from the rendered position (client-side velocity is not reliable for mobs). */
+    protected double groundSpeed() {
+        double dx = getX() - xo, dz = getZ() - zo;
+        return Math.sqrt(dx * dx + dz * dz);
+    }
+
+    /** Ground speed (blocks per tick) at which the run clip plays at 1x: its stride over its cycle. */
+    protected double strideRun() { return 0.3; }
+    protected double strideWalk() { return 0.12; }
 
     /** The base loop once out: idle, walk or run by default. */
     protected RawAnimation moveAnim(AnimationState<Shikigami> st) {
         if (!st.isMoving()) return IDLE;
-        double v = getDeltaMovement().horizontalDistance();
-        return v > 0.2 ? RUN : WALK;
+        return groundSpeed() > 0.2 ? RUN : WALK;
     }
 
     /** Length of the "summon" clip in ticks (it keeps playing after the rise unless the creature moves). */

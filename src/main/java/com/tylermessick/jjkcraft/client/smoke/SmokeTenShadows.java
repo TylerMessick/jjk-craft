@@ -126,6 +126,21 @@ final class SmokeTenShadows {
         }
     }
 
+    /** Which model draws the hanging rider: Epic Fight's armature (nue_hang clip) or the vanilla model (hangPose). */
+    static void logCarryPose() {
+        Minecraft mc = Minecraft.getInstance();
+        String ef = "n/a";
+        try {
+            Object patch = Class.forName("yesman.epicfight.world.capabilities.EpicFightCapabilities")
+                    .getMethod("getEntityPatch", net.minecraft.world.entity.Entity.class, Class.class)
+                    .invoke(null, mc.player, Class.forName("yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch"));
+            if (patch != null) ef = String.valueOf(patch.getClass().getMethod("overrideRender").invoke(patch));
+        } catch (ReflectiveOperationException | LinkageError ignored) {
+        }
+        log("SMOKE nue carry pose: riding=" + (mc.player != null && mc.player.getVehicle() != null)
+                + " epicFightModel=" + ef + " vanillaHangPoseCalls=" + com.tylermessick.jjkcraft.client.tenshadows.TenShadowsClient.hangPoseCalls);
+    }
+
     static void scene(Minecraft mc) {
         add(10, () -> {
             cmd("jjk technique jjkcraft:ten_shadows");
@@ -148,14 +163,39 @@ final class SmokeTenShadows {
         });
         add(10, () -> cmd("effect give @e[tag=jjk_smoke] minecraft:slowness 1200 6 true"));
 
-        // ---- Divine Dogs: two pools flow out of the caster's shadow, the wolves rise, flank and bite
-        new TL().cam(0, BACK)
+        // ---- Divine Dogs: two pools flow out of the caster's shadow, the wolves rise, flank and bite. The bites are
+        // timed by the dogs' AI, so the two bite shots are taken when a bite mark (dog_bite) is 1 to 2 ticks old: jaws shut
+        // over the target, the body still flashing white, the mark at full strength. The summoner stays where they cast
+        // (moving them would change the dogs' target and flanks) and watches in first person: the dogs flank left and
+        // right of the husk in frame.
+        String[] biteShots = {"52e_dogs_bite", "52f_dogs_bite_b"};
+        int[] bitesShot = {0};
+        java.util.Set<Integer> seenBites = new java.util.HashSet<>();
+        TL dogs = new TL().cam(0, BACK)
                 .press(1, "z", 2, "divine_dogs", 20)
                 .shot(6, "52a_dogs_pools_flow").shot(11, "52b_dogs_rising").shot(22, "52c_dogs_out")
-                .view(24, OX + 6, OY, OZ + 6, OX + 9.5, OY + 0.8, OZ + 1.5)
-                .shot(36, "52d_dogs_flank").shot(46, "52e_dogs_bite").shot(58, "52f_dogs_bite_b")
-                .unview(64)
-                .commit(66);
+                .view(22, OX, OY, OZ, OX + 9, OY + 1.0, OZ)
+                // once the dogs have their target, step in along the same line (the flank sides stay as they are)
+                .view(26, OX + 4.5, OY, OZ, OX + 9, OY + 1.0, OZ)
+                .shot(28, "52d_dogs_flank");
+        for (int k = 26; k < 84; k++) {
+            dogs.at(k, () -> {
+                if (bitesShot[0] >= biteShots.length || mc.level == null) return;
+                for (var en : mc.level.entitiesForRendering()) {
+                    if (en instanceof com.tylermessick.jjkcraft.entity.SpellFx fx && "dog_bite".equals(fx.kind())
+                            && fx.tickCount >= 1 && seenBites.add(fx.getId())) {
+                        log("SMOKE dog bite seen (bite mark " + fx.getId() + ", age " + fx.tickCount + ")");
+                        shot(biteShots[bitesShot[0]++]);
+                        return;
+                    }
+                }
+            });
+        }
+        dogs.at(84, () -> {
+            if (bitesShot[0] == 0) log("SMOKE FAIL no dog bite landed within 3 s of the dogs flanking");
+            while (bitesShot[0] < biteShots.length) shot(biteShots[bitesShot[0]++]);
+        });
+        dogs.unview(86).commit(88);
 
         // ---- Totality: one dog destroyed, hold Z: the survivor's power rises as Totality
         add(4, () -> cmd("kill @e[type=jjkcraft:divine_dog,limit=1,sort=nearest]"));
@@ -194,7 +234,7 @@ final class SmokeTenShadows {
                 .press(1, "x", 12, "nue", 30)
                 .shot(22, "55a_nue_climbs_over").shot(34, "55b_nue_carry_grab")
                 .key(38, 62, mc.options.keyUp)
-                .shot(52, "55c_nue_carry_flight").cam(56, FRONT).shot(62, "55d_nue_carry_front")
+                .shot(52, "55c_nue_carry_flight").at(53, SmokeTenShadows::logCarryPose).cam(56, FRONT).shot(62, "55d_nue_carry_front")
                 .cam(64, BACK).key(66, 69, mc.options.keyShift)
                 .at(72, () -> {
                     if (mc.player != null && mc.player.isPassenger()) log("SMOKE FAIL still riding the Nue after sneaking");

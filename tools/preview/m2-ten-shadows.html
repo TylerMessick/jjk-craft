@@ -53,7 +53,7 @@ figcaption{font-size:14px;color:var(--dim);margin-top:6px}
 <h2>In game (CI smoke run)</h2>
 <div class="grid" id="shots"></div>
 </main>
-<script>window.SHOTS = [];</script>
+<script>window.SHOTS = [["m2-ten-shadows/game/52b_dogs_rising.jpg", "Divine Dogs: the wolves rise out of the pools the caster's shadow ran into"], ["m2-ten-shadows/game/52d_dogs_flank.jpg", "Divine Dogs: white left, black right of the target, springing in"], ["m2-ten-shadows/game/52e_dogs_bite.jpg", "Divine Dogs: the bite lands, the target flashes, bite mark on the body"], ["m2-ten-shadows/game/52f_dogs_bite_b.jpg", "Divine Dogs: the second dog's bite from the other side"], ["m2-ten-shadows/game/53c_totality_out.jpg", "Divine Dog: Totality, crest and mane spikes, split coat"], ["m2-ten-shadows/game/54d_nue_dive_b.jpg", "Nue: the lightning dive"], ["m2-ten-shadows/game/54e_nue_strike.jpg", "Nue: the strike forks along the ground"], ["m2-ten-shadows/game/55c_nue_carry_flight.jpg", "Nue (hold): hanging from its talons, our own short hint in place of the dismount message"], ["m2-ten-shadows/game/55d_nue_carry_front.jpg", "Nue (hold): from the front"], ["m2-ten-shadows/game/56c_toad_reel.jpg", "Toad: the tongue reels the target in"], ["m2-ten-shadows/game/56d_toad_bound.jpg", "Toad: the bind"], ["m2-ten-shadows/game/57c_elephant_stomp.jpg", "Max Elephant: the stomp"], ["m2-ten-shadows/game/57f_flood_wave.jpg", "Max Elephant: the flood rolls over flat ground"], ["m2-ten-shadows/game/58b_flood_slope.jpg", "Max Elephant: the flood climbs the stairs as one surface"], ["m2-ten-shadows/game/58c_flood_slope_b.jpg", "Max Elephant: the water pours over every step"], ["m2-ten-shadows/game/59c_rabbits_decoys.jpg", "Rabbit Escape: the swarm the mobs are turned onto"], ["m2-ten-shadows/game/5d_st_under_pool.jpg", "Shadow Travel: under, only the shadow moves"], ["m2-ten-shadows/game/5f_st_fp_vignette.jpg", "Shadow Travel: your own view while under"]];</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
 {
@@ -302,37 +302,54 @@ function drawEmerge(c) {
   }
 }
 
-/** dog_bite: upper and lower jaw arcs snapping shut in front of the target, then an ink spatter thrown forward. */
+/** dog_bite (follows the bitten body; fwd = the dog's lunge): fang crescents slash shut across the bitten side (2.5 t), stay
+ *  as a bright bite mark fading over the life (18 t); a sharp white burst at the contact (7 t) and ink thrown off. */
 function drawBite(c) {
-  const s = c.size(), a = c.age, white = c.style() === 0;
-  const shut = smooth(a / 3), h = lerp(0.55, 0.06, shut) * s, w = 0.62 * s;
-  const fadeA = clamp((10 - a) / 6, 0, 1);
-  const edge = white ? 0xF2EEFF : PAL.light;
+  const s = c.size(), a = c.age, life = Math.max(8, c.fx.life), ent = c.fx.ent || {h: 1.9, w: 0.6};
+  const H = ent.h, tw = ent.w, R = tw * 0.5 + 0.2, mid = v3(0, Math.min(H * 0.72, 1.5 * s), 0), hit = mid.add(c.local(0, 0, -R));
+  const edge = c.style() === 0 ? 0xF4F0FF : PAL.light, accent = PAL.accent;
+  const shut = smooth(a / 2.5), hold = clamp((life - a) / 9, 0, 1) * clamp(a / 1, 0, 1);
+  const thin = 1 - 0.45 * smooth((a - 3) / (life - 3));
   for (const sgn of [1, -1]) {
-    let prev = null, prevI = null;
-    for (let j = 0; j <= 10; j++) {
-      const u = j / 5 - 1;
-      const p = c.local(u * w, sgn * (h - 0.2 * s * u * u), -0.16 * s * (1 - u * u));
+    const gap = lerp(0.7, 0.08, shut) * s;
+    let prev = null, wPrev = 0;
+    for (let j = 0; j <= 12; j++) {
+      const u = j / 6 - 1, taper = 1 - u * u, ph = u * 1.75, out = c.local(Math.sin(ph), 0, -Math.cos(ph));
+      const p = mid.add(out.scale(R + 0.06 * s * taper)).add(v3(0, sgn * gap * (1 - 0.5 * u * u) + 0.14 * s * u, 0));
+      const w = (0.025 + 0.16 * taper) * s * thin;
       if (prev) {
-        c.ribbon(L.GLOW, prev, p, 0.16 * s, 0.16 * s, argb(0.45 * fadeA, PAL.accent), argb(0.45 * fadeA, PAL.accent));
-        c.ribbon(L.INK, prev, p, 0.08 * s, 0.08 * s, argb(0.9 * fadeA, 0x07060B), argb(0.9 * fadeA, 0x07060B));
-        c.ribbon(L.HOT, prev, p, 0.035 * s, 0.035 * s, argb(0.75 * fadeA, edge), argb(0.75 * fadeA, edge));
+        c.ribbon(L.GLOW, prev, p, wPrev * 2.4, w * 2.4, argb(0.5 * hold, accent), argb(0.5 * hold, accent));
+        c.ribbon(L.INK, prev, p, wPrev * 1.25, w * 1.25, argb(0.92 * hold, 0x07060B), argb(0.92 * hold, 0x07060B));
+        c.ribbon(L.HOT, prev, p, wPrev * 0.55, w * 0.55, argb(0.95 * hold, edge), argb(0.95 * hold, edge));
       }
-      if (j % 3 === 1) { // fangs pointing at the other jaw
-        const tip = p.add(c.local(0, -sgn * 0.17 * s * (1 - 0.4 * Math.abs(u)), 0));
-        c.ribbon(L.HOT, p, tip, 0.07 * s, 0.0, argb(0.85 * fadeA, edge), argb(0.2 * fadeA, edge));
+      if (j % 3 === 2 && j < 12) {
+        const tip = p.add(v3(0, -sgn * 0.24 * s * (1 - 0.45 * Math.abs(u)), 0)).sub(out.scale(0.04 * s));
+        c.ribbon(L.INK, p, tip, 0.11 * s * thin, 0, argb(0.9 * hold, 0x07060B), argb(0.6 * hold, 0x07060B));
+        c.ribbon(L.HOT, p, tip, 0.06 * s * thin, 0, argb(0.95 * hold, edge), argb(0.35 * hold, edge));
       }
-      prev = p;
+      prev = p; wPrev = w;
     }
   }
-  if (a > 2.5) {
-    const k = clamp((a - 2.5) / 7, 0, 1);
+  if (a < 7) {
+    const k = a / 7, on = (1 - k) * (1 - k);
+    for (let i = 0; i < 9; i++) {
+      const ang = i / 9 * 6.2832 + (hash(c.style() + 17, i) - 0.5) * 0.5;
+      const len = (0.45 + 0.6 * hash(c.style() + 19, i)) * s * (0.35 + 0.65 * smooth(a / 1.5));
+      const d = c.local(Math.cos(ang), Math.sin(ang), -0.25).norm();
+      const p0 = hit.add(d.scale(0.1 * s)), p1 = hit.add(d.scale(len));
+      c.ribbon(L.GLOW, p0, p1, 0.22 * s, 0.02, argb(0.5 * on, accent), argb(0.1 * on, accent));
+      c.ribbon(L.HOT, p0, p1, 0.08 * s, 0, argb(0.95 * on, edge), argb(0.4 * on, edge));
+    }
+    if (a < 3) c.billboard(L.HOT, hit, 0.3 * s * (1 - a / 3), 45, argb(0.9 * (1 - a / 3), edge));
+  }
+  if (a > 1.5) {
+    const k = clamp((a - 1.5) / 8, 0, 1);
     for (let i = 0; i < 7; i++) {
-      const ang = (i / 7 - 0.5) * 2.4 + 0.3 * (hash(c.style() + 3, i) - 0.5);
-      const dir = c.local(Math.sin(ang) * 0.8, Math.cos(ang * 1.7) * 0.5 * (i % 2 ? 1 : -1), 0.9).norm();
-      const len = (0.35 + 0.45 * hash(c.style() + 5, i)) * s;
-      const p0 = dir.scale(0.2 * s + len * k * 0.6), p1 = dir.scale(0.2 * s + len * k);
-      c.ribbon(L.INK, p0, p1, 0.09 * s * (1 - k), 0.02, argb(0.9 * (1 - k), 0x07060B), argb(0.6 * (1 - k), PAL.dark));
+      const ang = (i / 7 - 0.5) * 2.6 + 0.3 * (hash(c.style() + 3, i) - 0.5);
+      const dir = c.local(Math.sin(ang) * 0.9, Math.cos(ang * 1.7) * 0.6 * (i % 2 ? 1 : -1), -0.5).norm();
+      const len = (0.35 + 0.5 * hash(c.style() + 5, i)) * s;
+      const p0 = hit.add(dir.scale(0.2 * s + len * k * 0.6)), p1 = hit.add(dir.scale(0.2 * s + len * k)).add(v3(0, -0.4 * k * k, 0));
+      c.ribbon(L.INK, p0, p1, 0.1 * s * (1 - k), 0.02, argb(0.9 * (1 - k), 0x07060B), argb(0.6 * (1 - k), PAL.dark));
     }
   }
 }
@@ -424,6 +441,24 @@ function drawBind(c) {
 /** Front of the flood along its path at age a (matches MaxElephant.front). */
 function floodFront(len, travelT, a) { const p = clamp(a / travelT, 0, 1); return len * (1 - (1 - p) * (1 - p)); }
 
+/** The flood's bed (TsDraw.bed): ground heights on a grid along the path (every 0.25) and across it (13 lines), each line
+ *  climbing step by step, lifted to the highest ground within 0.75 block and smoothed, so the water is one surface that
+ *  pours over each step instead of a sheet per tread. */
+function floodBed(c, F, Rt, len, hw) {
+  const DU = 0.25, NVb = 12, nu = Math.ceil(Math.max(1, len) / DU) + 1, nv = NVb + 1;
+  const g = [];
+  for (let k = 0; k < nu; k++) g.push(new Array(nv).fill(0));
+  for (let j = 0; j < nv; j++) { const v = -hw + 2 * hw * j / NVb; for (let k = 0; k < nu; k++) g[k][j] = c.groundDy(F.scale(k * DU).add(Rt.scale(v))); }
+  let d = g.map((row, k) => row.map((_, j) => { let m = -1e9; for (let q = Math.max(0, k - 3); q <= Math.min(nu - 1, k + 3); q++) for (let p = Math.max(0, j - 1); p <= Math.min(nv - 1, j + 1); p++) m = Math.max(m, g[q][p]); return m; }));
+  for (let pass = 0; pass < 3; pass++) d = d.map((row, k) => row.map((x, j) => (d[Math.max(0, k - 1)][j] + 2 * x + d[Math.min(nu - 1, k + 1)][j]) / 4));
+  const h = d.map((row, k) => row.map((x, j) => Math.max(g[k][j], (row[Math.max(0, j - 1)] + 2 * x + row[Math.min(nv - 1, j + 1)]) / 4)));
+  return {at(u, v) {
+    const ku = clamp(u / DU, 0, nu - 1), kv = clamp((v + hw) / (2 * hw) * NVb, 0, NVb);
+    const i = Math.min(nu - 2, Math.floor(ku)), j = Math.min(NVb - 1, Math.floor(kv)), fu = ku - i, fv = kv - j;
+    return lerp(lerp(h[i][j], h[i][j + 1], fv), lerp(h[i + 1][j], h[i + 1][j + 1], fv), fu);
+  }};
+}
+
 /** flood_wave: the torrent from the trunk and a wall of water rolling forward over the ground, then draining. */
 function drawFlood(c) {
   const W = c.size(), Ltot = c.len(), tt = c.style() || 22, a = c.age, life = c.fx.life;
@@ -431,8 +466,9 @@ function drawFlood(c) {
   const drain = clamp((a - tt) / (life - tt), 0, 1), depthK = 1 - smooth(drain);
   const spread = 1 + 0.15 * drain, hw = W / 2 * spread;
   const F = c.fwd, Rt = c.right;
-  const at = (u, v, lift) => c.onGround(F.scale(u).add(Rt.scale(v)), lift);
-  const NV = 12, du = 0.5;
+  const B = floodBed(c, F, Rt, Ltot + 3, W / 2 * 1.15);
+  const at = (u, v, lift) => F.scale(u).add(Rt.scale(v)).add(v3(0, B.at(u, v) + lift, 0));
+  const NV = 12, du = 0.25;
   const edge = v => Math.sqrt(clamp((hw - Math.abs(v)) / 0.9, 0, 1));
   const bend = v => 0.6 * (v / hw) * (v / hw) * Math.min(1, s / 3);
   const depth = (u, v) => (0.16 + 0.62 * Math.exp(-Math.max(0, s - bend(v) - u) / 1.4)) * edge(v) * depthK + 0.03;
@@ -709,7 +745,7 @@ const MOVES = [
   id: 'divine_dogs', name: 'Divine Dogs (Z)', len: 64,
   beats: [[0, 'Dog sign (sign_summon): hands come together, the tell.'], [2, 'The caster\'s shadow runs out along the ground to two spots, left and right, and spreads into uneven ink pools with a violet rim.'],
     [6, 'White and black wolves rise out of the pools (14 t), ink pulled up their flanks, dripping off as they clear it.'], [20, 'They split to flank the target: white to its left, black to its right.'],
-    [34, 'Lunge and bite (bite clip): the jaws shut at 0.30 s, 5 HP each, jaw-arc slash and an ink spatter thrown forward.']],
+    [34, 'Each stops a lunge away on its own side, then springs across the gap (root motion) and bites: the jaws shut at 0.30 s with a snap, 5 HP each.'], [40, 'Bite mark on the target: fang crescents slash shut, a white burst at the contact, and the mark stays on the bitten body for 18 t while ink flies off.']],
   run(t, F, fx) {
     poseCaster(t, signPose(t));
     const tgt = F.P(8.5, 0.3);
@@ -719,16 +755,25 @@ const MOVES = [
       fx.push({kind: 'ts_pool', pos: at, t0: 2, life: 34, size: 1.45, style: side > 0 ? 11 : 5, yaw: F.yaw, target: F.C});
       const e = riser(key, 'divine_dog', tex, at, F.yaw, t, 6);
       if (!e) continue;
-      const flank = tgt.add(F.r.scale(Math.sign(side) * 1.45)).sub(F.f.scale(0.4));
+      // stops a lunge away on its own flank (DivineDog.lungeGap 1.7 past the boxes), then springs in: root motion over
+      // ticks 2-4 of the bite (the game client sees it ~2 t late, so it lands as the jaw shuts at 6)
+      const flank = tgt.add(F.r.scale(Math.sign(side) * 2.55)).sub(F.f.scale(0.35));
+      const contact = tgt.sub(tgt.sub(flank).norm().scale(0.8));
       let pos = at, anim = 'summon', at2 = (t - 6) / 20, yaw = F.yaw;
       if (t > 20) {
         const k = smooth((t - 20) / (bite0 - 20)); pos = at.add(flank.sub(at).scale(k)); pos = v3(pos.x, groundY(pos.x, pos.z), pos.z);
         yaw = yawOf(flank.sub(at)); anim = 'run'; at2 = (t - 20) / 20;
       }
-      if (t >= bite0) { pos = flank; yaw = yawOf(tgt.sub(flank)); anim = 'bite'; at2 = (t - bite0) / 20; }
+      if (t >= bite0) {
+        const b = t - bite0, k = b < 1 ? -0.04 * b : b < 4.5 ? smooth((b - 1) / 3.5) : 1;
+        pos = flank.add(contact.sub(flank).scale(k));
+        const hop = b > 1.5 && b < 5.5 ? 0.35 * Math.sin((b - 1.5) / 4 * Math.PI) : 0;
+        pos = v3(pos.x, groundY(pos.x, pos.z) + hop, pos.z);
+        yaw = yawOf(tgt.sub(flank)); anim = 'bite'; at2 = b / 20;
+      }
       e.place(pos, yaw); e.pose(anim, at2);
       fx.push({kind: 'ts_emerge', pos: at, t0: 6, life: 30, size: 1.45, len: 14, style: side > 0 ? 3 : 8, yaw: F.yaw, ent: {h: 1.9, w: 1.1}});
-      fx.push({kind: 'dog_bite', pos: tgt.add(v3(0, 1.0, 0)).sub(tgt.sub(flank).norm().scale(0.3)), t0: bite0 + 6, life: 10, size: 0.95, style: side > 0 ? 1 : 0, yaw: yawOf(tgt.sub(flank))});
+      fx.push({kind: 'dog_bite', pos: tgt, t0: bite0 + 6, life: 18, size: 0.95, style: side > 0 ? 1 : 0, yaw: yawOf(tgt.sub(flank)), ent: {h: 1.95, w: 0.6}});
     }
     return {focus: F.P(4, 0).add(v3(0, 1.2, 0)), dist: 9, theta: 2.3, phi: 0.38};
   },
@@ -779,11 +824,11 @@ const MOVES = [
 },
 {
   id: 'nue_carry', name: 'Nue hold (X)', len: 72,
-  beats: [[2, 'A pool behind the caster.'], [6, 'Nue rises (13 t).'], [19, 'It climbs over the caster.'], [30, 'Takes them by the shoulders: carry clip, the caster hangs under it, steering with their look for 15 s.'],
+  beats: [[2, 'A pool beside the caster (right, a little behind), so the camera keeps them in view.'], [6, 'Nue rises (13 t).'], [19, 'It climbs over the caster.'], [30, 'The caster grabs its talons and hangs under it (hands up on the talons, legs swinging), steering with their look for 15 s; a short hint replaces vanilla\'s dismount message.'],
     [72, 'Sneak or time up: let go with slow falling, so the landing is safe; the Nue lands and sinks.']],
   run(t, F, fx) {
     poseCaster(t, signPose(t));
-    const at = F.P(-1.4, 0.6);
+    const at = F.P(-0.5, 1.8);
     fx.push({kind: 'ts_pool', pos: at, t0: 2, life: 32, size: 1.9, style: 41, yaw: F.yaw, target: F.C});
     const e = riser('nue2', 'nue', 'nue', at, F.yaw, t, 6);
     let cpos = F.C;
@@ -791,12 +836,16 @@ const MOVES = [
       let pos = at, anim = 'summon', aT = (t - 6) / 20;
       const over = F.C.add(v3(0, 1.95, 0));
       if (t >= 19) { const k = smooth((t - 19) / 11); pos = at.add(over.sub(at).scale(k)).add(v3(0, 1.2 * Math.sin(k * Math.PI), 0)); anim = 'fly'; aT = (t - 19) / 20; }
-      if (t >= 30) { const k = t - 30; pos = over.add(F.f.scale(0.45 * k * smooth(k / 10))).add(v3(0, 2.2 * smooth(k / 14), 0)); anim = 'carry'; aT = k / 20; cpos = pos.sub(v3(0, 1.85, 0)); }
+      if (t >= 30) { const k = t - 30; pos = over.add(F.f.scale(0.45 * k * smooth(k / 10))).add(v3(0, 2.2 * smooth(k / 14), 0)); anim = 'carry'; aT = k / 20; cpos = pos.sub(v3(0, 1.94, 0)); }
       e.place(pos, F.yaw); e.pose(anim, aT);
       if (t >= 19) fx.push({kind: 'nue_arc', pos, t0: 19, life: 0, size: 1.3, style: 9, yaw: F.yaw, ent: {h: 2.4, w: 1.6, yaw: F.yaw, diving: false, vel: F.f}});
     }
     caster.place(cpos, F.yaw);
-    if (t >= 30) { caster.parts.armL.rotation.set(Math.PI, 0, 0.15); caster.parts.armR.rotation.set(Math.PI, 0, -0.15); }
+    if (t >= 30) { // TenShadowsClient.hangPose: hands up on the talons, legs swinging (40 t cycle)
+      const sw = Math.sin((t - 30) / 40 * 2 * Math.PI);
+      caster.parts.armL.rotation.set(Math.PI - 0.05 * sw, 0, 0.2); caster.parts.armR.rotation.set(Math.PI + 0.05 * sw, 0, -0.2);
+      caster.parts.legL.rotation.x = 0.22 * sw; caster.parts.legR.rotation.x = -0.22 * sw;
+    }
     return {focus: (t >= 30 ? cpos : F.C).add(v3(0, 2, 0)), dist: 8, theta: 1.2, phi: 0.15};
   },
 },
@@ -837,7 +886,7 @@ const MOVES = [
 {
   id: 'max_elephant', name: 'Max Elephant (V)', len: 112,
   beats: [[0, 'Palms pressed, one thumb out.'], [2, 'The widest pool: ink runs out 3 blocks ahead and opens to 2.8 blocks.'], [6, 'Max Elephant rises (18 t).'],
-    [26, 'Stomp clip: it rears; the front feet land at 38: water thrown up at each foot, cracks of ink.'], [46, 'Spray clip: the trunk comes up.'],
+    [26, 'Stomp clip: it rears; the front feet land at 39 (the clip\'s 0.64 s contact, with the stamp sound): water thrown up at each foot, cracks of ink.'], [46, 'Spray clip: the trunk coils, then sweeps up at 53 with the whoosh.'],
     [62, 'Water: a torrent from the trunk, and a 6-block-wide wave rolls 12 blocks over the ground in 22 t, a curling white lip and spray on its front. 8 HP and a 1.5 shove to all it passes, once each.'],
     [84, 'The water drains and spreads thin; nothing is left behind.'], [86, 'The elephant sinks.']],
   run(t, F, fx) {
@@ -856,7 +905,7 @@ const MOVES = [
       fx.push({kind: 'ts_emerge', pos: at, t0: 6, life: 34, size: 2.8, len: 18, style: 6, yaw: F.yaw, ent: {h: 3.1, w: 2.0}});
       if (s >= 62) fx.push({kind: 'ts_pool', pos: at, t0: 86, life: 32, size: 2.8, style: 62, yaw: F.yaw});
     }
-    fx.push({kind: 'elephant_stomp', pos: F.P(4.0, 0), t0: 38, life: 16, size: 0.55, style: 4, yaw: F.yaw});
+    fx.push({kind: 'elephant_stomp', pos: F.P(4.0, 0), t0: 39, life: 16, size: 0.55, style: 4, yaw: F.yaw});
     const start = F.P(5.4, 0);
     fx.push({kind: 'flood_wave', pos: start, t0: 62, life: 66, size: 6, len: 12, style: 22, yaw: F.yaw, target: at.add(F.f.scale(2.2)).add(v3(0, 3.3, 0))});
     return {focus: F.P(6, 0).add(v3(0, 1.2, 0)), dist: 13, theta: 0.75, phi: 0.38};
@@ -908,6 +957,23 @@ const MOVES = [
     return {focus: pg.add(v3(0, 0.8, 0)), dist: 7, theta: 0.7, phi: 0.5};
   },
 },
+{
+  id: 'closeup', name: 'Close-up: the dogs', len: 120,
+  beats: [[0, 'The white dog, the black dog and Totality side by side in their idle, turning slowly: muzzle, mane, legs and markings up close.']],
+  run(t, F, fx) {
+    caster.g.visible = false;
+    const S = window.STUDIO;
+    if (S) {
+      const e = ent('studio_' + S.tex, S.model, S.tex);
+      e.place(F.P(0, 0), S.yaw ?? (t * 3)); e.pose(S.anim || 'idle', (S.at ?? t) / 20);
+      return {focus: F.P(S.fz ?? 0, S.fx ?? 0).add(v3(0, S.fy ?? 0.9, 0)), dist: S.dist ?? 3.2, theta: S.theta ?? 0.4, phi: S.phi ?? 0.25};
+    }
+    const turn = 140 + t * 3;
+    [['cw', 'divine_dog', 'divine_dog_white', -2.6], ['cb', 'divine_dog', 'divine_dog_black', 0], ['ct', 'divine_dog_totality', 'divine_dog_totality', 3.2]]
+      .forEach(([k, m, tex, side]) => { const e = ent(k, m, tex); e.place(F.P(3, side), turn); e.pose('idle', t / 20); });
+    return {focus: F.P(3, 0.3).add(v3(0, 1.3, 0)), dist: 8.5, theta: 3.14, phi: 0.18};
+  },
+},
 ];
 
 // ======================================================================= toad tongue: same maths as client/tenshadows/ToadModel
@@ -953,6 +1019,7 @@ function frame(now) {
   caster.place(F.C, F.yaw); poseCaster(t, 0);
   const fx = [];
   const camInfo = M.run(Math.min(t, M.len), F, fx);
+  if (CAMOV.focus) camInfo.focus = F.P(CAMOV.focus[0], CAMOV.focus[2]).add(v3(0, CAMOV.focus[1], 0));
   const tt = Math.min(t, M.len);
   // camera in the caster's frame: theta 0 = behind the caster, positive = round to their right
   const th = (CAMOV.theta ?? camInfo.theta), d = (CAMOV.dist ?? camInfo.dist), ph = (CAMOV.phi ?? camInfo.phi);
@@ -994,7 +1061,7 @@ const ready = (async () => {
   (window.SHOTS || []).forEach(([src, cap]) => { const f = document.createElement('figure'); f.innerHTML = '<img loading="lazy" src="' + src + '" alt="' + cap + '"><figcaption>' + cap + '</figcaption>'; shots.appendChild(f); });
 })();
 window.__jjk = {ready, frame, moves: MOVES.map(m => m.id),
-  set(v) { t = v; playing = false; }, opt(o) { if (o.move !== undefined) setMove(MOVES.findIndex(m => m.id === o.move)); if (o.angle !== undefined) ANGLE = o.angle; if (o.slope !== undefined && o.slope !== SLOPE) { SLOPE = o.slope; buildTerrain(); } if (o.night !== undefined) night = o.night; CAMOV = o.cam || {}; }};
+  set(v) { t = v; playing = false; }, opt(o) { if (o.move !== undefined) setMove(MOVES.findIndex(m => m.id === o.move)); if (o.angle !== undefined) ANGLE = o.angle; if (o.slope !== undefined && o.slope !== SLOPE) { SLOPE = o.slope; buildTerrain(); } if (o.night !== undefined) night = o.night; CAMOV = o.cam || {}; window.STUDIO = o.studio; }};
 }
 </script>
 </body>

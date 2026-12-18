@@ -426,7 +426,13 @@ CLEAR = (0, 0, 0, 0)
 
 # ====================================================================== Divine Dogs
 def build_dog(mid, k=1.0, totality=False):
-    """Long-legged shadow hound. k scales every measurement (Totality is k=1.6 with a heavier build)."""
+    """Long-legged shadow wolf. k scales every measurement (Totality is k=1.6 with a heavier build).
+
+    40 cubes for the dogs (small-shikigami budget): the silhouette comes from angled cubes rather than many boxes:
+    a muzzle pitched down with its nose and fangs, a brow ridge, cheek tufts flaring back, a ruff with a pointed bib
+    and side tufts swept back, a deep keeled chest over a tucked waist, forelegs with a wrist and a forward paw, hind
+    legs in a dog's zigzag (thigh forward, hock back, pastern forward) and a brush tail. Totality (large budget, 120)
+    adds a spined crest, collar, shoulder spikes, longer fangs and claws."""
     def q(v):
         return round(v * k * 2) / 2  # half-pixel grid for positions
     def n(v, lo=1):
@@ -436,83 +442,106 @@ def build_dog(mid, k=1.0, totality=False):
     hv = 1 if totality else 0  # extra bulk
     left = {}
 
-    def sbox(sd, key, bone, origin, size, mat):
-        # Totality is too big for separate left/right leg UVs in 128x128: the right side reuses the left's
-        # texels, mirrored (GeckoLib cube mirror), so limbs are symmetric; the body coat still splits.
+    def sbox(sd, key, bone, origin, size, mat, **kw):
+        # Totality: the right side reuses the left's texels, mirrored (GeckoLib cube mirror), so limbs and tufts are
+        # symmetric; the body coat still splits down the spine.
         if totality and sd < 0 and key in left:
-            return m.box(bone, origin, size, mat, share=left[key], mirror=True)
-        c = m.box(bone, origin, size, mat)
+            return m.box(bone, origin, size, mat, share=left[key], mirror=True, **kw)
+        c = m.box(bone, origin, size, mat, **kw)
         if sd > 0:
             left[key] = c
         return c
 
+    # ---- body: deep keeled chest, tucked waist, hips; a crest of fur along the spine
     m.bone('body', 'root', (0, q(19), q(2)))
-    m.box('body', (-q(5.5) - hv, q(13), q(-12)), (n(11) + 2 * hv, n(12) + hv, n(12)), 'fur')         # chest
-    m.box('body', (-q(4), q(16), q(0)), (n(8), n(8), n(9)), 'fur')                                  # waist
-    m.box('body', (-q(5) - hv, q(15), q(8)), (n(10) + 2 * hv, n(10), n(8)), 'fur')                  # hips
-    for zz, yy in ((0, 24), (6, 24), (11, 25)):                                                       # spine tufts
-        m.box('body', (-q(1.5), q(yy), q(zz)), (n(3), n(2), n(4)), 'tuft')
+    m.box('body', (-q(5.5) - hv, q(12), q(-12)), (n(11) + 2 * hv, n(12) + hv, n(12)), 'fur')          # chest
+    m.box('body', (-q(4), q(15.5), q(0)), (n(8), n(8), n(9)), 'fur')                                 # waist
+    m.box('body', (-q(5) - hv, q(15), q(8)), (n(10) + 2 * hv, n(9) + hv, n(8)), 'fur')               # hips
+    if not totality:
+        m.box('body', (-q(1), q(23.5), q(-3)), (n(2), n(2), n(17)), 'tuft')                          # spine crest
 
+    # ---- mane: ruff, withers hump, pointed bib, side tufts swept back and flaring
     m.bone('mane', 'body', (0, q(22), q(-8)))
-    m.box('mane', (-q(7.5) - hv, q(14), q(-14)), (n(15) + 2 * hv, n(13) + hv, n(9)), 'mane')        # ruff
-    m.box('mane', (-q(5.5) - hv, q(25), q(-12)), (n(11) + 2 * hv, n(3) + hv, n(9)), 'mane')         # withers hump
-    for x, y, h in ((-5, 10, 4), (-1.5, 9, 5), (2, 10, 4)):                                           # bib points
-        m.box('mane', (q(x), q(y), q(-14)), (n(3), n(h), n(4)), 'fringe')
+    m.box('mane', (-q(7.5) - hv, q(13), q(-14)), (n(15) + 2 * hv, n(13) + hv, n(9)), 'mane')         # ruff
+    m.box('mane', (-q(5.5) - hv, q(25), q(-12)), (n(11) + 2 * hv, n(3) + hv, n(9)), 'mane')          # withers hump
     for s in (1, -1):
-        x0 = q(7.5) if s > 0 else -q(7.5) - n(2)
-        m.box('mane', (x0 + s * hv, q(13), q(-13)), (n(2), n(12), n(7)), 'fringe')                   # side ruff
+        x0 = q(0.5) if s > 0 else -q(0.5) - n(3)
+        sbox(s, 'bib', 'mane', (x0, q(6.5), q(-14.5)), (n(3), n(8), n(4)), 'fringe',
+             rot=(-8, 0, s * 16), pivot=(s * q(2.5), q(14), q(-12.5)))                                 # bib point
         x1 = q(7) if s > 0 else -q(7) - n(2)
-        m.box('mane', (x1 + s * hv, q(10), q(-11)), (n(2), n(4), n(4)), 'fringe')                    # ruff points
-    if totality:
-        for x, z in ((-4, -10), (0, -8), (4, -10)):                                                   # crown spikes
-            m.box('mane', (q(x) - n(2.5) / 2, q(28), q(z)), (n(2.5), n(4), n(3)), 'spike')
-        m.box('mane', (-q(9) - hv, q(12), q(-7)), (n(18) + 2 * hv, n(12), n(5)), 'mane')             # back collar
-        for s in (1, -1):
-            x0 = q(8.5) if s > 0 else -q(8.5) - n(3)
-            sbox(s, 'sspike', 'mane', (x0 + s * hv, q(20), q(-6)), (n(3), n(5), n(3)), 'spike')
+        for key, z0, h in (('stuft1', -13, 8), ('stuft2', -9, 7)):                                    # ruff spikes
+            sbox(s, key, 'mane', (x1 + s * hv, q(19 - h), q(z0)), (n(2), n(h), n(3)), 'fringe',
+                 rot=(28, 0, -s * 14), pivot=(s * q(8), q(19), q(z0 + 1.5)))
 
+    # ---- neck and head: skull, brow ridge, muzzle pitched down with nose and fangs, cheek tufts
     m.bone('neck', 'body', (0, q(24), q(-11)))
     m.box('neck', (-q(3.5), q(22), q(-19)), (n(7), n(11), n(8)), 'fur')
 
     m.bone('head', 'neck', (0, q(31), q(-18)))
-    m.box('head', (-q(4.5), q(29), q(-23)), (n(9), n(8), n(8)), 'skull')
-    m.box('head', (-q(2.5), q(29), q(-30)), (n(5), n(4), n(7)), 'muzzle')
-    m.box('head', (-q(1.5), q(32), q(-31)), (n(3), n(2), n(2)), 'nose')
-    for s in (1, -1):                                                                                 # cheek ruff
-        x0 = q(4.5) if s > 0 else -q(4.5) - n(2)
-        m.box('head', (x0, q(27), q(-21)), (n(2), n(6), n(6)), 'cheek')
-    for x in (-2, 1):
-        m.box('head', (q(x), q(28), q(-29.5)), (n(1), n(1), n(1)), 'tooth')
+    m.box('head', (-q(4.5), q(29), q(-23)), (n(9), n(7), n(8)), 'skull')
+    m.box('head', (-q(4), q(35), q(-24)), (n(8), n(2), n(3)), 'brow')
+    mz = dict(rot=(7, 0, 0), pivot=(0, q(31), q(-23)))
+    m.box('head', (-q(2.5), q(29.5), q(-31)), (n(5), n(4), n(8)), 'muzzle', **mz)
+    m.box('head', (-q(1.5), q(32.5), q(-32)), (n(3), n(2), n(2)), 'nose', **mz)
+    for s in (1, -1):
+        sbox(s, 'fang', 'head', (s * q(1.5) - n(1) / 2, q(28), q(-30)), (n(1), n(2), n(1)), 'tooth', **mz)
+        x0 = q(3.5) if s > 0 else -q(3.5) - n(2)
+        sbox(s, 'cheek', 'head', (x0, q(27), q(-21)), (n(2), n(3), n(7)), 'cheek',
+             rot=(-14, -s * 30, 0), pivot=(s * q(4.5), q(28.5), q(-21)))                              # cheek tuft
     m.bone('jaw', 'head', (0, q(29), q(-23)))
-    m.box('jaw', (-q(2), q(27), q(-29)), (n(4), n(2), n(7)), 'jaw')
-    m.box('jaw', (-q(3), q(26.5), q(-24)), (n(6), n(3), n(4)), 'cheek')                             # throat
+    m.box('jaw', (-q(2), q(27), q(-29.5)), (n(4), n(2), n(7)), 'jaw', rot=(6, 0, 0), pivot=(0, q(29), q(-23)))
     for s, nm in ((1, 'ear_l'), (-1, 'ear_r')):
         m.bone(nm, 'head', (s * q(2.75), q(36), q(-18)), rot=(-6, 0, s * 10))
-        sbox(s, 'ear', nm, (s * q(2.75) - n(3) / 2, q(36), q(-19)), (n(3), n(4), n(2)), 'ear')
-        sbox(s, 'eartip', nm, (s * q(2.75) - n(2) / 2, q(40), q(-18.5)), (n(2), n(3), n(1)), 'eartip')
+        sbox(s, 'ear', nm, (s * q(2.75) - n(3) / 2, q(35.5), q(-19.5)), (n(3), n(7), n(2)), 'ear',
+             rot=(-8, 0, 0), pivot=(s * q(2.75), q(36), q(-18.5)))
 
-    # legs: upper bone at shoulder/hip, lower bone at elbow/stifle
+    # ---- legs: upper bone at shoulder/hip, lower bone at elbow/stifle
     for s, side in ((1, 'l'), (-1, 'r')):
         fl, fll = 'leg_f' + side, 'leg_f' + side + '_lower'
         cx = s * q(4)
         m.bone(fl, 'body', (cx, q(21), q(-7)))
-        sbox(s, 'leg1', fl, (cx - (n(4) + hv) / 2, q(11), q(-9)), (n(4) + hv, n(11), n(4) + hv), 'leg')
+        sbox(s, 'leg1', fl, (cx - (n(4) + hv) / 2, q(10.5), q(-9.5)), (n(4) + hv, n(12), n(5) + hv), 'leg')
         m.bone(fll, fl, (cx, q(11), q(-7)))
-        sbox(s, 'leg2', fll, (cx - (n(3) + hv) / 2, q(2), q(-8.5)), (n(3) + hv, n(9), n(3) + hv), 'shin')
-        sbox(s, 'leg3', fll, (cx - (n(4) + hv) / 2, 0, q(-10)), (n(4) + hv, n(2), n(5)), 'paw')
+        sbox(s, 'leg2', fll, (cx - (n(3) + hv) / 2, q(2.5), q(-8.5)), (n(3) + hv, n(9), n(3) + hv), 'shin')
+        sbox(s, 'leg3', fll, (cx - (n(4) + hv) / 2, 0, q(-11)), (n(4) + hv, n(3), n(6)), 'paw')
         bl, bll = 'leg_b' + side, 'leg_b' + side + '_lower'
         m.bone(bl, 'body', (cx, q(21), q(11)))
-        sbox(s, 'leg4', bl, (cx - (n(5) + hv) / 2, q(11), q(8)), (n(5) + hv, n(12), n(7)), 'thigh')
-        m.bone(bll, bl, (cx, q(12), q(13)))
-        sbox(s, 'leg5', bll, (cx - (n(3) + hv) / 2, q(5), q(12)), (n(3) + hv, n(8), n(3)), 'shin')
-        sbox(s, 'leg6', bll, (cx - (n(3) + hv) / 2, q(1), q(10.5)), (n(3) + hv, n(5), n(3)), 'shin')
-        sbox(s, 'leg7', bll, (cx - (n(4) + hv) / 2, 0, q(8.5)), (n(4) + hv, n(2), n(5)), 'paw')
+        sbox(s, 'leg4', bl, (cx - (n(5) + hv) / 2, q(10.5), q(8)), (n(5) + hv, n(13), n(7)), 'thigh',
+             rot=(-10, 0, 0), pivot=(cx, q(21), q(11)))
+        m.bone(bll, bl, (cx, q(12), q(12)))
+        sbox(s, 'leg5', bll, (cx - (n(3) + hv) / 2, q(5), q(12)), (n(3) + hv, n(8), n(3) + hv), 'shin',
+             rot=(22, 0, 0), pivot=(cx, q(12.5), q(13.5)))
+        sbox(s, 'leg6', bll, (cx - (n(3) + hv) / 2, q(1.5), q(12.5)), (n(3) + hv, n(5), n(3)), 'shin',
+             rot=(-6, 0, 0), pivot=(cx, q(6.5), q(14)))
+        sbox(s, 'leg7', bll, (cx - (n(4) + hv) / 2, 0, q(10)), (n(4) + hv, n(2), n(5)), 'paw')
 
+    # ---- tail: a slim base and a full brush
     m.bone('tail', 'body', (0, q(23), q(16)), rot=(22, 0, 0))
     m.box('tail', (-q(1.5), q(21.5), q(15)), (n(3), n(3), n(8)), 'tail')
     m.bone('tail_tip', 'tail', (0, q(23), q(22.5)), rot=(-30, 0, 0))
-    m.box('tail_tip', (-q(2) - hv / 2, q(21) - hv / 2, q(22)), (n(4) + hv, n(4) + hv, n(7)), 'tail')
-    m.box('tail_tip', (-q(1.5), q(21.5), q(29)), (n(3), n(3), n(3)), 'tailtip')
+    tb = 4.5 if totality else 4
+    m.box('tail_tip', (-q(tb / 2) - hv / 2, q(23 - tb / 2), q(22)), (n(tb) + hv, n(tb) + hv, n(9)), 'tail')
+
+    if totality:
+        # crest of ink spines down the neck and back, a heavy back collar, spikes at the shoulders, long fangs, claws
+        for x, z, h in ((-4, -10, 4), (0, -8, 5), (4, -10, 4)):                                           # crown
+            m.box('mane', (q(x) - n(2.5) / 2, q(28), q(z)), (n(2.5), n(h), n(3)), 'spike', rot=(-18, 0, -x * 3), pivot=(q(x), q(28), q(z + 1.5)))
+        for z, h in ((-1, 3), (4, 3.5), (9, 3), (13, 2.5)):                                               # spine
+            m.box('body', (-q(1), q(25), q(z)), (n(2), n(h), n(2.5)), 'spike', rot=(-24, 0, 0), pivot=(0, q(25), q(z + 1.25)))
+        m.box('mane', (-q(9) - hv, q(12), q(-7)), (n(18) + 2 * hv, n(12), n(5)), 'mane')               # back collar
+        for s, xs in ((1, 1), (-1, -1)):                                                                  # mane spikes
+            for k2, (yy, zz, ang) in enumerate(((26, -6, 30), (22, -5, 48), (17, -6, 62))):
+                x0 = q(7.5) if s > 0 else -q(7.5) - n(2.5)
+                sbox(s, 'mspike%d' % k2, 'mane', (x0 + s * hv, q(yy), q(zz)), (n(2.5), n(5), n(2.5)), 'spike',
+                     rot=(-28, 0, -s * ang), pivot=(s * q(8.5), q(yy), q(zz + 1.25)))
+        for s in (1, -1):
+            x0 = q(8.5) if s > 0 else -q(8.5) - n(3)
+            sbox(s, 'sspike', 'mane', (x0 + s * hv, q(20), q(-6)), (n(3), n(5), n(3)), 'spike', rot=(-20, 0, -s * 20), pivot=(s * q(10), q(20), q(-4.5)))
+            sbox(s, 'fang2', 'head', (s * q(2) - n(1) / 2, q(26.5), q(-29)), (n(1), n(3), n(1)), 'tooth', **mz)
+            for leg, zf in (('leg_f' + ('l' if s > 0 else 'r') + '_lower', -11), ('leg_b' + ('l' if s > 0 else 'r') + '_lower', 10)):
+                cx = s * q(4)
+                for dx in (-1, 1):
+                    sbox(s, 'claw%d%d' % (zf, dx), leg, (cx + dx * q(1.1) - n(1) / 2, 0, q(zf) - n(1)), (n(1), n(1), n(1.5)), 'claw')
     return m
 
 
@@ -540,20 +569,20 @@ def dog_shader(white, totality=False, k=1.0):
         x, y, z = c.x / k, c.y / k, c.z / k
         mat, f = c.mat, c.face
         ax = abs(x)
+        if mat == 'brow' and f in ('front', 'top') and abs(ax - (37.2 - y) * 1.6) < 1.1 and ax < 3.2:
+            return True                                                                   # brow chevron
         if mat == 'skull':
-            if f == 'front' and y > 35 and abs(ax - (37.2 - y) * 1.1) < 0.75 and ax < 3:      # brow chevron
-                return True
-            if f == 'top' and ax < 1.0 and z < -19.5:                                     # crown stroke
+            if f == 'top' and ax < 1.0 and z < -17.5:                                     # crown stroke
                 return True
             if f in ('left', 'right') and z < -20 and 30 < y < 35 and abs((y - 30.5) - (z + 23.5) * 1.6) < 1.0:
                 return True                                                               # tear stripe
         if mat == 'muzzle' and f == 'top' and ax < 1.0:
             return True
-        if mat in ('eartip', 'tailtip', 'paw'):
+        if mat == 'paw' or (mat == 'ear' and y > 39.5 - (0.6 if f == 'front' else 0)):
             return True
         if mat == 'shin' and y < 4.5 + 2.0 * vnoise(x * .9, 0, z * .9, 9):
             return True
-        if mat == 'tail' and z > 26.5 + 1.5 * vnoise(x, y, 0, 4):
+        if mat == 'tail' and z > 28.5 + 1.5 * vnoise(x, y, 0, 4):
             return True
         if mat == 'mane' and f == 'front' and y < 27:                                      # collar crescent
             d = math.hypot(x, (y - 26.5) * 1.15)
@@ -578,6 +607,8 @@ def dog_shader(white, totality=False, k=1.0):
             return ramp(INK, 0.35 + 0.4 * c.v(), c.i, c.j), None
         if mat == 'tooth':
             return (BONE[2] if f != 'bottom' else BONE[1]), None
+        if mat == 'claw':
+            return (BONE[1] if f in ('top', 'front') else BONE[0]), None
         if mat == 'jaw' and f == 'top':
             return hexc('#3A1830'), None
         if mat == 'skull':
@@ -590,13 +621,22 @@ def dog_shader(white, totality=False, k=1.0):
                 return EYE_V, GLOW_V
         if mat == 'ear' and f == 'front' and not c.rim():
             return (hexc('#4A3584') if not wc else hexc('#9A86D6')), None                     # inner ear
-        along = 1 if mat in ('leg', 'shin', 'ear', 'eartip', 'fringe', 'spike', 'thigh') else 2
+        along = 1 if mat in ('leg', 'shin', 'ear', 'fringe', 'spike', 'thigh') else 2
         v = fur_value(c, k, 11, along)
+        # cel edges: every cube reads as a crisp shape up close (darker side edges and underside line, lit top edge)
+        if c.side:
+            if c.j >= c.fh - 1:
+                v -= 0.16
+            elif c.i == 0 or c.i == c.fw - 1:
+                v -= 0.08
+            elif c.j == 0 and f != 'bottom':
+                v += 0.07
         if mat in ('mane', 'fringe', 'spike', 'cheek'):
             v += 0.05 + (vnoise(c.x / k * 0.8, c.y / k * 0.45, c.z / k * 0.8, 21) - 0.5) * 0.3
         mk = marking(c)
         tip = mat in ('fringe', 'cheek', 'tuft') and c.side and c.j >= c.fh - 1
         if wc:
+            v += -0.04 if mat in ('fringe', 'cheek', 'tuft') else 0.1      # snow coat: brighter body, tufts blend in
             if tip and not mk:
                 return SNOW[1], None
             if mk:

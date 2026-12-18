@@ -63,6 +63,11 @@ public final class ClientFx {
         }
     }
 
+    /** Flashes an entity white for {@code ticks} ticks (Ten Shadows' dog bite uses it on the bitten body). */
+    public static void flash(int entityId, int ticks) {
+        FLASH_UNTIL.merge(entityId, now() + ticks, Math::max);
+    }
+
     /** 1.0 while {@code e} should flash white (hit frame), for the LivingEntityRenderer mixin. */
     public static float whiteFlash(Entity e) {
         Long until = FLASH_UNTIL.get(e.getId());

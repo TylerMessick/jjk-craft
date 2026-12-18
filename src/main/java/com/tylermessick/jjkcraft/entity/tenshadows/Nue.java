@@ -145,7 +145,7 @@ public class Nue extends Shikigami {
                 if (modeT > 14) mode(M_HOVER);
             }
             case M_APPROACH -> {
-                Vec3 to = o.position().add(0, o.getBbHeight() + 0.15, 0);
+                Vec3 to = o.position().add(0, o.getBbHeight() + HANG, 0);
                 steer(to, 0.5, 0.35);
                 faceTowards(position().add(Vec3.directionFromRotation(0, o.getYRot())));
                 if (position().distanceTo(to) < 0.5 || modeT > 24) {
@@ -239,6 +239,8 @@ public class Nue extends Shikigami {
         Vec3 d = aim.subtract(me);
         // a short wind-up (the clip's rise and fold, 0.25 s), then the drop
         double speed = modeT < 5 ? 0.15 : Math.min(1.7, 0.55 + (modeT - 5) * 0.14);
+        // the dive clip's big upstroke peaks at 0.18 s and the wings come down into the tuck: one heavy beat there
+        if (modeT == 4) Moves.play(this, "minecraft:entity.phantom.flap", 1.0f, 0.65f);
         Vec3 v = d.normalize().scale(speed);
         if (modeT < 5) v = v.add(0, 0.12, 0);
         setDeltaMovement(v);
@@ -313,9 +315,14 @@ public class Nue extends Shikigami {
     @Override
     protected void positionRider(Entity passenger, MoveFunction f) {
         if (!hasPassenger(passenger)) return;
-        // hanging from the talons: the rider's head just under the Nue's feet
-        f.accept(passenger, getX(), getY() - passenger.getBbHeight() - 0.05, getZ());
+        // hanging from the talons (TenShadowsClient.hangPose: hands up over the head, so the head sits HANG under the feet)
+        f.accept(passenger, getX(), getY() - passenger.getBbHeight() - HANG, getZ());
     }
+
+    /** Gap from the rider's head to the Nue's feet: the raised hands close it at the talons. */
+    private static final double HANG = 0.14;
+
+
 
     @Override
     public boolean shouldRiderSit() { return false; }
@@ -342,7 +349,7 @@ public class Nue extends Shikigami {
             double fwd = in.z, side = in.x;
             Vec3 want = look.scale(fwd > 0 ? carrySpeed : fwd < 0 ? -carrySpeed * 0.35 : 0.0).add(right.scale(-side * carrySpeed * 0.5));
             // keep the rider clear of the ground: the Nue holds at least 2.3 blocks above whatever is under it
-            var hit = level().clip(new ClipContext(position(), position().add(0, -2.6 - p.getBbHeight() * 0.0, 0),
+            var hit = level().clip(new ClipContext(position(), position().add(0, -2.7, 0),
                     ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, this));
             if (hit.getType() != HitResult.Type.MISS) want = new Vec3(want.x, Math.max(want.y, 0.22), want.z);
             if (fwd == 0 && side == 0) want = want.add(0, Math.sin(tickCount * 0.25) * 0.02, 0);

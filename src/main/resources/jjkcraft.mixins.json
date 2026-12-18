@@ -10,6 +10,7 @@
   "client": [
     "WorldOpenFlowsMixin",
     "client.CameraMixin",
+    "client.HumanoidModelMixin",
     "client.LivingEntityRendererMixin",
     "client.PatchedItemInHandLayerMixin"
   ],
