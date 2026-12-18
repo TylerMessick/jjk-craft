@@ -1,0 +1,56 @@
+{
+  "id": "grave_bloom",
+  "grade": 5,
+  "hp": 320,
+  "armor": 10,
+  "speed": 0.14,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 91,
+    "ne_max": 100,
+    "weight": 1,
+    "light_max": 15,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "grave_bloom",
+  "attacks": [
+    {
+      "id": "whip",
+      "damage": 9,
+      "reach": 5,
+      "cooldown_t": 40,
+      "anim": "attack_whip"
+    },
+    {
+      "id": "petals",
+      "damage": 7,
+      "reach": 16,
+      "cooldown_t": 90,
+      "anim": "attack_petals"
+    },
+    {
+      "id": "spores",
+      "damage": 0,
+      "reach": 8,
+      "cooldown_t": 150,
+      "anim": "attack_spores"
+    },
+    {
+      "id": "harvest",
+      "damage": 12,
+      "reach": 5.5,
+      "cooldown_t": 70,
+      "anim": "attack_harvest"
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_special",
+      "chance": 1.0
+    }
+  ],
+  "model": "jjkcraft:grave_bloom"
+}

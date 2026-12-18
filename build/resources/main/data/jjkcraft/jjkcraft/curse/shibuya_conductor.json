@@ -1,0 +1,49 @@
+{
+  "id": "shibuya_conductor",
+  "grade": 5,
+  "hp": 340,
+  "armor": 10,
+  "speed": 0.3,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 91,
+    "ne_max": 100,
+    "weight": 1,
+    "light_max": 15,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "shibuya_conductor",
+  "attacks": [
+    {
+      "id": "punch",
+      "damage": 10,
+      "reach": 3.2,
+      "cooldown_t": 30,
+      "anim": "attack_punch"
+    },
+    {
+      "id": "last_train",
+      "damage": 14,
+      "reach": 30,
+      "cooldown_t": 180,
+      "anim": "attack_last_train"
+    },
+    {
+      "id": "rush",
+      "damage": 8,
+      "reach": 3.5,
+      "cooldown_t": 40,
+      "anim": "attack_rush"
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_special",
+      "chance": 1.0
+    }
+  ],
+  "model": "jjkcraft:shibuya_conductor"
+}

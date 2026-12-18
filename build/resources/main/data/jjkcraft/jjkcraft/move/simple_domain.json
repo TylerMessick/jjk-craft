@@ -1,0 +1,25 @@
+{
+  "id": "simple_domain",
+  "technique": "any",
+  "slot": "n",
+  "unlock": { "grade": 1, "fingers": 0 },
+  "input": "toggle",
+  "ce_per_s": 8,
+  "cooldown_t": 0,
+  "executor": "simple_domain",
+  "params": {
+    "radius": 2.0,
+    "speed_cap": 0.05,
+    "react_ce": 5,
+    "react_cooldown_t": 8,
+    "melee_cut": 0.5,
+    "projectile_cut": 0.5,
+    "counter_damage": 3,
+    "counter_knock": 0.9,
+    "sound_off": "jjkcraft:simple_domain.off"
+  },
+  "tags": ["state", "counter", "blocks_sure_hit"],
+  "anim": { "cast": "jjkcraft:simple_domain_stance" },
+  "vfx": "simple_domain",
+  "sounds": { "cast": "jjkcraft:simple_domain.on", "travel": "jjkcraft:simple_domain.loop", "impact": "jjkcraft:simple_domain.react", "voice": "jjkcraft:voice.simple_domain" }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "smile_curse",
+  "grade": 2,
+  "hp": 60,
+  "armor": 2,
+  "speed": 0.3,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 56,
+    "ne_max": 75,
+    "weight": 12,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "smile_curse",
+  "attacks": [
+    {
+      "id": "bite",
+      "damage": 7,
+      "reach": 2.2,
+      "cooldown_t": 30,
+      "anim": "attack_bite"
+    },
+    {
+      "id": "reach",
+      "damage": 5,
+      "reach": 4.0,
+      "cooldown_t": 40,
+      "anim": "attack_reach"
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g2",
+      "chance": 1.0
+    }
+  ],
+  "model": "jjkcraft:smile_curse"
+}
