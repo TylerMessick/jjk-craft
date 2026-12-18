@@ -50,4 +50,14 @@ public final class JjkRegistries {
     public static List<MoveDef> moves(RegistryAccess access) {
         return access.registry(MOVE).map(r -> r.stream().sorted(Comparator.comparing(MoveDef::id)).toList()).orElse(List.of());
     }
+
+    public static Optional<DomainDef> domain(RegistryAccess access, ResourceLocation id) {
+        if (id == null) return Optional.empty();
+        return access.registry(DOMAIN).flatMap(r -> r.getOptional(id));
+    }
+
+    /** Domain by bare id ("unlimited_void") or full id. */
+    public static Optional<DomainDef> domain(net.minecraft.server.MinecraftServer server, String id) {
+        return domain(server.registryAccess(), id.contains(":") ? ResourceLocation.parse(id) : com.tylermessick.jjkcraft.JjkCraft.id(id));
+    }
 }

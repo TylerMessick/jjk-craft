@@ -37,8 +37,14 @@ public final class Net {
             if (ctx.player() instanceof ServerPlayer sp) com.tylermessick.jjkcraft.move.CastPipeline.handle(sp, p);
         }));
         r.playToServer(C2SToggleState.TYPE, C2SToggleState.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
-            if (ctx.player() instanceof ServerPlayer sp && p.state() == C2SToggleState.REINFORCE) Reinforcement.set(sp, p.on());
+            if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            switch (p.state()) {
+                case C2SToggleState.REINFORCE -> Reinforcement.set(sp, p.on());
+                case C2SToggleState.DOMAIN -> com.tylermessick.jjkcraft.domain.DomainInput.onToggle(sp, p.on());
+                default -> com.tylermessick.jjkcraft.domain.CounterInput.onToggle(sp, p.state(), p.on());
+            }
         }));
+        DomainNet.register(r);
         r.playToServer(C2SAttackStamp.TYPE, C2SAttackStamp.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) BlackFlash.onAttackInput(sp, p.clientTick());
         }));

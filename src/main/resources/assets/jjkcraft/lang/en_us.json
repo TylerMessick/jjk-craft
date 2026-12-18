@@ -177,5 +177,8 @@
   "jjkcraft.cast.reject.needs": "Missing what this move needs",
   "jjkcraft.straw_doll.no_remnant": "Resonance needs a Remnant: hit your target first",
   "jjkcraft.straw_doll.remnant_out_of_reach": "No Remnant's owner is within reach",
-  "jjkcraft.straw_doll.no_nails": "No embedded nails within reach"
+  "jjkcraft.straw_doll.no_nails": "No embedded nails within reach",
+  "key.jjkcraft.domain": "Domain Expansion (hold)",
+  "key.jjkcraft.simple_domain": "Simple Domain (Alt: Domain Amplification)",
+  "key.jjkcraft.rct": "Reverse Cursed Technique (hold; tap to cleanse; Alt to clear burnout)"
 }

@@ -26,6 +26,13 @@ public final class Keys {
     public static final String CATEGORY = "key.categories.jjkcraft";
     public static final KeyMapping REINFORCE = new KeyMapping("key.jjkcraft.reinforce", KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, CATEGORY);
+    /** M3 keys. Each owner reads isDown() in its own client tick handler and sends C2S_ToggleState. */
+    public static final KeyMapping DOMAIN = new KeyMapping("key.jjkcraft.domain", KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, CATEGORY);
+    public static final KeyMapping SIMPLE_DOMAIN = new KeyMapping("key.jjkcraft.simple_domain", KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, CATEGORY);
+    public static final KeyMapping RCT = new KeyMapping("key.jjkcraft.rct", KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, CATEGORY);
 
     private static boolean sentReinforce;
     /** Set by the smoke scene to hold reinforcement without a real key. */
@@ -36,6 +43,9 @@ public final class Keys {
         @SubscribeEvent
         static void onKeys(RegisterKeyMappingsEvent e) {
             e.register(REINFORCE);
+            e.register(DOMAIN);
+            e.register(SIMPLE_DOMAIN);
+            e.register(RCT);
         }
     }
 

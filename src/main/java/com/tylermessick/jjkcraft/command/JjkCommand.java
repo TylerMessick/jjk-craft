@@ -64,9 +64,29 @@ public final class JjkCommand {
                         .then(Commands.literal("cooldowns").executes(JjkCommand::clearCooldowns))
                         .then(Commands.literal("burnout").then(Commands.argument("ticks", IntegerArgumentType.integer(0, 72000))
                                 .executes(c -> burnout(c, IntegerArgumentType.getInteger(c, "ticks")))))
+                        .then(Commands.literal("domainfx").then(Commands.argument("domain", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                .executes(c -> domainFx(c, com.mojang.brigadier.arguments.StringArgumentType.getString(c, "domain")))))
                         .then(Commands.literal("origin").then(Commands.argument("origin", com.mojang.brigadier.arguments.StringArgumentType.word())
                                 .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(Origin.values()).map(Origin::key), b))
                                 .executes(c -> origin(c, com.mojang.brigadier.arguments.StringArgumentType.getString(c, "origin")))))));
+    }
+
+    /**
+     * Sends this player a fake ACTIVE S2C_DomainState for a domain id centered on them (or NONE for "off"), so domain
+     * visuals can be checked without a real domain. Server state is untouched.
+     */
+    private static int domainFx(CommandContext<CommandSourceStack> c, String id) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        if (id.equals("off")) {
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, com.tylermessick.jjkcraft.net.S2CDomainState.none());
+            return 1;
+        }
+        String interior = com.tylermessick.jjkcraft.data.JjkRegistries.domain(p.server, id).map(d -> d.interior()).orElse("");
+        long now = p.level().getGameTime();
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new com.tylermessick.jjkcraft.net.S2CDomainState(
+                com.tylermessick.jjkcraft.net.S2CDomainState.ACTIVE, id, interior, p.getId(), p.getX(), p.getY(), p.getZ(),
+                20f, now, now + 400));
+        return 1;
     }
 
     private static SorcererData data(ServerPlayer p) {
