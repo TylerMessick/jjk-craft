@@ -1,0 +1,14 @@
+screenshots: 141
+sections:
+  M0-M1        shots  19  casts ok   0  fails 0
+  Limitless    shots  37  casts ok   8  moves 5/5  fails 0
+      blue x2, hollow_purple x2, infinity x1, maximum_blue x1, red x2
+  Ten Shadows  shots  53  casts ok   9  moves 6/6  fails 0
+      divine_dogs x2, max_elephant x2, nue x2, rabbit_escape x1, shadow_travel x1, toad x1
+  Straw Doll   shots  32  casts ok   6  moves 4/4  fails 2
+      hairpin x1, hammer_slam x2, nail_volley x2, resonance x1
+      SMOKE FAIL the Remnant was not spent by Resonance
+      SMOKE FAIL expected a NEEDS refusal, got [b:hollow_purple:COOLDOWN, b:shadow_travel:LOCKED]
+PROBLEMS:
+SMOKE FAIL the Remnant was not spent by Resonance
+SMOKE FAIL expected a NEEDS refusal, got [b:hollow_purple:COOLDOWN, b:shadow_travel:LOCKED]
