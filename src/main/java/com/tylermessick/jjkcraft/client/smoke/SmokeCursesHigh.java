@@ -65,6 +65,7 @@ final class SmokeCursesHigh {
             cmd("time set 6000");
             cmd("effect give @s minecraft:resistance infinite 4 true");
             cmd("effect give @s minecraft:saturation infinite 0 true");
+            cmd("gamemode creative");               // the observer is never the target; the dummy is
             cmd(String.format(Locale.ROOT, "fill %d -60 %d %d -50 %d minecraft:air", (int) CX - 20, (int) CZ - 24, (int) CX + 20, (int) CZ + 20));
             mc.options.setCameraType(FP);
             mc.options.hideGui = true;
@@ -77,6 +78,7 @@ final class SmokeCursesHigh {
             cmd("kill @e[tag=jjk_chd]");
             cmd("effect clear @s");
             cmd("difficulty peaceful");
+            cmd("gamemode survival");
             cmd("time set 13000");
             mc.options.hideGui = false;
             mc.options.setCameraType(FP);
@@ -90,9 +92,10 @@ final class SmokeCursesHigh {
         double dz = CZ - sp.dummy();
         // the observer: off to the curse's front-right at 3/4, far enough to frame it, the dummy and the attack
         CurseH h = heights(sp.id());
-        double r = 4.5 + h.h * 1.6 + sp.dummy() * 0.35;
+        double r = 2.5 + h.h * 1.15 + sp.dummy() * 0.3;
         double ox = CX + r * 0.72, oz = CZ - sp.dummy() * 0.45 - r * 0.69;
-        double lookX = CX, lookY = cy + h.h * 0.55, lookZ = CZ - sp.dummy() * 0.3;
+        // aimed nearer the dummy than the curse, so Epic Fight's target outline lands on the dummy and the curse reads plainly
+        double lookX = CX, lookY = CY + 0.4 + h.h * 0.45 + sp.hover() * 0.5, lookZ = CZ - sp.dummy() * 0.62;
         add(4, () -> {
             cmd("kill @e[tag=jjk_ch]");
             cmd("kill @e[tag=jjk_chd]");
@@ -120,6 +123,7 @@ final class SmokeCursesHigh {
                     log("SMOKE FAIL curse " + sp.id() + " not found to attack (curse " + (c != null) + ", dummy " + (d != null) + ")");
                     return;
                 }
+                c.setNoAi(false);                       // it moves and turns for real from here
                 c.setTarget(d);
                 if (sp.atk().equals("blink")) {
                     if (!HighCurses.blink(c)) log("SMOKE FAIL smile curse could not teleport behind the dummy");
@@ -128,11 +132,13 @@ final class SmokeCursesHigh {
                 }
             });
         });
-        int prev = 0;
+        // add(wait, r) runs r and then waits: each shot is preceded by a wait step so it lands that many ticks after the force
+        int prev = 4;
         for (int i = 0; i < sp.shots().length; i++) {
             int at = sp.shots()[i];
             String name = pre + "c" + (char) ('a' + i) + "_" + sp.names()[i];
-            add(at - prev, () -> shot(name));
+            if (at - prev > 0) add(at - prev, () -> {});
+            add(0, () -> shot(name));
             prev = at;
         }
         add(6, () -> {});
@@ -141,16 +147,17 @@ final class SmokeCursesHigh {
                 CurseEntity c = curse(srv);
                 if (c != null) c.hurt(c.damageSources().generic(), c.getMaxHealth() * 0.6f);
             }));
-            add(17, () -> shot(pre + "d_phase_burst"));
-            add(26, () -> shot(pre + "e_phase_two_aura"));
-            add(4, () -> {});
+            add(17, () -> {});
+            add(24, () -> shot(pre + "d_phase_burst"));
+            add(4, () -> shot(pre + "e_phase_two_aura"));
         }
         add(2, () -> server(mc, srv -> {
             CurseEntity c = curse(srv);
             if (c != null) c.kill();
         }));
-        add(9, () -> shot(pre + "f_death"));
-        add(16, () -> {
+        add(9, () -> {});
+        add(16, () -> shot(pre + "f_death"));
+        add(4, () -> {
             String id = sp.id();
             boolean ok = true;
             for (String what : sp.special() ? new String[]{"spawned", "attacked", "phase", "died"} : new String[]{"spawned", "attacked", "died"}) {

@@ -96,7 +96,27 @@ public abstract class HighCurse implements CurseBehavior {
     @Override
     public void goals(CurseEntity e) {
         ensureGoals(e);
-        if (!e.state().contains("phase")) e.state().putInt("phase", 1);
+        born(e);
+    }
+
+    /** First tick of its life: phase one, the spawn sound. Also reached by a curse summoned with NBT, whose entity
+     * skips applying its data (it reads the tag as a reload), so its data hp is applied here once. */
+    private void born(CurseEntity e) {
+        var s = e.state();
+        if (s.getBoolean("born")) return;
+        s.putBoolean("born", true);
+        s.putInt("phase", 1);
+        e.def().ifPresent(d -> {
+            var hp = e.getAttribute(Attributes.MAX_HEALTH);
+            if (hp != null && hp.getBaseValue() != d.hp()) {
+                hp.setBaseValue(d.hp());
+                e.setHealth(d.hp());
+            }
+            var ar = e.getAttribute(Attributes.ARMOR);
+            if (ar != null) ar.setBaseValue(d.armor());
+            var sp = e.getAttribute(Attributes.MOVEMENT_SPEED);
+            if (sp != null) sp.setBaseValue(d.speed());
+        });
         sound(e, "spawn", 1.2f, 1f);
         HighCurses.note(id, "spawned");
     }
@@ -114,6 +134,7 @@ public abstract class HighCurse implements CurseBehavior {
     @Override
     public void tick(CurseEntity e) {
         if (e.tickCount % 20 == 1) ensureGoals(e);
+        born(e);
         LivingEntity target = target(e);
         var s = e.state();
         String atk = s.getString("atk");
