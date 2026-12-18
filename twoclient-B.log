@@ -1,0 +1,43 @@
+TWOCLIENT begin role B user smokeB server 127.0.0.1:25565
+TWOCLIENT joined as smokeB at tick 861
+TWOCLIENT scenario basics starts at 990
+EXPECT basics.c1.infinity.smokeA=0
+EXPECT basics.c1.infinity.smokeB=1
+EXPECT basics.c1.reinforcing.smokeA=1
+EXPECT basics.c1.reinforcing.smokeB=0
+EXPECT basics.c1.zone.smokeA=0
+EXPECT basics.c1.zone.smokeB=0
+EXPECT basics.black_flash=smokeA>jjkcraft:training_dummy
+EXPECT basics.c2.zone.smokeA=1
+EXPECT basics.c2.infinity.smokeB=1
+EXPECT basics.c2.reinforcing.smokeA=1
+EXPECT basics.c3.infinity.smokeB=0
+EXPECT basics.c3.reinforcing.smokeA=0
+EXPECT basics.c3.zone.smokeA=1
+SYNC basics.c1.infinity.smokeA=0
+SYNC basics.c1.zone.smokeA=0
+SYNC basics.c1.reinforcing.smokeA=1
+SYNC basics.c1.infinity.smokeB=1
+SYNC basics.c1.zone.smokeB=0
+SYNC basics.c1.reinforcing.smokeB=0
+TWOCLIENT shot basics_c1
+SYNC basics.black_flash=smokeA>jjkcraft:training_dummy
+SYNC basics.dummy_bf=3.3dmg/1t
+TWOCLIENT shot basics_black_flash
+SYNC basics.c2.infinity.smokeA=0
+SYNC basics.c2.zone.smokeA=1
+SYNC basics.c2.reinforcing.smokeA=1
+SYNC basics.c2.infinity.smokeB=1
+SYNC basics.c2.zone.smokeB=0
+SYNC basics.c2.reinforcing.smokeB=0
+TWOCLIENT shot basics_c2
+SYNC basics.c3.infinity.smokeA=0
+SYNC basics.c3.zone.smokeA=1
+SYNC basics.c3.reinforcing.smokeA=0
+SYNC basics.c3.infinity.smokeB=0
+SYNC basics.c3.zone.smokeB=0
+SYNC basics.c3.reinforcing.smokeB=0
+TWOCLIENT shot basics_c3
+TWOCLIENT scenario basics done
+TWOCLIENT finishing at 1311
+TWOCLIENT done
