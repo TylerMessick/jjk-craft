@@ -1,4 +1,7 @@
 {
   "replace": false,
-  "values": ["jjkcraft:technique_soul"]
+  "values": [
+    "jjkcraft:technique_soul",
+    "jjkcraft:fear"
+  ]
 }

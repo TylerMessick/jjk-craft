@@ -19,13 +19,25 @@ public record CurseDef(String id, int grade, float hp, float armor, float speed,
         ).apply(i, Spawn::new));
     }
 
-    public record Attack(String id, float damage, float reach, int cooldownT, String anim) {
+    /**
+     * One attack. Optional {@code contact_t} is the tick of the anim where the hit lands (default 8) and
+     * {@code recovery_t} the ticks after contact before the curse moves again (default 8): set both to match the clip.
+     */
+    public record Attack(String id, float damage, float reach, int cooldownT, String anim, int contactT, int recoveryT) {
+        public static final int DEFAULT_CONTACT_T = 8, DEFAULT_RECOVERY_T = 8;
+
+        public Attack(String id, float damage, float reach, int cooldownT, String anim) {
+            this(id, damage, reach, cooldownT, anim, DEFAULT_CONTACT_T, DEFAULT_RECOVERY_T);
+        }
+
         public static final Codec<Attack> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("id").forGetter(Attack::id),
                 Codec.FLOAT.fieldOf("damage").forGetter(Attack::damage),
                 Codec.FLOAT.fieldOf("reach").forGetter(Attack::reach),
                 Codec.INT.fieldOf("cooldown_t").forGetter(Attack::cooldownT),
-                Codec.STRING.fieldOf("anim").forGetter(Attack::anim)
+                Codec.STRING.fieldOf("anim").forGetter(Attack::anim),
+                Codec.INT.optionalFieldOf("contact_t", DEFAULT_CONTACT_T).forGetter(Attack::contactT),
+                Codec.INT.optionalFieldOf("recovery_t", DEFAULT_RECOVERY_T).forGetter(Attack::recoveryT)
         ).apply(i, Attack::new));
     }
 
