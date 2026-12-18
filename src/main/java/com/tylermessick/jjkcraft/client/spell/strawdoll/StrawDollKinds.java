@@ -119,18 +119,20 @@ public final class StrawDollKinds {
             Vec3 knot = head.subtract(d.scale(0.04));
             p.ribbon(primed ? HOT : GLOW, tip, knot, (primed ? 0.2 : 0.11) * size * kw, (primed ? 0.26 : 0.15) * size * kw,
                     argb(a * fade, primed ? hot : glow), argb(a * 0.8f * fade, glow));
-            // the pulse: a soft glow round the head breathing with the nail's own rhythm
-            p.glow(knot, ((primed ? 0.42 : 0.17 + 0.09 * pulse) * size) * k, argb((primed ? 0.32f : 0.26f + 0.16f * pulse) * fade, glow));
-            p.star(HOT, knot, (primed ? 0.34 : 0.11 + 0.06 * pulse) * size * k, 0.02 * size * kw, 45 + c.age * (primed ? 9 : 1),
-                    argb((primed ? 0.8f : 0.5f) * fade, hot));
+            // the pulse: a soft glow round the head breathing with the nail's own rhythm, a hot core in it (so it
+            // still shows on dark stone far off) and the glint
+            p.glow(knot, ((primed ? 0.42 : 0.19 + 0.1 * pulse) * size) * k, argb((primed ? 0.32f : 0.34f + 0.18f * pulse) * fade, glow));
+            if (!primed) p.star(HOT, knot, 0.07 * size * k, 0.035 * size * k, 0, argb((0.45f + 0.3f * pulse) * fade, hot));
+            p.star(HOT, knot, (primed ? 0.34 : 0.13 + 0.07 * pulse) * size * k, 0.016 * size * k, 45 + c.age * (primed ? 9 : 1),
+                    argb((primed ? 0.8f : 0.6f) * fade, hot));
             if (primed) p.glow(tip.subtract(d.scale(len * 0.5)), 0.42 * size * kw, argb(0.28f, glow));
-            else wisp(p, c, knot, size * (float) Math.sqrt(k), fx.getId(), pulse, fade, glow);
+            else wisp(p, c, knot, size * (0.5f + 0.5f * k), fx.getId(), pulse, fade, glow, hot);
         }
         p.nail(tip, d, len, size, c.pal.accent(), STEEL_DARK, fade);
     }
 
     /** A small cursed-energy wisp curling up off an embedded nail's head, swaying and tapering as it rises. */
-    static void wisp(Painter p, FxCanvas c, Vec3 base, float s, int seed, float pulse, float fade, int glow) {
+    static void wisp(Painter p, FxCanvas c, Vec3 base, float s, int seed, float pulse, float fade, int glow, int hot) {
         Vec3 view = p.eye.subtract(base);
         Vec3 side = new Vec3(view.z, 0, -view.x);
         side = side.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : side.normalize();
@@ -142,7 +144,8 @@ public final class StrawDollKinds {
             double sway = Mth.sin(c.age * 0.21f + u * 4.2f + seed * 0.7f) * 0.07 * s * u;
             Vec3 at = base.add(0, h * u, 0).add(side.scale(sway));
             float a0 = 0.42f * (1 - (u - 1f / n)), a1 = 0.42f * (1 - u);
-            p.ribbon(GLOW, prev, at, 0.075 * s * (1.15 - u + 1f / n), 0.075 * s * (1.15 - u), argb(a0 * fade, glow), argb(a1 * fade, glow));
+            p.ribbon(GLOW, prev, at, 0.09 * s * (1.15 - u + 1f / n), 0.09 * s * (1.15 - u), argb(a0 * 1.3f * fade, glow), argb(a1 * 1.3f * fade, glow));
+            p.ribbon(HOT, prev, at, 0.025 * s, 0.02 * s, argb(a0 * 0.8f * fade, hot), argb(a1 * 0.8f * fade, hot));
             prev = at;
         }
     }

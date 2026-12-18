@@ -124,6 +124,9 @@
     },
     {
       "t": 0.9,
+      "keep_hues": [
+        "#D3A15A"
+      ],
       "invert_frames": 1,
       "chromatic": 0.7,
       "radial_blur": 0.45,

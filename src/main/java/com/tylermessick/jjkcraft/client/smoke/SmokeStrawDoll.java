@@ -55,18 +55,17 @@ final class SmokeStrawDoll {
         });
         add(10, () -> shot("60_techbar_straw_doll"));
 
-        // Nail Volley, 35 degrees off +X onto the stepped slope from 14 blocks out. The shots follow the nails
+        // Nail Volley, 35 degrees off +X onto the stepped slope from 25 blocks out. The shots follow the nails
         // themselves (not fixed ticks): the strike from behind, then the view turns 30 degrees so the flight is not
         // hidden behind the caster, the bite into the slope, and the embedded nails seen from the side at 18 blocks.
-        add(4, () -> { cmd("jjk debug cooldowns"); cmd("tp @s 15 -60 -9 -55 3"); });
+        add(4, () -> { cmd("jjk debug cooldowns"); cmd("tp @s 6 -60 -15 -55 2"); });
         volley(mc, "angled", (st, mc2) -> {
             switch (st.stage) {
                 case 0 -> { if (nailCount(mc2, true) > 0) st.next("nails in flight"); }
-                case 1 -> { st.shot("61a_volley_strike_angled"); st.next(null); }
-                case 2 -> { SmokeDriver.turn(mc2, 30); st.next(null); }
-                case 3 -> { st.shot("61b_volley_in_flight_angled"); st.next(null); }
-                case 4 -> { if (nailCount(mc2, false) > st.embeddedBefore) st.next("nails landed"); }
-                case 5 -> { st.shot("61c_volley_landing_angled"); st.next(null); }
+                case 1 -> { st.shot("61a_volley_strike_angled"); SmokeDriver.turn(mc2, 30); st.next(null); }
+                case 2 -> { st.shot("61b_volley_in_flight_angled"); st.next(null); }
+                case 3 -> { if (nailCount(mc2, false) > st.embeddedBefore) st.next("nails landed"); }
+                case 4 -> { st.shot("61c_volley_landing_angled"); st.next(null); }
                 default -> {}
             }
         }, "61a_volley_strike_angled", "61b_volley_in_flight_angled", "61c_volley_landing_angled");
@@ -80,9 +79,9 @@ final class SmokeStrawDoll {
         volley(mc, "side", (st, mc2) -> {
             switch (st.stage) {
                 case 0 -> { if (nailCount(mc2, true) > 0) { st.next("nails in flight"); view(mc2, 6, -60, -21, 6, -58.6, -4); } }
-                case 4 -> { st.shot("61e_volley_flight_side_17"); st.next(null); }
-                case 7 -> { st.shot("61f_volley_flight_side_17b"); st.next(null); }
-                default -> { if (st.stage < 8) st.next(null); }
+                case 3 -> { st.shot("61e_volley_flight_side_17"); st.next(null); }
+                case 5 -> { st.shot("61f_volley_flight_side_17b"); st.next(null); }
+                default -> { if (st.stage < 6) st.next(null); }
             }
         }, "61e_volley_flight_side_17", "61f_volley_flight_side_17b");
         add(2, () -> unview(mc));
@@ -185,7 +184,7 @@ final class SmokeStrawDoll {
             cmd("effect give @e[type=minecraft:villager] minecraft:slowness 30 255 true");
         });
         add(6, () -> cmd("tp @e[type=minecraft:villager] 28.9 -58 1.3 90 0"));
-        multi(mc, "v", "hammer_slam", BACK, new int[]{8, 13}, "65l_hammer_impact_slope", "65m_hammer_launch_slope");
+        multi(mc, "v", "hammer_slam", BACK, new int[]{7, 10}, "65l_hammer_impact_slope", "65m_hammer_launch_slope");
         add(6, () -> {
             cmd("tp @e[type=minecraft:villager] 0 -250 0");
             cmd("time set 13000");
