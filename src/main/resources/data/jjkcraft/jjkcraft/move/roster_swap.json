@@ -1,0 +1,25 @@
+{
+  "id": "roster_swap",
+  "technique": "cursed_spirit_manipulation",
+  "slot": "c",
+  "unlock": {
+    "grade": 1,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 0,
+  "cooldown_t": 0,
+  "executor": "roster_cycle",
+  "params": {},
+  "tags": [],
+  "anim": {
+    "cast": "jjkcraft:sm_cycle"
+  },
+  "vfx": "roster_swap",
+  "sounds": {
+    "cast": "jjkcraft:roster_swap.cast",
+    "travel": "jjkcraft:roster_swap.travel",
+    "impact": "jjkcraft:roster_swap.impact",
+    "voice": "jjkcraft:voice.roster_swap"
+  }
+}

@@ -65,6 +65,8 @@ public final class JjkAnimations {
         add(new Clip("rct_output", Kind.UPPER_LOOP, 30, 0, 0.12F, 0));
         add(new Clip("rct_cleanse", Kind.UPPER, 14, 7, 0.06F, 0));
         add(new Clip("rct_reset", Kind.UPPER, 16, 8, 0.08F, 0));
+        // M5-b techniques (TechBClips)
+        for (Clip c : TechBClips.CLIPS) add(c);
     }
 
     private static void add(Clip c) {

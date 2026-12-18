@@ -1,0 +1,34 @@
+{
+  "id": "uzumaki",
+  "technique": "cursed_spirit_manipulation",
+  "slot": "b",
+  "unlock": {
+    "grade": 4,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 250,
+  "cooldown_t": 2400,
+  "executor": "spiral_blast",
+  "params": {
+    "damage_per_grade": 8,
+    "range": 40,
+    "radius": 2.6,
+    "gather_t": 32,
+    "blast_t": 10
+  },
+  "tags": [
+    "maximum"
+  ],
+  "anim": {
+    "cast": "jjkcraft:sm_uzumaki"
+  },
+  "cinematic": "jjkcraft:uzumaki",
+  "vfx": "uzumaki",
+  "sounds": {
+    "cast": "jjkcraft:uzumaki.cast",
+    "travel": "jjkcraft:uzumaki.travel",
+    "impact": "jjkcraft:uzumaki.impact",
+    "voice": "jjkcraft:voice.uzumaki"
+  }
+}

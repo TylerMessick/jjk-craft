@@ -276,3 +276,7 @@ CLIPS = {
         K(16, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), chest=S(0, 0, 0), head=S(0, 0, 0)),
     ]),
 }
+
+# M5-b clips (Cursed Speech, Ratio, Boogie Woogie, Cursed Spirit Manipulation) live in clips_m5b.py
+from clips_m5b import CLIPS_M5B
+CLIPS.update(CLIPS_M5B)

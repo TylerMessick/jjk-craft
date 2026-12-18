@@ -43,3 +43,8 @@ CursesLowTests.jarHeadShatters
 CursesLowTests.lumpSplits
 # Progression (Tyler: "make sure the progression is real and playable")
 ProgressionTests.climbFromAwakeningToSpecial
+# M5-b Cursed Speech, Ratio, Boogie Woogie, Cursed Spirit Manipulation
+SpeechTests.strainOverflowSilences
+BoogieTests.swapPreservesVelocity
+RatioTests.lineHitIsCritical
+CsmTests.absorbStoresWeakCurse

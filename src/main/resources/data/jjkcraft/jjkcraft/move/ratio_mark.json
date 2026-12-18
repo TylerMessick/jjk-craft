@@ -1,0 +1,33 @@
+{
+  "id": "ratio_mark",
+  "technique": "ratio",
+  "slot": "z",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 20,
+  "cooldown_t": 80,
+  "executor": "mark",
+  "params": {
+    "range": 16,
+    "cone_deg": 10,
+    "line": 0.7,
+    "mark_t": 300,
+    "tolerance": 0.11,
+    "tolerance_min": 0.22,
+    "crit_mult": 2.0
+  },
+  "tags": [],
+  "anim": {
+    "cast": "jjkcraft:ra_mark"
+  },
+  "vfx": "ratio_mark",
+  "sounds": {
+    "cast": "jjkcraft:ratio_mark.cast",
+    "travel": "jjkcraft:ratio_mark.travel",
+    "impact": "jjkcraft:ratio_mark.impact",
+    "voice": "jjkcraft:voice.ratio_mark"
+  }
+}

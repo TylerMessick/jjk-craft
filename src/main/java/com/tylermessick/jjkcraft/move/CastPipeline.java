@@ -61,7 +61,9 @@ public final class CastPipeline {
 
     /** Why a cast was refused. Lang key: jjkcraft.cast.reject.<name in lower case>. */
     public enum Reject {
-        NONE, NOT_OWNED, LOCKED, BURNOUT, CINEMATIC, COOLDOWN, LOW_CE, LOW_HP, STATE, BUSY, UNKNOWN, NEEDS;
+        NONE, NOT_OWNED, LOCKED, BURNOUT, CINEMATIC, COOLDOWN, LOW_CE, LOW_HP, STATE, BUSY, UNKNOWN, NEEDS,
+        /** M5-b: Cursed Speech after a throat-strain overflow (no voice for 30 s). */
+        SILENCED;
 
         public String langKey() {
             return "jjkcraft.cast.reject." + name().toLowerCase(java.util.Locale.ROOT);

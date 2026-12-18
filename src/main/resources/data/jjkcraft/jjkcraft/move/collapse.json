@@ -1,0 +1,36 @@
+{
+  "id": "collapse",
+  "technique": "ratio",
+  "slot": "c",
+  "unlock": {
+    "grade": 1,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 80,
+  "cooldown_t": 400,
+  "executor": "wall_collapse",
+  "params": {
+    "range": 6,
+    "section": 7,
+    "depth": 2,
+    "damage": 12,
+    "max_hardness": 6,
+    "reach_out": 4,
+    "shrapnel_max": 40
+  },
+  "tags": [
+    "terrain_breaking"
+  ],
+  "anim": {
+    "cast": "jjkcraft:ra_collapse"
+  },
+  "cinematic": "jjkcraft:collapse",
+  "vfx": "collapse",
+  "sounds": {
+    "cast": "jjkcraft:collapse.cast",
+    "travel": "jjkcraft:collapse.travel",
+    "impact": "jjkcraft:collapse.impact",
+    "voice": "jjkcraft:voice.collapse"
+  }
+}

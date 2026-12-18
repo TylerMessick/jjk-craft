@@ -1,0 +1,37 @@
+{
+  "id": "get_crushed",
+  "technique": "cursed_speech",
+  "slot": "c",
+  "unlock": {
+    "grade": 1,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 60,
+  "cooldown_t": 200,
+  "executor": "command_area",
+  "params": {
+    "command": "get_crushed",
+    "reach": 14,
+    "radius": 4,
+    "damage": 12,
+    "slowness": 2,
+    "slowness_t": 60,
+    "strain": 30,
+    "press_t": 6
+  },
+  "tags": [
+    "command"
+  ],
+  "anim": {
+    "cast": "jjkcraft:cs_command",
+    "hand_sign": "seal_mouth"
+  },
+  "vfx": "get_crushed",
+  "sounds": {
+    "cast": "jjkcraft:get_crushed.cast",
+    "travel": "jjkcraft:get_crushed.travel",
+    "impact": "jjkcraft:get_crushed.impact",
+    "voice": "jjkcraft:voice.get_crushed"
+  }
+}

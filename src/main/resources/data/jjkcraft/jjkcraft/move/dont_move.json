@@ -1,0 +1,35 @@
+{
+  "id": "dont_move",
+  "technique": "cursed_speech",
+  "slot": "z",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 30,
+  "cooldown_t": 100,
+  "executor": "command_cone",
+  "params": {
+    "command": "dont_move",
+    "range": 10,
+    "cone_deg": 32,
+    "root_t": 40,
+    "strain": 15,
+    "wave_t": 7
+  },
+  "tags": [
+    "command"
+  ],
+  "anim": {
+    "cast": "jjkcraft:cs_command",
+    "hand_sign": "seal_mouth"
+  },
+  "vfx": "dont_move",
+  "sounds": {
+    "cast": "jjkcraft:dont_move.cast",
+    "travel": "jjkcraft:dont_move.travel",
+    "impact": "jjkcraft:dont_move.impact",
+    "voice": "jjkcraft:voice.dont_move"
+  }
+}

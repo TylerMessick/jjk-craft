@@ -1,0 +1,152 @@
+{
+  "id": "uzumaki",
+  "length": 2.5,
+  "short": [
+    0.6,
+    2.3
+  ],
+  "marks": {
+    "impact": 1.6,
+    "release": 2.5
+  },
+  "camera": [
+    {
+      "t": 0.0,
+      "anchor": "caster",
+      "pos": [
+        0.7,
+        1.05,
+        2.6
+      ],
+      "look": [
+        0,
+        1.55,
+        0.9
+      ],
+      "fov": 46,
+      "ease": "snap"
+    },
+    {
+      "t": 1.0,
+      "anchor": "caster",
+      "pos": [
+        -0.4,
+        1.4,
+        3.4
+      ],
+      "look": [
+        0,
+        1.6,
+        1.0
+      ],
+      "fov": 38,
+      "ease": "in_out"
+    },
+    {
+      "t": 1.45,
+      "anchor": "caster",
+      "pos": [
+        -0.2,
+        1.5,
+        3.6
+      ],
+      "look": [
+        0,
+        1.6,
+        1.0
+      ],
+      "fov": 34,
+      "ease": "in_out"
+    },
+    {
+      "t": 1.6,
+      "anchor": "caster",
+      "pos": [
+        0.7,
+        2.0,
+        -2.9
+      ],
+      "look": [
+        0,
+        1.4,
+        9
+      ],
+      "fov": 60,
+      "ease": "snap"
+    },
+    {
+      "t": 2.5,
+      "anchor": "caster",
+      "pos": [
+        0.8,
+        2.1,
+        -3.3
+      ],
+      "look": [
+        0,
+        1.4,
+        12
+      ],
+      "fov": 62,
+      "ease": "linear"
+    }
+  ],
+  "post": [
+    {
+      "t": 0.0,
+      "letterbox": 0.12,
+      "saturation": 0.35,
+      "keep_hues": [
+        "#4B2A63",
+        "#3FD18A"
+      ],
+      "vignette": 0.5
+    },
+    {
+      "t": 1.2,
+      "chromatic": 0.3,
+      "radial_blur": 0.2
+    },
+    {
+      "t": 1.6,
+      "invert_frames": 1,
+      "chromatic": 0.7,
+      "radial_blur": 0.5
+    },
+    {
+      "t": 1.9,
+      "chromatic": 0.2,
+      "radial_blur": 0.15
+    },
+    {
+      "t": 2.4,
+      "letterbox": 0,
+      "saturation": 1,
+      "keep_hues": [],
+      "chromatic": 0,
+      "radial_blur": 0,
+      "vignette": 0
+    }
+  ],
+  "title": {
+    "t": 0.3,
+    "kanji": "渦",
+    "en": "Maximum: Uzumaki",
+    "hold": 0.8,
+    "size": "small"
+  },
+  "vfx": [],
+  "sound": [],
+  "shake": [
+    {
+      "t": 1.2,
+      "trauma": 0.2,
+      "decay": 1.0
+    },
+    {
+      "t": 1.6,
+      "trauma": 0.75,
+      "decay": 1.2
+    }
+  ]
+}

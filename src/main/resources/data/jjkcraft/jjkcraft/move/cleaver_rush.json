@@ -1,0 +1,40 @@
+{
+  "id": "cleaver_rush",
+  "technique": "ratio",
+  "slot": "v",
+  "unlock": {
+    "grade": 2,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 40,
+  "cooldown_t": 160,
+  "executor": "dash_combo",
+  "params": {
+    "damage": 4,
+    "hits": 4,
+    "reach": 4,
+    "dash": 0.62,
+    "hit_ticks": [
+      6,
+      12,
+      18,
+      26
+    ],
+    "last_on_line": true,
+    "cone_deg": 40
+  },
+  "tags": [
+    "melee"
+  ],
+  "anim": {
+    "cast": "jjkcraft:ra_cleaver_rush"
+  },
+  "vfx": "cleaver_rush",
+  "sounds": {
+    "cast": "jjkcraft:cleaver_rush.cast",
+    "travel": "jjkcraft:cleaver_rush.travel",
+    "impact": "jjkcraft:cleaver_rush.impact",
+    "voice": "jjkcraft:voice.cleaver_rush"
+  }
+}

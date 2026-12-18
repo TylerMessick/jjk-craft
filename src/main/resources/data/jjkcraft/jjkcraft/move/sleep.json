@@ -1,0 +1,36 @@
+{
+  "id": "sleep",
+  "technique": "cursed_speech",
+  "slot": "v",
+  "unlock": {
+    "grade": 2,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 50,
+  "cooldown_t": 300,
+  "executor": "command_cone",
+  "params": {
+    "command": "sleep",
+    "range": 10,
+    "cone_deg": 30,
+    "mob_sleep_t": 100,
+    "player_blackout_t": 30,
+    "strain": 25,
+    "wave_t": 8
+  },
+  "tags": [
+    "command"
+  ],
+  "anim": {
+    "cast": "jjkcraft:cs_command",
+    "hand_sign": "seal_mouth"
+  },
+  "vfx": "sleep",
+  "sounds": {
+    "cast": "jjkcraft:sleep.cast",
+    "travel": "jjkcraft:sleep.travel",
+    "impact": "jjkcraft:sleep.impact",
+    "voice": "jjkcraft:voice.sleep"
+  }
+}

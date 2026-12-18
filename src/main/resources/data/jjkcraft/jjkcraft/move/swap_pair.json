@@ -1,0 +1,33 @@
+{
+  "id": "swap_pair",
+  "technique": "boogie_woogie",
+  "slot": "x",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 15,
+  "cooldown_t": 20,
+  "executor": "swap",
+  "params": {
+    "targets": "last_two_tagged",
+    "range": 30,
+    "tag_t": 600,
+    "pick_inflate": 0.6
+  },
+  "tags": [
+    "swap"
+  ],
+  "anim": {
+    "cast": "jjkcraft:bw_clap",
+    "hand_sign": "clap"
+  },
+  "vfx": "swap_pair",
+  "sounds": {
+    "cast": "jjkcraft:swap_pair.cast",
+    "travel": "jjkcraft:swap_pair.travel",
+    "impact": "jjkcraft:swap_pair.impact",
+    "voice": "jjkcraft:voice.swap_pair"
+  }
+}

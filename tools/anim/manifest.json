@@ -170,5 +170,136 @@
       "recovery_end": 16
     },
     "loop": false
+  },
+  "cs_command": {
+    "length_ticks": 10,
+    "layer": "upper",
+    "phases": {
+      "antic": 3,
+      "contact": 4,
+      "recovery_end": 10
+    },
+    "loop": false
+  },
+  "cs_explode": {
+    "length_ticks": 18,
+    "layer": "full",
+    "phases": {
+      "antic": 6,
+      "contact": 9,
+      "recovery_end": 18
+    },
+    "loop": false
+  },
+  "ra_mark": {
+    "length_ticks": 9,
+    "layer": "upper",
+    "phases": {
+      "antic": 3,
+      "contact": 4,
+      "recovery_end": 9
+    },
+    "loop": false
+  },
+  "ra_overtime": {
+    "length_ticks": 14,
+    "layer": "upper",
+    "phases": {
+      "antic": 4,
+      "contact": 7,
+      "recovery_end": 14
+    },
+    "loop": false
+  },
+  "ra_collapse": {
+    "length_ticks": 16,
+    "layer": "full",
+    "phases": {
+      "antic": 6,
+      "contact": 8,
+      "recovery_end": 16
+    },
+    "loop": false
+  },
+  "ra_cleaver_rush": {
+    "length_ticks": 30,
+    "layer": "full",
+    "phases": {
+      "antic": 4,
+      "contact": 26,
+      "recovery_end": 30
+    },
+    "loop": false
+  },
+  "bw_clap": {
+    "length_ticks": 7,
+    "layer": "upper",
+    "phases": {
+      "antic": 2,
+      "contact": 3,
+      "recovery_end": 7
+    },
+    "loop": false
+  },
+  "bw_brother_rush": {
+    "length_ticks": 30,
+    "layer": "full",
+    "phases": {
+      "antic": 1,
+      "contact": 25,
+      "recovery_end": 30
+    },
+    "loop": false
+  },
+  "sm_absorb": {
+    "length_ticks": 14,
+    "layer": "upper",
+    "phases": {
+      "antic": 4,
+      "contact": 6,
+      "recovery_end": 14
+    },
+    "loop": false
+  },
+  "sm_release": {
+    "length_ticks": 10,
+    "layer": "upper",
+    "phases": {
+      "antic": 3,
+      "contact": 4,
+      "recovery_end": 10
+    },
+    "loop": false
+  },
+  "sm_cycle": {
+    "length_ticks": 8,
+    "layer": "upper",
+    "phases": {
+      "antic": 2,
+      "contact": 3,
+      "recovery_end": 8
+    },
+    "loop": false
+  },
+  "sm_mount": {
+    "length_ticks": 12,
+    "layer": "full",
+    "phases": {
+      "antic": 4,
+      "contact": 6,
+      "recovery_end": 12
+    },
+    "loop": false
+  },
+  "sm_uzumaki": {
+    "length_ticks": 44,
+    "layer": "full",
+    "phases": {
+      "antic": 6,
+      "gather": 28,
+      "contact": 32,
+      "recovery_end": 44
+    },
+    "loop": false
   }
 }

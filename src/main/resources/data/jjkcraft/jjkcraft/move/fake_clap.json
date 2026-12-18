@@ -1,0 +1,33 @@
+{
+  "id": "fake_clap",
+  "technique": "boogie_woogie",
+  "slot": "c",
+  "unlock": {
+    "grade": 1,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 5,
+  "cooldown_t": 12,
+  "executor": "fake_clap",
+  "params": {
+    "range": 30,
+    "mob_dodge": true,
+    "dodge_speed": 0.55,
+    "flinch_t": 10
+  },
+  "tags": [
+    "swap"
+  ],
+  "anim": {
+    "cast": "jjkcraft:bw_clap",
+    "hand_sign": "clap"
+  },
+  "vfx": "fake_clap",
+  "sounds": {
+    "cast": "jjkcraft:fake_clap.cast",
+    "travel": "jjkcraft:fake_clap.travel",
+    "impact": "jjkcraft:fake_clap.impact",
+    "voice": "jjkcraft:voice.fake_clap"
+  }
+}

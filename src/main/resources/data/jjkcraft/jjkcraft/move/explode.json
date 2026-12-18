@@ -1,0 +1,38 @@
+{
+  "id": "explode",
+  "technique": "cursed_speech",
+  "slot": "b",
+  "unlock": {
+    "grade": 4,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 150,
+  "cooldown_t": 1200,
+  "executor": "command_area",
+  "params": {
+    "command": "explode",
+    "reach": 16,
+    "radius": 6,
+    "damage": 24,
+    "knockback": 1.1,
+    "strain": 60,
+    "press_t": 3
+  },
+  "tags": [
+    "command",
+    "maximum"
+  ],
+  "anim": {
+    "cast": "jjkcraft:cs_explode",
+    "hand_sign": "seal_mouth"
+  },
+  "cinematic": "jjkcraft:explode",
+  "vfx": "explode",
+  "sounds": {
+    "cast": "jjkcraft:explode.cast",
+    "travel": "jjkcraft:explode.travel",
+    "impact": "jjkcraft:explode.impact",
+    "voice": "jjkcraft:voice.explode"
+  }
+}
