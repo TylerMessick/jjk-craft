@@ -190,6 +190,14 @@ final class SmokeTenShadows {
         return out;
     }
 
+    /** Both dogs within {@code r} blocks (flat) of (x, z): on their flanks of a target standing there. */
+    static boolean dogsNear(double x, double z, double r) {
+        int n = 0;
+        for (var d : all(com.tylermessick.jjkcraft.entity.tenshadows.DivineDog.class))
+            if (Math.hypot(d.getX() - x, d.getZ() - z) < r) n++;
+        return n >= 2;
+    }
+
     /** The Toad's tongue more than half out. */
     static boolean toadLash() {
         for (var t : all(com.tylermessick.jjkcraft.entity.tenshadows.Toad.class))
@@ -324,7 +332,7 @@ final class SmokeTenShadows {
                 .view(22, OX, OY, OZ, OX + 9, OY + 1.0, OZ)
                 // once the dogs have their target, step in along the same line (the flank sides stay as they are)
                 .view(26, OX + 4.5, OY, OZ, OX + 9, OY + 1.0, OZ)
-                .shot(28, "52d_dogs_flank")
+                .when(27, 60, () -> dogsNear(OX + 9, OZ, 3.4), "52d_dogs_flank")
                 .bites(29, 84, "52e_dogs_bite");
         dogs.unview(86).commit(88);
 
