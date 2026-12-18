@@ -1,0 +1,271 @@
+SMOKE begin
+SMOKE in world
+SMOKE shot 00_before_awakening
+SMOKE shot 01_awakened
+SMOKE shot 02_full_grade4
+SMOKE shot 03_half
+SMOKE shot 04_low_flicker_a
+SMOKE shot 05_low_flicker_b
+SMOKE shot 06_full_special
+SMOKE shot 07_regen_in_combat
+SMOKE shot 08_heavenly_restriction_no_bar
+SMOKE shot 10_reinforced_aura_front
+SMOKE shot 11_reinforced_aura_front_b
+SMOKE shot 12_reinforced_first_person
+SMOKE attack dummy
+SMOKE black flash cinematic playing
+SMOKE shot 13_black_flash_t1
+SMOKE shot 14_black_flash_t3
+SMOKE shot 15_black_flash_t6
+SMOKE shot 16_black_flash_t10
+SMOKE shot 17_after_black_flash_zone
+SMOKE attack dummy
+SMOKE shot 18_late_readout
+SMOKE shot 19_zone_crackle_third_person
+SMOKE shot 40_techbar_limitless_ready
+SMOKE cast z (limitless)
+SMOKE shot 41a_infinity_on_shimmer
+SMOKE cast ok infinity
+SMOKE shot 41_infinity_arrows_hang
+SMOKE shot 41b_infinity_husk_fist_stops
+SMOKE shot 41c_infinity_front
+SMOKE cast x (limitless)
+SMOKE shot 42_blue_tap_blink_slope
+SMOKE shot 42b_blue_tap_landed
+SMOKE cast ok blue
+SMOKE blue blink landed at 28.1 -58.0 -0.2
+SMOKE cast x (limitless)
+SMOKE shot 43_blue_hold_pull
+SMOKE shot 43b_blue_hold_debris
+SMOKE cast ok blue
+SMOKE shot 43c_blue_hold_collapse
+SMOKE cast c (limitless)
+SMOKE shot 44a_red_charge
+SMOKE shot 44b_red_charge_glint
+SMOKE shot 44c_red_fire
+SMOKE shot 44cc_red_burst
+SMOKE shot 44d_red_impact
+SMOKE cast ok red
+SMOKE shot 44e_red_aftermath
+SMOKE cast c (limitless)
+SMOKE shot 45_red_angled_slope
+SMOKE cast ok red
+SMOKE shot 45b_red_angled_aftermath
+SMOKE cast v (limitless)
+SMOKE cast ok maximum_blue
+SMOKE shot 46b_maximum_blue_column
+SMOKE shot 46c_maximum_blue_column_angle
+SMOKE shot 46d_maximum_blue_crush
+SMOKE shot 46e_maximum_blue_after
+SMOKE cast b (limitless)
+SMOKE hollow purple cinematic playing
+SMOKE shot 47a_purple_blue_left
+SMOKE shot 47b_purple_red_right
+SMOKE shot 47c_purple_orbit_title
+SMOKE shot 47d_purple_fusion
+SMOKE shot 47e_purple_closeup
+SMOKE shot 47f_purple_launch_wide
+SMOKE shot 47g_purple_tearing
+SMOKE cast ok hollow_purple
+SMOKE shot 47h_purple_wide_tunnel
+SMOKE shot 47i_purple_full_end
+SMOKE shot 47j_purple_aftermath_back
+SMOKE shot 47k_purple_aftermath_front
+SMOKE cast b (limitless)
+SMOKE shot 47l_purple_short_orbit
+SMOKE cast ok hollow_purple
+SMOKE shot 47m_purple_short_wide
+SMOKE shot 47n_purple_short_released
+SMOKE shot 48_techbar_cooldowns
+SMOKE shot 49_fizzle_on_cooldown
+SMOKE refused ok b:hollow_purple:COOLDOWN
+SMOKE cast z hold 2t
+SMOKE shot 50_infinity_off
+SMOKE shot 51_techbar_ten_shadows
+SMOKE cast z hold 2t -> divine_dogs
+SMOKE shot 52a_dogs_pools_flow
+SMOKE shot 52b_dogs_rising
+SMOKE cast ok divine_dogs
+SMOKE shot 52c_dogs_out
+SMOKE shot 52d_dogs_flank
+SMOKE dog bite seen (bite mark 409, age 1)
+SMOKE shot 52e_dogs_bite
+SMOKE dog bite seen (bite mark 411, age 2)
+SMOKE shot 52f_dogs_bite_b
+SMOKE cast z hold 12t -> divine_dogs
+SMOKE shot 53a_totality_pool
+SMOKE shot 53b_totality_rising
+SMOKE cast ok divine_dogs
+SMOKE shot 53c_totality_out
+SMOKE cast x hold 2t -> nue
+SMOKE shot 54a_nue_rising
+SMOKE cast ok nue
+SMOKE shot 54b_nue_out
+SMOKE shot 54c_nue_dive
+SMOKE shot 54d_nue_dive_b
+SMOKE shot 54e_nue_strike
+SMOKE shot 54f_nue_strike_b
+SMOKE cast x hold 12t -> nue
+SMOKE shot 55a_nue_climbs_over
+SMOKE cast ok nue
+SMOKE shot 55b_nue_carry_grab
+SMOKE shot 55c_nue_carry_flight
+SMOKE nue carry pose: riding=true epicFightModel=false vanillaHangPoseCalls=36
+SMOKE shot 55d_nue_carry_front
+SMOKE nue carry released
+SMOKE shot 55e_nue_release_slow_fall
+SMOKE cast c hold 2t -> toad
+SMOKE shot 56a_toad_rising
+SMOKE cast ok toad
+SMOKE shot 56b_toad_tongue_out
+SMOKE shot 56c_toad_reel
+SMOKE shot 56d_toad_bound
+SMOKE shot 56e_toad_bound_b
+SMOKE shot 56f_toad_sinks
+SMOKE cast v hold 2t -> max_elephant
+SMOKE shot 57a_elephant_pool_rising
+SMOKE cast ok max_elephant
+SMOKE shot 57b_elephant_out
+SMOKE shot 57c_elephant_stomp
+SMOKE shot 57d_elephant_spray
+SMOKE shot 57e_flood_start
+SMOKE shot 57f_flood_wave
+SMOKE shot 57g_flood_far
+SMOKE shot 57h_flood_drains
+SMOKE cast v hold 2t -> max_elephant
+SMOKE cast ok max_elephant
+SMOKE shot 58a_elephant_slope
+SMOKE shot 58b_flood_slope
+SMOKE shot 58c_flood_slope_b
+SMOKE shot 58d_flood_slope_drain
+SMOKE cast v hold 12t -> rabbit_escape
+SMOKE shot 59a_rabbits_burst
+SMOKE shot 59b_rabbits_scatter
+SMOKE cast ok rabbit_escape
+SMOKE shot 59c_rabbits_decoys
+SMOKE shot 59d_rabbits_swirl
+SMOKE shot 59e_rabbits_sink
+SMOKE cast b hold 2t
+SMOKE shot 5a_st_refused_daylight
+SMOKE refused ok b:shadow_travel:LOCKED (daylight)
+SMOKE cast b hold 2t -> shadow_travel
+SMOKE shot 5b_st_sinking
+SMOKE shot 5c_st_sunk
+SMOKE cast ok shadow_travel
+SMOKE shot 5d_st_under_pool
+SMOKE shot 5e_st_travel_wake
+SMOKE shot 5f_st_fp_vignette
+SMOKE cast b hold 2t
+SMOKE shot 5g_st_rise
+SMOKE shot 5h_st_risen
+SMOKE straw doll: living things in the scene before the section: [chicken@-31,-60,65, training_dummy@25,-60,2, donkey@94,-60,38, donkey@99,-60,23, chicken@107,-60,26, chicken@98,-60,24]
+SMOKE shot 60_techbar_straw_doll
+SMOKE cast z -> nail_volley (angled)
+SMOKE shot 61a_volley_strike_angled
+SMOKE 61a_volley_strike_angled at +3t, nails flying 3, embedded 0
+SMOKE shot 61b_volley_in_flight_angled
+SMOKE 61b_volley_in_flight_angled at +4t, nails flying 3, embedded 0
+SMOKE shot 61c_volley_landing_angled
+SMOKE 61c_volley_landing_angled at +9t, nails flying 0, embedded 3
+SMOKE volley angled: nails in flight at +2t; nails landed at +8t; stage 5
+SMOKE cast ok nail_volley
+SMOKE shot 61d_volley_embedded_side_18
+SMOKE cast z -> nail_volley (side)
+SMOKE shot 61e_volley_flight_side_17
+SMOKE 61e_volley_flight_side_17 at +5t, nails flying 3, embedded 3
+SMOKE shot 61f_volley_flight_side_17b
+SMOKE 61f_volley_flight_side_17b at +7t, nails flying 3, embedded 3
+SMOKE volley side: nails in flight at +2t; stage 6
+SMOKE cast ok nail_volley
+SMOKE cast z -> nail_volley
+SMOKE shot 62a_volley_into_dummy
+SMOKE shot 62b_remnant_flies_back
+SMOKE cast ok nail_volley
+SMOKE remnant taken from the dummy
+SMOKE shot 63a_embedded_marks_side
+SMOKE cast x -> hairpin
+SMOKE shot 63b_hairpin_snap_primed
+SMOKE shot 63c_hairpin_burst
+SMOKE shot 63d_hairpin_ripple
+SMOKE shot 63e_hairpin_shards
+SMOKE cast ok hairpin
+SMOKE remnants carried before Resonance: [Training Dummy]
+SMOKE cast c -> resonance (resonance)
+SMOKE resonance: cinematic resonance starts at 0.06 s, FULL
+SMOKE shot 64a_resonance_doll
+SMOKE 64a_resonance_doll at 0.16 s (+2t)
+SMOKE shot 64b_resonance_hammer_down
+SMOKE 64b_resonance_hammer_down at 0.51 s (+5t)
+SMOKE shot 64d_resonance_doll_glow
+SMOKE 64d_resonance_doll_glow at 0.71 s (+7t)
+SMOKE shot 64e_resonance_cut_target
+SMOKE 64e_resonance_cut_target at 1.01 s (+10t)
+SMOKE shot 64f_resonance_light_nail
+SMOKE 64f_resonance_light_nail at 1.21 s (+12t)
+SMOKE shot 64g_resonance_title
+SMOKE 64g_resonance_title at 1.46 s (+15t)
+SMOKE cast ok resonance
+SMOKE resonance cut camera: resonance turn -70 scale 1.0
+SMOKE hand positions in the body frame {right, up, forward}: left (-0.30492278933525085, 1.0108159333467484, 0.2165086269378662) right (0.3200496435165405, 1.0273680239915848, -0.16417956352233887)
+SMOKE remnant spent by Resonance
+SMOKE shot 64h_resonance_needs_remnant
+SMOKE refused ok c:resonance:NEEDS
+SMOKE cast z -> nail_volley (Remnant for the SHORT Resonance)
+SMOKE remnant taken again for the SHORT Resonance
+SMOKE cast c -> resonance (resonance_short)
+SMOKE resonance_short: cinematic resonance starts at 0.31 s, SHORT
+SMOKE shot 64i_resonance_short_doll
+SMOKE 64i_resonance_short_doll at 0.51 s (+3t)
+SMOKE shot 64j_resonance_short_title
+SMOKE 64j_resonance_short_title at 1.21 s (+10t)
+SMOKE cast ok resonance
+SMOKE remnant spent by the SHORT Resonance
+SMOKE cast z -> nail_volley
+SMOKE shot 66a_fp_volley_nails_up
+SMOKE shot 66b_fp_volley_toss
+SMOKE shot 66c_fp_volley_strike
+SMOKE shot 66d_fp_volley_away
+SMOKE cast ok nail_volley
+SMOKE first-person props drawn 11 frames
+SMOKE cast x -> hairpin
+SMOKE shot 66e_fp_hairpin_gather
+SMOKE shot 66f_fp_hairpin_snap
+SMOKE shot 66g_fp_hairpin_burst
+SMOKE cast ok hairpin
+SMOKE remnants carried before first-person Resonance: [Training Dummy]
+SMOKE cast c -> resonance
+SMOKE shot 66h_fp_resonance_doll
+SMOKE 66h_fp_resonance_doll in cinematic resonance handL (-0.304902583360672, 1.0107252150774002, 0.21663594245910645) handR (0.3200279772281647, 1.0274288207292557, -0.1640453338623047)
+SMOKE shot 66j_fp_resonance_drive
+SMOKE 66j_fp_resonance_drive in cinematic resonance handL (-0.304902583360672, 1.0107252150774002, 0.21663594245910645) handR (0.3200279772281647, 1.0274288207292557, -0.1640453338623047)
+SMOKE shot 66k_fp_resonance_struck
+SMOKE 66k_fp_resonance_struck in cinematic resonance handL (-0.304902583360672, 1.0107252150774002, 0.21663594245910645) handR (0.3200279772281647, 1.0274288207292557, -0.1640453338623047)
+SMOKE shot 66l_fp_resonance_after
+SMOKE 66l_fp_resonance_after in cinematic resonance handL (-0.304902583360672, 1.0107252150774002, 0.21663594245910645) handR (0.3200279772281647, 1.0274288207292557, -0.1640453338623047)
+SMOKE cast ok resonance
+SMOKE cast v -> hammer_slam
+SMOKE shot 65a_hammer_windup_angled
+SMOKE shot 65b_hammer_swing_angled
+SMOKE shot 65c_hammer_impact_angled
+SMOKE shot 65d_hammer_launch_angled
+SMOKE shot 65e_hammer_airborne_angled
+SMOKE cast ok hammer_slam
+SMOKE cast v -> hammer_slam
+SMOKE shot 65f_hammer_windup_front
+SMOKE shot 65g_hammer_impact_front
+SMOKE cast ok hammer_slam
+SMOKE cast v -> hammer_slam
+SMOKE shot 65h_fp_hammer_windup
+SMOKE shot 65i_fp_hammer_swing
+SMOKE shot 65j_fp_hammer_impact
+SMOKE shot 65k_fp_hammer_launch
+SMOKE cast ok hammer_slam
+SMOKE cast v -> hammer_slam (slope)
+SMOKE shot 65l_hammer_impact_slope
+SMOKE shot 65m_hammer_launch_slope
+SMOKE 65m_hammer_launch_slope at +9t, villager 1.43 above its step
+SMOKE cast ok hammer_slam
+SMOKE shot 65_techbar_locked_grade4
+SMOKE shot 66_techbar_burnout
+SMOKE moves registered=16 cast=16 missing=0
+SMOKE OK

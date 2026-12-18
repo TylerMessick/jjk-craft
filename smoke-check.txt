@@ -1,0 +1,10 @@
+screenshots: 159
+sections:
+  M0-M1        shots  19  casts ok   0  fails 0
+  Limitless    shots  38  casts ok   8  moves 5/5  fails 0
+      blue x2, hollow_purple x2, infinity x1, maximum_blue x1, red x2
+  Ten Shadows  shots  53  casts ok   9  moves 6/6  fails 0
+      divine_dogs x2, max_elephant x2, nue x2, rabbit_escape x1, shadow_travel x1, toad x1
+  Straw Doll   shots  49  casts ok  13  moves 4/4  fails 0
+      hairpin x2, hammer_slam x4, nail_volley x4, resonance x3
+smoke OK
