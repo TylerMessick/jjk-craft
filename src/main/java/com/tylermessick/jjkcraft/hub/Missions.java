@@ -177,7 +177,7 @@ public final class Missions {
 
     /**
      * A curse sighting: an exorcise mission's area carries Negative Energy in its grade's band while the mission is
-     * open, so curses of that grade really spawn there after dark (night adds its +15 on top of the source). Without
+     * open, so curses of that grade really spawn there in the dark. Without
      * it, missions above Grade 4 would send players to fields where only Grade 4 curses can appear.
      */
     static void sighting(ServerPlayer p, Mission m, boolean on) {
@@ -188,8 +188,9 @@ public final class Missions {
         }
         int tier = com.tylermessick.jjkcraft.entity.curse.CurseGrades.tier(m.grade());
         if (tier == 0) return;   // Grade 4 curses spawn anywhere after dark
-        int[] nightMid = {15, 43, 65, 83, 95};
-        int amount = Math.max(0, nightMid[tier] - 15);
+        // just inside the band by day; night's +15 keeps Grades 3 and 2 in band and lets a Grade 1 area draw the day's
+        // one Special-grade wanderer (otherwise the spawner keeps it at Grade 1)
+        int amount = com.tylermessick.jjkcraft.entity.curse.CurseGrades.BAND_MAX[tier - 1] + 2;
         com.tylermessick.jjkcraft.world.NegativeEnergy.addSource(ow, m.center(), Math.max(16, m.radius()), amount);
     }
 
