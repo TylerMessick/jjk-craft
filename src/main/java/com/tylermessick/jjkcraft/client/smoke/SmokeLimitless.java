@@ -195,7 +195,7 @@ final class SmokeLimitless {
         add(24, () -> { expect("maximum_blue"); shot("46b_maximum_blue_column"); });
         // turned right 35 degrees: the column must stand left of the player
         add(2, () -> turn(mc, 35));
-        add(30, () -> shot("46c_maximum_blue_column_angle"));
+        add(48, () -> shot("46c_maximum_blue_column_angle"));
         add(36, () -> shot("46e_maximum_blue_after"));
         add(4, () -> {
             for (String t : new String[]{"husk", "pig", "sheep", "cow", "item"}) cmd("kill @e[type=" + t + "]");
@@ -205,14 +205,19 @@ final class SmokeLimitless {
 
         // ---- Maximum Blue onto the hill (yaw 55, looking a little up): the well sits on the second step at about
         // (11.2, 7.9); the funnel lifts dirt from every height of the slope it covers
-        add(4, () -> { ready(); place(mc, 21, 1, 55, -5, BACK); });
+        // (a step's action runs first, then its wait; the dummy steps aside so the turned back camera is not inside it,
+        // the end of the section puts a fresh one back)
+        add(4, () -> {
+            ready();
+            cmd("tp @e[type=jjkcraft:training_dummy] 40 -60 1");
+            place(mc, 21, 1, 55, -5, BACK);
+        });
         add(6, () -> { face(mc, 55, -5); logFacing(mc, "maximum blue slope"); });
         add(2, () -> down("v"));
-        add(2, () -> up("v"));
-        add(36, () -> { expect("maximum_blue"); shot("46f_maximum_blue_slope_lift"); });
-        add(2, () -> turn(mc, 35));
-        add(26, () -> shot("46g_maximum_blue_slope_column"));
-        add(40, () -> cmd("kill @e[type=item]"));
+        add(30, () -> up("v"));
+        add(2, () -> { expect("maximum_blue"); shot("46f_maximum_blue_slope_lift"); turn(mc, 35); });
+        add(30, () -> shot("46g_maximum_blue_slope_column"));
+        add(2, () -> cmd("kill @e[type=item]"));
 
         // ---- Hollow Purple north through a wall. FULL plays once per 900t per caster and the scene's Black Flash was
         // under that ago, so wait it out first; the second cast right after is SHORT (the PvP cut).
@@ -266,11 +271,11 @@ final class SmokeLimitless {
             place(mc, 14, -3, 145, 0, FRONT);
         });
         add(6, () -> face(mc, 145, 0));
-        add(2, () -> down("b"));
-        add(3, () -> up("b"));
-        add(26, () -> { shot("47o_purple_sign_front"); mc.options.setCameraType(FP); });
-        add(4, () -> shot("47p_purple_sign_first_person"));
-        add(28, () -> { expect("hollow_purple"); cinematics("full"); mc.options.setCameraType(BACK); });
+        add(3, () -> down("b"));
+        add(26, () -> up("b"));
+        add(4, () -> { shot("47o_purple_sign_front"); mc.options.setCameraType(FP); });
+        add(28, () -> shot("47p_purple_sign_first_person"));
+        add(2, () -> { expect("hollow_purple"); cinematics("full"); mc.options.setCameraType(BACK); });
         add(4, () -> { mc.options.setCameraType(FP); cmd("jjk debug ce 60"); });
         add(6, () -> shot("48_techbar_cooldowns"));
         rejected(mc, "49_fizzle_on_cooldown", "b", "COOLDOWN");
