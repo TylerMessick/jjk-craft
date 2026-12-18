@@ -119,7 +119,9 @@ public final class LimitlessClient {
         MultiBufferSource.BufferSource buf = mc.renderBuffers().bufferSource();
         boolean any = false;
         pose.pushPose();
-        pose.mulPose(e.getModelViewMatrix());
+        // the level's own model-view (camera rotation) may already be applied on the render system's stack here;
+        // only add it when it is not, so blocks never get the camera turn twice
+        if (new Matrix4f(RenderSystem.getModelViewMatrix()).equals(new Matrix4f(), 1e-5f)) pose.mulPose(e.getModelViewMatrix());
         for (Entity en : mc.level.entitiesForRendering()) {
             if (!(en instanceof SpellFx fx) || !"lm_debris".equals(fx.kind())) continue;
             BlockState state = Block.stateById(fx.style());

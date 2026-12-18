@@ -579,7 +579,7 @@ public final class LimitlessKinds {
         for (int i = 0; i < specks; i++) {
             Vec3 d = unit(tick * 977 + i * 31 + seed);
             float rr = (float) Math.cbrt(hash(tick * 31 + i, seed)) * r * 0.88f;
-            float sz = (0.02f + 0.05f * hash(i, tick)) * Math.max(0.6f, r);
+            float sz = (0.015f + 0.03f * hash(i, tick)) * Math.max(0.6f, r);
             c.billboard(Layer.HOT, at.add(d.scale(rr)), sz, i * 37, argb(0.6f * hash(i + 7, tick) * alpha, 0xF2EEFF));
         }
         // blue and red arcs swirling over the surface
