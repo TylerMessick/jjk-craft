@@ -202,9 +202,9 @@ public class CurseEntity extends Monster implements GeoEntity {
     }
 
     private static final net.minecraft.core.particles.DustParticleOptions ASH =
-            new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.13f, 0.05f, 0.16f), 1.3f);
+            new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.20f, 0.08f, 0.26f), 0.55f);
     private static final net.minecraft.core.particles.DustParticleOptions ASH_HOT =
-            new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.42f, 0.12f, 0.36f), 0.9f);
+            new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.55f, 0.22f, 0.62f), 0.4f);
 
     /** Ticks the death clip holds before the body dissolves. */
     public int deathHoldTicks() {
@@ -241,7 +241,7 @@ public class CurseEntity extends Monster implements GeoEntity {
                 double cx = Math.sin(a) * w, cz = Math.cos(a) * w;
                 // violet-black ash flakes peel off the outline and lift away, a little outward
                 sl.sendParticles(i % 3 == 0 ? ASH_HOT : ASH, getX() + cx, y, getZ() + cz, 0, cx * 0.6, 1.0, cz * 0.6, 0.05);
-                if (amount >= 1f && i % 3 == 0)
+                if (amount >= 1f && b == bands / 2 && i % 4 == 0)
                     sl.sendParticles(ParticleTypes.SQUID_INK, getX() + cx * 0.5, y, getZ() + cz * 0.5, 0, 0, 1, 0, 0.04);
             }
         }

@@ -210,12 +210,27 @@ band_rows = ''.join(f"<tr><td>{a}</td><td>{e(b)}</td><td>{x}</td><td>{e(c)}</td>
     ('0 to 30', 'Grade 4', 25, 'Cursed Core: Grade 4'), ('31 to 55', 'Grade 3', 80, 'Cursed Core: Grade 3'),
     ('56 to 75', 'Grade 2', 250, 'Cursed Core: Grade 2'), ('76 to 90', 'Grade 1', 2000, 'Cursed Core: Grade 1'),
     ('91 and up', 'one Special-grade wanderer a day (else Grade 1)', 6000, 'Cursed Core: Special Grade')))
+GNAME = ['Grade 4', 'Grade 3', 'Grade 2', 'Semi-Grade 1', 'Grade 1', 'Special Grade']
+roster = []
+if os.path.isdir(os.path.join(DATA, 'curse')):
+    for n in sorted(os.listdir(os.path.join(DATA, 'curse'))):
+        if n.endswith('.json'):
+            roster.append(json.load(open(os.path.join(DATA, 'curse', n), encoding='utf-8')))
+roster.sort(key=lambda c: (c['grade'], c['hp']))
+roster_rows = ''.join(f"<tr><td>{e(LANG.get('entity.jjkcraft.' + c['id'], c['id']))}</td><td>{e(GNAME[c['grade']])}</td><td>{c['hp']:g}</td><td>{len(c['attacks'])}</td></tr>" for c in roster)
 curses = f"""<h2 id="curses">Curses and Negative Energy</h2>
 <p>Curses grow where people are afraid. Every chunk holds a Negative Energy value from 0 to 100: +1 per villager, +10 per player or villager death (fading over three days), +15 at night and +40 near cursed structures. Exorcising a curse lowers its chunk's value (more for higher grades, fading back over three days), so clearing a village really makes it safer. Press F3 to see the value under you.</p>
 <p>Curses spawn at night and in dark places, 22 to 46 blocks from you, at most 8 near each player. The chunk's value picks their grade. Vanilla mobs stay unless the server sets curses_replace_hostiles.</p>
 <p>Until you awaken, curses are only a faint heat shimmer and their hits are fear damage that armor does not stop. Killing a Grade 4 curse with anything awakens you. Every exorcism pays Sorcerer XP by grade; reaching 1,000 XP at Grade 4 promotes you to Grade 3, and higher grades need an exam.</p>
 <div class="scroll"><table><thead><tr><th>Negative Energy</th><th>Spawns</th><th>XP per exorcism</th><th>Drop</th></tr></thead><tbody>{band_rows}</tbody></table></div>
-<p class="note">{curse_n} curses in the data so far.</p>"""
+<h4>Roster</h4><div class="scroll"><table><thead><tr><th>Curse</th><th>Grade</th><th>HP</th><th>Attacks</th></tr></thead><tbody>{roster_rows}</tbody></table></div>
+<h4>How to climb</h4>
+<ol class="climb"><li><b>Awaken.</b><span>Kill a Grade 4 curse at night: you get your origin and a technique you can play now.</span></li>
+<li><b>Grade 4 to Grade 3.</b><span>Exorcise curses; at 1,000 XP you are promoted on the spot.</span></li>
+<li><b>Tokyo Jujutsu High.</b><span>It stands 200 to 320 blocks from spawn. Its board offers three missions a day sized to your grade. Taking an exorcise mission draws curses of that grade to its area until you finish it, so it is where stronger curses are.</span></li>
+<li><b>Exams.</b><span>From Grade 3 up, enough XP opens the next grade's exam at the arena: beat the examiner to be promoted. Losing costs nothing but the try.</span></li>
+<li><b>Unlocks.</b><span>Moves open by grade (the Unlock column above): Simple Domain at Grade 3, Reverse Cursed Technique at Semi-Grade 1, Domain Expansion and Domain Amplification at Grade 1.</span></li></ol>
+<p class="note">{curse_n} curses. The game's own test plays this climb from a new player to Special grade in about 38 in-game days of missions.</p>"""
 miles = ''.join(f"<li class='{'done' if m['done'] else ''}'><b>{e(m['id'])}</b> {e(m['name'])}<span>{e(m['note'])}</span></li>" for m in SHIPPED['milestones'])
 
 page = f"""<!DOCTYPE html>

@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0 (M3)",
+  "version": "0.4.0 (M4)",
   "technique_milestone": {
     "limitless": "M2",
     "ten_shadows": "M2",
@@ -42,8 +42,8 @@
     {
       "id": "M4",
       "name": "Curses and world",
-      "done": false,
-      "note": "30 curses, Negative Energy, Jujutsu High, missions, exams"
+      "done": true,
+      "note": "30 curses, Negative Energy, Tokyo Jujutsu High, missions, grade exams, Detention Center, Finger Bearer, a playable climb to Special grade"
     },
     {
       "id": "M5",
