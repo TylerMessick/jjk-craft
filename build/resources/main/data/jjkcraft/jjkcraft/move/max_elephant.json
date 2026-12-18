@@ -1,0 +1,37 @@
+{
+  "id": "max_elephant",
+  "technique": "ten_shadows",
+  "slot": "v",
+  "unlock": {
+    "grade": 2,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 90,
+  "cooldown_t": 600,
+  "executor": "flood_wave",
+  "params": {
+    "entity": "jjkcraft:max_elephant",
+    "damage": 8,
+    "range": 12,
+    "width": 6,
+    "knockback": 1.5,
+    "travel_t": 22,
+    "hp": 120
+  },
+  "tags": [
+    "summon",
+    "shikigami"
+  ],
+  "anim": {
+    "cast": "jjkcraft:sign_summon",
+    "hand_sign": "palms_thumb"
+  },
+  "vfx": "max_elephant",
+  "sounds": {
+    "cast": "jjkcraft:max_elephant.cast",
+    "travel": "jjkcraft:max_elephant.travel",
+    "impact": "jjkcraft:max_elephant.impact",
+    "voice": "jjkcraft:voice.max_elephant"
+  }
+}

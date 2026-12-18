@@ -1,0 +1,46 @@
+{
+  "id": "stair_crawler",
+  "grade": 1,
+  "hp": 28,
+  "armor": 2,
+  "speed": 0.3,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 31,
+    "ne_max": 55,
+    "weight": 22,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "wall_climber",
+  "attacks": [
+    {
+      "id": "pounce",
+      "damage": 5,
+      "reach": 4.0,
+      "cooldown_t": 60,
+      "anim": "attack_pounce",
+      "contact_t": 9,
+      "recovery_t": 9
+    },
+    {
+      "id": "scratch",
+      "damage": 3,
+      "reach": 1.8,
+      "cooldown_t": 22,
+      "anim": "attack_scratch",
+      "contact_t": 7,
+      "recovery_t": 10
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g3",
+      "chance": 0.6
+    }
+  ],
+  "model": "jjkcraft:stair_crawler"
+}

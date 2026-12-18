@@ -1,0 +1,19 @@
+{
+  "id": "blood_manipulation",
+  "rarity": "common",
+  "roll_weight": 14,
+  "palette": {
+    "dark": "#3A0008",
+    "mid": "#7A0010",
+    "light": "#FF2A3D",
+    "accent": "#FF6A7A"
+  },
+  "slots": {
+    "z": "piercing_blood",
+    "x": "slicing_exorcism",
+    "c": "flowing_red_scale",
+    "v": "supernova"
+  },
+  "passives": [],
+  "simple_domain_grade": 1
+}

@@ -1,0 +1,25 @@
+#How Awakening assigns an innate technique: random (weighted roll) or admin (set with /jjk technique).
+technique_assignment = "random"
+#One holder per technique per server; rolls skip taken techniques.
+unique_techniques = true
+#Ten Shadows shikigami are gone forever when destroyed.
+canon_permadeath = false
+curses_replace_hostiles = false
+technique_block_damage = "temporary"
+domain_block_damage = "temporary"
+# Default: 16
+# Range: 1 ~ 64
+max_domain_occupants = 16
+#Server cap on cinematics: full | short | off
+cinematic_max_mode = "full"
+# Default: 0.6
+# Range: 0.0 ~ 2.0
+pvp_technique_mult = 0.6
+# Default: 0.5
+# Range: 0.0 ~ 2.0
+pvp_shrine_mult = 0.5
+finger_duplicates = false
+night_parade_enabled = true
+# Default: 0.5
+# Range: 0.0 ~ 1.0
+culling_game_vote_threshold = 0.5

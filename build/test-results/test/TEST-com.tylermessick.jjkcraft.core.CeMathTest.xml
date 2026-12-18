@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.tylermessick.jjkcraft.core.CeMathTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-18T14:42:45.231Z" hostname="runnervmee2he" time="0.026">
+  <properties/>
+  <testcase name="domainNumbers()" classname="com.tylermessick.jjkcraft.core.CeMathTest" time="0.019"/>
+  <testcase name="zoneCapsAt1800()" classname="com.tylermessick.jjkcraft.core.CeMathTest" time="0.001"/>
+  <testcase name="moveCost()" classname="com.tylermessick.jjkcraft.core.CeMathTest" time="0.001"/>
+  <testcase name="blackFlashWindow()" classname="com.tylermessick.jjkcraft.core.CeMathTest" time="0.001"/>
+  <testcase name="regen()" classname="com.tylermessick.jjkcraft.core.CeMathTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
