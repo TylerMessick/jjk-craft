@@ -60,9 +60,9 @@ for s in sets:
     k = next((k for k in sorted(shots) if rx.match(k)), None)
     if s['id'] in ('drain_eye', 'hospital_hand', 'stair_crawler'): k = next((k for k in sorted(shots) if re.match(r'cl_\d+a_' + s['id'], k)), k)
     if k: gallery.append(shot(k, f"{s['name']} ({GN[s['g']]}), {k.split(s['id'] + '_')[-1].replace('_', ' ')}"))
-climb = [('Grade 4', 'awaken', 4, 18, 4, 0), ('Grade 3', 'XP + exam', 11, 26, 8, 1), ('Grade 2', 'missions', 18, 20, 7, 0),
-         ('Semi-Grade 1', 'missions', 32, 38, 13, 0), ('Grade 1', 'missions', 38, 13, 7, 0)]
-rows = ''.join(f"<tr><td>{a}</td><td>{d}</td><td>{c}</td><td>{m}</td><td>{x}</td></tr>" for a, _, d, c, m, x in climb)
+climb = [('Awakened, Grade 4', 'Grade 3', 3, 18, 3, 0), ('Grade 3', 'Grade 2', 9, 22, 7, 1), ('Grade 2', 'Semi-Grade 1', 15, 19, 6, 1),
+         ('Semi-Grade 1', 'Grade 1', 29, 41, 14, 1), ('Grade 1', 'Special Grade', 37, 17, 8, 1)]
+rows = ''.join(f"<tr><td>{a}</td><td>{z}</td><td>{d}</td><td>{c}</td><td>{m}</td><td>{x}</td></tr>" for a, z, d, c, m, x in climb)
 tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'm4.template.html'), encoding='utf-8').read()
 out = (tpl.replace('/*SETS*/', json.dumps([{k: v for k, v in s.items()} for s in sets]))
        .replace('<!--PROG-->', prog).replace('<!--GALLERY-->', ''.join(gallery)).replace('<!--CLIMB-->', rows))
