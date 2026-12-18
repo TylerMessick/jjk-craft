@@ -444,6 +444,13 @@ public final class DomainManager {
     /** {@code want} if {@code e} fits there; otherwise the nearest spot that fits (up first, then outward). */
     public static Vec3 safeSpot(ServerLevel level, Entity e, Vec3 want) {
         if (fits(level, e, want)) return want;
+        if (JjkCraft.LOG.isDebugEnabled() || Boolean.getBoolean("jjkcraft.domainDebug") || net.neoforged.fml.loading.FMLEnvironment.production == false) {
+            AABB box = e.getDimensions(e.getPose()).makeBoundingBox(want).deflate(0.01);
+            StringBuilder why = new StringBuilder();
+            for (net.minecraft.world.phys.shapes.VoxelShape vs : level.getBlockCollisions(e, box)) why.append(" block ").append(vs.bounds());
+            for (net.minecraft.world.phys.shapes.VoxelShape vs : level.getEntityCollisions(e, box)) why.append(" entity ").append(vs.bounds());
+            JjkCraft.LOG.info("domain return: {} does not fit at {} ({}):{}", e.getName().getString(), want, box, why);
+        }
         for (int up = 1; up <= 8; up++) {
             Vec3 p = want.add(0, up, 0);
             if (fits(level, e, p)) return p;
