@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds tools/codex/out/index.html, the Jujutsu Craft codex, from the mod's data JSON, lang file and the
 canonical move table (tools/spec/moves.csv). Run `python3 tools/codex/build.py --check` to verify only."""
-import csv, html, json, os, sys
+import base64, csv, html, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
@@ -22,15 +22,29 @@ with open(os.path.join(ROOT, 'tools/spec/moves.csv'), encoding='utf-8') as f:
     for r in csv.DictReader(f):
         moves[r['id']] = r
 built = set()
+mdata = {}  # move id -> the move's own data file (the in-game numbers)
 md = os.path.join(DATA, 'move')
 for n in os.listdir(md):
-    if n.endswith('.json'): built.add(n[:-5])
+    if n.endswith('.json'):
+        built.add(n[:-5])
+        mdata[n[:-5]] = json.load(open(os.path.join(md, n), encoding='utf-8'))
+ICONS = os.path.join(ROOT, 'src/main/resources/assets/jjkcraft/textures/gui/move')
+
+
+def icon_uri(mid):
+    f = os.path.join(ICONS, mid + '.png')
+    if not os.path.exists(f): return None
+    return 'data:image/png;base64,' + base64.b64encode(open(f, 'rb').read()).decode('ascii')
 
 problems = []
 for tid in techs:
     if f'technique.jjkcraft.{tid}' not in LANG: problems.append(f'lang missing for {tid}')
     for slot, mid in techs[tid]['slots'].items():
         if mid not in moves: problems.append(f'{tid}.{slot} -> {mid} not in moves.csv')
+        if mid in built:
+            for k in (f'move.jjkcraft.{mid}', f'move.jjkcraft.{mid}.desc'):
+                if k not in LANG: problems.append(f'lang missing: {k}')
+            if not icon_uri(mid): problems.append(f'icon missing: textures/gui/move/{mid}.png')
 if '--check' in sys.argv:
     print('codex check:', 'OK' if not problems else problems)
     sys.exit(1 if problems else 0)
@@ -41,6 +55,83 @@ def mname(mid):
 def unlock(u):
     if u.startswith('f'): return f'{u[1:]} finger' + ('' if u == 'f1' else 's')
     return LANG.get(f'grade.jjkcraft.{u}', u)
+
+
+def unlock_data(u):
+    """The data file's unlock {grade, fingers}."""
+    if u.get('fingers'): return unlock(f"f{u['fingers']}")
+    return unlock(str(u.get('grade', 0)))
+
+
+def secs(t):
+    t = int(t)
+    if not t: return '-'
+    v = t / 20
+    return (f'{v:g} s' if v < 60 else f'{v / 60:g} min')
+
+
+def move_row(tid, slot, mid):
+    """Table rows for one slot: the in-game numbers from the move's data file when it is built, else moves.csv."""
+    m = moves.get(mid, {})
+    key = slot[0].upper() + (' (hold)' if slot.endswith('_hold') else '')
+    dmg = m.get('damage', '')
+    dmg = '-' if dmg in ('0', '') else dmg
+    d = mdata.get(mid)
+    if d:
+        ce = f"{d['ce_per_s']:g}/s" if 'ce_per_s' in d else f"{d['ce']:g}"
+        inp = {'tap|hold': 'tap or hold', 'hold': 'hold', 'toggle': 'toggle', 'charge': 'charge'}.get(d.get('input'), '')
+        ic = icon_uri(mid)
+        img = f"<img class='ic' src='{ic}' width='32' height='32' alt=''>" if ic else ''
+        return (f"<tr class='live'><td class='icc'>{img}</td><td>{e(key)}{('<small>' + e(inp) + '</small>') if inp else ''}</td><td><b>{e(mname(mid))}</b></td>"
+                f"<td>{e(ce)}</td><td>{e(secs(d['cooldown_t']))}</td><td>{e(dmg)}</td><td>{e(unlock_data(d['unlock']))}</td>"
+                f"<td class='st on'>in game</td></tr>"
+                f"<tr class='desc'><td></td><td colspan='7'>{e(LANG.get(f'move.jjkcraft.{mid}.desc', ''))}</td></tr>")
+    status = f"planned {SHIPPED['technique_milestone'].get(tid, '')}"
+    if mid == 'mahoraga': status = 'planned M6'
+    return (f"<tr><td class='icc'></td><td>{e(key)}</td><td>{e(mname(mid))}</td><td>{e(m.get('ce', ''))}</td><td>{e(secs(m['cd_t']) if m.get('cd_t', '').isdigit() else '-')}</td>"
+            f"<td>{e(dmg)}</td><td>{e(unlock(m.get('unlock', '0')))}</td><td class='st'>{e(status)}</td></tr>")
+
+
+# Ten Shadows shikigami, from the summoning moves' data files; the line on each is what it does in a fight
+SHIKI_NOTES = {
+    'divine_dog_white': 'Runs to your target\'s left, lunges and bites.',
+    'divine_dog_black': 'Runs to your target\'s right, lunges and bites.',
+    'divine_dog_totality': 'Hold Z with one dog destroyed: the survivor takes on its partner\'s power.',
+    'nue': 'Dives in lightning and stuns; dives again every few seconds. Hold X to ride it.',
+    'toad': 'Tongue pulls a target to you, or binds it in place when you sneak.',
+    'max_elephant': 'Stamps, then floods the ground ahead with a wave that climbs steps.',
+    'shadow_rabbit': 'Thirty of them; hostile mobs chasing you go after the rabbits instead.',
+}
+
+
+def shikigami_rows():
+    rows = []
+    t = techs.get('ten_shadows')
+    if not t: return ''
+    for slot in ['z', 'x', 'c', 'v', 'v_hold', 'b', 'b_hold']:
+        mid = t['slots'].get(slot)
+        d = mdata.get(mid)
+        key = slot[0].upper() + (' (hold)' if slot.endswith('_hold') else '')
+        if not d:
+            if mid == 'mahoraga':
+                rows.append(f"<tr><td>{e(mname(mid))}</td><td>{e(key)}</td><td>-</td><td>-</td><td class='st'>planned M6 (boss fight first)</td></tr>")
+            continue
+        p = d['params']
+        ent = p.get('entity', '').split(':')[-1]
+        if not ent: continue
+        dur = secs(p['dur_t']) if p.get('dur_t') else '-'
+        if mid == 'divine_dogs':
+            for sub in ('divine_dog_white', 'divine_dog_black'):
+                rows.append(f"<tr><td>{e(LANG.get('entity.jjkcraft.' + sub, sub))}</td><td>{e(key)}</td><td>{p.get('hp', '-')}</td><td>{p.get('bite_damage', '-')}</td><td>{e(SHIKI_NOTES[sub])} Lasts {e(dur)}.</td></tr>")
+            tot = p.get('totality_entity', '').split(':')[-1]
+            if tot:
+                rows.append(f"<tr><td>{e(LANG.get('entity.jjkcraft.' + tot, tot))}</td><td>Z (hold)</td><td>{p.get('totality_hp', '-')}</td><td>{p.get('totality_bite', '-')}</td><td>{e(SHIKI_NOTES.get(tot, ''))}</td></tr>")
+            continue
+        dmg = p.get('dive_damage', p.get('damage', '-'))
+        hp = p.get('hp', 1 if ent == 'shadow_rabbit' else '-')
+        count = f" x{p['count']}" if p.get('count', 1) > 1 else ''
+        rows.append(f"<tr><td>{e(LANG.get('entity.jjkcraft.' + ent, ent))}{e(count)}</td><td>{e(key)}</td><td>{hp}</td><td>{dmg}</td><td>{e(SHIKI_NOTES.get(ent, ''))}{(' Lasts ' + e(dur) + '.') if dur != '-' else ''}</td></tr>")
+    return ''.join(rows)
 
 total = sum(t['roll_weight'] for t in techs.values())
 rows = []
@@ -57,18 +148,19 @@ for t in order:
     for slot in ['z', 'x', 'c', 'v', 'v_hold', 'b', 'b_hold']:
         mid = t['slots'].get(slot)
         if not mid: continue
-        m = moves.get(mid, {})
-        status = 'in game' if mid in built else f"planned {SHIPPED['technique_milestone'].get(tid, '')}"
-        key = slot.replace('_hold', ' (hold)').upper()
-        mrows.append(f"<tr><td>{e(key)}</td><td>{e(mname(mid))}</td><td>{e(m.get('ce', ''))}</td><td>{e(str(round(int(m['cd_t']) / 20, 1)) + ' s' if m.get('cd_t', '').isdigit() and int(m['cd_t']) else '-')}</td>"
-                     f"<td>{e(m.get('damage', ''))}</td><td>{e(unlock(m.get('unlock', '0')))}</td><td class='st'>{e(status)}</td></tr>")
+        mrows.append(move_row(tid, slot, mid))
+    live = any(mid in built for mid in t['slots'].values())
+    shiki = ''
+    if tid == 'ten_shadows':
+        shiki = (f"<h4>Shikigami</h4><div class='scroll'><table class='shiki'><thead><tr><th>Shikigami</th><th>Key</th><th>HP</th><th>Hit</th><th>In a fight</th></tr></thead>"
+                 f"<tbody>{shikigami_rows()}</tbody></table></div><p class='note'>A shikigami destroyed in a fight is gone for one in-game day. They are allied to you and to each other.</p>")
     dom = t.get('domain')
     dom_html = f"<p class='dom'>Domain: <b>{e(LANG.get('domain.jjkcraft.' + dom, dom))}</b></p>" if dom else "<p class='dom'>No domain</p>"
     sw = ''.join(f"<span style='background:{e(p[k])}' title='{k} {e(p[k])}'></span>" for k in ('dark', 'mid', 'light', 'accent'))
-    cards.append(f"""<article class='tech' id='{e(tid)}' style='--d:{e(p['dark'])};--m:{e(p['mid'])};--l:{e(p['light'])};--a:{e(p['accent'])}'>
+    cards.append(f"""<article class='tech{' live' if live else ''}' id='{e(tid)}' style='--d:{e(p['dark'])};--m:{e(p['mid'])};--l:{e(p['light'])};--a:{e(p['accent'])}'>
 <header><h3>{e(LANG.get('technique.jjkcraft.' + tid, tid))}</h3><div class='sw'>{sw}</div></header>
 <p class='odds'>{e(t['rarity'].title())} · {e(odds)}</p>{dom_html}
-<div class='scroll'><table><thead><tr><th>Key</th><th>Move</th><th>CE</th><th>Cooldown</th><th>Damage</th><th>Unlock</th><th>Status</th></tr></thead><tbody>{''.join(mrows)}</tbody></table></div></article>""")
+<div class='scroll'><table><thead><tr><th></th><th>Key</th><th>Move</th><th>CE</th><th>Cooldown</th><th>Damage</th><th>Unlock</th><th>Status</th></tr></thead><tbody>{''.join(mrows)}</tbody></table></div>{shiki}</article>""")
 
 grade_rows = ''.join(f"<tr><td>{e(LANG.get(f'grade.jjkcraft.{i}', g['id']))}</td><td>{g['max_ce']:g}</td><td>{g['output']:.2f}x</td><td>{g['control'] * 100:.0f}%</td><td>{g['regen']:g}/s</td><td>+{g['bonus_hp']:g}</td><td>{e(g['exam'] if g['exam'] != 'none' else '-')}</td></tr>" for i, g in enumerate(grades))
 REINF = json.load(open(os.path.join(ROOT, 'src/main/resources/data/jjkcraft/jjkcraft/move/ce_reinforcement.json')))
@@ -102,7 +194,11 @@ main{{padding:0 20px 60px}}.grid{{display:grid;grid-template-columns:repeat(auto
 .sw{{display:flex;gap:4px}}.sw span{{width:18px;height:18px;border-radius:4px;border:1px solid #fff2}}
 .odds{{color:var(--l);margin:0}}.dom{{margin:2px 0 10px}}
 table{{border-collapse:collapse;width:100%;font-size:14px}}td,th{{padding:6px 8px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}}th{{color:var(--dim);font-weight:600}}
-.st{{color:var(--dim)}}.scroll{{overflow-x:auto}}
+.st{{color:var(--dim)}}.st.on{{color:var(--l);font-weight:600}}.scroll{{overflow-x:auto}}
+.ic{{image-rendering:pixelated;image-rendering:crisp-edges;display:block;border-radius:5px;background:#0006;box-shadow:0 0 0 1px var(--m)}}.icc{{width:40px;padding-inline-end:0}}
+td small{{display:block;color:var(--dim);font-size:11px}}tr.live td{{border-bottom:0;padding-bottom:2px}}tr.desc td{{white-space:normal;color:var(--dim);font-size:13px;padding-top:0;max-width:60ch}}
+h4{{font:700 18px/1.2 "Shippori Mincho",serif;margin:18px 0 6px;color:var(--l)}}.shiki td:last-child{{white-space:normal;color:var(--dim);font-size:13px}}.note{{font-size:13px;margin-top:8px}}
+.tech.live{{grid-column:1/-1}}
 ol{{list-style:none;padding:0;display:grid;gap:8px}}li{{background:var(--panel);border-radius:10px;padding:10px 14px;display:flex;gap:12px;flex-wrap:wrap}}li span{{color:var(--dim)}}li.done{{border-left:4px solid #3a5bff}}
 nav{{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}}nav a{{color:var(--ink)}}
 </style></head><body>
