@@ -68,7 +68,7 @@ final class DomainClashScenario implements TwoClientScenario {
         s.at(40, () -> { /* hold the domain key, e.g. a force flag in your DomainInput */ });
         s.at(52, () -> { /* let go */ });
         // values both clients must agree on, logged at a fixed tick
-        s.sync(200, "phase", () -> ClientDomainState.phase());
+        s.sync(200, "phase", () -> ClientDomainState.phase);   // client.domain.ClientDomainState
         s.expect("winner", "smokeA");   // only if the outcome is deterministic
         s.at(200, () -> TwoClient.shot("resolved"));
         s.end(260);
