@@ -33,6 +33,8 @@ public final class SorcererData implements INBTSerializable<CompoundTag> {
     public int takeover;
     public int domainMastery;
     public int clashWins;
+    /** Domains this player expanded to ACTIVE (M3, feeds domainMastery; not in the spec's field list). */
+    public int domainCasts;
     public int blackFlashCount;
     public final List<VowInstance> vows = new ArrayList<>();
     public long lastCombatTick = Long.MIN_VALUE / 2;
@@ -84,6 +86,7 @@ public final class SorcererData implements INBTSerializable<CompoundTag> {
         t.putInt("takeover", takeover);
         t.putInt("domainMastery", domainMastery);
         t.putInt("clashWins", clashWins);
+        t.putInt("domainCasts", domainCasts);
         t.putInt("blackFlashCount", blackFlashCount);
         ListTag vl = new ListTag();
         for (VowInstance v : vows) vl.add(v.save());
@@ -118,6 +121,7 @@ public final class SorcererData implements INBTSerializable<CompoundTag> {
         takeover = t.getInt("takeover");
         domainMastery = t.getInt("domainMastery");
         clashWins = t.getInt("clashWins");
+        domainCasts = t.getInt("domainCasts");
         blackFlashCount = t.getInt("blackFlashCount");
         vows.clear();
         for (Tag v : t.getList("vows", Tag.TAG_COMPOUND)) vows.add(VowInstance.load((CompoundTag) v));

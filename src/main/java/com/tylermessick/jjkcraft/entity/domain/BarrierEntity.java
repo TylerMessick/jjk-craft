@@ -26,6 +26,9 @@ public class BarrierEntity extends Entity {
     /** Server game tick of the current phase's start. */
     private static final EntityDataAccessor<Integer> PHASE_TICK = SynchedEntityData.defineId(BarrierEntity.class, EntityDataSerializers.INT);
 
+    /** Server only: the domain instance this shell belongs to (DomainInstance.uid); 0 = none, the shell removes itself. */
+    public long domainUid;
+
     public BarrierEntity(EntityType<? extends BarrierEntity> type, Level level) {
         super(type, level);
         noPhysics = true;
@@ -56,6 +59,46 @@ public class BarrierEntity extends Entity {
     public void setPhase(int v, int tick) { entityData.set(PHASE, v); entityData.set(PHASE_TICK, tick); }
     public void setOwnerId(int v) { entityData.set(OWNER, v); }
     public void setInner(boolean v) { entityData.set(INNER, v); }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!level().isClientSide && (tickCount % 20 == 0)
+                && com.tylermessick.jjkcraft.domain.DomainManager.barrierOrphan(this)) discard();
+    }
+
+    /**
+     * Anything that hurts the shell directly (a technique's hit, a command) damages this side's barrier hp.
+     * Player melee reaches the shell through C2S_BarrierHit, since the sphere is far bigger than any hitbox.
+     */
+    @Override
+    public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
+        if (level().isClientSide || isInvulnerableTo(source)) return false;
+        com.tylermessick.jjkcraft.domain.DomainManager.hitBarrier(this, amount, source.getEntity(), level().getGameTime());
+        return true;
+    }
+
+    @Override
+    public boolean isPickable() {
+        return false;
+    }
+
+    @Override
+    public boolean ignoreExplosion(net.minecraft.world.level.Explosion explosion) {
+        return true;
+    }
+
+    @Override
+    public boolean shouldBeSaved() {
+        return false;
+    }
+
+    /** Barrier shells span the whole domain; keep them rendered from anywhere inside or near. */
+    @Override
+    public boolean shouldRenderAtSqrDistance(double d) {
+        double r = radius() + 96;
+        return d < r * r;
+    }
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {}

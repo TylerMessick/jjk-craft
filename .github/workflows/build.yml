@@ -152,3 +152,65 @@ jobs:
       - name: Fail on smoke problems
         if: steps.check.outcome == 'failure'
         run: exit 1
+  twoclient:
+    # two-client harness (tools/twoclient/README.md): a dedicated server and two clients, SYNC lines must match
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install software OpenGL
+        run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri mesa-utils imagemagick >/dev/null
+      - name: Server and two clients
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          MESA_GL_VERSION_OVERRIDE: "4.5"
+        run: |
+          chmod +x gradlew tools/twoclient/run.sh
+          timeout 2400 tools/twoclient/run.sh || true
+      - name: Check two-client results
+        id: check
+        continue-on-error: true
+        run: python3 tools/twoclient/check.py run-twoclient
+      - name: Publish two-client logs and screenshots
+        if: always()
+        run: |
+          D=run-twoclient; O=/tmp/tc; mkdir -p $O
+          cp $D/harness.log $D/twoclient-check.txt $D/gradle.log $D/*-console.log $O/ 2>/dev/null || true
+          cp $D/server/logs/latest.log $O/server-latest.log 2>/dev/null || true
+          for c in A B; do
+            cp $D/$c/twoclient.log $O/twoclient-$c.log 2>/dev/null || true
+            cp $D/$c/logs/latest.log $O/client-$c-latest.log 2>/dev/null || true
+            [ -d $D/$c/screenshots ] && mkdir -p $O/screenshots-$c && cp $D/$c/screenshots/*.png $O/screenshots-$c/ 2>/dev/null || true
+            [ -d $D/$c/crash-reports ] && cp -r $D/$c/crash-reports $O/crash-reports-$c || true
+          done
+          [ -d $D/server/crash-reports ] && cp -r $D/server/crash-reports $O/crash-reports-server || true
+          # montage: A's and B's shot of each moment side by side
+          if ls $O/screenshots-A/*.png >/dev/null 2>&1 || ls $O/screenshots-B/*.png >/dev/null 2>&1; then
+            convert -size 960x540 xc:'#333' $O/missing.png
+            ARGS=()
+            for n in $( (ls $O/screenshots-A 2>/dev/null; ls $O/screenshots-B 2>/dev/null) | sort -u); do
+              for c in A B; do
+                f=$O/screenshots-$c/$n; [ -f "$f" ] || f=$O/missing.png
+                ARGS+=(-label "$c  ${n%.png}" "$f")
+              done
+            done
+            montage "${ARGS[@]}" -tile 2x -geometry 640x360+3+3 -pointsize 16 -title "two clients ${GITHUB_SHA::8}" -quality 82 $O/montage.jpg || true
+            rm -f $O/missing.png
+          fi
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          SUF=""; [ "$GITHUB_REF_NAME" != "main" ] && SUF="-$GITHUB_REF_NAME"
+          git checkout --orphan "twoclient-log$SUF"
+          git rm -rfq --cached . >/dev/null
+          git clean -fdxq
+          cp -r $O/* .
+          git add -f -A
+          git commit -qm "two-client logs ${GITHUB_SHA}"
+          git push -f origin "twoclient-log$SUF"
+      - name: Fail on two-client problems
+        if: steps.check.outcome == 'failure'
+        run: exit 1
