@@ -43,3 +43,10 @@ CursesLowTests.jarHeadShatters
 CursesLowTests.lumpSplits
 # Progression (Tyler: "make sure the progression is real and playable")
 ProgressionTests.climbFromAwakeningToSpecial
+# M5 m5-c: Blood Manipulation, Disaster Flames + Coffin of the Iron Mountain, Idle Transfiguration + Self-Embodiment of Perfection
+BloodTests.piercingBloodPiercesThreeAndCostsHp
+FlamesTests.flameBreathIgnoresFireResistance
+FlamesTests.coffinSureHitBurnsOccupantsNotOwner
+IdleTests.soulTouchIgnoresArmor
+IdleTests.idlePassiveHalvesNonSoul
+IdleTests.perfectionSureHitTransfiguresAtFiveStacks

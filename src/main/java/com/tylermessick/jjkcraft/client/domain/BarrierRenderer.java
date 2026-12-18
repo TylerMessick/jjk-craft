@@ -50,6 +50,8 @@ public class BarrierRenderer extends EntityRenderer<BarrierEntity> {
     static float[] tint(String domainId) {
         if (domainId.endsWith("unlimited_void")) return new float[]{0.18f, 0.42f, 1.0f};
         if (domainId.endsWith("chimera_shadow_garden")) return new float[]{0.37f, 0.25f, 0.66f};
+        if (domainId.endsWith("coffin_of_the_iron_mountain")) return new float[]{1.0f, 0.42f, 0.05f};
+        if (domainId.endsWith("self_embodiment_of_perfection")) return new float[]{0.36f, 0.89f, 0.83f};
         return new float[]{0.55f, 0.1f, 0.14f};
     }
 

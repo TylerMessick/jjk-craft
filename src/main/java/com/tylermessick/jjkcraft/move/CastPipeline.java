@@ -80,6 +80,8 @@ public final class CastPipeline {
      */
     public static java.util.function.BiPredicate<ServerPlayer, MoveDef> FREE = (pl, mv) -> false;
     public static java.util.function.Predicate<ServerPlayer> STUNNED = pl -> false;
+    /** GameTests: fake players (never in the player list) whose casts the server tick still runs. */
+    public static final Map<UUID, ServerPlayer> TEST_PLAYERS = new java.util.concurrent.ConcurrentHashMap<>();
     /** HP a move's hp_cost still takes from the caster's health after any reserve paid its share (Blood Packs). */
     public static java.util.function.BiFunction<ServerPlayer, Float, Float> HP_COST = (pl, hp) -> hp;
     /** HP worth of reserve the caster can spend on hp_cost (Blood Packs; 0 by default). */
@@ -274,6 +276,7 @@ public final class CastPipeline {
         MinecraftServer server = e.getServer();
         for (Map.Entry<UUID, State> en : new ArrayList<>(STATES.entrySet())) {
             ServerPlayer p = server.getPlayerList().getPlayer(en.getKey());
+            if (p == null) p = TEST_PLAYERS.get(en.getKey());
             if (p == null) {
                 STATES.remove(en.getKey());
                 continue;
