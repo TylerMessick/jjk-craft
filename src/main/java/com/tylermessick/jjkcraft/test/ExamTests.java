@@ -44,6 +44,13 @@ public final class ExamTests {
             }
         };
         p.setPos(h.absoluteVec(new Vec3(1.5, 1, 1.5)));
+        try { // a new player is spawn-invulnerable for 60 ticks; these tests hurt it at once
+            var f = ServerPlayer.class.getDeclaredField("spawnInvulnerableTime");
+            f.setAccessible(true);
+            f.setInt(p, 0);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
         SorcererData d = p.getData(ModAttachments.SORCERER);
         d.origin = Origin.SORCERER;
         d.gradeIndex = grade;

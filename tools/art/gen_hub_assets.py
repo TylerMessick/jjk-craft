@@ -207,7 +207,8 @@ def gui():
                 # cork-and-wood backing
                 g = vn(x * 0.25, y * 0.25, 24) * 0.6 + h2(x, y, 25) * 0.4
                 c = mix(H('#5A3E28'), H('#7A5638'), g)
-                if (x // 3 + y // 2) % 17 == 0: c = mix(c, H('#3F2A1B'), 0.5)
+                if h2(x, y, 26) > 0.93: c = mix(c, H('#3F2A1B'), 0.55)
+                elif h2(x, y, 27) > 0.96: c = mix(c, H('#9A7450'), 0.5)
             p[x, y] = c
     # paper notices 88x118 at (304,0) and (304,120)
     for v0, seed in ((0, 31), (120, 32)):
