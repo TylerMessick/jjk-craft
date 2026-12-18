@@ -204,6 +204,18 @@ domains = f"""<h2 id="domains">Domains</h2>
 <div class="grid">{''.join(dom_cards)}</div>
 <h4>Counters and healing</h4>
 <div class="grid">{''.join(skill_cards)}</div>"""
+# ---- Curses and Negative Energy (M4 world): the bands and rewards are the mod's own numbers (NegativeEnergy, CurseGrades, CeMath)
+curse_n = len([n for n in os.listdir(os.path.join(DATA, 'curse')) if n.endswith('.json')]) if os.path.isdir(os.path.join(DATA, 'curse')) else 0
+band_rows = ''.join(f"<tr><td>{a}</td><td>{e(b)}</td><td>{x}</td><td>{e(c)}</td></tr>" for a, b, x, c in (
+    ('0 to 30', 'Grade 4', 25, 'Cursed Core: Grade 4'), ('31 to 55', 'Grade 3', 80, 'Cursed Core: Grade 3'),
+    ('56 to 75', 'Grade 2', 250, 'Cursed Core: Grade 2'), ('76 to 90', 'Grade 1', 2000, 'Cursed Core: Grade 1'),
+    ('91 and up', 'one Special-grade wanderer a day (else Grade 1)', 6000, 'Cursed Core: Special Grade')))
+curses = f"""<h2 id="curses">Curses and Negative Energy</h2>
+<p>Curses grow where people are afraid. Every chunk holds a Negative Energy value from 0 to 100: +1 per villager, +10 per player or villager death (fading over three days), +15 at night and +40 near cursed structures. Exorcising a curse lowers its chunk's value (more for higher grades, fading back over three days), so clearing a village really makes it safer. Press F3 to see the value under you.</p>
+<p>Curses spawn at night and in dark places, 22 to 46 blocks from you, at most 8 near each player. The chunk's value picks their grade. Vanilla mobs stay unless the server sets curses_replace_hostiles.</p>
+<p>Until you awaken, curses are only a faint heat shimmer and their hits are fear damage that armor does not stop. Killing a Grade 4 curse with anything awakens you. Every exorcism pays Sorcerer XP by grade; reaching 1,000 XP at Grade 4 promotes you to Grade 3, and higher grades need an exam.</p>
+<div class="scroll"><table><thead><tr><th>Negative Energy</th><th>Spawns</th><th>XP per exorcism</th><th>Drop</th></tr></thead><tbody>{band_rows}</tbody></table></div>
+<p class="note">{curse_n} curses in the data so far.</p>"""
 miles = ''.join(f"<li class='{'done' if m['done'] else ''}'><b>{e(m['id'])}</b> {e(m['name'])}<span>{e(m['note'])}</span></li>" for m in SHIPPED['milestones'])
 
 page = f"""<!DOCTYPE html>
@@ -232,13 +244,14 @@ ol{{list-style:none;padding:0;display:grid;gap:8px}}li{{background:var(--panel);
 nav{{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}}nav a{{color:var(--ink)}}
 </style></head><body>
 <div class="top"><div class="w"><h1>Jujutsu Craft codex</h1><p>Every innate technique, what each key does, what it costs and when you unlock it. Built from the mod's own data files, version {e(SHIPPED['version'])}.</p>
-<nav><a href="#techniques">Techniques</a><a href="#combat">Combat</a><a href="#domains">Domains</a><a href="#grades">Grades</a><a href="#milestones">Milestones</a></nav></div></div>
+<nav><a href="#techniques">Techniques</a><a href="#combat">Combat</a><a href="#domains">Domains</a><a href="#curses">Curses</a><a href="#grades">Grades</a><a href="#milestones">Milestones</a></nav></div></div>
 <main class="w">
 <h2 id="techniques">Innate techniques</h2>
 <p>Awakening rolls your origin first: Sorcerer {origins['sorcerer'] * 100:.0f}%, Heavenly Restriction {origins['heavenly_restriction'] * 100:.0f}%, Vessel {origins['vessel'] * 100:.0f}%. Sorcerers then roll a technique by weight; with unique techniques on, a held technique is skipped. Moves list damage in HP before Output.</p>
 <div class="grid">{''.join(cards)}</div>
 {combat}
 {domains}
+{curses}
 <h2 id="grades">Grades</h2><div class="scroll"><table><thead><tr><th>Grade</th><th>Max CE</th><th>Output</th><th>Control</th><th>Regen</th><th>Bonus HP</th><th>Exam</th></tr></thead><tbody>{grade_rows}</tbody></table></div>
 <p>Heavenly Restriction: no cursed energy, +{origins['hr_damage'] * 100:.0f}% damage, +{origins['hr_speed'] * 100:.0f}% speed, +{origins['hr_armor']:g} armor, immune to sure-hit.</p>
 <h2 id="milestones">Milestones</h2><ol>{miles}</ol>
