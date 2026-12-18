@@ -30,6 +30,9 @@ final class SmokeStrawDoll {
             cmd("kill @e[type=minecraft:item]");
             cmd("kill @e[type=minecraft:experience_orb]");
             cmd("clear @s jjkcraft:remnant");
+            // the ground in front of the slope whole again (an earlier section leaves a pit by the start point)
+            cmd("fill 10 -63 -12 26 -62 12 minecraft:dirt replace minecraft:air");
+            cmd("fill 10 -61 -12 26 -61 12 minecraft:grass_block replace minecraft:air");
             // exactly one dummy, where this section expects it
             cmd("kill @e[type=jjkcraft:training_dummy]");
             cmd("summon jjkcraft:training_dummy 24 -60 1 {Rotation:[90.0f,0.0f]}");
