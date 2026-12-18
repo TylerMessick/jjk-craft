@@ -240,9 +240,11 @@ public class CurseEntity extends Monster implements GeoEntity {
                 double a = (i + b * 0.5) * Math.PI * 2 / ring;
                 double cx = Math.sin(a) * w, cz = Math.cos(a) * w;
                 // violet-black ash flakes peel off the outline and lift away, a little outward
-                sl.sendParticles(i % 3 == 0 ? ASH_HOT : ASH, getX() + cx, y, getZ() + cz, 0, cx * 0.6, 1.0, cz * 0.6, 0.05);
+                // dust is world-lit and reads as black at night, so every other flake is a self-lit violet mote
+                if (i % 2 == 0) sl.sendParticles(ASH, getX() + cx, y, getZ() + cz, 0, cx * 0.6, 1.0, cz * 0.6, 0.05);
+                else sl.sendParticles(ParticleTypes.REVERSE_PORTAL, getX() + cx, y, getZ() + cz, 0, cx * 0.3, 0.6, cz * 0.3, 0.06);
                 if (amount >= 1f && b == bands / 2 && i % 4 == 0)
-                    sl.sendParticles(ParticleTypes.SQUID_INK, getX() + cx * 0.5, y, getZ() + cz * 0.5, 0, 0, 1, 0, 0.04);
+                    sl.sendParticles(ASH_HOT, getX() + cx * 0.5, y, getZ() + cz * 0.5, 0, 0, 1, 0, 0.04);
             }
         }
     }
