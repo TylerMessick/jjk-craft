@@ -1,5 +1,31 @@
 # GameTests the Build spec names (section 10 / 11). CI fails if any of these is missing or not a @GameTest.
 # One Class.method per line; owners append their own.
+# M0
+CeTests.regenOutOfCombat
+CeTests.regenHalvedInCombat
+AwakeningTests.rollIsDeterministic
+AwakeningTests.uniqueSkipsTaken
+# M1
+BlackFlashTests.hitsInsideWindow
+BlackFlashTests.missesOutsideWindow
+BlackFlashTests.pingCompensation
+ZoneTests.stacksTo1800
+CinematicTests.lockAppliesDamageAtImpactMark
+CinematicTests.pvpForcesShort
+# M2
+CastTests.rejectsOnCooldown
+CastTests.rejectsLowCe
+CastTests.refundOnInterrupt
+LimitlessTests.infinityStopsArrow
+LimitlessTests.blackFlashBypassesInfinity
+TenShadowsTests.dogsDespawnOnTechniqueChange
+StrawDollTests.resonanceNeedsRemnant
+# M3 domain core
+DomainTests.occupantsReturnToEntry
+DomainTests.barrierBreaksFromOutsideAt120
+DomainTests.burnoutBlocksTechnique
+ClashTests.higherRefinementWinsEqualPresses
+ClashTests.timeoutTieCollapsesBoth
 # M3 counters
 CounterTests.simpleDomainBlocksSureHit
 CounterTests.hrImmune
