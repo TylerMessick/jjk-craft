@@ -127,7 +127,7 @@ final class RedBeam implements MoveExecutor {
         }
 
         // the shape: beam, conical shock along the path, burst where it ends
-        ctx.fx("red_beam").at(origin).dir(dir).len((float) beamLen).size(radius).life(16).spawn();
+        ctx.fx("red_beam").at(origin).dir(dir).len((float) beamLen).size(radius).life(26).spawn();
         ctx.sound("travel", origin, 1.2f, 1f);
         ctx.sound("impact", end, 1.5f, 0.9f);
 

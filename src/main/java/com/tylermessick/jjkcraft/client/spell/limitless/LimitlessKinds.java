@@ -522,8 +522,8 @@ public final class LimitlessKinds {
         float t = c.age, L = Math.max(1, c.len()), r = c.size();
         int seed = fx.getId();
         Vec3 f = c.fwd(), ux = c.right(), uy = c.up();
-        float vis = 1 - smooth((t - 5) / 9f);
-        float w = (t < 1.5f ? Mth.lerp(t / 1.5f, 1.6f, 1f) : 1f) * (1 - 0.55f * smooth((t - 4) / 9f));
+        float vis = 1 - smooth((t - 8) / 10f);
+        float w = (t < 1.5f ? Mth.lerp(t / 1.5f, 1.6f, 1f) : 1f) * (1 - 0.55f * smooth((t - 7) / 11f));
         float front = L * smooth(t / 4f) + 0.01f;
         float reach = Math.min(L, front * 1.3f + 1);
         for (float st = 2.5f; st <= L; st += 3.5f) {
@@ -556,7 +556,7 @@ public final class LimitlessKinds {
                 }
                 line(c, Layer.INK, h, 0.1f, 0.1f, RED_INK, RED_DARK, 0.7f * vis, 0.7f * vis);
             }
-            for (int i = 0; i < n; i++) c.ribbon(Layer.HOT, axis[i], axis[i + 1], 0.32f * k[i], 0.32f * k[i + 1], argb(0.8f * vis, RED_HOT), argb(0.8f * vis, RED_HOT));
+            for (int i = 0; i < n; i++) c.ribbon(Layer.HOT, axis[i], axis[i + 1], 0.4f * k[i], 0.4f * k[i + 1], argb(0.8f * vis, RED_HOT), argb(0.8f * vis, RED_HOT));
             if (front < L) redOrb(c, f.scale(front), 0.6f * r, t, seed + 4, 1f);
         }
         // dust shoved out from the path
@@ -575,11 +575,11 @@ public final class LimitlessKinds {
         if (t < 4) redOrb(c, Vec3.ZERO, 0.55f * r * (1 - t / 4f), t, seed + 2, 1f);
         // the burst where it stops: a swelling red shell, spikes thrown out, held a moment
         float bt = t - 4 * 0.9f;
-        if (bt >= 0 && bt < 20) {
-            float e = bt / 20f, a = 1 - smooth((bt - 8) / 12f);
+        if (bt >= 0 && bt < 22) {
+            float e = bt / 22f, a = 1 - smooth((bt - 10) / 12f);
             Vec3 E = f.scale(L);
             globe(c, Layer.GLOW, E, r * (1.2f + 2.4f * easeOut3(bt / 6f)), g(RED_DARK, RED, 0.12f * a, 0.55f * a, 1.8f).noise(0.12f).bands(3, 4, 0.4f, 1f), t, seed + 8);
-            if (bt < 12) redOrb(c, E, r * 1.1f * (1 - bt / 12f) + 0.1f, t, seed + 9, 1f);
+            if (bt < 14) redOrb(c, E, r * 1.1f * (1 - bt / 14f) + 0.1f, t, seed + 9, 1f);
             for (int j = 0; j < 16; j++) {
                 Vec3 d = unit(seed * 7 + j);
                 if (d.dot(f) > 0.2) d = d.subtract(f.scale(2 * d.dot(f)));
