@@ -1,0 +1,156 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts
+Loaded 131 artifacts from /home/runner/work/jjk-craft/jjk-craft/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+[1m*** Started working on [4mdownloadJson[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.02s
+[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.03s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.03s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.03s
+[1m*** Started working on [4mmergeMappings[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mmergeMappings[23;0m in 0.00s
+[1m*** Started working on [4mstripClient[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mstripClient[23;0m in 0.00s
+[1m*** Started working on [4mextractServer[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mextractServer[23;0m in 0.00s
+[1m*** Started working on [4mstripServer[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mstripServer[23;0m in 0.00s
+[1m*** Started working on [4mmerge[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mmerge[23;0m in 0.00s
+[1m*** Started working on [4mrename[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mrename[23;0m in 0.00s
+[1m*** Started working on [4mbinaryPatch[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mbinaryPatch[23;0m in 0.00s
+[1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mcopyUnpatchedClasses[23;0m in 0.00s
+[1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mapplyDevTransforms[23;0m in 0.00s
+[1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mbinaryWithNeoForge[23;0m in 0.00s
+Total runtime: 0.96s
+
+
+> Task :compileJava
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/registry/ModRegistries.java:20: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+                                             ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/registry/ModRegistries.java:20: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+                                                                     ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/net/Net.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+                                             ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/net/Net.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+                                                                     ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/domain/content/DomainSounds.java:19: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+                                             ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/domain/content/DomainSounds.java:19: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+                                                                     ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/domain/Counters.java:35: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+                                             ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/domain/Counters.java:35: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+                                                                     ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/data/JjkRegistries.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+                                             ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/data/JjkRegistries.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+                                                                     ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/move/strawdoll/StrawDollMoves.java:33: warning: [removal] createDataComponents(String) in DeferredRegister has been deprecated and marked for removal
+    public static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(JjkCraft.MOD_ID);
+                                                                                     ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/curse/CurseRenderer.java:201: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                 ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/curse/CurseRenderer.java:201: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                                         ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/counters/CounterFx.java:65: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                 ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/counters/CounterFx.java:65: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                                         ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/tenshadows/TenShadowsClient.java:46: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                 ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/tenshadows/TenShadowsClient.java:46: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                                         ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/ClientSetup.java:11: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                             ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/ClientSetup.java:11: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                                     ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/domain/DomainShaders.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                             ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/domain/DomainShaders.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                                     ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/domain/DomainClient.java:50: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                 ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/domain/DomainClient.java:50: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                                         ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/domain/Overload.java:41: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                 ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/domain/Overload.java:41: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                                         ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/cast/CastKeys.java:74: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                 ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/cast/CastKeys.java:74: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                                         ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/spell/TechniqueKindsBootstrap.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                             ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/spell/TechniqueKindsBootstrap.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                                     ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/input/Keys.java:41: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                 ^
+/home/runner/work/jjk-craft/jjk-craft/src/main/java/com/tylermessick/jjkcraft/client/input/Keys.java:41: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = JjkCraft.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                                         ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+31 warnings
+
+> Task :generateModMetadata
+> Task :processResources
+> Task :classes
+> Task :jarJar NO-SOURCE
+> Task :jar
+> Task :assemble
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+> Task :test
+> Task :check
+> Task :build
+> Task :writeClasspath
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797595938840.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/jjk-craft/jjk-craft/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 16s
+8 actionable tasks: 8 executed
