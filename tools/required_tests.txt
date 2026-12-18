@@ -41,3 +41,5 @@ SpawnTests.gradeFollowsValue
 CursesLowTests.dataAndBehaviours
 CursesLowTests.jarHeadShatters
 CursesLowTests.lumpSplits
+# Progression (Tyler: "make sure the progression is real and playable")
+ProgressionTests.climbFromAwakeningToSpecial

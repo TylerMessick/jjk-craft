@@ -153,6 +153,8 @@ public final class Missions {
         switch (action) {
             case HubNet.C2SBoardAction.TAKE -> take(p, index);
             case HubNet.C2SBoardAction.ABANDON -> {
+                Mission m = h.activeMission();
+                if (m != null && "exorcise".equals(m.type())) sighting(p, m, false);
                 h.active = -1;
                 h.progress = 0;
             }
@@ -169,7 +171,26 @@ public final class Missions {
         h.progress = 0;
         Mission m = h.activeMission();
         if (m != null && "deliver".equals(m.type())) h.progress = countItem(p, m.item());
+        if (m != null && "exorcise".equals(m.type())) sighting(p, m, true);
         return true;
+    }
+
+    /**
+     * A curse sighting: an exorcise mission's area carries Negative Energy in its grade's band while the mission is
+     * open, so curses of that grade really spawn there after dark (night adds its +15 on top of the source). Without
+     * it, missions above Grade 4 would send players to fields where only Grade 4 curses can appear.
+     */
+    static void sighting(ServerPlayer p, Mission m, boolean on) {
+        net.minecraft.server.level.ServerLevel ow = p.server.overworld();
+        if (!on) {
+            com.tylermessick.jjkcraft.world.NegativeEnergy.removeSource(ow, m.center());
+            return;
+        }
+        int tier = com.tylermessick.jjkcraft.entity.curse.CurseGrades.tier(m.grade());
+        if (tier == 0) return;   // Grade 4 curses spawn anywhere after dark
+        int[] nightMid = {15, 43, 65, 83, 95};
+        int amount = Math.max(0, nightMid[tier] - 15);
+        com.tylermessick.jjkcraft.world.NegativeEnergy.addSource(ow, m.center(), Math.max(16, m.radius()), amount);
     }
 
     public static boolean turnIn(ServerPlayer p) {
@@ -183,6 +204,7 @@ public final class Missions {
         } else if (h.progress < m.count()) {
             return false;
         }
+        if ("exorcise".equals(m.type())) sighting(p, m, false);
         h.doneMask |= 1 << h.active;
         h.active = -1;
         h.progress = 0;
