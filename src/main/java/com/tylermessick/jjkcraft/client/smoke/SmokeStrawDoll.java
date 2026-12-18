@@ -53,7 +53,7 @@ final class SmokeStrawDoll {
         add(2, () -> log(hasRemnant(mc) ? "SMOKE remnant taken from the dummy" : "SMOKE FAIL no Remnant after nails hit the dummy"));
 
         // the marks from the side, then Hairpin: primed, the ripple of bursts, the shards
-        add(4, () -> { cmd("jjk debug cooldowns"); cmd("tp @s 22 -60 -3.5 -22 14"); });
+        add(4, () -> { cmd("jjk debug cooldowns"); cmd("tp @s 20 -60 -3 -25 14"); });
         add(8, () -> shot("63a_embedded_marks_side"));
         multi(mc, "x", "hairpin", BACK, new int[]{5, 7, 9, 12},
                 "63b_hairpin_snap_primed", "63c_hairpin_burst", "63d_hairpin_ripple", "63e_hairpin_shards");
