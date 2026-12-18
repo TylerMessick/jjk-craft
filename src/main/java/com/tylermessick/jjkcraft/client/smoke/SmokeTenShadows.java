@@ -117,6 +117,15 @@ final class SmokeTenShadows {
         cmd("clear @s minecraft:rotten_flesh");
     }
 
+    /** Epic Fight's client option for the red outline on the entity you face; set by reflection, Epic Fight is optional. */
+    static void efTargetGuide(boolean on) {
+        try {
+            Class.forName("yesman.epicfight.config.ClientConfig").getField("enableTargetEntityGuide").setBoolean(null, on);
+        } catch (ReflectiveOperationException | LinkageError ignored) {
+            // not installed or renamed: the shots just keep the outline
+        }
+    }
+
     static void scene(Minecraft mc) {
         add(10, () -> {
             cmd("jjk technique jjkcraft:ten_shadows");
@@ -131,8 +140,8 @@ final class SmokeTenShadows {
             cmd("gamerule doMobSpawning false");
             cmd("time set 6000");
             cmd("effect give @s minecraft:resistance 1200 4 true");
-            // the camera player's crosshair picks nothing here, so Epic Fight draws no target outline over the shots
-            cmd("attribute @s minecraft:player.entity_interaction_range modifier add jjkcraft:smoke_no_pick -10 add_value");
+            // no Epic Fight target outline over the shots (it outlines whatever the camera player faces, buried parts too)
+            efTargetGuide(false);
             cmd(String.format(Locale.ROOT, "tp @s %.1f %.1f %.1f -90 18", OX, OY, OZ));
             husk(OX + 9, OZ, 90);
             husk(OX + 10, OZ + 3, 90);
@@ -143,7 +152,7 @@ final class SmokeTenShadows {
         new TL().cam(0, BACK)
                 .press(1, "z", 2, "divine_dogs", 20)
                 .shot(6, "52a_dogs_pools_flow").shot(11, "52b_dogs_rising").shot(22, "52c_dogs_out")
-                .view(24, OX + 5, OY, OZ + 8, OX + 9.5, OY + 0.9, OZ + 1.5)
+                .view(24, OX + 6, OY, OZ + 6, OX + 9.5, OY + 0.8, OZ + 1.5)
                 .shot(36, "52d_dogs_flank").shot(46, "52e_dogs_bite").shot(58, "52f_dogs_bite_b")
                 .unview(64)
                 .commit(66);
@@ -203,7 +212,7 @@ final class SmokeTenShadows {
         new TL().cam(0, BACK)
                 .press(1, "c", 2, "toad", 20)
                 .shot(10, "56a_toad_rising").shot(22, "56b_toad_tongue_out")
-                .view(24, OX + 4.5, OY, OZ - 7, OX + 4.5, OY + 0.7, OZ)
+                .view(24, OX + 4, OY, OZ - 4.5, OX + 3.5, OY + 0.3, OZ + 0.5)
                 .shot(28, "56c_toad_reel").shot(40, "56d_toad_bound").shot(62, "56e_toad_bound_b").shot(96, "56f_toad_sinks")
                 .unview(100)
                 .commit(102);
@@ -229,7 +238,7 @@ final class SmokeTenShadows {
                 .commit(112);
 
         // ---- Max Elephant on the slope: the wave climbs the stone-brick steps (and hits the dummy). The camera
-        // watches from the top step, looking back down the slope at the elephant.
+        // watches from the front-left, so the steps and the water climbing them are seen side-on.
         add(4, () -> {
             fresh();
             cmd("tp @s 19 -60 0 -90 14");
@@ -237,7 +246,7 @@ final class SmokeTenShadows {
         new TL().cam(0, BACK)
                 .press(1, "v", 2, "max_elephant", 20)
                 .shot(28, "58a_elephant_slope")
-                .view(34, 31.5, -55, 7.5, 25, -59.5, 0)
+                .view(34, 20.5, -60, -6.5, 28.5, -58, 0)
                 .shot(66, "58b_flood_slope").shot(74, "58c_flood_slope_b").shot(86, "58d_flood_slope_drain")
                 .unview(92)
                 .commit(96);
@@ -296,7 +305,7 @@ final class SmokeTenShadows {
             mc.options.hideGui = false;
             clearHusks();
             cmd("effect clear @s");
-            cmd("attribute @s minecraft:player.entity_interaction_range modifier remove jjkcraft:smoke_no_pick");
+            efTargetGuide(true);
             cmd("time set 13000");
             cmd("difficulty peaceful");
             cmd("jjk debug grade 5");
