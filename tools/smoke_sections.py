@@ -17,6 +17,7 @@ SECTIONS = [  # (key, label, first digits, technique id in the move data)
     ('ten-shadows', 'Ten Shadows', '5', 'ten_shadows'),
     ('straw-doll', 'Straw Doll', '6', 'straw_doll'),
     ('counters', 'Counters', '7', None),
+    ('hub', 'Hub (M4: Jujutsu High, exams, Detention Center, Finger Bearer)', '8', None),
     ('domain-content', 'Domain content', '9', None),
     ('domain-core', 'Domain core', '', None),
 ]
