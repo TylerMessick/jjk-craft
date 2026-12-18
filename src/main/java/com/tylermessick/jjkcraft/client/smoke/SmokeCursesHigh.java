@@ -146,10 +146,18 @@ final class SmokeCursesHigh {
         if (sp.special()) {
             add(2, () -> server(mc, srv -> {
                 CurseEntity c = curse(srv);
-                if (c != null) c.hurt(c.damageSources().generic(), c.getMaxHealth() * 0.6f);
+                if (c == null) return;
+                c.moveTo(CX, cy, CZ, 180f, 0f);        // fast movers (the conductor's rush) can leave the frame: bring it back first
+                TrainingDummy d = dummy(srv);
+                if (d != null) c.setTarget(d);
+                c.hurt(c.damageSources().generic(), c.getMaxHealth() * 0.9f);
             }));
             add(17, () -> {});
-            add(44, () -> shot(pre + "d_phase_burst"));
+            add(40, () -> shot(pre + "d_phase_burst"));
+            add(4, () -> server(mc, srv -> {
+                CurseEntity c = curse(srv);
+                if (c != null && c.distanceToSqr(CX, cy, CZ) > 36) c.moveTo(CX, cy, CZ, 180f, 0f);
+            }));
             add(4, () -> shot(pre + "e_phase_two_aura"));
         }
         add(2, () -> server(mc, srv -> {
