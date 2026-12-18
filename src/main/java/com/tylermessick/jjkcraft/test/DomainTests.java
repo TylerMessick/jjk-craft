@@ -33,7 +33,8 @@ import java.util.UUID;
 /**
  * M3 acceptance (Build spec section 11): occupants come back to where they entered, the barrier breaks from outside at
  * exactly 120 damage (and not from 120 on the inside), and the burnout after a domain blocks technique moves.
- * Each test has its own batch so no domain catches another test's entities. The GameTest server has no
+ * Each test has its own batch so no domain catches another test's entities. Bodies stand at relative y 2: the
+ * template's stone floor is the block at relative y 1, and an entry spot inside a block is (rightly) moved up. The GameTest server has no
  * jjkcraft:domain dimension, so cells go into the test level (DomainCells' fallback), on the same code path.
  */
 @GameTestHolder(JjkCraft.MOD_ID)
@@ -75,8 +76,8 @@ public final class DomainTests {
 
     @GameTest(template = "empty", batch = "domain_return", timeoutTicks = 200)
     public static void occupantsReturnToEntry(GameTestHelper h) {
-        ServerPlayer owner = caster(h, "limitless", 4, new Vec3(2.5, 1, 2.5));
-        Pig pig = h.spawn(EntityType.PIG, new Vec3(4.5, 1, 3.5));
+        ServerPlayer owner = caster(h, "limitless", 4, new Vec3(2.5, 2, 2.5));
+        Pig pig = h.spawn(EntityType.PIG, new Vec3(4.5, 2, 3.5));
         pig.setNoAi(true);
         Vec3 ownerEntry = owner.position(), pigEntry = pig.position();
         DomainInstance d = DomainManager.cast(owner, def(h, "unlimited_void"), 4, 0, 0f);
@@ -113,7 +114,7 @@ public final class DomainTests {
 
     @GameTest(template = "empty", batch = "domain_barrier", timeoutTicks = 200)
     public static void barrierBreaksFromOutsideAt120(GameTestHelper h) {
-        ServerPlayer owner = caster(h, "limitless", 4, new Vec3(2.5, 1, 2.5));
+        ServerPlayer owner = caster(h, "limitless", 4, new Vec3(2.5, 2, 2.5));
         DomainInstance d = DomainManager.cast(owner, def(h, "unlimited_void"), 4, 0, 0f);
         h.runAfterDelay(DomainInstance.CAST_T + DomainInstance.BUILD_T + 3, once(() -> {
             h.assertTrue(d.phase() == S2CDomainState.ACTIVE, "the domain is ACTIVE, is " + DomainInstance.phaseName(d.phase()));
@@ -140,7 +141,7 @@ public final class DomainTests {
 
     @GameTest(template = "empty", batch = "domain_burnout", timeoutTicks = 200)
     public static void burnoutBlocksTechnique(GameTestHelper h) {
-        ServerPlayer owner = caster(h, "limitless", 5, new Vec3(2.5, 1, 2.5));
+        ServerPlayer owner = caster(h, "limitless", 5, new Vec3(2.5, 2, 2.5));
         Reject before = DomainManager.validate(owner);
         h.assertTrue(before == Reject.NONE, "a Special-grade Limitless user with full CE can expand, got " + before);
         DomainInstance d = DomainManager.cast(owner, def(h, "unlimited_void"), 5, 0, 0f);

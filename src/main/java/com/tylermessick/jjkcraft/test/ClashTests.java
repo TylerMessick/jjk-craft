@@ -45,8 +45,8 @@ public final class ClashTests {
     @GameTest(template = "empty", batch = "clash_refinement", timeoutTicks = 260)
     public static void higherRefinementWinsEqualPresses(GameTestHelper h) {
         // A: Unlimited Void at Grade 1 (12 + 4 = 16); B: Chimera Shadow Garden at Special (7 + 6 = 13)
-        ServerPlayer a = DomainTests.caster(h, "limitless", 4, new Vec3(1.5, 1, 1.5));
-        ServerPlayer b = DomainTests.caster(h, "ten_shadows", 5, new Vec3(3.5, 1, 3.5));
+        ServerPlayer a = DomainTests.caster(h, "limitless", 4, new Vec3(1.5, 2, 1.5));
+        ServerPlayer b = DomainTests.caster(h, "ten_shadows", 5, new Vec3(3.5, 2, 3.5));
         DomainInstance da = DomainManager.cast(a, DomainTests.def(h, "unlimited_void"), 4, 0, 0f);
         h.runAfterDelay(3, DomainTests.once(() -> {
             DomainInstance db = DomainManager.cast(b, DomainTests.def(h, "chimera_shadow_garden"), 5, 0, 0f);
@@ -67,7 +67,7 @@ public final class ClashTests {
                 h.assertTrue(da.phase() == S2CDomainState.BUILDING, "the winner proceeds to BUILDING, is " + DomainInstance.phaseName(da.phase()));
                 h.assertTrue(da.occupants().contains(b), "the loser is inside the winner's domain: " + da.occupants());
                 DomainManager.finish(da);
-                h.assertTrue(b.position().distanceTo(h.absoluteVec(new Vec3(3.5, 1, 3.5))) < 0.01, "the loser is returned after");
+                h.assertTrue(b.position().distanceTo(h.absoluteVec(new Vec3(3.5, 2, 3.5))) < 0.01, "the loser is returned after");
                 h.succeed();
             });
         }));
@@ -75,8 +75,8 @@ public final class ClashTests {
 
     @GameTest(template = "empty", batch = "clash_tie", timeoutTicks = 260)
     public static void timeoutTieCollapsesBoth(GameTestHelper h) {
-        ServerPlayer a = DomainTests.caster(h, "limitless", 4, new Vec3(1.5, 1, 1.5));
-        ServerPlayer b = DomainTests.caster(h, "limitless", 4, new Vec3(3.5, 1, 3.5));
+        ServerPlayer a = DomainTests.caster(h, "limitless", 4, new Vec3(1.5, 2, 1.5));
+        ServerPlayer b = DomainTests.caster(h, "limitless", 4, new Vec3(3.5, 2, 3.5));
         DomainInstance da = DomainManager.cast(a, DomainTests.def(h, "unlimited_void"), 4, 0, 0f);
         h.runAfterDelay(5, DomainTests.once(() -> {
             DomainInstance db = DomainManager.cast(b, DomainTests.def(h, "unlimited_void"), 4, 0, 0f);
