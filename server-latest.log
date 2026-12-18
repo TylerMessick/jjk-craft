@@ -1,0 +1,125 @@
+[18Dec2026 15:57:04.305] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --nogui]
+[18Dec2026 15:57:04.308] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[18Dec2026 15:57:04.310] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[18Dec2026 15:57:04.431] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[18Dec2026 15:57:04.475] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[18Dec2026 15:57:04.780] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[18Dec2026 15:57:04.783] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Epic Fight 21.17.3.1 (epicfight)
+		GeckoLib 4 4.9.6 (geckolib)
+		Jujutsu Craft 0.4.0 (jjkcraft)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.268 (neoforge)
+[18Dec2026 15:57:05.615] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[18Dec2026 15:57:05.618] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[18Dec2026 15:57:05.638] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[18Dec2026 15:57:05.714] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[18Dec2026 15:57:05.715] [main/WARN] [mixin/]: Reference map 'epicfight.mixins.refmap.json' for epicfight.mixins.json could not be read. If this is a development environment you can ignore this message
+[18Dec2026 15:57:07.244] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[18Dec2026 15:57:14.065] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18Dec2026 15:57:14.068] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18Dec2026 15:57:14.073] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[18Dec2026 15:57:14.075] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[18Dec2026 15:57:14.076] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18Dec2026 15:57:14.147] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[18Dec2026 15:57:14.352] [modloading-worker-0/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: Jujutsu Craft loading
+[18Dec2026 15:57:14.673] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:combo_attacks
+[18Dec2026 15:57:14.673] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:guard
+[18Dec2026 15:57:14.673] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:impact_guard
+[18Dec2026 15:57:14.674] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty_restore_counter, epicfight:last_active, epicfight:parry_motion_counter, epicfight:penalty] for epicfight:parrying
+[18Dec2026 15:57:14.674] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record, epicfight:stacks, epicfight:resisting_damage_type] for epicfight:adaptive_skin
+[18Dec2026 15:57:14.674] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[18Dec2026 15:57:14.674] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks, epicfight:entity_id] for epicfight:bonebreaker
+[18Dec2026 15:57:14.675] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record, epicfight:entity_id] for epicfight:vengeance
+[18Dec2026 15:57:14.676] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall, epicfight:fall_distance] for epicfight:meteor_slam
+[18Dec2026 15:57:14.676] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks] for epicfight:revelation
+[18Dec2026 15:57:14.677] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[18Dec2026 15:57:14.677] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall, epicfight:jump_key_pressed_last_tick, epicfight:jump_count] for epicfight:phantom_ascent
+[18Dec2026 15:57:14.678] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[18Dec2026 15:57:14.679] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu
+[18Dec2026 15:57:14.679] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[18Dec2026 15:57:14.680] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
+[18Dec2026 15:57:14.680] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[18Dec2026 15:57:14.910] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[18Dec2026 15:57:14.946] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/jjk-craft/jjk-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[18Dec2026 15:57:14.947] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/jjk-craft/jjk-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[18Dec2026 15:57:15.724] [main/INFO] [net.minecraft.server.Main/]: No existing world data, creating new world
+[18Dec2026 15:57:16.226] [Worker-Main-1/INFO] [epicfight/]: Generated conditional modifier: epicfight:bokken/generated/modifier/ochs
+[18Dec2026 15:57:16.227] [Worker-Main-1/INFO] [epicfight/]: Generated moveset modifier: epicfight:bokken/generated/modifier/ochs
+[18Dec2026 15:57:16.419] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1321 recipes
+[18Dec2026 15:57:16.680] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1430 advancements
+[18Dec2026 15:57:17.097] [main/WARN] [epicfight/]: Skill epicfight:air_slash doesn't exist in the registry.
+[18Dec2026 15:57:17.099] [main/INFO] [epicfight/]: Pulling epicfight:crossbow from register
+[18Dec2026 15:57:17.100] [main/INFO] [epicfight/]: Pulling epicfight:uchigatana from register
+[18Dec2026 15:57:17.100] [main/INFO] [epicfight/]: Pulling epicfight:armor from register
+[18Dec2026 15:57:17.100] [main/INFO] [epicfight/]: Pulling epicfight:spear from register
+[18Dec2026 15:57:17.100] [main/INFO] [epicfight/]: Pulling epicfight:bow from register
+[18Dec2026 15:57:17.101] [main/INFO] [epicfight/]: Pulling epicfight:sword from register
+[18Dec2026 15:57:17.101] [main/INFO] [epicfight/]: Pulling epicfight:axe from register
+[18Dec2026 15:57:17.101] [main/INFO] [epicfight/]: Pulling epicfight:greatsword from register
+[18Dec2026 15:57:17.101] [main/INFO] [epicfight/]: Pulling epicfight:longsword from register
+[18Dec2026 15:57:17.101] [main/INFO] [epicfight/]: Pulling epicfight:tachi from register
+[18Dec2026 15:57:17.102] [main/INFO] [epicfight/]: Pulling epicfight:trident from register
+[18Dec2026 15:57:17.102] [main/INFO] [epicfight/]: Pulling epicfight:shield from register
+[18Dec2026 15:57:17.102] [main/INFO] [epicfight/]: Pulling epicfight:hoe from register
+[18Dec2026 15:57:17.102] [main/INFO] [epicfight/]: Pulling epicfight:map from register
+[18Dec2026 15:57:17.103] [main/INFO] [epicfight/]: Pulling epicfight:fist from register
+[18Dec2026 15:57:17.103] [main/INFO] [epicfight/]: Pulling epicfight:bokken from register
+[18Dec2026 15:57:17.103] [main/INFO] [epicfight/]: Pulling epicfight:pickaxe from register
+[18Dec2026 15:57:17.103] [main/INFO] [epicfight/]: Pulling epicfight:shovel from register
+[18Dec2026 15:57:17.104] [main/INFO] [epicfight/]: Pulling epicfight:dagger from register
+[18Dec2026 15:57:17.116] [main/WARN] [epicfight/]: Error while deserializing datapack for minecraft:wooden_sword: No value present
+[18Dec2026 15:57:17.593] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.21.1
+[18Dec2026 15:57:17.594] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Loading properties
+[18Dec2026 15:57:17.594] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Default game type: SURVIVAL
+[18Dec2026 15:57:17.594] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[18Dec2026 15:57:17.702] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting Minecraft server on 127.0.0.1:25565
+[18Dec2026 15:57:17.752] [Server thread/INFO] [net.minecraft.server.network.ServerConnectionListener/]: Using epoll channel type
+[18Dec2026 15:57:17.777] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[18Dec2026 15:57:17.777] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: The server will make no attempt to authenticate usernames. Beware.
+[18Dec2026 15:57:17.777] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[18Dec2026 15:57:17.778] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: To change this, set "online-mode" to "true" in the server.properties file.
+[18Dec2026 15:57:17.859] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Preparing level "world"
+[18Dec2026 15:57:18.481] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[18Dec2026 15:57:18.522] [worldgen/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[18Dec2026 15:57:18.725] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 243 ms
+[18Dec2026 15:57:18.726] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (0.911s)! For help, type "help"
+[18Dec2026 15:57:18.776] [Server thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: []
+[18Dec2026 15:57:18.813] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[18Dec2026 15:57:19.800] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: Tokyo Jujutsu High placed at BlockPos{x=-52, y=-60, z=-250} in 979 ms
+[18Dec2026 15:57:54.481] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: smokeA[/127.0.0.1:35144] logged in with entity id 12 at (-4.5, -60.0, 3.5)
+[18Dec2026 15:57:54.746] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: smokeA joined the game
+[18Dec2026 15:58:13.389] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: smokeB[/127.0.0.1:44596] logged in with entity id 13 at (1.5, -60.0, 7.5)
+[18Dec2026 15:58:13.456] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: smokeB joined the game
+[18Dec2026 15:58:20.434] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: smokeA awakened: origin=HEAVENLY_RESTRICTION technique=null
+[18Dec2026 15:58:20.464] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: smokeB awakened: origin=HEAVENLY_RESTRICTION technique=null
+[18Dec2026 15:58:21.436] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeA: Cleared titles for smokeA]
+[18Dec2026 15:58:21.438] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeA: smokeA is a non-sorcerer again.]
+[18Dec2026 15:58:21.441] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeA: smokeA now holds Limitless.]
+[18Dec2026 15:58:21.442] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeA: Gamerule doDaylightCycle is now set to: false]
+[18Dec2026 15:58:21.445] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeA: Set the time to 6000]
+[18Dec2026 15:58:21.446] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeA: Set the weather to clear]
+[18Dec2026 15:58:21.462] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeA: Summoned new Training Dummy]
+[18Dec2026 15:58:21.491] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeA: Teleported smokeA to 0.500000, -60.000000, 0.500000]
+[18Dec2026 15:58:21.582] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeB: Cleared titles for smokeB]
+[18Dec2026 15:58:21.582] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeB: smokeB is a non-sorcerer again.]
+[18Dec2026 15:58:21.583] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeB: smokeB now holds Limitless.]
+[18Dec2026 15:58:21.584] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeB: Teleported smokeB to 1.300000, -60.000000, -4.500000]
+[18Dec2026 15:58:36.498] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeA: smokeA is a non-sorcerer again.]
+[18Dec2026 15:58:36.499] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeA: smokeA now holds Limitless.]
+[18Dec2026 15:58:36.513] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeA: Teleported smokeA to 0.500000, -60.000000, 0.500000]
+[18Dec2026 15:58:36.523] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeB: smokeB is a non-sorcerer again.]
+[18Dec2026 15:58:36.523] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeB: smokeB now holds Limitless.]
+[18Dec2026 15:58:36.528] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [smokeB: Teleported smokeB to 8.500000, -60.000000, 0.500000]
+[18Dec2026 15:58:39.047] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain unlimited_void#1[CASTING r=28.0 ref=23 occ=0 cell=0] cast by smokeA at BlockPos{x=0, y=-60, z=0} (clash none)
+[18Dec2026 15:58:39.592] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain clash 1: unlimited_void#1[CLASH r=28.0 ref=23 occ=0 cell=0] (refinement 23) vs unlimited_void#2[CLASH r=16.0 ref=16 occ=0 cell=1] (refinement 16)
+[18Dec2026 15:58:39.593] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain unlimited_void#2[CLASH r=16.0 ref=16 occ=0 cell=1] cast by smokeB at BlockPos{x=8, y=-60, z=0} (clash 1)
+[18Dec2026 15:58:44.454] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain clash 1: last beat, bar 63.0
+[18Dec2026 15:58:44.907] [Server thread/INFO] [com.tylermessick.jjkcraft.JjkCraft/]: domain clash 1 ended: A wins (bar 70.0)
+[18Dec2026 15:58:55.605] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: smokeA lost connection: Disconnected
+[18Dec2026 15:58:55.605] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: smokeA left the game
+[18Dec2026 15:58:55.633] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: smokeB lost connection: Disconnected
+[18Dec2026 15:58:55.633] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: smokeB left the game
