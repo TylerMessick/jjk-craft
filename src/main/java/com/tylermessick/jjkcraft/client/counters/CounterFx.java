@@ -116,7 +116,7 @@ public final class CounterFx {
                 if (sd != tr.sd) { tr.sd = sd; tr.sdAt = time; }
                 if (amp != tr.amp) { tr.amp = amp; tr.ampAt = time; }
                 if (rct != tr.rct) { tr.rct = rct; tr.rctAt = time; }
-                boolean fpSelf = pl == mc.player && !cam.isDetached();
+                boolean fpSelf = pl == mc.getCameraEntity() && !cam.isDetached();
                 boolean cine = CinematicDirector.active();
                 float sdAge = time - tr.sdAt;
                 if (sd || sdAge < 7) simpleDomain(mc, pl, partial, time, sd ? Math.min(1f, sdAge / 7f) : 1f, sd ? 1f : 1f - sdAge / 7f, sdAge);

@@ -21,6 +21,10 @@ final class CounterShapes {
         float age = fx.tickCount + partial;
         int life = fx.life();
         if (life > 0 && age > life) return;
+        // shapes riding your own body stay out of your own first-person view (they would fill it)
+        boolean onSelf = fx.followId() >= 0 && mc.player != null && fx.followId() == mc.player.getId() && !cam.isDetached()
+                && mc.getCameraEntity() == mc.player;
+        if (onSelf && !fx.kind().equals("rct_output")) return;
         switch (fx.kind()) {
             case "sd_react" -> sdReact(mc, fx, partial, age, life);
             case "amp_null" -> ampNull(fx, partial, age, life);
