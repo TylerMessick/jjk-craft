@@ -31,7 +31,7 @@ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
  * <li>shrine_slashes: Malevolent Shrine's sure-hit (10), {@link ShrineDomain}</li>
  * <li>fingers ({@link Fingers}) and Takeover ({@link Takeover})</li>
  * </ul>
- * Debug command (op): /shrine fingers &lt;0..20&gt;, /shrine takeover [ticks], /shrine takeover end.
+ * Debug command (op): /shrine fingers &lt;0..20&gt;, /shrine eat &lt;0..19&gt;, /shrine takeover [ticks], /shrine takeover end.
  */
 @EventBusSubscriber(modid = JjkCraft.MOD_ID)
 public final class ShrineMoves {
@@ -87,6 +87,10 @@ public final class ShrineMoves {
                     setFingers(p, n);
                     c.getSource().sendSuccess(() -> Component.literal("fingers " + n), false);
                     return n;
+                })))
+                .then(Commands.literal("eat").then(Commands.argument("index", IntegerArgumentType.integer(0, 19)).executes(c -> {
+                    CursedFingerItem.eat(c.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(c, "index"));
+                    return 1;
                 })))
                 .then(Commands.literal("takeover")
                         .executes(c -> {

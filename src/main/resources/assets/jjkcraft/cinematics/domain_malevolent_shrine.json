@@ -1,0 +1,44 @@
+{
+  "id": "domain_malevolent_shrine",
+  "length": 4.0,
+  "short": [2.2, 3.7],
+  "marks": { "impact": 3.4, "release": 4.0 },
+  "camera": [
+    { "t": 0.0, "pos": [0.5, 0.6, 1.6], "look": [0.0, 1.5, 0.0], "fov": 50, "ease": "snap" },
+    { "t": 0.65, "pos": [0.42, 0.66, 1.4], "look": [0.0, 1.5, 0.0], "fov": 46, "ease": "in_out" },
+    { "t": 0.7, "pos": [-3.5, 0.3, 3.0], "look": [0.0, 0.2, 9.0], "fov": 60, "ease": "snap" },
+    { "t": 1.35, "pos": [-1.8, 0.3, 6.0], "look": [0.0, 0.2, 12.0], "fov": 60, "ease": "linear" },
+    { "t": 1.4, "pos": [2.6, 1.4, -0.6], "look": [0.0, 4.5, -9.5], "fov": 58, "ease": "snap" },
+    { "t": 2.35, "pos": [3.6, 6.0, 1.4], "look": [0.0, 6.0, -9.5], "fov": 58, "ease": "in_out" },
+    { "t": 2.4, "pos": [-22.0, 24.0, 18.0], "look": [0.0, 2.0, -4.0], "fov": 60, "ease": "snap" },
+    { "t": 3.35, "pos": [-23.0, 25.5, 16.5], "look": [0.0, 2.0, -4.0], "fov": 60, "ease": "linear" },
+    { "t": 3.4, "pos": [0.8, 1.6, 3.0], "look": [0.0, 1.4, 14.0], "fov": 50, "ease": "snap" },
+    { "t": 4.0, "pos": [0.6, 1.6, 4.6], "look": [0.0, 1.4, 14.0], "fov": 48, "ease": "in" }
+  ],
+  "post": [
+    { "t": 0.0, "letterbox": 0.12, "saturation": 0.4, "keep_hues": ["#FF2A3D", "#8B0000"], "vignette": 0.4 },
+    { "t": 1.4, "saturation": 0.6, "vignette": 0.35 },
+    { "t": 2.4, "chromatic": 0.2 },
+    { "t": 3.4, "chromatic": 0.5, "radial_blur": 0.25 },
+    { "t": 3.55, "chromatic": 0.15, "radial_blur": 0.0 },
+    { "t": 3.9, "letterbox": 0, "saturation": 1, "keep_hues": [], "chromatic": 0, "vignette": 0 }
+  ],
+  "title": { "t": 2.4, "kanji": "領域展開「伏魔御厨子」", "en": "Domain Expansion: Malevolent Shrine", "hold": 1.0 },
+  "vfx": [
+    { "t": 0.0, "preset": "hand_sign", "sign": "enmaten" },
+    { "t": 0.7, "preset": "cracks", "over": 0.7 }
+  ],
+  "sound": [
+    { "t": 0.0, "event": "jjkcraft:malevolent_shrine.creak" },
+    { "t": 0.05, "event": "jjkcraft:voice.domain_malevolent_shrine" },
+    { "t": 0.7, "event": "jjkcraft:malevolent_shrine.rumble" },
+    { "t": 1.4, "event": "jjkcraft:malevolent_shrine.gate" },
+    { "t": 2.4, "event": "jjkcraft:malevolent_shrine.choir" },
+    { "t": 3.4, "event": "jjkcraft:malevolent_shrine.storm" }
+  ],
+  "shake": [
+    { "t": 0.7, "trauma": 0.2, "decay": 1.6 },
+    { "t": 1.4, "trauma": 0.35, "decay": 1.4 },
+    { "t": 3.4, "trauma": 0.5, "decay": 1.8 }
+  ]
+}
