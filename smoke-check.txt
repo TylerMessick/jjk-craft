@@ -1,0 +1,4 @@
+screenshots: 142
+PROBLEMS:
+SMOKE FAIL the Remnant was not spent by Resonance
+SMOKE FAIL expected a NEEDS refusal, got [b:hollow_purple:COOLDOWN, b:shadow_travel:LOCKED]
