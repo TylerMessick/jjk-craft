@@ -243,4 +243,54 @@ public final class Painter {
         prism(FxCanvas.Layer.GLOW, pointBase, headAt, hw, steel, alpha);
         prism(FxCanvas.Layer.GLOW, headAt, headAt.subtract(dn.scale(head)), 0.075 * scale, steelDark, alpha);
     }
+
+    // ---------------------------------------------------------------- model boxes
+
+    /**
+     * A box given in model pixels (0..16 per block) through {@code frame}, shaded per face by world light, with
+     * {@code strands} thin darker lines along its height (straw) on every side face, drawn just proud of the face.
+     */
+    public void box(Matrix4f frame, double x0, double y0, double z0, double x1, double y1, double z1, int col, int strands) {
+        Vec3[] c = new Vec3[8];
+        for (int i = 0; i < 8; i++) {
+            Vector3f v = frame.transformPosition(new Vector3f((float) ((i & 1) == 0 ? x0 : x1) / 16f, (float) ((i & 2) == 0 ? y0 : y1) / 16f,
+                    (float) ((i & 4) == 0 ? z0 : z1) / 16f));
+            c[i] = new Vec3(v.x(), v.y(), v.z());
+        }
+        int[][] faces = {{0, 2, 6, 4}, {1, 5, 7, 3}, {0, 4, 5, 1}, {2, 3, 7, 6}, {0, 1, 3, 2}, {4, 6, 7, 5}};
+        Vec3 center = c[0].add(c[7]).scale(0.5);
+        for (int fi = 0; fi < 6; fi++) {
+            int[] f = faces[fi];
+            Vec3 a = c[f[0]], b = c[f[1]], cc = c[f[2]], d = c[f[3]];
+            Vec3 mid = a.add(b).add(cc).add(d).scale(0.25);
+            Vec3 n = mid.subtract(center).normalize();
+            if (!facing(mid, n)) continue;
+            double k = (0.55 + 0.4 * (n.y * 0.5 + 0.5)) * lit;
+            int fc = FxCanvas.argb(1f, Pal.shade(col, (float) k));
+            quad(FxCanvas.Layer.GLOW, a, b, cc, d, fc);
+            if (strands <= 0 || Math.abs(n.y) > 0.7) continue;
+            // straw runs along the bundle: strands follow the longer edge of each side face
+            Vec3 lift = n.scale(0.002);
+            int sc = FxCanvas.argb(0.55f, Pal.shade(col, (float) (k * 0.62)));
+            boolean alongAD = d.distanceToSqr(a) >= b.distanceToSqr(a);
+            for (int s = 1; s <= strands; s++) {
+                double u = s / (strands + 1.0), w = 0.05;
+                Vec3 p0, p1, q0, q1;
+                if (alongAD) {
+                    p0 = lerpQ(a, b, cc, d, u - w, 0); p1 = lerpQ(a, b, cc, d, u + w, 0);
+                    q0 = lerpQ(a, b, cc, d, u - w, 1); q1 = lerpQ(a, b, cc, d, u + w, 1);
+                } else {
+                    p0 = lerpQ(a, b, cc, d, 0, u - w); p1 = lerpQ(a, b, cc, d, 0, u + w);
+                    q0 = lerpQ(a, b, cc, d, 1, u - w); q1 = lerpQ(a, b, cc, d, 1, u + w);
+                }
+                quad(FxCanvas.Layer.GLOW, p0.add(lift), p1.add(lift), q1.add(lift), q0.add(lift), sc);
+            }
+        }
+    }
+
+    /** Bilinear point on quad a b c d: u along a->b (and d->c), v along a->d (and b->c). */
+    private static Vec3 lerpQ(Vec3 a, Vec3 b, Vec3 c, Vec3 d, double u, double v) {
+        Vec3 ab = a.lerp(b, u), dc = d.lerp(c, u);
+        return ab.lerp(dc, v);
+    }
 }

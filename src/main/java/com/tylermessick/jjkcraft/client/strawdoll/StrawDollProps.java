@@ -238,9 +238,20 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
         ps.scale(ds, ds, ds);
         ps.translate(-0.5, -6.5 / 16.0, -0.5);
         Matrix4f frame = new Matrix4f(ps.last().pose());
-        ItemStack doll = new ItemStack(StrawDollMoves.DOLL.get());
-        Minecraft.getInstance().getItemRenderer().renderStatic(doll, ItemDisplayContext.NONE, light, OverlayTexture.NO_OVERLAY, ps, buffers,
-                e.level(), e.getId());
+        // the doll itself, box for box as models/item/straw_doll.json (gen_straw_doll.py), straw lines along each bundle
+        int straw = 0xD3A15A, strawHead = 0xDDB066, cord = 0x8E1C26, knot = 0xB07A3A;
+        p.box(frame, 6.0, 0.0, 7.1, 7.8, 6.2, 8.9, straw, 2);
+        p.box(frame, 8.2, 0.0, 7.1, 10.0, 6.2, 8.9, straw, 2);
+        p.box(frame, 5.9, 1.0, 7.0, 7.9, 1.8, 9.0, cord, 0);
+        p.box(frame, 8.1, 1.0, 7.0, 10.1, 1.8, 9.0, cord, 0);
+        p.box(frame, 5.6, 6.0, 6.7, 10.4, 11.2, 9.3, straw, 4);
+        p.box(frame, 5.4, 6.2, 6.5, 10.6, 7.2, 9.5, cord, 0);
+        p.box(frame, 1.6, 9.0, 7.2, 14.4, 10.6, 8.8, straw, 2);
+        p.box(frame, 2.6, 8.8, 7.0, 3.6, 10.8, 9.0, cord, 0);
+        p.box(frame, 12.4, 8.8, 7.0, 13.4, 10.8, 9.0, cord, 0);
+        p.box(frame, 6.6, 11.0, 7.1, 9.4, 11.9, 8.9, cord, 0);
+        p.box(frame, 5.7, 11.8, 6.7, 10.3, 15.4, 9.3, strawHead, 4);
+        p.box(frame, 6.7, 15.4, 7.4, 9.3, 16.4, 8.6, knot, 0);
 
         // the nail: point on the doll's back at the heart, driven through on the hammer's contact frame (5 -> 7)
         Vec3 back = at(frame, 8.0, 9.4, 6.6), front = at(frame, 8.0, 9.4, 9.4);
