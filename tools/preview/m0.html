@@ -33,6 +33,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 td,th{padding:6px 8px;text-align:start;border-bottom:1px solid #222861}
 th{color:var(--dim);font-weight:600}
 .note{font-size:13px;color:var(--dim)}
+.shots{margin-bottom:22px}figure{margin:0 0 14px}figure img{width:100%;display:block;border-radius:8px;image-rendering:pixelated}figcaption{font-size:14px;color:var(--dim);margin-top:6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -53,6 +54,14 @@ th{color:var(--dim);font-weight:600}
 </div>
 <p class="note" id="readout"></p>
 </section>
+<section class="card shots"><h2>In game (CI smoke run)</h2><p>Screenshots from the automated client run on GitHub: a real world, the real HUD.</p>
+<figure><img src="m0/awakened.jpg" alt="Awakening title over a superflat world at dusk, rolling Ratio"><figcaption>Awakening: the roll lands on Ratio for the test player.</figcaption></figure>
+<div class="grid">
+<figure><img src="m0/full.png" alt="Full CE bar at Grade 4 reading 100"><figcaption>Grade 4, full pool (100)</figcaption></figure>
+<figure><img src="m0/combat.png" alt="CE bar at about a third, regenerating in combat"><figcaption>Special grade in combat, regen halved</figcaption></figure>
+<figure><img src="m0/low.png" alt="Nearly empty CE bar reading 12"><figcaption>Under 20%: the bar flickers</figcaption></figure>
+<figure><img src="m0/special.png" alt="Full Special grade bar reading 1000 with extra heart rows"><figcaption>Special grade, full pool (1,000), +25 HP</figcaption></figure>
+</div></section>
 <div class="grid">
 <section class="card"><h2>Awakening odds</h2><p>Origin first, then a weighted technique. The world seed XOR your UUID fixes the result, so re-joining never rerolls.</p><div id="odds"></div></section>
 <section class="card"><h2>Grades</h2><div class="scroll"><table id="grades"><thead><tr><th>Grade</th><th>Max CE</th><th>Output</th><th>Control</th><th>Regen /s</th><th>Bonus HP</th></tr></thead><tbody></tbody></table></div><p class="note">From grades.json. In combat regen halves, inside an enemy domain it quarters, and The Zone cancels the combat halving.</p></section>
