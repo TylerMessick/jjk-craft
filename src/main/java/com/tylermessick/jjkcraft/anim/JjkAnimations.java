@@ -53,6 +53,7 @@ public final class JjkAnimations {
         // Megumi
         add(new Clip("sign_summon", Kind.UPPER, 16, 10, 0.08F, 0));
         add(new Clip("shadow_sink", Kind.FULL, 12, 12, 0.06F, 12));
+        add(new Clip("nue_hang", Kind.UPPER_LOOP, 40, 0, 0.12F, 0)); // whole-body loop; its data/ file sets the layer
         // Nobara
         add(new Clip("nail_throw", Kind.UPPER, 8, 3, 0.05F, 0));
         add(new Clip("hairpin_snap", Kind.UPPER, 9, 4, 0.06F, 0));

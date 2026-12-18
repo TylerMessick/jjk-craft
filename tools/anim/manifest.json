@@ -79,6 +79,14 @@
     },
     "loop": false
   },
+  "nue_hang": {
+    "length_ticks": 40,
+    "layer": "hang",
+    "phases": {
+      "loop": 40
+    },
+    "loop": true
+  },
   "nail_throw": {
     "length_ticks": 8,
     "layer": "upper",

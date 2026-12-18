@@ -204,39 +204,67 @@ final class TsDraw {
 
     // ---------------------------------------------------------------- dog_bite
 
-    /** dog_bite: upper and lower jaw arcs snapping shut in front of the target, then ink thrown forward. */
+    /**
+     * dog_bite (follows the bitten target; aim = the dog's lunge direction, so fwd points into the target): two fang
+     * crescents, upper and lower, wrapped round the body either side of the bite, slash shut (2.5 t), then stay as a
+     * bright bite mark that fades over the shape's life (18 t); their ends show past the dog's head from any side. At the
+     * contact a sharp white burst flashes (7 t) and ink is thrown off.
+     */
     static void bite(SpellFx fx, FxCanvas c) {
         float s = c.size(), a = c.age;
-        boolean white = c.style() == 0;
-        float shut = smooth(a / 3);
-        double h = Mth.lerp(shut, 0.55, 0.06) * s, w = 0.62 * s;
-        float fadeA = clamp((10 - a) / 6, 0, 1);
-        int edge = white ? 0xF2EEFF : c.pal.light(), accent = c.pal.accent();
+        int life = Math.max(8, fx.life());
+        Entity e = fx.follow();
+        double H = e != null ? e.getBbHeight() : 1.9, tw = e != null ? e.getBbWidth() : 0.6;
+        double R = tw * 0.5 + 0.2;
+        Vec3 mid = new Vec3(0, Math.min(H * 0.72, 1.5 * s), 0), hit = mid.add(c.local(0, 0, -R));
+        boolean pale = c.style() == 0;
+        int edge = pale ? 0xF4F0FF : c.pal.light(), accent = c.pal.accent();
+        float shut = smooth(a / 2.5), hold = clamp((life - a) / 9.0, 0, 1) * clamp(a / 1.0, 0, 1);
+        float thin = 1 - 0.45f * smooth((a - 3) / (life - 3.0));
         for (int sgn : new int[]{1, -1}) {
+            double gap = Mth.lerp(shut, 0.7, 0.08) * s;
             Vec3 prev = null;
-            for (int j = 0; j <= 10; j++) {
-                double u = j / 5.0 - 1;
-                Vec3 p = c.local(u * w, sgn * (h - 0.2 * s * u * u), -0.16 * s * (1 - u * u));
+            double wPrev = 0;
+            for (int j = 0; j <= 12; j++) {
+                // the jaws wrap round the bitten body (+-100 degrees from the bite), tilted a little like a slash
+                double u = j / 6.0 - 1, taper = 1 - u * u, ph = u * 1.75;
+                Vec3 out = c.local(Math.sin(ph), 0, -Math.cos(ph));
+                Vec3 p = mid.add(out.scale(R + 0.06 * s * taper)).add(0, sgn * gap * (1 - 0.5 * u * u) + 0.14 * s * u, 0);
+                double w = (0.025 + 0.16 * taper) * s * thin;
                 if (prev != null) {
-                    c.ribbon(Layer.GLOW, prev, p, 0.16f * s, 0.16f * s, argb(0.45f * fadeA, accent), argb(0.45f * fadeA, accent));
-                    c.ribbon(Layer.INK, prev, p, 0.08f * s, 0.08f * s, argb(0.9f * fadeA, INK_DEEP), argb(0.9f * fadeA, INK_DEEP));
-                    c.ribbon(Layer.HOT, prev, p, 0.035f * s, 0.035f * s, argb(0.75f * fadeA, edge), argb(0.75f * fadeA, edge));
+                    c.ribbon(Layer.GLOW, prev, p, (float) (wPrev * 2.4), (float) (w * 2.4), argb(0.5f * hold, accent), argb(0.5f * hold, accent));
+                    c.ribbon(Layer.INK, prev, p, (float) (wPrev * 1.25), (float) (w * 1.25), argb(0.92f * hold, INK_DEEP), argb(0.92f * hold, INK_DEEP));
+                    c.ribbon(Layer.HOT, prev, p, (float) (wPrev * 0.55), (float) (w * 0.55), argb(0.95f * hold, edge), argb(0.95f * hold, edge));
                 }
-                if (j % 3 == 1) {
-                    Vec3 tip = p.add(c.local(0, -sgn * 0.17 * s * (1 - 0.4 * Math.abs(u)), 0));
-                    c.ribbon(Layer.HOT, p, tip, 0.07f * s, 0f, argb(0.85f * fadeA, edge), argb(0.2f * fadeA, edge));
+                if (j % 3 == 2 && j < 12) {
+                    Vec3 tip = p.add(0, -sgn * 0.24 * s * (1 - 0.45 * Math.abs(u)), 0).subtract(out.scale(0.04 * s));
+                    c.ribbon(Layer.INK, p, tip, (float) (0.11 * s * thin), 0f, argb(0.9f * hold, INK_DEEP), argb(0.6f * hold, INK_DEEP));
+                    c.ribbon(Layer.HOT, p, tip, (float) (0.06 * s * thin), 0f, argb(0.95f * hold, edge), argb(0.35f * hold, edge));
                 }
                 prev = p;
+                wPrev = w;
             }
         }
-        if (a > 2.5f) {
-            float k = clamp((a - 2.5) / 7, 0, 1);
+        if (a < 7) {
+            float k = a / 7f, on = (1 - k) * (1 - k);
+            for (int i = 0; i < 9; i++) {
+                double ang = i / 9.0 * 6.2832 + (hash(c.style() + 17, i) - 0.5) * 0.5;
+                double len = (0.45 + 0.6 * hash(c.style() + 19, i)) * s * (0.35 + 0.65 * smooth(a / 1.5));
+                Vec3 d = c.local(Math.cos(ang), Math.sin(ang), -0.25).normalize();
+                Vec3 p0 = hit.add(d.scale(0.1 * s)), p1 = hit.add(d.scale(len));
+                c.ribbon(Layer.GLOW, p0, p1, 0.22f * s, 0.02f, argb(0.5f * on, accent), argb(0.1f * on, accent));
+                c.ribbon(Layer.HOT, p0, p1, 0.08f * s, 0f, argb(0.95f * on, edge), argb(0.4f * on, edge));
+            }
+            if (a < 3) c.billboard(Layer.HOT, hit, 0.3f * s * (1 - a / 3), 45, argb(0.9f * (1 - a / 3), edge));
+        }
+        if (a > 1.5f) {
+            float k = clamp((a - 1.5) / 8, 0, 1);
             for (int i = 0; i < 7; i++) {
-                double ang = (i / 7.0 - 0.5) * 2.4 + 0.3 * (hash(c.style() + 3, i) - 0.5);
-                Vec3 dir = c.local(Math.sin(ang) * 0.8, Math.cos(ang * 1.7) * 0.5 * (i % 2 == 1 ? 1 : -1), 0.9).normalize();
-                double len = (0.35 + 0.45 * hash(c.style() + 5, i)) * s;
-                Vec3 p0 = dir.scale(0.2 * s + len * k * 0.6), p1 = dir.scale(0.2 * s + len * k);
-                c.ribbon(Layer.INK, p0, p1, 0.09f * s * (1 - k), 0.02f, argb(0.9f * (1 - k), INK_DEEP), argb(0.6f * (1 - k), c.pal.dark()));
+                double ang = (i / 7.0 - 0.5) * 2.6 + 0.3 * (hash(c.style() + 3, i) - 0.5);
+                Vec3 dir = c.local(Math.sin(ang) * 0.9, Math.cos(ang * 1.7) * 0.6 * (i % 2 == 1 ? 1 : -1), -0.5).normalize();
+                double len = (0.35 + 0.5 * hash(c.style() + 5, i)) * s;
+                Vec3 p0 = hit.add(dir.scale(0.2 * s + len * k * 0.6)), p1 = hit.add(dir.scale(0.2 * s + len * k)).add(0, -0.4 * k * k, 0);
+                c.ribbon(Layer.INK, p0, p1, 0.1f * s * (1 - k), 0.02f, argb(0.9f * (1 - k), INK_DEEP), argb(0.6f * (1 - k), c.pal.dark()));
             }
         }
     }
@@ -365,9 +393,9 @@ final class TsDraw {
         float drain = clamp((a - tt) / (double) Math.max(1, life - tt), 0, 1), depthK = 1 - smooth(drain);
         double hw = W / 2.0 * (1 + 0.15 * drain);
         Vec3 F = c.fwd(), Rt = c.right();
-        Flood fl = new Flood(c, F, Rt, hw, s, depthK, a, climb(c, F, Ltot + 3));
+        Flood fl = new Flood(c, F, Rt, hw, s, depthK, a, bed(fx, c, F, Rt, Ltot + 3, W / 2.0 * 1.15));
         int NV = 12;
-        double du = 0.5;
+        double du = 0.25;
         if (s > 0.1) for (int i = 0; i < NV; i++) {
             double v0 = -hw + 2 * hw * i / NV, v1 = -hw + 2 * hw * (i + 1) / NV;
             double se = s - fl.bend((v0 + v1) / 2);
@@ -422,33 +450,69 @@ final class TsDraw {
         }
     }
 
-    /** The flood's frame: along the path (u), across it (v), the water's depth over the ground. */
-    /** Ground height along the path every half block, found step by step so the water climbs any stair it meets: the
-     *  terrain lookup only searches down from 1.5 above the height it is given, so each sample starts from the last. */
-    static double[] climb(FxCanvas c, Vec3 f, double len) {
-        int n = (int) Math.ceil(Math.max(1, len) / 0.5) + 1;
-        double[] h = new double[n];
-        double y = 0;
-        for (int k = 0; k < n; k++) {
-            Vec3 off = f.scale(k * 0.5).add(0, y, 0);
-            y += c.groundDy(off);
-            h[k] = y;
+    /** The flood's bed: ground height (relative to the shape) on a grid along the path (u, every BED_DU) and across it
+     *  (BED_NV + 1 lines). Each line climbs step by step, since the terrain lookup searches down from 1.5 above the
+     *  height it is given, so the water goes up any stair it meets. Then the heights are lifted to the highest ground
+     *  within 0.75 block and smoothed, so the water is one continuous surface that pours over every step and riser
+     *  (shared vertices, no sheet per tread hidden behind the next riser). Built once per shape. */
+    static final double BED_DU = 0.25;
+    static final int BED_NV = 12;
+
+    record Bed(double[][] h, double hw) {
+        double at(double u, double v) {
+            int nu = h.length;
+            double ku = Mth.clamp(u / BED_DU, 0, nu - 1), kv = Mth.clamp((v + hw) / (2 * hw) * BED_NV, 0, BED_NV);
+            int i = Math.min(nu - 2, (int) Math.floor(ku)), j = Math.min(BED_NV - 1, (int) Math.floor(kv));
+            if (i < 0) return h[0][j];
+            double fu = ku - i, fv = kv - j;
+            return Mth.lerp(fu, Mth.lerp(fv, h[i][j], h[i][j + 1]), Mth.lerp(fv, h[i + 1][j], h[i + 1][j + 1]));
         }
-        return h;
     }
 
-    private record Flood(FxCanvas c, Vec3 f, Vec3 r, double hw, double s, float depthK, float age, double[] hu) {
-        double base(double u) {
-            double k = Mth.clamp(u / 0.5, 0, hu.length - 1);
-            int i = (int) Math.floor(k);
-            int j = Math.min(hu.length - 1, i + 1);
-            return Mth.lerp(k - i, hu[i], hu[j]);
-        }
+    private static final Map<Integer, Bed> BEDS = new HashMap<>();
 
+    static Bed bed(SpellFx fx, FxCanvas c, Vec3 f, Vec3 r, double len, double hw) {
+        Bed b = BEDS.get(fx.getId());
+        if (b != null && fx.tickCount > 2) return b;
+        if (BEDS.size() > 16) BEDS.clear();
+        int nu = (int) Math.ceil(Math.max(1, len) / BED_DU) + 1, nv = BED_NV + 1;
+        double[][] g = new double[nu][nv];
+        for (int j = 0; j < nv; j++) {
+            double v = -hw + 2 * hw * j / BED_NV, y = 0;
+            for (int k = 0; k < nu; k++) {
+                y += c.groundDy(f.scale(k * BED_DU).add(r.scale(v)).add(0, y, 0));
+                g[k][j] = y;
+            }
+        }
+        double[][] d = new double[nu][nv];
+        int ru = 3;
+        for (int k = 0; k < nu; k++) for (int j = 0; j < nv; j++) {
+            double m = -1e9;
+            for (int q = Math.max(0, k - ru); q <= Math.min(nu - 1, k + ru); q++)
+                for (int p = Math.max(0, j - 1); p <= Math.min(nv - 1, j + 1); p++) m = Math.max(m, g[q][p]);
+            d[k][j] = m;
+        }
+        for (int pass = 0; pass < 3; pass++) {
+            double[][] e = new double[nu][nv];
+            for (int k = 0; k < nu; k++) for (int j = 0; j < nv; j++)
+                e[k][j] = (d[Math.max(0, k - 1)][j] + 2 * d[k][j] + d[Math.min(nu - 1, k + 1)][j]) / 4;
+            d = e;
+        }
+        double[][] e = new double[nu][nv];
+        for (int k = 0; k < nu; k++) for (int j = 0; j < nv; j++)
+            e[k][j] = Math.max(g[k][j], (d[k][Math.max(0, j - 1)] + 2 * d[k][j] + d[k][Math.min(nv - 1, j + 1)]) / 4);
+        b = new Bed(e, hw);
+        BEDS.put(fx.getId(), b);
+        return b;
+    }
+
+    /** The flood's frame: along the path (u), across it (v), the water's depth over the bed. Every point is placed on the
+     *  smoothed bed (never snapped to the block under it), so neighbouring quads share their vertices. */
+    private record Flood(FxCanvas c, Vec3 f, Vec3 r, double hw, double s, float depthK, float age, Bed bed) {
         double edge(double v) { return Math.sqrt(Mth.clamp((hw - Math.abs(v)) / 0.9, 0, 1)); }
         double bend(double v) { return 0.6 * (v / hw) * (v / hw) * Math.min(1, s / 3); }
         double depth(double u, double v) { return (0.16 + 0.62 * Math.exp(-Math.max(0, s - bend(v) - u) / 1.4)) * edge(v) * depthK + 0.03; }
-        Vec3 at(double u, double v, double lift) { return c.onGround(f.scale(u).add(r.scale(v)).add(0, base(u), 0), (float) lift); }
+        Vec3 at(double u, double v, double lift) { return f.scale(u).add(r.scale(v)).add(0, bed.at(u, v) + lift, 0); }
         Vec3 surf(double u, double v) { return at(u, v, depth(u, v) + 0.05 * Math.sin(u * 2.3 - age * 0.6 + v * 1.7) * depthK); }
     }
 

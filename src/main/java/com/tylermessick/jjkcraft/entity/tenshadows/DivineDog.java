@@ -20,12 +20,16 @@ import software.bernie.geckolib.animation.RawAnimation;
 
 /**
  * Divine Dogs (white and black) and Divine Dog: Totality. Each dog runs to its own side of the target (white left,
- * black right of the line from the summoner, as the pair works in the show), then lunges and bites; the bite lands
- * when the jaw shuts in the "bite" clip (0.30 s). Totality is the same wolf at Totality's size and strength.
+ * black right of the line from the summoner, as the pair works in the show), stops a lunge away and springs in: the
+ * body is driven across the gap (root motion over server ticks 2 to 4, so with the client's 2 to 3 tick position lag it
+ * arrives as the "bite" clip's jaw shuts at 0.30 s = tick 6), the snap sounds and the bite lands on tick 6. The bite
+ * mark (dog_bite) follows the bitten body. Totality is the same wolf at Totality's size and strength.
  */
 public class DivineDog extends Shikigami {
     public static final int WHITE = 0, BLACK = 1, TOTALITY = 2;
     public static final int BITE = 1;
+    /** Life of the bite mark (dog_bite): long enough to read as a hit, not a flicker. */
+    public static final int BITE_LIFE = 18;
     private static final EntityDataAccessor<Integer> VARIANT = net.minecraft.network.syncher.SynchedEntityData.defineId(DivineDog.class, EntityDataSerializers.INT);
     private static final RawAnimation BITE_ANIM = RawAnimation.begin().thenPlayAndHold("bite");
 
@@ -80,6 +84,12 @@ public class DivineDog extends Shikigami {
 
     private double reach() { return totality() ? 1.9 : 1.2; }
 
+    /** How far out it stops on its flank before springing in (gap to the target's box). */
+    private double lungeGap() { return totality() ? 2.1 : 1.7; }
+
+    /** Tick the jaw shuts in the bite clip (0.30 s at the clip's speed; Totality's clip runs 1.18x slower). */
+    private int shutTick() { return totality() ? 7 : 6; }
+
     @Override
     protected int summonAnimTicks() { return totality() ? 43 : 37; }
 
@@ -97,21 +107,22 @@ public class DivineDog extends Shikigami {
             return;
         }
         double gap = distanceTo(t) - (t.getBbWidth() + getBbWidth()) / 2;
-        if (gap < reach() && biteCd == 0) {
-            startBite(t);
-            return;
-        }
         LivingEntity o = owner();
         Vec3 from = o != null ? o.position() : position();
         Vec3 d = Fx.flat(t.position().subtract(from));
         Vec3 perp = new Vec3(-d.z, 0, d.x);
-        double flankDist = (t.getBbWidth() / 2 + getBbWidth() / 2 + 0.6);
-        Vec3 flank = t.position().add(perp.scale(side() * flankDist)).add(d.scale(side() == 0 ? -flankDist : -0.2));
-        double toFlank = position().distanceTo(flank);
-        if (gap > 5 || toFlank > 1.2) {
+        double flankDist = t.getBbWidth() / 2 + getBbWidth() / 2 + lungeGap();
+        Vec3 flank = t.position().add(perp.scale(side() * flankDist)).add(d.scale(side() == 0 ? -flankDist : -0.35));
+        double toFlank = Fx.flat(position().subtract(flank)).length();
+        boolean level = Math.abs(t.getY() - getY()) < 1.2;
+        if (biteCd == 0 && level && (gap < reach() || (gap < lungeGap() + 0.9 && toFlank < 1.3))) {
+            startBite(t);
+            return;
+        }
+        if (gap > 5 || toFlank > 0.6) {
             getNavigation().moveTo(flank.x, flank.y, flank.z, gap > 4 ? 1.55 : 1.15);
         } else {
-            getNavigation().moveTo(t, 1.1);
+            getNavigation().stop();
         }
         getLookControl().setLookAt(t, 40, 30);
     }
@@ -120,27 +131,52 @@ public class DivineDog extends Shikigami {
         biteTarget = t;
         biteT = 0;
         getNavigation().stop();
+        getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0);
         faceTowards(t.position());
         action(BITE);
-        Vec3 d = t.position().subtract(position());
-        Vec3 f = Fx.flat(d);
-        setDeltaMovement(getDeltaMovement().add(f.scale(totality() ? 0.42 : 0.5)).add(0, 0.18, 0));
-        hurtMarked = true;
+        setDeltaMovement(Vec3.ZERO.add(0, getDeltaMovement().y, 0));
         if (move != null) Moves.play(this, move.sounds().travel(), 0.7f, totality() ? 0.75f : 1.1f);
+    }
+
+    /** Where the lunge ends: just short of the target's box along the line to it. */
+    private Vec3 contact(LivingEntity t) {
+        Vec3 dir = Fx.flat(t.position().subtract(position()));
+        double stop = (t.getBbWidth() + getBbWidth()) / 2 - 0.05;
+        return t.position().subtract(dir.scale(stop));
     }
 
     private void biteTick() {
         biteT++;
         LivingEntity t = biteTarget;
-        if (t != null && t.isAlive() && biteT <= 6) faceTowards(t.position());
-        if (biteT == 6 && t != null && t.isAlive()) {
-            double gap = distanceTo(t) - (t.getBbWidth() + getBbWidth()) / 2;
-            if (gap < reach() + 1.0 && validTarget(t)) {
-                float dealt = strike(t, biteDamage);
-                Vec3 dir = Fx.flat(t.position().subtract(position()));
-                Fx.knock(t, dir, totality() ? 0.7 : 0.35);
-                spawnBite(t, dir);
-                if (dealt > 0 && move != null) Moves.play(t, move.sounds().impact(), 0.9f, totality() ? 0.7f : 1.0f);
+        boolean live = t != null && t.isAlive();
+        if (live && biteT <= shutTick()) faceTowards(t.position());
+        // root motion: a hair back on tick 1 (the clip's antic), then across the gap on ticks 2-4 with a low hop
+        if (live && biteT <= 5) {
+            Vec3 dir = Fx.flat(t.position().subtract(position()));
+            Vec3 left = contact(t).subtract(position());
+            double dist = Math.max(0, left.x * dir.x + left.z * dir.z);
+            double step = switch (biteT) {
+                case 1 -> -0.06;
+                case 2 -> dist * 0.42;
+                case 3 -> dist * 0.62;
+                case 4 -> dist;
+                default -> 0.04;
+            };
+            double vy = biteT == 2 ? (totality() ? 0.2 : 0.24) : getDeltaMovement().y;
+            setDeltaMovement(dir.x * step, vy, dir.z * step);
+            hurtMarked = true;
+        }
+        if (biteT == shutTick()) {
+            Moves.play(this, "minecraft:entity.evoker_fangs.attack", totality() ? 1.0f : 0.8f, totality() ? 0.75f : 1.25f);
+            if (live) {
+                double gap = distanceTo(t) - (t.getBbWidth() + getBbWidth()) / 2;
+                if (gap < reach() + 0.6 && validTarget(t)) {
+                    float dealt = strike(t, biteDamage);
+                    Vec3 dir = Fx.flat(t.position().subtract(position()));
+                    Fx.knock(t, dir, totality() ? 0.7 : 0.35);
+                    spawnBite(t, dir);
+                    if (dealt > 0 && move != null) Moves.play(t, move.sounds().impact(), 0.9f, totality() ? 0.7f : 1.0f);
+                }
             }
         }
         if (biteT >= (totality() ? 21 : 18)) {
@@ -153,10 +189,10 @@ public class DivineDog extends Shikigami {
 
     private void spawnBite(LivingEntity t, Vec3 dir) {
         if (!(level() instanceof ServerLevel sl)) return;
-        Vec3 at = t.position().add(0, t.getBbHeight() * 0.55, 0).subtract(dir.scale(t.getBbWidth() * 0.5));
-        SpellFx fx = SpellFx.create(sl, "dog_bite", "ten_shadows", at);
-        fx.setSize(totality() ? 1.4f : 0.95f).setLife(10).setStyle(variant());
+        SpellFx fx = SpellFx.create(sl, "dog_bite", "ten_shadows", t.position());
+        fx.setSize(totality() ? 1.4f : 0.95f).setLife(BITE_LIFE).setStyle(variant());
         fx.setDir(dir);
+        fx.setFollow(t);
         fx.setOwner(owner());
         sl.addFreshEntity(fx);
         if (ownerUuid != null) Owned.add(ownerUuid, fx);

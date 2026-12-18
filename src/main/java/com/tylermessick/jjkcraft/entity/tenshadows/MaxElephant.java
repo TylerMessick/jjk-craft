@@ -33,7 +33,9 @@ public class MaxElephant extends Shikigami {
     private static final RawAnimation SPRAY_ANIM = RawAnimation.begin().thenPlayAndHold("spray");
 
     /** Script ticks after the rise. */
-    public static final int T_STOMP = 2, T_LAND = T_STOMP + 12, T_SPRAY = 22, T_WATER = T_SPRAY + 16;
+    /** Beats in ticks of the active phase, on the clips' keyframes: the stomp clip's front feet land at 0.64 s (13 t
+     *  after it starts), the spray clip's trunk sweeps up from 0.35 s (7 t) and the water leaves it at 0.8 s (16 t). */
+    public static final int T_STOMP = 2, T_LAND = T_STOMP + 13, T_SPRAY = 22, T_SWEEP = T_SPRAY + 7, T_WATER = T_SPRAY + 16;
 
     private float damage = 8, width = 6, range = 12, knockback = 1.5f;
     private int travelT = 22;
@@ -74,10 +76,8 @@ public class MaxElephant extends Shikigami {
         getNavigation().stop();
         if (t == T_STOMP) action(STOMP);
         if (t == T_LAND) stompLand();
-        if (t == T_SPRAY) {
-            action(SPRAY);
-            if (move != null) Moves.play(this, move.sounds().travel(), 1.0f, 0.7f);
-        }
+        if (t == T_SPRAY) action(SPRAY);
+        if (t == T_SWEEP && move != null) Moves.play(this, move.sounds().travel(), 1.0f, 0.7f);
         if (t == T_WATER) startWave();
         if (t > T_WATER && path != null) waveTick(t - T_WATER);
         if (t == T_WATER + travelT + 10) clearAction();

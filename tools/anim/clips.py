@@ -13,7 +13,8 @@ Units and frames
   legs:  L(foot, pole) sole target on the ground plane (rest feet at x = +-0.125).
 Timing comes from the Design tab's timing table (antic / contact / recovery in ticks).
 layer: 'upper' = upper body only over the current walk/idle (composite layer, upper_joints mask),
-       'full'  = whole body (base layer).
+       'full'  = whole body (base layer),
+       'hang'  = whole body on the composite layer (mask 'none' masks no joint), held over riding.
 """
 from ef_anim import K, S, R, A, L
 
@@ -156,6 +157,19 @@ CLIPS = {
           arm_r=A((0.10, 0.30, 0.30), pole=(0.8, -0.2, -1.0), frame='reach'),
           arm_l=A((-0.10, 0.30, 0.30), pole=(-0.8, -0.2, -1.0), frame='reach'),
           leg_r=L((0.18, 0.04, -0.68)), leg_l=L((-0.18, -0.04, -0.68))),
+    ]),
+    # Hanging under the Nue (carry): both hands up gripping its talons, legs dangling with a slow swing. Whole body on
+    # the composite layer (mask 'none' = no joint masked) so it holds over Epic Fight's own riding motion. 40-tick loop.
+    'nue_hang': dict(layer='hang', length=40, loop=True, frames={'r': 'body', 'l': 'body'}, phases={'loop': 40}, keys=[
+        K(0, arm_r=A((0.19, 0.06, 0.79), pole=(1.0, -0.4, 0.1), roll=0), arm_l=A((-0.19, 0.06, 0.79), pole=(-1.0, -0.4, 0.1), roll=0),
+          chest=S(lean=-4, side=1.5), torso=S(lean=-2), head=S(lean=7),
+          leg_r=L((0.10, 0.08, 0.03), pole=(0.1, 1.0, 0)), leg_l=L((-0.11, -0.05, 0.08), pole=(-0.1, 1.0, 0))),
+        K(20, 'inout', arm_r=A((0.19, 0.04, 0.80)), arm_l=A((-0.19, 0.04, 0.80)), chest=S(lean=-3, side=-1.5),
+          torso=S(lean=-1), head=S(lean=5),
+          leg_r=L((0.10, -0.05, 0.08)), leg_l=L((-0.11, 0.08, 0.03))),
+        K(40, 'inout', arm_r=A((0.19, 0.06, 0.79)), arm_l=A((-0.19, 0.06, 0.79)), chest=S(lean=-4, side=1.5),
+          torso=S(lean=-2), head=S(lean=7),
+          leg_r=L((0.10, 0.08, 0.03)), leg_l=L((-0.11, -0.05, 0.08))),
     ]),
     # ------------------------------------------------------------------ Nobara
     # Light timing: antic 2 (left hand fans 3 nails, right hand winds up), contact 1 (snap), recovery 4.

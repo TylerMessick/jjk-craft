@@ -148,14 +148,35 @@ final class SmokeTenShadows {
         });
         add(10, () -> cmd("effect give @e[tag=jjk_smoke] minecraft:slowness 1200 6 true"));
 
-        // ---- Divine Dogs: two pools flow out of the caster's shadow, the wolves rise, flank and bite
-        new TL().cam(0, BACK)
+        // ---- Divine Dogs: two pools flow out of the caster's shadow, the wolves rise, flank and bite. The bites are
+        // timed by the dogs' AI, so the two bite shots are taken when a bite mark (dog_bite) is 3 ticks old: jaws shut
+        // over the target, the white flash just past, the mark at full strength.
+        String[] biteShots = {"52e_dogs_bite", "52f_dogs_bite_b"};
+        int[] bitesShot = {0};
+        java.util.Set<Integer> seenBites = new java.util.HashSet<>();
+        TL dogs = new TL().cam(0, BACK)
                 .press(1, "z", 2, "divine_dogs", 20)
                 .shot(6, "52a_dogs_pools_flow").shot(11, "52b_dogs_rising").shot(22, "52c_dogs_out")
                 .view(24, OX + 6, OY, OZ + 6, OX + 9.5, OY + 0.8, OZ + 1.5)
-                .shot(36, "52d_dogs_flank").shot(46, "52e_dogs_bite").shot(58, "52f_dogs_bite_b")
-                .unview(64)
-                .commit(66);
+                .shot(32, "52d_dogs_flank");
+        for (int k = 26; k < 84; k++) {
+            dogs.at(k, () -> {
+                if (bitesShot[0] >= biteShots.length || mc.level == null) return;
+                for (var en : mc.level.entitiesForRendering()) {
+                    if (en instanceof com.tylermessick.jjkcraft.entity.SpellFx fx && "dog_bite".equals(fx.kind())
+                            && fx.tickCount >= 3 && seenBites.add(fx.getId())) {
+                        log("SMOKE dog bite seen (bite mark " + fx.getId() + ", age " + fx.tickCount + ")");
+                        shot(biteShots[bitesShot[0]++]);
+                        return;
+                    }
+                }
+            });
+        }
+        dogs.at(84, () -> {
+            if (bitesShot[0] == 0) log("SMOKE FAIL no dog bite landed within 3 s of the dogs flanking");
+            while (bitesShot[0] < biteShots.length) shot(biteShots[bitesShot[0]++]);
+        });
+        dogs.unview(86).commit(88);
 
         // ---- Totality: one dog destroyed, hold Z: the survivor's power rises as Totality
         add(4, () -> cmd("kill @e[type=jjkcraft:divine_dog,limit=1,sort=nearest]"));

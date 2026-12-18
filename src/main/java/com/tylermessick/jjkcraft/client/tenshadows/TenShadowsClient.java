@@ -1,8 +1,11 @@
 package com.tylermessick.jjkcraft.client.tenshadows;
 
 import com.tylermessick.jjkcraft.JjkCraft;
+import com.tylermessick.jjkcraft.client.fx.ClientFx;
 import com.tylermessick.jjkcraft.entity.SpellFx;
+import com.tylermessick.jjkcraft.entity.tenshadows.Nue;
 import com.tylermessick.jjkcraft.entity.tenshadows.TsEntities;
+import net.minecraft.network.chat.Component;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -15,6 +18,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
@@ -32,6 +36,8 @@ public final class TenShadowsClient {
     /** Matches ShadowTravelExec.SINK_T. */
     static final int SINK_T = 12;
     static final Set<Integer> SUBMERGED = new HashSet<>();
+    private static final Set<Integer> FLASHED = new HashSet<>();
+    private static int hintedRide = -1;
 
     public static boolean submerged(Entity e) {
         return e != null && SUBMERGED.contains(e.getId());
@@ -63,8 +69,28 @@ public final class TenShadowsClient {
             SUBMERGED.clear();
             if (mc.level == null) return;
             for (Entity x : mc.level.entitiesForRendering()) {
-                if (x instanceof SpellFx fx && "st_pool".equals(fx.kind()) && fx.tickCount >= SINK_T && fx.followId() >= 0) SUBMERGED.add(fx.followId());
+                if (!(x instanceof SpellFx fx)) continue;
+                if ("st_pool".equals(fx.kind()) && fx.tickCount >= SINK_T && fx.followId() >= 0) SUBMERGED.add(fx.followId());
+                // a dog bite flashes the bitten body white for 3 ticks as the jaws shut (then vanilla's red hurt tint)
+                if ("dog_bite".equals(fx.kind()) && fx.followId() >= 0 && FLASHED.add(fx.getId())) ClientFx.flash(fx.followId(), 3);
             }
+            if (FLASHED.size() > 256) FLASHED.clear();
+        }
+
+        /** Hanging from the Nue: vanilla's "Press Left Shift to Dismount" (set when the ride starts) is replaced, before
+         *  it is ever drawn, by a short hint of our own. */
+        @SubscribeEvent
+        static void mountHint(RenderGuiLayerEvent.Pre e) {
+            if (!VanillaGuiLayers.OVERLAY_MESSAGE.equals(e.getName())) return;
+            Minecraft mc = Minecraft.getInstance();
+            Entity v = mc.player == null ? null : mc.player.getVehicle();
+            if (!(v instanceof Nue)) {
+                hintedRide = -1;
+                return;
+            }
+            if (hintedRide == v.getId()) return;
+            hintedRide = v.getId();
+            mc.gui.setOverlayMessage(Component.translatableWithFallback("hint.jjkcraft.nue_carry", "W to fly  \u00b7  sneak to let go"), false);
         }
 
         @SubscribeEvent(priority = EventPriority.HIGHEST)

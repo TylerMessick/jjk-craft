@@ -302,37 +302,54 @@ function drawEmerge(c) {
   }
 }
 
-/** dog_bite: upper and lower jaw arcs snapping shut in front of the target, then an ink spatter thrown forward. */
+/** dog_bite (follows the bitten body; fwd = the dog's lunge): fang crescents slash shut across the bitten side (2.5 t), stay
+ *  as a bright bite mark fading over the life (18 t); a sharp white burst at the contact (7 t) and ink thrown off. */
 function drawBite(c) {
-  const s = c.size(), a = c.age, white = c.style() === 0;
-  const shut = smooth(a / 3), h = lerp(0.55, 0.06, shut) * s, w = 0.62 * s;
-  const fadeA = clamp((10 - a) / 6, 0, 1);
-  const edge = white ? 0xF2EEFF : PAL.light;
+  const s = c.size(), a = c.age, life = Math.max(8, c.fx.life), ent = c.fx.ent || {h: 1.9, w: 0.6};
+  const H = ent.h, tw = ent.w, R = tw * 0.5 + 0.2, mid = v3(0, Math.min(H * 0.72, 1.5 * s), 0), hit = mid.add(c.local(0, 0, -R));
+  const edge = c.style() === 0 ? 0xF4F0FF : PAL.light, accent = PAL.accent;
+  const shut = smooth(a / 2.5), hold = clamp((life - a) / 9, 0, 1) * clamp(a / 1, 0, 1);
+  const thin = 1 - 0.45 * smooth((a - 3) / (life - 3));
   for (const sgn of [1, -1]) {
-    let prev = null, prevI = null;
-    for (let j = 0; j <= 10; j++) {
-      const u = j / 5 - 1;
-      const p = c.local(u * w, sgn * (h - 0.2 * s * u * u), -0.16 * s * (1 - u * u));
+    const gap = lerp(0.7, 0.08, shut) * s;
+    let prev = null, wPrev = 0;
+    for (let j = 0; j <= 12; j++) {
+      const u = j / 6 - 1, taper = 1 - u * u, ph = u * 1.75, out = c.local(Math.sin(ph), 0, -Math.cos(ph));
+      const p = mid.add(out.scale(R + 0.06 * s * taper)).add(v3(0, sgn * gap * (1 - 0.5 * u * u) + 0.14 * s * u, 0));
+      const w = (0.025 + 0.16 * taper) * s * thin;
       if (prev) {
-        c.ribbon(L.GLOW, prev, p, 0.16 * s, 0.16 * s, argb(0.45 * fadeA, PAL.accent), argb(0.45 * fadeA, PAL.accent));
-        c.ribbon(L.INK, prev, p, 0.08 * s, 0.08 * s, argb(0.9 * fadeA, 0x07060B), argb(0.9 * fadeA, 0x07060B));
-        c.ribbon(L.HOT, prev, p, 0.035 * s, 0.035 * s, argb(0.75 * fadeA, edge), argb(0.75 * fadeA, edge));
+        c.ribbon(L.GLOW, prev, p, wPrev * 2.4, w * 2.4, argb(0.5 * hold, accent), argb(0.5 * hold, accent));
+        c.ribbon(L.INK, prev, p, wPrev * 1.25, w * 1.25, argb(0.92 * hold, 0x07060B), argb(0.92 * hold, 0x07060B));
+        c.ribbon(L.HOT, prev, p, wPrev * 0.55, w * 0.55, argb(0.95 * hold, edge), argb(0.95 * hold, edge));
       }
-      if (j % 3 === 1) { // fangs pointing at the other jaw
-        const tip = p.add(c.local(0, -sgn * 0.17 * s * (1 - 0.4 * Math.abs(u)), 0));
-        c.ribbon(L.HOT, p, tip, 0.07 * s, 0.0, argb(0.85 * fadeA, edge), argb(0.2 * fadeA, edge));
+      if (j % 3 === 2 && j < 12) {
+        const tip = p.add(v3(0, -sgn * 0.24 * s * (1 - 0.45 * Math.abs(u)), 0)).sub(out.scale(0.04 * s));
+        c.ribbon(L.INK, p, tip, 0.11 * s * thin, 0, argb(0.9 * hold, 0x07060B), argb(0.6 * hold, 0x07060B));
+        c.ribbon(L.HOT, p, tip, 0.06 * s * thin, 0, argb(0.95 * hold, edge), argb(0.35 * hold, edge));
       }
-      prev = p;
+      prev = p; wPrev = w;
     }
   }
-  if (a > 2.5) {
-    const k = clamp((a - 2.5) / 7, 0, 1);
+  if (a < 7) {
+    const k = a / 7, on = (1 - k) * (1 - k);
+    for (let i = 0; i < 9; i++) {
+      const ang = i / 9 * 6.2832 + (hash(c.style() + 17, i) - 0.5) * 0.5;
+      const len = (0.45 + 0.6 * hash(c.style() + 19, i)) * s * (0.35 + 0.65 * smooth(a / 1.5));
+      const d = c.local(Math.cos(ang), Math.sin(ang), -0.25).norm();
+      const p0 = hit.add(d.scale(0.1 * s)), p1 = hit.add(d.scale(len));
+      c.ribbon(L.GLOW, p0, p1, 0.22 * s, 0.02, argb(0.5 * on, accent), argb(0.1 * on, accent));
+      c.ribbon(L.HOT, p0, p1, 0.08 * s, 0, argb(0.95 * on, edge), argb(0.4 * on, edge));
+    }
+    if (a < 3) c.billboard(L.HOT, hit, 0.3 * s * (1 - a / 3), 45, argb(0.9 * (1 - a / 3), edge));
+  }
+  if (a > 1.5) {
+    const k = clamp((a - 1.5) / 8, 0, 1);
     for (let i = 0; i < 7; i++) {
-      const ang = (i / 7 - 0.5) * 2.4 + 0.3 * (hash(c.style() + 3, i) - 0.5);
-      const dir = c.local(Math.sin(ang) * 0.8, Math.cos(ang * 1.7) * 0.5 * (i % 2 ? 1 : -1), 0.9).norm();
-      const len = (0.35 + 0.45 * hash(c.style() + 5, i)) * s;
-      const p0 = dir.scale(0.2 * s + len * k * 0.6), p1 = dir.scale(0.2 * s + len * k);
-      c.ribbon(L.INK, p0, p1, 0.09 * s * (1 - k), 0.02, argb(0.9 * (1 - k), 0x07060B), argb(0.6 * (1 - k), PAL.dark));
+      const ang = (i / 7 - 0.5) * 2.6 + 0.3 * (hash(c.style() + 3, i) - 0.5);
+      const dir = c.local(Math.sin(ang) * 0.9, Math.cos(ang * 1.7) * 0.6 * (i % 2 ? 1 : -1), -0.5).norm();
+      const len = (0.35 + 0.5 * hash(c.style() + 5, i)) * s;
+      const p0 = hit.add(dir.scale(0.2 * s + len * k * 0.6)), p1 = hit.add(dir.scale(0.2 * s + len * k)).add(v3(0, -0.4 * k * k, 0));
+      c.ribbon(L.INK, p0, p1, 0.1 * s * (1 - k), 0.02, argb(0.9 * (1 - k), 0x07060B), argb(0.6 * (1 - k), PAL.dark));
     }
   }
 }
@@ -424,6 +441,24 @@ function drawBind(c) {
 /** Front of the flood along its path at age a (matches MaxElephant.front). */
 function floodFront(len, travelT, a) { const p = clamp(a / travelT, 0, 1); return len * (1 - (1 - p) * (1 - p)); }
 
+/** The flood's bed (TsDraw.bed): ground heights on a grid along the path (every 0.25) and across it (13 lines), each line
+ *  climbing step by step, lifted to the highest ground within 0.75 block and smoothed, so the water is one surface that
+ *  pours over each step instead of a sheet per tread. */
+function floodBed(c, F, Rt, len, hw) {
+  const DU = 0.25, NVb = 12, nu = Math.ceil(Math.max(1, len) / DU) + 1, nv = NVb + 1;
+  const g = [];
+  for (let k = 0; k < nu; k++) g.push(new Array(nv).fill(0));
+  for (let j = 0; j < nv; j++) { const v = -hw + 2 * hw * j / NVb; for (let k = 0; k < nu; k++) g[k][j] = c.groundDy(F.scale(k * DU).add(Rt.scale(v))); }
+  let d = g.map((row, k) => row.map((_, j) => { let m = -1e9; for (let q = Math.max(0, k - 3); q <= Math.min(nu - 1, k + 3); q++) for (let p = Math.max(0, j - 1); p <= Math.min(nv - 1, j + 1); p++) m = Math.max(m, g[q][p]); return m; }));
+  for (let pass = 0; pass < 3; pass++) d = d.map((row, k) => row.map((x, j) => (d[Math.max(0, k - 1)][j] + 2 * x + d[Math.min(nu - 1, k + 1)][j]) / 4));
+  const h = d.map((row, k) => row.map((x, j) => Math.max(g[k][j], (row[Math.max(0, j - 1)] + 2 * x + row[Math.min(nv - 1, j + 1)]) / 4)));
+  return {at(u, v) {
+    const ku = clamp(u / DU, 0, nu - 1), kv = clamp((v + hw) / (2 * hw) * NVb, 0, NVb);
+    const i = Math.min(nu - 2, Math.floor(ku)), j = Math.min(NVb - 1, Math.floor(kv)), fu = ku - i, fv = kv - j;
+    return lerp(lerp(h[i][j], h[i][j + 1], fv), lerp(h[i + 1][j], h[i + 1][j + 1], fv), fu);
+  }};
+}
+
 /** flood_wave: the torrent from the trunk and a wall of water rolling forward over the ground, then draining. */
 function drawFlood(c) {
   const W = c.size(), Ltot = c.len(), tt = c.style() || 22, a = c.age, life = c.fx.life;
@@ -431,8 +466,9 @@ function drawFlood(c) {
   const drain = clamp((a - tt) / (life - tt), 0, 1), depthK = 1 - smooth(drain);
   const spread = 1 + 0.15 * drain, hw = W / 2 * spread;
   const F = c.fwd, Rt = c.right;
-  const at = (u, v, lift) => c.onGround(F.scale(u).add(Rt.scale(v)), lift);
-  const NV = 12, du = 0.5;
+  const B = floodBed(c, F, Rt, Ltot + 3, W / 2 * 1.15);
+  const at = (u, v, lift) => F.scale(u).add(Rt.scale(v)).add(v3(0, B.at(u, v) + lift, 0));
+  const NV = 12, du = 0.25;
   const edge = v => Math.sqrt(clamp((hw - Math.abs(v)) / 0.9, 0, 1));
   const bend = v => 0.6 * (v / hw) * (v / hw) * Math.min(1, s / 3);
   const depth = (u, v) => (0.16 + 0.62 * Math.exp(-Math.max(0, s - bend(v) - u) / 1.4)) * edge(v) * depthK + 0.03;
@@ -709,7 +745,7 @@ const MOVES = [
   id: 'divine_dogs', name: 'Divine Dogs (Z)', len: 64,
   beats: [[0, 'Dog sign (sign_summon): hands come together, the tell.'], [2, 'The caster\'s shadow runs out along the ground to two spots, left and right, and spreads into uneven ink pools with a violet rim.'],
     [6, 'White and black wolves rise out of the pools (14 t), ink pulled up their flanks, dripping off as they clear it.'], [20, 'They split to flank the target: white to its left, black to its right.'],
-    [34, 'Lunge and bite (bite clip): the jaws shut at 0.30 s, 5 HP each, jaw-arc slash and an ink spatter thrown forward.']],
+    [34, 'Each stops a lunge away on its own side, then springs across the gap (root motion) and bites: the jaws shut at 0.30 s with a snap, 5 HP each.'], [40, 'Bite mark on the target: fang crescents slash shut, a white burst at the contact, and the mark stays on the bitten body for 18 t while ink flies off.']],
   run(t, F, fx) {
     poseCaster(t, signPose(t));
     const tgt = F.P(8.5, 0.3);
@@ -719,16 +755,25 @@ const MOVES = [
       fx.push({kind: 'ts_pool', pos: at, t0: 2, life: 34, size: 1.45, style: side > 0 ? 11 : 5, yaw: F.yaw, target: F.C});
       const e = riser(key, 'divine_dog', tex, at, F.yaw, t, 6);
       if (!e) continue;
-      const flank = tgt.add(F.r.scale(Math.sign(side) * 1.45)).sub(F.f.scale(0.4));
+      // stops a lunge away on its own flank (DivineDog.lungeGap 1.7 past the boxes), then springs in: root motion over
+      // ticks 2-4 of the bite (the game client sees it ~2 t late, so it lands as the jaw shuts at 6)
+      const flank = tgt.add(F.r.scale(Math.sign(side) * 2.55)).sub(F.f.scale(0.35));
+      const contact = tgt.sub(tgt.sub(flank).norm().scale(0.8));
       let pos = at, anim = 'summon', at2 = (t - 6) / 20, yaw = F.yaw;
       if (t > 20) {
         const k = smooth((t - 20) / (bite0 - 20)); pos = at.add(flank.sub(at).scale(k)); pos = v3(pos.x, groundY(pos.x, pos.z), pos.z);
         yaw = yawOf(flank.sub(at)); anim = 'run'; at2 = (t - 20) / 20;
       }
-      if (t >= bite0) { pos = flank; yaw = yawOf(tgt.sub(flank)); anim = 'bite'; at2 = (t - bite0) / 20; }
+      if (t >= bite0) {
+        const b = t - bite0, k = b < 1 ? -0.04 * b : b < 4.5 ? smooth((b - 1) / 3.5) : 1;
+        pos = flank.add(contact.sub(flank).scale(k));
+        const hop = b > 1.5 && b < 5.5 ? 0.35 * Math.sin((b - 1.5) / 4 * Math.PI) : 0;
+        pos = v3(pos.x, groundY(pos.x, pos.z) + hop, pos.z);
+        yaw = yawOf(tgt.sub(flank)); anim = 'bite'; at2 = b / 20;
+      }
       e.place(pos, yaw); e.pose(anim, at2);
       fx.push({kind: 'ts_emerge', pos: at, t0: 6, life: 30, size: 1.45, len: 14, style: side > 0 ? 3 : 8, yaw: F.yaw, ent: {h: 1.9, w: 1.1}});
-      fx.push({kind: 'dog_bite', pos: tgt.add(v3(0, 1.0, 0)).sub(tgt.sub(flank).norm().scale(0.3)), t0: bite0 + 6, life: 10, size: 0.95, style: side > 0 ? 1 : 0, yaw: yawOf(tgt.sub(flank))});
+      fx.push({kind: 'dog_bite', pos: tgt, t0: bite0 + 6, life: 18, size: 0.95, style: side > 0 ? 1 : 0, yaw: yawOf(tgt.sub(flank)), ent: {h: 1.95, w: 0.6}});
     }
     return {focus: F.P(4, 0).add(v3(0, 1.2, 0)), dist: 9, theta: 2.3, phi: 0.38};
   },
@@ -953,6 +998,7 @@ function frame(now) {
   caster.place(F.C, F.yaw); poseCaster(t, 0);
   const fx = [];
   const camInfo = M.run(Math.min(t, M.len), F, fx);
+  if (CAMOV.focus) camInfo.focus = F.P(CAMOV.focus[0], CAMOV.focus[2]).add(v3(0, CAMOV.focus[1], 0));
   const tt = Math.min(t, M.len);
   // camera in the caster's frame: theta 0 = behind the caster, positive = round to their right
   const th = (CAMOV.theta ?? camInfo.theta), d = (CAMOV.dist ?? camInfo.dist), ph = (CAMOV.phi ?? camInfo.phi);
