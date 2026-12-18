@@ -201,6 +201,11 @@ public class CurseEntity extends Monster implements GeoEntity {
         }
     }
 
+    private static final net.minecraft.core.particles.DustParticleOptions ASH =
+            new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.13f, 0.05f, 0.16f), 1.3f);
+    private static final net.minecraft.core.particles.DustParticleOptions ASH_HOT =
+            new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.42f, 0.12f, 0.36f), 0.9f);
+
     /** Ticks the death clip holds before the body dissolves. */
     public int deathHoldTicks() {
         return state.contains("death_t") ? Mth.clamp(state.getInt("death_t"), 1, 200) : DEATH_HOLD_T;
@@ -228,15 +233,16 @@ public class CurseEntity extends Monster implements GeoEntity {
     private void residue(ServerLevel sl, float amount) {
         float w = getBbWidth() * 0.5f, h = getBbHeight();
         int bands = Math.max(2, Math.round(h * 2.5f * amount));
-        int ring = Math.max(6, Math.round(getBbWidth() * 7));
+        int ring = Math.max(6, Math.round(getBbWidth() * 6));
         for (int b = 0; b < bands; b++) {
             double y = getY() + h * (b + 0.5) / bands;
             for (int i = 0; i < ring; i++) {
                 double a = (i + b * 0.5) * Math.PI * 2 / ring;
                 double cx = Math.sin(a) * w, cz = Math.cos(a) * w;
-                sl.sendParticles(ParticleTypes.SQUID_INK, getX() + cx, y, getZ() + cz, 0, -cx * 0.4, 0.6, -cz * 0.4, 0.08);
-                if (amount >= 1f && (i & 1) == 0)
-                    sl.sendParticles(ParticleTypes.LARGE_SMOKE, getX() + cx * 0.6, y, getZ() + cz * 0.6, 0, 0, 1, 0, 0.03);
+                // violet-black ash flakes peel off the outline and lift away, a little outward
+                sl.sendParticles(i % 3 == 0 ? ASH_HOT : ASH, getX() + cx, y, getZ() + cz, 0, cx * 0.6, 1.0, cz * 0.6, 0.05);
+                if (amount >= 1f && i % 3 == 0)
+                    sl.sendParticles(ParticleTypes.SQUID_INK, getX() + cx * 0.5, y, getZ() + cz * 0.5, 0, 0, 1, 0, 0.04);
             }
         }
     }

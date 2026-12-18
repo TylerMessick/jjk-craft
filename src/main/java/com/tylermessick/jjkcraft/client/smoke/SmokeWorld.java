@@ -7,6 +7,7 @@ import com.tylermessick.jjkcraft.data.CurseDef;
 import com.tylermessick.jjkcraft.data.JjkRegistries;
 import com.tylermessick.jjkcraft.entity.curse.CurseEntity;
 import com.tylermessick.jjkcraft.entity.curse.CurseGrades;
+import com.tylermessick.jjkcraft.world.NegativeEnergy;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.phys.AABB;
 
@@ -16,7 +17,6 @@ import java.util.stream.Collectors;
 
 import static com.tylermessick.jjkcraft.client.smoke.SmokeDriver.BACK;
 import static com.tylermessick.jjkcraft.client.smoke.SmokeDriver.FP;
-import static com.tylermessick.jjkcraft.client.smoke.SmokeDriver.FRONT;
 import static com.tylermessick.jjkcraft.client.smoke.SmokeDriver.add;
 import static com.tylermessick.jjkcraft.client.smoke.SmokeDriver.cmd;
 import static com.tylermessick.jjkcraft.client.smoke.SmokeDriver.log;
@@ -35,6 +35,7 @@ final class SmokeWorld {
     private static final int[] before = {-1};
 
     static void scene(Minecraft mc) {
+        // add(wait, step) runs the step, then waits: each wait below is the time until the next step.
         // ------------------------------------------------------------ visibility, by day so the shimmer is judged fairly
         add(10, () -> {
             cmd("jjk domain endall");
@@ -48,34 +49,34 @@ final class SmokeWorld {
             mc.options.setCameraType(FP);
             mc.options.hideGui = true;
         });
-        add(6, () -> {
+        add(40, () -> {
             double fx = -Math.sin(Math.toRadians(30)), fz = Math.cos(Math.toRadians(30));
             cmd(String.format(Locale.ROOT, "summon jjkcraft:roppongi_lump %.2f %.1f %.2f {NoAI:1b,PersistenceRequired:1b,Rotation:[210f,0f],Tags:[\"jjk_w\"]}",
                     X + fx * 4.5, Y, Z + fz * 4.5));
         });
-        add(30, () -> {
+        add(4, () -> {
             boolean awake = mc.player.getData(ModAttachments.SORCERER).awakened();
             log("SMOKE world: non-sorcerer view, awakened=" + awake + ", shimmer=" + CurseRenderer.shimmerView());
             if (!CurseRenderer.shimmerView()) log("SMOKE FAIL a non-sorcerer should see curses only as a shimmer");
             shot("80_world_shimmer_non_sorcerer");
         });
-        add(4, () -> mc.options.setCameraType(FRONT));
-        add(8, () -> shot("81_world_shimmer_third_person"));
-        add(4, () -> {
+        add(6, () -> mc.options.setCameraType(BACK));
+        add(4, () -> shot("81_world_shimmer_third_person"));
+        add(30, () -> {
             mc.options.setCameraType(FP);
             cmd("jjk awaken");
         });
-        add(30, () -> {
+        add(10, () -> {
             cmd("title @s clear");
             cmd("jjk debug origin sorcerer");
         });
-        add(10, () -> {
+        add(4, () -> {
             log("SMOKE world: sorcerer view, shimmer=" + CurseRenderer.shimmerView());
             if (CurseRenderer.shimmerView()) log("SMOKE FAIL a sorcerer should see curses");
             shot("82_world_seen_by_sorcerer");
         });
-        add(4, () -> cmd("jjk debug origin heavenly_restriction"));
-        add(10, () -> {
+        add(10, () -> cmd("jjk debug origin heavenly_restriction"));
+        add(4, () -> {
             if (CurseRenderer.shimmerView()) log("SMOKE FAIL Heavenly Restriction should see curses");
             shot("83_world_seen_by_heavenly_restriction");
         });
@@ -90,25 +91,28 @@ final class SmokeWorld {
                         X - 6 + i * 1.3, Y, Z - 4.5));
             cmd(String.format(Locale.ROOT, "execute in minecraft:overworld run tp @s %.1f %.1f %.1f 160 12", X + 0.5, Y, Z + 0.5));
         });
-        add(10, () -> {
+        add(30, () -> {
             cmd("jjk ne recount");
             if (!mc.getDebugOverlay().showDebugScreen()) mc.getDebugOverlay().toggleOverlay();
             mc.options.hideGui = false;
         });
-        add(30, () -> {
+        add(4, () -> {
             var ne = WorldClient.ne;
-            log("SMOKE world: NE readout " + (ne == null ? "none" : ne.value() + " (villagers " + ne.villagers() + ", night " + ne.night() + ")"));
-            if (ne == null || ne.villagers() != 8 || ne.night() != 15 || ne.value() < 23)
-                log("SMOKE FAIL expected Negative Energy >= 23 from 8 villagers and night");
+            log("SMOKE world: NE readout " + (ne == null ? "none" : ne.value() + " (villagers " + ne.villagers() + ", deaths " + ne.deaths()
+                    + ", night " + ne.night() + ", structures " + ne.structures() + ", exorcised -" + ne.relief() + ")"));
+            if (ne == null || ne.villagers() != 8 || ne.night() != NegativeEnergy.NIGHT
+                    || ne.value() != Math.max(0, ne.villagers() + ne.deaths() + ne.night() + ne.structures() - ne.relief()))
+                log("SMOKE FAIL expected 8 villagers and night in the Negative Energy readout, adding up");
             shot("84_world_ne_readout_villagers_night");
         });
-        add(4, () -> {
+        add(30, () -> {
             cmd("kill @e[tag=jjk_w]");
             cmd("jjk ne set 45");
         });
-        add(30, () -> {
+        add(4, () -> {
             if (WorldClient.value() != 45) log("SMOKE FAIL pinned Negative Energy reads " + WorldClient.value() + ", not 45");
             shot("85_world_ne_pinned_45");
+            if (mc.getDebugOverlay().showDebugScreen()) mc.getDebugOverlay().toggleOverlay();
         });
 
         // ------------------------------------------------------------ night spawns by value (forced attempts ahead)
@@ -116,30 +120,34 @@ final class SmokeWorld {
         spawnAt(mc, 70, "87_world_night_spawn_ne70");
 
         // ------------------------------------------------------------ an exorcism lowers the value
-        add(6, () -> {
+        add(10, () -> {
             cmd("kill @e[type=#jjkcraft:curses]");
-            cmd("jjk ne set 45");
             cmd(String.format(Locale.ROOT, "execute in minecraft:overworld run tp @s %.1f %.1f %.1f 30 14", X, Y, Z));
             mc.options.setCameraType(FP);
         });
-        add(6, () -> {
+        add(40, () -> {
+            cmd("jjk ne set 45");
             double fx = -Math.sin(Math.toRadians(30)), fz = Math.cos(Math.toRadians(30));
             cmd(String.format(Locale.ROOT, "summon jjkcraft:fly_head %.2f %.1f %.2f {NoAI:1b,PersistenceRequired:1b,Rotation:[210f,0f],Tags:[\"jjk_wk\"]}",
                     X + fx * 3.2, Y, Z + fz * 3.2));
         });
-        add(30, () -> {
+        add(8, () -> {
             before[0] = WorldClient.value();
             log("SMOKE world: before the exorcism NE " + before[0] + ", xp " + mc.player.getData(ModAttachments.SORCERER).xp);
             cmd("damage @e[tag=jjk_wk,limit=1] 1000 minecraft:player_attack by @s");
         });
-        add(6, () -> shot("88_world_exorcism_death_clip"));
-        add(22, () -> shot("89a_world_exorcism_dissolve"));
-        add(12, () -> {
+        add(14, () -> shot("88_world_exorcism_death_clip"));
+        add(10, () -> shot("89a_world_exorcism_dissolve"));
+        add(24, () -> shot("89b_world_exorcism_gone"));
+        add(4, () -> {
+            if (!mc.getDebugOverlay().showDebugScreen()) mc.getDebugOverlay().toggleOverlay();
+        });
+        add(4, () -> {
             int after = WorldClient.value();
             log("SMOKE world: after the exorcism NE " + after + ", xp " + mc.player.getData(ModAttachments.SORCERER).xp);
             if (after < 0 || after >= before[0]) log("SMOKE FAIL exorcising a curse did not lower Negative Energy (" + before[0] + " -> " + after + ")");
             else log("SMOKE world: exorcism lowered Negative Energy " + before[0] + " -> " + after);
-            shot("89b_world_ne_after_exorcism");
+            shot("89c_world_ne_after_exorcism");
         });
         add(4, () -> {
             if (mc.getDebugOverlay().showDebugScreen()) mc.getDebugOverlay().toggleOverlay();
@@ -148,19 +156,20 @@ final class SmokeWorld {
             cmd("time set 13000");
             cmd("difficulty peaceful");
             mc.options.setCameraType(FP);
+            mc.options.hideGui = false;
         });
     }
 
     /** Pins the value, forces a spawn attempt in front of the player, and checks what came against the band. */
     private static void spawnAt(Minecraft mc, int value, String name) {
-        add(4, () -> {
+        add(40, () -> {
             cmd("kill @e[type=#jjkcraft:curses]");
             cmd(String.format(Locale.ROOT, "execute in minecraft:overworld run tp @s %.1f %.1f %.1f 30 10", X, Y, Z));
             cmd("jjk ne set " + value);
             mc.options.setCameraType(FP);
         });
-        add(24, () -> cmd("jjk ne spawn"));
-        add(26, () -> {
+        add(30, () -> cmd("jjk ne spawn"));
+        add(4, () -> {
             List<CurseEntity> cs = mc.level.getEntitiesOfClass(CurseEntity.class, new AABB(X - 24, Y - 4, Z - 24, X + 24, Y + 8, Z + 24), CurseEntity::isAlive);
             var reg = mc.level.registryAccess().registry(JjkRegistries.CURSE);
             int data = reg.map(r -> r.size()).orElse(0);
@@ -177,7 +186,7 @@ final class SmokeWorld {
             }
             shot(name);
         });
-        add(4, () -> mc.options.setCameraType(BACK));
-        add(8, () -> shot(name + "_back"));
+        add(6, () -> mc.options.setCameraType(BACK));
+        add(4, () -> shot(name + "_back"));
     }
 }
