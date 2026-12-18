@@ -35,13 +35,13 @@ public final class JjkConfig {
     public static ModConfigSpec.DoubleValue HUD_SCALE;
     public static ModConfigSpec.BooleanValue CE_COLORBLIND_PALETTE;
 
-    private static final List<String> OFF_TEMP_PERM = List.of("off", "temporary", "permanent");
-    private static final List<String> CINE = List.of("full", "short", "off");
+    private static final List<String> OFF_TEMP_PERM = java.util.Arrays.asList("off", "temporary", "permanent");
+    private static final List<String> CINE = java.util.Arrays.asList("full", "short", "off");
 
     static {
         ModConfigSpec.Builder s = new ModConfigSpec.Builder();
         TECHNIQUE_ASSIGNMENT = s.comment("How Awakening assigns an innate technique: random (weighted roll) or admin (set with /jjk technique).")
-                .defineInList("technique_assignment", "random", List.of("random", "admin"));
+                .defineInList("technique_assignment", "random", java.util.Arrays.asList("random", "admin"));
         UNIQUE_TECHNIQUES = s.comment("One holder per technique per server; rolls skip taken techniques.").define("unique_techniques", true);
         CANON_PERMADEATH = s.comment("Ten Shadows shikigami are gone forever when destroyed.").define("canon_permadeath", false);
         CURSES_REPLACE_HOSTILES = s.define("curses_replace_hostiles", false);
