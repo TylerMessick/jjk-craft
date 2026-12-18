@@ -9,6 +9,7 @@ if [ ! -f "$CP_DIR/cp.txt" ] || [ "${1:-}" = "--refresh" ]; then
   for p in "$CP_DIR"/jars/*.part-aa; do [ -e "$p" ] || continue; b=${p%.part-aa}; cat "$b".part-* > "$b" && rm "$b".part-*; done
 fi
 CP=$(sed "s#^#$CP_DIR/#" "$CP_DIR/cp.txt" | paste -sd:)
-rm -rf /tmp/jc && mkdir -p /tmp/jc
-find src/main/java -name '*.java' > /tmp/jc-sources.txt
-javac -Xmaxerrs 200 -proc:none -nowarn -d /tmp/jc -cp "$CP" @/tmp/jc-sources.txt 2>&1 | grep -v '^Note:' || true
+OUT=$(mktemp -d /tmp/jc.XXXXXX)
+find src/main/java -name '*.java' > "$OUT/sources.txt"
+javac -Xmaxerrs 200 -proc:none -nowarn -d "$OUT/classes" -cp "$CP" @"$OUT/sources.txt" 2>&1 | grep -v '^Note:' | grep -v 'JAVA_TOOL_OPTIONS' || true
+rm -rf "$OUT"
