@@ -186,7 +186,7 @@ final class SmokeLimitless {
         add(21, () -> { redMark(mc); down("c"); });
         add(0, () -> up("c"));
         Runnable stepOff = () -> cmd("tp @s 24.5 -60 -19 0 4");
-        redShots(mc, 30, () -> {}, 0, "45c_red_first_person", 1, stepOff, 5, "45d_red_from_20_blocks", 10, "45e_red_from_20_blocks_late");
+        redShots(mc, 30, () -> {}, 3, "45c_red_first_person", 4, stepOff, 8, "45d_red_from_20_blocks", 12, "45e_red_from_20_blocks_late");
         add(2, () -> { expect("red"); mc.options.setCameraType(BACK); });
 
         // ---- Maximum Blue among mobs at an angle (yaw 125, 35 degrees off west toward north): the well lands 12 blocks
