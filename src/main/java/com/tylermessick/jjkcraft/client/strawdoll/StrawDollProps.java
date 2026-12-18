@@ -60,6 +60,8 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
     private record Sample(double t, Vec3 head, Vec3 grip) {}
 
     private static final Map<Integer, ArrayDeque<Sample>> SWING = new HashMap<>();
+    /** Last drawn hand positions of the local player, in its body frame {right, up, forward} (smoke-scene diagnostics). */
+    public static volatile Vec3 debugHandL = Vec3.ZERO, debugHandR = Vec3.ZERO;
 
     @Override
     protected void renderLayer(LivingEntityPatch<LivingEntity> patch, LivingEntity entity, RenderLayer<LivingEntity, EntityModel<LivingEntity>> layer,
@@ -101,6 +103,13 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
         Vec3 handR = jointPos(pose, poses, arm.handR), handL = jointPos(pose, poses, arm.handL);
         float yawDeg = Mth.rotLerp(partial, e.yBodyRotO, e.yBodyRot);
         Vec3 fwd = new Vec3(-Mth.sin(yawDeg * Mth.DEG_TO_RAD), 0, Mth.cos(yawDeg * Mth.DEG_TO_RAD));
+        if (e == mc.player) {
+            Vec3 feet = e.getPosition(partial).subtract(mc.gameRenderer.getMainCamera().getPosition());
+            Vec3 right = fwd.cross(new Vec3(0, 1, 0));
+            Vec3 l = handL.subtract(feet), r = handR.subtract(feet);
+            debugHandL = new Vec3(l.dot(right), l.y, l.dot(fwd));
+            debugHandR = new Vec3(r.dot(right), r.y, r.dot(fwd));
+        }
 
         if ((style & SdFx.PROP_HAMMER) != 0) hammer(patch, e, pose, buffers, light, poses, partial, p, pal, glow, move, age, handR);
         if ((style & SdFx.PROP_NAILS) != 0) nails(e, p, pal, glow, age, handL, fwd, partial);

@@ -3,6 +3,7 @@ package com.tylermessick.jjkcraft.client.smoke;
 import com.tylermessick.jjkcraft.client.cast.CastClient;
 import com.tylermessick.jjkcraft.client.cast.CastKeys;
 import com.tylermessick.jjkcraft.client.cinematic.CinematicDirector;
+import com.tylermessick.jjkcraft.client.strawdoll.StrawDollProps;
 import com.tylermessick.jjkcraft.move.strawdoll.StrawDollMoves;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
@@ -37,6 +38,15 @@ final class SmokeStrawDoll {
         multi(mc, "z", "nail_volley", BACK, new int[]{4, 6, 9, 20},
                 "61a_volley_strike_angled", "61b_volley_in_flight_angled", "61c_volley_landing_angled", "61d_volley_embedded_slope");
 
+        // the same volley seen from the side: the view turns away once the nails are off, so their flight crosses the frame
+        add(4, () -> { cmd("jjk debug cooldowns"); cmd("tp @s 20 -60 -4 90 -3"); });
+        add(2, () -> mc.options.setCameraType(BACK));
+        add(7, () -> { CastKeys.force("z", true); log("SMOKE cast z -> nail_volley (side view)"); });
+        add(1, () -> { CastKeys.force("z", false); SmokeDriver.turn(mc, -38); });
+        add(2, () -> shot("61e_volley_flight_side"));
+        add(2, () -> shot("61f_volley_flight_side_b"));
+        add(26, () -> shot("61g_volley_flight_side_c"));
+
         // a second volley into the dummy: nails stick in its body and a Remnant tears off and flies back
         add(4, () -> { cmd("jjk debug cooldowns"); cmd("tp @s 20 -60 0 -90 3"); });
         multi(mc, "z", "nail_volley", BACK, new int[]{5, 9}, "62a_volley_into_dummy", "62b_remnant_flies_back");
@@ -59,6 +69,7 @@ final class SmokeStrawDoll {
         multi(mc, "c", "resonance", BACK, new int[]{3, 7, 9, 13, 20, 24, 30},
                 "64a_resonance_doll", "64b_resonance_hammer_down", "64c_resonance_strike", "64d_resonance_doll_glow",
                 "64e_resonance_cut_target", "64f_resonance_light_nail", "64g_resonance_title");
+        add(1, () -> log("SMOKE hand positions in the body frame {right, up, forward}: left " + StrawDollProps.debugHandL + " right " + StrawDollProps.debugHandR));
         add(10, () -> {
             if (hasRemnant(mc)) log("SMOKE FAIL the Remnant was not spent by Resonance");
             cmd("fill 20 -60 -3 20 -58 4 minecraft:air");
@@ -109,7 +120,8 @@ final class SmokeStrawDoll {
             int next = i + 1 < at.length ? at[i + 1] : 44;
             add(next - at[i], () -> {
                 shot(name);
-                if (CinematicDirector.active()) log("SMOKE " + name + " in cinematic " + CinematicDirector.data().id());
+                if (CinematicDirector.active()) log("SMOKE " + name + " in cinematic " + CinematicDirector.data().id()
+                        + " handL " + StrawDollProps.debugHandL + " handR " + StrawDollProps.debugHandR);
             });
         }
         add(2, () -> checkCast(expect, before[0]));

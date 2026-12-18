@@ -23,7 +23,7 @@
     "strike_forward": 0.85,
     "strike_right": 0.22,
     "strike_down": 0.2,
-    "nail_size": 1.0,
+    "nail_size": 1.2,
     "push": 0.12,
     "mark_life_t": 600,
     "max_marks": 24
