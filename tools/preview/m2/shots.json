@@ -1,5 +1,5 @@
 {
- "source": "main smoke-log, commit 4308846",
+ "source": "main 37649a4",
  "picks": [
   [
    "limitless",
@@ -105,7 +105,7 @@
    "straw_doll",
    "resonance",
    [
-    "64c_resonance_strike",
+    "64e_resonance_cut_target",
     "64f_resonance_light_nail"
    ]
   ],

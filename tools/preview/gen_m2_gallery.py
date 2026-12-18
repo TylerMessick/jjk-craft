@@ -38,7 +38,7 @@ PICKS = [
     ('straw_doll', 'nail_volley', 'Nail Volley', [('61a_volley_strike_angled', 'The hammer meets the tossed nails'),
                                                   ('62a_volley_into_dummy', 'A hit takes a Remnant')]),
     ('straw_doll', 'hairpin', 'Hairpin', [('63c_hairpin_burst', 'Every embedded nail bursts')]),
-    ('straw_doll', 'resonance', 'Resonance', [('64c_resonance_strike', 'Cinematic: the nail goes into the doll'),
+    ('straw_doll', 'resonance', 'Resonance', [('64e_resonance_cut_target', 'Cinematic: the nail goes into the doll'),
                                               ('64f_resonance_light_nail', 'Cut to the target: a nail of light')]),
     ('straw_doll', 'hammer_slam', 'Hammer Slam', [('65c_hammer_impact_angled', 'Impact, cast at an angle'),
                                                   ('65e_hammer_airborne_angled', 'Launched 4 blocks up')]),
