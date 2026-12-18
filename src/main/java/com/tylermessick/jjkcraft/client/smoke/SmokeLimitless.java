@@ -12,7 +12,7 @@ import static com.tylermessick.jjkcraft.client.smoke.SmokeDriver.*;
  * Geography (player base 20,-60,0): east is the shared dummy and stepped slope. Blue hold and Maximum Blue are cast at
  * angles off the axes (yaw 55 and 125) over open grass to the west, then Maximum Blue onto a dirt hill built west-south-west
  * (rising toward -X, cast obliquely). Hollow Purple goes north through a wall built here (FULL), then north-west at yaw
- * 145 into a stepped dirt ramp rising toward -Z (SHORT), then once more down the same tunnel with cinematics off for the
+ * 145 into a stepped dirt ramp rising toward -Z (SHORT), then twice more down the same tunnel with cinematics off for the
  * crossed-fingers hand sign seen from the front and in first person. What this section breaks is put back at its end.
  */
 final class SmokeLimitless {
@@ -263,20 +263,27 @@ final class SmokeLimitless {
         add(10, () -> shot("47l_purple_short_orbit"));
         add(12, () -> { expect("hollow_purple"); shot("47m_purple_short_wide"); });
         add(16, () -> shot("47n_purple_short_released"));
-        // the crossed-fingers sign (from hand_sign_t 25 to the launch at 34) seen from the front and in first person:
-        // cinematics off so the camera stays put; the third cast runs down the same tunnel
-        add(30, () -> {
-            ready();
-            cinematics("off");
-            place(mc, 14, -3, 145, 0, FRONT);
-        });
-        add(6, () -> face(mc, 145, 0));
-        // shots at cast ticks 28 and 30: the sign is up from 25, the 1.65 s white frame and the launch come at 33-34
-        add(3, () -> down("b"));
-        add(25, () -> up("b"));
-        add(2, () -> { shot("47o_purple_sign_front"); mc.options.setCameraType(FP); });
-        add(31, () -> shot("47p_purple_sign_first_person"));
-        add(2, () -> { expect("hollow_purple"); cinematics("full"); mc.options.setCameraType(BACK); });
+        // the crossed-fingers sign (up from hand_sign_t 25; the collision spray peaks at 28, the 1.65 s white frame and
+        // the launch come at 33-34) seen from the front (HUD hidden, so the title card does not cover the hands) and in
+        // first person, each from its own cast at cast tick 30 with cinematics off so the camera stays put; both run
+        // down the SHORT cast's tunnel
+        for (int k = 0; k < 2; k++) {
+            boolean front = k == 0;
+            add(30, () -> {
+                ready();
+                cinematics("off");
+                place(mc, 14, -3, 145, 0, front ? FRONT : FP);
+            });
+            add(6, () -> face(mc, 145, 0));
+            add(3, () -> down("b"));
+            add(26, () -> { up("b"); if (front) mc.options.hideGui = true; });
+            add(1, () -> {
+                shot(front ? "47o_purple_sign_front" : "47p_purple_sign_first_person");
+                mc.options.hideGui = false;
+            });
+            add(30, () -> { expect("hollow_purple"); cinematics("full"); });
+        }
+        add(2, () -> mc.options.setCameraType(BACK));
         add(4, () -> { mc.options.setCameraType(FP); cmd("jjk debug ce 60"); });
         add(6, () -> shot("48_techbar_cooldowns"));
         rejected(mc, "49_fizzle_on_cooldown", "b", "COOLDOWN");
