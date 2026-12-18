@@ -77,7 +77,7 @@ public final class ClientFx {
     public static void render(PoseStack pose, Camera cam, float partial) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
-        MultiBufferSource.BufferSource buf = mc.renderBuffers().bufferSource();
+        MultiBufferSource.BufferSource buf = own();
         Vec3 camPos = cam.getPosition();
         Matrix4f m = pose.last().pose();
         long now = now();
@@ -111,6 +111,20 @@ public final class ClientFx {
         buf.endBatch(RenderType.entityTranslucentEmissive(FLAME));
         buf.endBatch();
         FLASH_UNTIL.values().removeIf(t -> t < now - 20);
+    }
+
+    private static MultiBufferSource.BufferSource OWN;
+
+    /** Our own buffer source: each fx render type gets a fixed buffer, so glow and ink can be built interleaved. */
+    private static MultiBufferSource.BufferSource own() {
+        if (OWN == null) {
+            java.util.SequencedMap<RenderType, com.mojang.blaze3d.vertex.ByteBufferBuilder> fixed = new java.util.LinkedHashMap<>();
+            fixed.put(RenderType.lightning(), new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 18));
+            fixed.put(RenderType.debugQuads(), new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 18));
+            fixed.put(RenderType.entityTranslucentEmissive(FLAME), new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 18));
+            OWN = MultiBufferSource.immediateWithBuffers(fixed, new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 16));
+        }
+        return OWN;
     }
 
     // ---------------------------------------------------------------- Black Flash

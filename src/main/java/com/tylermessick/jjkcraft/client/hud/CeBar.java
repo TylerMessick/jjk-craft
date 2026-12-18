@@ -106,20 +106,21 @@ public final class CeBar implements LayeredDraw.Layer {
         }
 
         // grade seal: a small diamond left of the bar
-        int sx = x0 - 8, sy = y + 2;
-        for (int r = -4; r <= 4; r++) {
-            int half = 4 - Math.abs(r);
-            g.fill(sx - half, sy + r, sx + half + 1, sy + r + 1, argb(0.9f, r == -4 || r == 4 ? pal[3] : pal[1]));
+        int sx = x0 - 10, sy = y + 2;
+        for (int r = -6; r <= 6; r++) {
+            int half = 6 - Math.abs(r);
+            g.fill(sx - half, sy + r, sx + half + 1, sy + r + 1, argb(0.9f, Math.abs(r) >= 5 ? pal[3] : pal[1]));
         }
-        for (int r = -3; r <= 3; r++) {
-            int half = 3 - Math.abs(r);
+        for (int r = -5; r <= 5; r++) {
+            int half = 5 - Math.abs(r);
             g.fill(sx - half, sy + r, sx + half + 1, sy + r + 1, argb(0.95f, pal[0]));
         }
         String gl = switch (grade) { case 0 -> "4"; case 1 -> "3"; case 2 -> "2"; case 3 -> "S1"; case 4 -> "1"; default -> "S"; };
+        float gs = gl.length() == 1 ? 1f : 0.7f;
         g.pose().pushPose();
-        g.pose().translate(sx + 0.5f, sy - 1.5f, 0);
-        g.pose().scale(0.5f, 0.5f, 1f);
-        g.drawString(font, gl, -font.width(gl) / 2, 0, 0xFF000000 | pal[3], false);
+        g.pose().translate(sx + 0.5f, sy + 0.5f - 3.5f * gs, 0);
+        g.pose().scale(gs, gs, 1f);
+        g.drawString(font, gl, -(font.width(gl) - 1) / 2f, 0, 0xFF000000 | pal[3], false);
         g.pose().popPose();
 
         // exact number at the right end
