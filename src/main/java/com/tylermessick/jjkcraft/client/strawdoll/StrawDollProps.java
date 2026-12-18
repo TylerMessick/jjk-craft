@@ -229,7 +229,7 @@ public final class StrawDollProps extends PatchedLayer<LivingEntity, LivingEntit
 
     private void doll(LivingEntity e, MultiBufferSource buffers, int light, Painter p, Pal pal, int glow, float age, Vec3 handL, float yawDeg) {
         float pop = StrawDollKinds.ease(Mth.clamp(age / 2.5f, 0f, 1f));
-        float ds = 0.72f * pop;
+        float ds = 0.52f * pop;
         if (ds < 0.02f) return;
         PoseStack ps = new PoseStack();
         ps.translate(handL.x, handL.y, handL.z);
