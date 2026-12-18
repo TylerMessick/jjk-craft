@@ -270,14 +270,14 @@ def tunnel_maw():
 
     def walk(t):
         p = Pose()
-        L = 1.2
+        L = 0.45
         for k, b in enumerate(LEGS):
             ph = (0.5 if (k % 2) else 0) + (k // 2) * 0.15
             p.rot(b, -28 * S(t, L, ph)).pos(b, 0, 1.5 * max(0, C(t, L, ph)), 0)
         p.pos('body', 0, 0.8 * abs(S(t, L)), 0).rot('body', 0, 0, 2 * S(t, L))
         return p
-    A['walk'] = (walk, 1.2, True)
-    A['run'] = (lambda t: walk(t * 1.8), 1.2 / 1.8, True)
+    A['walk'] = (walk, 0.45, True)
+    A['run'] = (lambda t: walk(t * 1.8), 0.25, True)
 
     def spawn(t):
         p = Pose()
@@ -557,15 +557,15 @@ def crowd_of_hands():
 
     def walk(t):
         p = Pose()
-        L = 1.0
+        L = 0.35
         for k in range(4):
             ph = 0.5 * ((k + k // 2) % 2)
             p.rot(f'leg{k}', -30 * S(t, L, ph), 0, 0).rot(f'leg{k}_h', 30 * max(0, S(t, L, ph + 0.25)))
-        grasp(p, t, 1.0, 30)
+        grasp(p, t, 0.7, 30)
         p.pos('body', 0, 1.2 * abs(S(t, L)), 0).rot('body', 0, 0, 3 * S(t, L))
         return p
-    A['walk'] = (walk, 1.0, True)
-    A['run'] = (lambda t: walk(t * 1.6), 0.625, True)
+    A['walk'] = (walk, 0.7, True)
+    A['run'] = (lambda t: walk(t * 1.6), 0.4375, True)
 
     def spawn(t):
         p = Pose()
@@ -702,16 +702,16 @@ def kiln_father():
     A['idle'] = (idle, 6.0, True)
 
     def walk(t):
-        p = biped_walk(Pose(), t, 1.8, 20, 26, 14, 1.6, sway=4)
-        p.rot('chest', 0, 0, 3 * S(t, 1.8))
+        p = biped_walk(Pose(), t, 0.6, 20, 26, 14, 1.6, sway=4)
+        p.rot('chest', 0, 0, 3 * S(t, 0.6))
         return p
-    A['walk'] = (walk, 1.8, True)
+    A['walk'] = (walk, 0.6, True)
 
     def run(t):
-        p = biped_walk(Pose(), t, 1.0, 30, 40, 26, 2.4, sway=6)
+        p = biped_walk(Pose(), t, 0.55, 30, 40, 26, 2.4, sway=6)
         p.rot('chest', 14)
         return p
-    A['run'] = (run, 1.0, True)
+    A['run'] = (run, 0.55, True)
 
     def spawn(t):
         p = Pose()

@@ -112,18 +112,18 @@ def smile_curse():
     A['idle'] = (idle, 6.4, True)
 
     def walk(t):
-        p = biped_walk(Pose(), t, 1.6, 22, 34, 10, 0.9, shins=('shin_l', 'shin_r'), arms=('arm_l', 'arm_r'))
-        p.rot('head', 0, 0, 4 * S(t, 1.6))
+        p = biped_walk(Pose(), t, 0.55, 22, 34, 10, 0.9, shins=('shin_l', 'shin_r'), arms=('arm_l', 'arm_r'))
+        p.rot('head', 0, 0, 4 * S(t, 0.55))
         return p
-    A['walk'] = (walk, 1.6, True)
+    A['walk'] = (walk, 0.55, True)
 
     def run(t):
-        p = biped_walk(Pose(), t, 0.8, 34, 50, 6, 1.4)
+        p = biped_walk(Pose(), t, 0.5, 34, 50, 6, 1.4)
         p.rot('chest', 16).rot('head', -14)
         p.rot('arm_l', 25).rot('arm_r', 25)                                      # arms trail back
         p.rot('jaw', 14)
         return p
-    A['run'] = (run, 0.8, True)
+    A['run'] = (run, 0.5, True)
 
     def spawn(t):
         p = Pose()
@@ -427,7 +427,7 @@ def rail_centipede():
 
     def walk(t):
         p = Pose()
-        legs(p, t, 0.6, 18, 18)
+        legs(p, t, 0.3, 18, 18)
         undulate(p, t, 1.2, 8)
         p.pos('body', 0, 0.4 * S(t, 0.3), 0)
         return p
@@ -436,7 +436,7 @@ def rail_centipede():
     def run(t):
         # the charge: head down, legs a blur, the train straightened behind it
         p = Pose()
-        legs(p, t, 0.25, 26, 22)
+        legs(p, t, 0.125, 26, 22)
         undulate(p, t, 0.5, 2)
         p.rot('head', 8).rot('jaw', 25)
         p.pos('body', 0, 0.6 * S(t, 0.125), 0)
@@ -455,7 +455,7 @@ def rail_centipede():
         # telegraph before the charge: the front cars rear up, lamp swinging onto the target, then crash down
         p = Pose()
         u = track(t, [(0, 0), (0.6, 1, 'out'), (1.0, 1), (1.2, 0, 'in')])
-        p.rot('head', -35 * u).rot('seg0', -15 * u).rot('seg1', 10 * u)
+        p.rot('head', -35 * u).rot('seg0', 28 * u).rot('seg1', 7 * u)
         p.rot('jaw', 30 * u)
         legs(p, t, 0.3, 14 * u, 25 * u)
         return p
@@ -465,7 +465,7 @@ def rail_centipede():
         p = Pose()
         p.rot('head', track(t, [(0, 0), (0.3, -30, 'out'), (0.45, 18, 'in'), (0.9, 0, 'io')]))
         p.rot('jaw', track(t, [(0, 0), (0.3, 45, 'out'), (0.45, 0, 'in'), (0.9, 6)]))
-        p.rot('seg0', track(t, [(0, 0), (0.3, -12), (0.45, 6, 'in'), (0.9, 0)]))
+        p.rot('seg0', track(t, [(0, 0), (0.3, 30), (0.45, -18, 'in'), (0.9, 0)]))
         return p
     A['attack_bite'] = (bite, 0.9, False, 0.45)
 
@@ -744,7 +744,7 @@ def doll_choir():
 
     def walk(t):
         p = Pose()
-        L = 0.5
+        L = 0.25
         for k in range(6):
             ph = 0.5 * (k % 2) + 0.1 * (k // 2)
             p.rot(f'leg{k}', -30 * S(t, L, ph))
@@ -752,8 +752,8 @@ def doll_choir():
         for k in range(len(HEADS)):
             p.rot(f'h{k}', 0, 0, 6 * S(t, L, k * 0.2))
         return p
-    A['walk'] = (walk, 1.0, True)
-    A['run'] = (lambda t: walk(t * 2), 0.5, True)
+    A['walk'] = (walk, 0.5, True)
+    A['run'] = (lambda t: walk(t * 2), 0.25, True)
 
     def spawn(t):
         p = Pose()
@@ -884,18 +884,18 @@ def fog_tailor():
     A['idle'] = (idle, 4.8, True)
 
     def walk(t):
-        p = biped_walk(Pose(), t, 1.4, 26, 36, 0, 1.0, arms=(None, None))
+        p = biped_walk(Pose(), t, 0.65, 26, 36, 0, 1.0, arms=(None, None))
         p.rot('arm_l', -20).rot('arm_r', -20)
-        snip(p, t, 0.7, 10, 'l')
+        snip(p, t, 0.65, 10, 'l')
         p.rot('body', 0, 0, 0)
         return p
-    A['walk'] = (walk, 1.4, True)
+    A['walk'] = (walk, 0.65, True)
 
     def run(t):
-        p = biped_walk(Pose(), t, 0.7, 34, 50, 0, 1.4, arms=(None, None))
+        p = biped_walk(Pose(), t, 0.55, 34, 50, 0, 1.4, arms=(None, None))
         p.rot('chest', 18).rot('arm_l', 35).rot('arm_r', 35)
         return p
-    A['run'] = (run, 0.7, True)
+    A['run'] = (run, 0.55, True)
 
     def spawn(t):
         p = Pose()

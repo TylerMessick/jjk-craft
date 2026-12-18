@@ -145,8 +145,10 @@ public abstract class HighCurse implements CurseBehavior {
     public float hurt(CurseEntity e, DamageSource src, float amount) {
         amount = defend(e, src, amount);
         if (special() && s(e).getInt("phase") == 1 && e.getHealth() - amount <= e.getMaxHealth() * 0.5f) {
-            // the turn at half health: survive the blow at exactly half, then the phase clip and its burst
-            amount = Math.max(0, e.getHealth() - e.getMaxHealth() * 0.5f);
+            // the turn at half health: the blow that crosses it stops at exactly half (the turn absorbs the rest),
+            // then the phase clip and its burst
+            e.setHealth(e.getMaxHealth() * 0.5f);
+            amount = 0;
             s(e).putInt("phase", 2);
             s(e).putLong("phaseShield", e.level().getGameTime() + 34);
             force(e, "phase");

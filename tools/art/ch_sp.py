@@ -315,16 +315,16 @@ def night_parade_herald():
 
     def walk(t):
         # a slow processional step: each foot lifts high on its clog and sets down with a pause
-        p = biped_walk(Pose(), t, 2.2, 16, 40, 0, 0.6, legs=('leg_l', 'leg_r'), shins=(None, None), arms=(None, None))
-        p.rot('lantern', 4 * S(t, 2.2, 0.1)).rot('banner', 8 * S(t, 2.2, 0.3)).rot('pole', 4 * S(t, 2.2))
+        p = biped_walk(Pose(), t, 0.45, 28, 40, 0, 0.6, legs=('leg_l', 'leg_r'), shins=(None, None), arms=(None, None))
+        p.rot('lantern', 4 * S(t, 0.9, 0.1)).rot('banner', 8 * S(t, 0.9, 0.3)).rot('pole', 4 * S(t, 0.9))
         return p
-    A['walk'] = (walk, 2.2, True)
+    A['walk'] = (walk, 0.9, True)
 
     def run(t):
-        p = biped_walk(Pose(), t, 1.0, 28, 50, 0, 1.2, legs=('leg_l', 'leg_r'), shins=(None, None), arms=(None, None))
+        p = biped_walk(Pose(), t, 0.4, 40, 50, 0, 1.2, legs=('leg_l', 'leg_r'), shins=(None, None), arms=(None, None))
         p.rot('chest', 14).rot('neck0', 20).rot('lantern', -20).rot('banner', 25)
         return p
-    A['run'] = (run, 1.0, True)
+    A['run'] = (run, 0.4, True)
 
     def spawn(t):
         p = Pose()
@@ -487,16 +487,16 @@ def shibuya_conductor():
     A['idle'] = (idle, 8.0, True)
 
     def walk(t):
-        p = biped_walk(Pose(), t, 1.4, 22, 32, 0, 0.9, arms=('arm_l', None))
-        p.rot('arm_r', -12).rot('lamp', 14 * S(t, 1.4))
+        p = biped_walk(Pose(), t, 0.55, 22, 32, 0, 0.9, arms=('arm_l', None))
+        p.rot('arm_r', -12).rot('lamp', 14 * S(t, 0.55))
         return p
-    A['walk'] = (walk, 1.4, True)
+    A['walk'] = (walk, 0.55, True)
 
     def run(t):
-        p = biped_walk(Pose(), t, 0.7, 34, 55, 25, 1.6)
+        p = biped_walk(Pose(), t, 0.5, 34, 55, 25, 1.6)
         p.rot('chest', 16).rot('lamp', 30)
         return p
-    A['run'] = (run, 0.7, True)
+    A['run'] = (run, 0.5, True)
 
     def spawn(t):
         p = Pose()
@@ -803,17 +803,17 @@ def wanderer_of_ruin():
 
     def walk(t):
         # a heavy plod: the staff plants with the right foot, the ruin sways a beat behind
-        p = biped_walk(Pose(), t, 2.0, 18, 28, 8, 1.2, sway=4)
-        p.rot('fore_r', 0).rot('staff', -10 * S(t, 2.0))
-        p.rot('ruin', 3 * S(t, 2.0, 0.15), 0, 4 * S(t, 2.0, 0.3))
+        p = biped_walk(Pose(), t, 0.45, 26, 34, 8, 1.2, sway=4)
+        p.rot('fore_r', 0).rot('staff', -10 * S(t, 0.45))
+        p.rot('ruin', 3 * S(t, 0.45, 0.15), 0, 4 * S(t, 0.9, 0.3))
         return p
-    A['walk'] = (walk, 2.0, True)
+    A['walk'] = (walk, 0.9, True)
 
     def run(t):
-        p = biped_walk(Pose(), t, 0.9, 30, 45, 20, 2.0, sway=6)
-        p.rot('chest', 10).rot('ruin', 6 * S(t, 0.9, 0.2), 0, 6 * S(t, 0.9, 0.35))
+        p = biped_walk(Pose(), t, 0.4, 36, 45, 20, 2.0, sway=6)
+        p.rot('chest', 10).rot('ruin', 6 * S(t, 0.4, 0.2), 0, 6 * S(t, 0.8, 0.35))
         return p
-    A['run'] = (run, 0.9, True)
+    A['run'] = (run, 0.8, True)
 
     def spawn(t):
         p = Pose()
