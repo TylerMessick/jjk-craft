@@ -217,7 +217,7 @@ for (const i of [-1, 0, 1]) SLOTS.push({crown: i});
 for (let c = 0; c < 5; c++) SLOTS.push({sheet: c});
 for (const slot of SLOTS) for (const add of [false, true]) {
   const tex = flameTex.clone(); tex.needsUpdate = true; tex.repeat.set(1 / 8, 1);
-  const m = new T.Sprite(new T.SpriteMaterial({map: tex, transparent: true, depthWrite: false, blending: add ? T.AdditiveBlending : T.NormalBlending, color: add ? 0x598cff : 0xffffff}));
+  const m = new T.Sprite(new T.SpriteMaterial({map: tex, transparent: true, depthWrite: false, blending: add ? T.AdditiveBlending : T.NormalBlending, color: add ? 0x2e5cff : 0xffffff}));
   m.center.set(0.5, 0); m.userData = {slot, add, tex}; scene.add(m); auraSprites.push(m);
 }
 function halfW(y) { return y < 0.40 ? 0.24 : y < 0.48 ? 0.24 + (y - 0.40) / 0.08 * 0.16 : y < 0.72 ? 0.40 : y < 0.78 ? 0.40 - (y - 0.72) / 0.06 * 0.13 : 0.27; }
@@ -237,18 +237,18 @@ function aura(time, on) {
       const c = slot.sheet, u = (c + 0.5) / 5 * 2 - 1, away = V(view.x, 0, view.z).normalize().multiplyScalar(0.32);
       const shw = silh(0.6, side) * sc + 0.2, wob = 0.92 + 0.08 * Math.sin(time * 0.45 + c * 1.7);
       at = player.position.clone().add(away).add(side.clone().multiplyScalar(u * shw)).add(V(0, -0.05, 0));
-      w = shw * 2 / 5 * 1.8; th = (H + 0.6) * (1 - 0.12 * Math.abs(u)) * wob; a = add ? 0.85 : 0.75; rot = 0;
+      w = shw * 2 / 5 * 1.8; th = (H + 0.6) * (1 - 0.12 * Math.abs(u)) * wob; a = add ? 0.55 : 0.75; rot = 0;
       frame = ((Math.floor(time * 0.55) + c * 3) % 8 + 8) % 8;
     } else if (slot.crown !== undefined) {
       const i = slot.crown, flick = 0.85 + 0.15 * Math.sin(time * 0.9 + i * 2.1);
       at = player.position.clone().add(side.clone().multiplyScalar(i * 0.14 * sc)).add(V(0, H * 0.97, 0));
-      w = 0.32 * sc; th = (i === 0 ? 0.62 : 0.48) * sc * flick; a = add ? 0.75 : 0.8; rot = -0.25 * i;
+      w = 0.32 * sc; th = (i === 0 ? 0.62 : 0.48) * sc * flick; a = add ? 0.6 : 0.8; rot = -0.25 * i;
       frame = ((Math.floor(time * 0.6) + i * 5 + 2) % 8 + 8) % 8;
     } else {
       const {sgn, i} = slot, phase = (time * 0.035 + i / 11) % 1, y = phase * 0.92, hw = silh(y, side) * sc;
       at = player.position.clone().add(side.clone().multiplyScalar(sgn * (hw + 0.06))).add(V(0, y * H - 0.05, 0));
       const fade = Math.min(1, phase / 0.12) * Math.min(1, (1 - phase) / 0.25);
-      w = 0.42 * sc; th = 0.75 * sc * (0.85 + 0.3 * fade); a = (add ? 0.8 : 0.85) * fade; rot = -0.38 * sgn;
+      w = 0.42 * sc; th = 0.75 * sc * (0.85 + 0.3 * fade); a = (add ? 0.6 : 0.85) * fade; rot = -0.38 * sgn;
       frame = ((Math.floor(time * 0.6) + i * 3 + (sgn > 0 ? 4 : 0)) % 8 + 8) % 8;
     }
     s.position.copy(at); s.scale.set(w, th, 1); s.material.opacity = a; s.material.rotation = rot;

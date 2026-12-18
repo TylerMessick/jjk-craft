@@ -259,7 +259,7 @@ public final class ClientFx {
             int frame = Math.floorMod((int) (time * 0.55f) + c * 3, FLAME_FRAMES);
             billboard(body, m, camPos, at, left, up, w, th, frame, 0.75f);
             rimTint();
-            billboard(rim, m, camPos, at, left, up, w, th, frame, 0.85f);
+            billboard(rim, m, camPos, at, left, up, w, th, frame, 0.55f);
             noTint();
         }
         int per = 11;
@@ -277,7 +277,7 @@ public final class ClientFx {
                 int frame = Math.floorMod((int) (time * 0.6f) + i * 3 + (sgn > 0 ? 4 : 0), FLAME_FRAMES);
                 billboard(body, m, camPos, at, left, tilt, w, th, frame, 0.85f * fade);
                 rimTint();
-                billboard(rim, m, camPos, at, left, tilt, w, th, frame, 0.8f * fade);
+                billboard(rim, m, camPos, at, left, tilt, w, th, frame, 0.6f * fade);
                 noTint();
             }
         }
@@ -290,7 +290,7 @@ public final class ClientFx {
             float w = 0.32f * s, th = (i == 0 ? 0.62f : 0.48f) * s * flick;
             billboard(body, m, camPos, at, left, tilt, w, th, frame, 0.8f);
             rimTint();
-            billboard(rim, m, camPos, at, left, tilt, w, th, frame, 0.75f);
+            billboard(rim, m, camPos, at, left, tilt, w, th, frame, 0.6f);
             noTint();
         }
     }
@@ -396,7 +396,7 @@ public final class ClientFx {
     private static float tintR = 1, tintG = 1, tintB = 1;
 
     /** The additive rim pass is tinted toward the technique's blue so it glows without washing to white. */
-    private static void rimTint() { tintR = 0.35f; tintG = 0.55f; tintB = 1f; }
+    private static void rimTint() { tintR = 0.18f; tintG = 0.36f; tintB = 1f; }
 
     private static void noTint() { tintR = tintG = tintB = 1f; }
 
