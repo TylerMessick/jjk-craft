@@ -14,7 +14,8 @@
     "entity": "jjkcraft:toad",
     "range": 14,
     "bind_t": 40,
-    "pull_strength": 1.2
+    "pull_strength": 1.2,
+    "hp": 24
   },
   "tags": [
     "summon",

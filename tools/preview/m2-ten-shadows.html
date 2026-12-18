@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jujutsu Craft M2: Ten Shadows</title>
+<meta name="claude:search" content="A 3D preview of the Ten Shadows technique in a Jujutsu Kaisen inspired Minecraft mod: Divine Dogs, Totality, Nue, Toad, Max Elephant, Rabbit Escape and Shadow Travel, with shikigami rising out of liquid shadow pools. Scrub each move's timeline, turn the cast to an angle or onto a slope, and compare with in-game screenshots.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0b12;--ink:#ecebf2;--dim:#a29fb3;--acc:#7a5ad0;--line:#2a2638}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1{font-weight:300;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 8px}
+h2{font-weight:500;font-size:22px;margin:40px 0 12px}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 64px}
+p{max-width:72ch;color:var(--dim);margin:0 0 12px}
+#stage{position:relative;width:100%;aspect-ratio:16/9;max-height:72vh;background:#000;border-radius:6px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:500 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:#15131d;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#scrub{width:100%;accent-color:var(--acc);height:44px}
+#tick{font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px;align-self:center}
+.sw{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 0}
+.sw div{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
+.sw i{display:block;width:28px;height:28px;border-radius:4px;border:1px solid #fff3}
+.beats{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.beats li{display:grid;grid-template-columns:6.5em 1fr;gap:12px;border-top:1px solid var(--line);padding:8px 0}
+.beats b{color:#b9a3ff;font-weight:500;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+figure{margin:0}figure img{width:100%;border-radius:6px;display:block}
+figcaption{font-size:14px;color:var(--dim);margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Ten Shadows</h1>
+<p>Milestone 2 of Jujutsu Craft: Megumi's technique, without Mahoraga. Every shikigami comes out of the caster's own shadow: the ink runs along the ground from the caster's feet, spreads into an uneven pool at the summon spot, and the creature rises out of it with ink clinging to it. This preview replays each move with the mod's real models, clips, timings and effect shapes.</p>
+<div id="stage"><canvas id="c"></canvas></div>
+<input id="scrub" type="range" min="0" max="80" step="0.05" value="0" aria-label="Timeline in ticks">
+<div class="bar" id="moves" role="group" aria-label="Move"></div>
+<div class="bar">
+  <button id="play" aria-pressed="true">Pause</button>
+  <button id="angled" aria-pressed="false">Angled cast</button>
+  <button id="slope" aria-pressed="false">On a slope</button>
+  <button id="night" aria-pressed="false">Night</button>
+  <span id="tick"></span>
+</div>
+<div class="sw" id="swatches"></div>
+<h2 id="mname">Beats</h2>
+<ul class="beats" id="beats"></ul>
+<h2>In game (CI smoke run)</h2>
+<div class="grid" id="shots"></div>
+</main>
+<script>window.SHOTS = [];</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+{
+const T = THREE, cv = document.getElementById('c');
+const R = new T.WebGLRenderer({canvas: cv, antialias: true});
+R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const scene = new T.Scene();
+const cam = new T.PerspectiveCamera(55, 16 / 9, 0.05, 120);
+const hemi = new T.HemisphereLight(0xdfe8ff, 0x4a4030, 0.85); scene.add(hemi);
+const sun = new T.DirectionalLight(0xffffff, 0.75); sun.position.set(4, 9, -3); scene.add(sun);
+const DIR = 'm2-ten-shadows/';
+const load = window.__load || {
+  json: url => fetch(url).then(r => r.json()),
+  tex: url => new Promise(res => new T.TextureLoader().load(url, res)),
+};
+
+// ======================================================================= palette (ten_shadows.json) and water
+const PAL = {dark: 0x0B0B12, mid: 0x2A2140, light: 0xD9D4F0, accent: 0x5E3FA8};
+const WATER = {deep: 0x1D4F92, mid: 0x3B7FD0, foam: 0xE4F1FF, spray: 0xBFDCFF};
+const TONGUE = {flesh: 0xA4426F, dark: 0x5C1F42, wet: 0xF2B3D0};
+{
+  const sw = document.getElementById('swatches');
+  [['Ink', PAL.dark], ['Mid', PAL.mid], ['Rim violet', PAL.accent], ['Highlight', PAL.light], ['Water', WATER.mid], ['Foam', WATER.foam], ['Tongue', TONGUE.flesh]]
+    .forEach(([n, c]) => { const d = document.createElement('div'); d.innerHTML = '<i style="background:#' + c.toString(16).padStart(6, '0') + '"></i>' + n; sw.appendChild(d); });
+}
+
+// ======================================================================= small vector (mirrors Vec3)
+class V3 {
+  constructor(x, y, z) { this.x = x; this.y = y; this.z = z; }
+  add(o) { return new V3(this.x + o.x, this.y + o.y, this.z + o.z); }
+  sub(o) { return new V3(this.x - o.x, this.y - o.y, this.z - o.z); }
+  scale(k) { return new V3(this.x * k, this.y * k, this.z * k); }
+  dot(o) { return this.x * o.x + this.y * o.y + this.z * o.z; }
+  cross(o) { return new V3(this.y * o.z - this.z * o.y, this.z * o.x - this.x * o.z, this.x * o.y - this.y * o.x); }
+  len() { return Math.hypot(this.x, this.y, this.z); }
+  norm() { const l = this.len(); return l < 1e-9 ? new V3(0, 0, 0) : this.scale(1 / l); }
+}
+const v3 = (x, y, z) => new V3(x, y, z), ZERO = v3(0, 0, 0);
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const lerpC = (a, b, t) => { t = clamp(t, 0, 1); const ch = s => Math.round(lerp((a >> s) & 255, (b >> s) & 255, t)); return (ch(16) << 16) | (ch(8) << 8) | ch(0); };
+const argb = (a, rgb) => ((Math.round(clamp(a, 0, 1) * 255) << 24) | (rgb & 0xFFFFFF)) >>> 0;
+/** Deterministic 0..1 from two ints (FxMath.hash in Java). */
+function hash(a, b) {
+  let n = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263)) | 0;
+  n = Math.imul(n ^ (n >>> 13), 1274126177);
+  return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+}
+
+// ======================================================================= terrain (blocks) and ground sampling
+let SLOPE = false;
+function blockH(bx, bz) { return SLOPE ? clamp(Math.floor((bz - 3) / 2), 0, 4) + (bz >= 3 ? 0 : 0) : 0; }
+function groundY(x, z) { return blockH(Math.floor(x), Math.floor(z)); }
+const terrain = new T.Group(); scene.add(terrain);
+const grassTop = [0x5d8f45, 0x67994d, 0x5a8a42, 0x6fa152], dirt = new T.MeshLambertMaterial({color: 0x7a5636}), brick = new T.MeshLambertMaterial({color: 0x7d7d84});
+function buildTerrain() {
+  terrain.clear();
+  const box = new T.BoxGeometry(1, 1, 1);
+  for (let x = -14; x <= 14; x++) for (let z = -12; z <= 16; z++) {
+    const h = blockH(x, z), k = Math.floor(hash(x, z) * 4);
+    const top = new T.MeshLambertMaterial({color: h > 0 ? 0x8a8a92 : grassTop[k]});
+    for (let y = -1; y < h; y++) {
+      const m = new T.Mesh(box, y === h - 1 ? [h > 0 ? brick : dirt, h > 0 ? brick : dirt, top, dirt, h > 0 ? brick : dirt, h > 0 ? brick : dirt] : (h > 0 ? brick : dirt));
+      m.position.set(x + 0.5, y + 0.5, z + 0.5); terrain.add(m);
+    }
+  }
+}
+
+// ======================================================================= FX canvas (mirrors client/spell/FxCanvas)
+const L = {GLOW: 0, INK: 1, HOT: 2};
+const fxMats = [
+  new T.MeshBasicMaterial({vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide}),
+  new T.MeshBasicMaterial({vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide}),
+  new T.MeshBasicMaterial({vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending}),
+];
+const fxRoot = new T.Group(); scene.add(fxRoot);
+let batches = [];
+function batch(l) {
+  let b = batches[batches.length - 1];
+  if (!b || b.l !== l) { b = {l, p: [], c: []}; batches.push(b); }
+  return b;
+}
+const HOT_MAX = 0.82, HOT_MAX_A = 0.8;
+class Canvas {
+  constructor(fx, camPos) {
+    this.fx = fx; this.world = fx.pos; this.age = fx.age; this.pal = PAL;
+    this.cam = camPos.sub(fx.pos);
+    const y = fx.yaw * Math.PI / 180, pt = (fx.pitch || 0) * Math.PI / 180;
+    this.right = v3(Math.cos(y), 0, -Math.sin(y));
+    this.up = v3(Math.sin(y) * Math.sin(pt), Math.cos(pt), Math.cos(y) * Math.sin(pt));
+    this.fwd = v3(Math.sin(y) * Math.cos(pt), -Math.sin(pt), Math.cos(y) * Math.cos(pt));
+    const cd = camPos.sub(fx.pos).norm();
+    this.camLeft = v3(0, 1, 0).cross(cd).norm(); this.camUp = cd.cross(this.camLeft).norm();
+  }
+  size() { return this.fx.size; } len() { return this.fx.len; } style() { return this.fx.style; }
+  progress() { return this.fx.life <= 0 ? 0 : clamp(this.age / this.fx.life, 0, 1); }
+  fade() { const i = clamp(this.age / 3, 0, 1), o = this.fx.life <= 0 ? 1 : clamp((this.fx.life - this.age) / 5, 0, 1); return i * o; }
+  local(x, y, z) { return this.right.scale(x).add(this.up.scale(y)).add(this.fwd.scale(z)); }
+  groundDy(off) { return groundY(this.world.x + off.x, this.world.z + off.z) - this.world.y; }
+  onGround(off, lift) { return v3(off.x, this.groundDy(off) + lift, off.z); }
+  quad(l, a, b, c, d, col) {
+    let al = ((col >>> 24) & 255) / 255, r = ((col >> 16) & 255) / 255, g = ((col >> 8) & 255) / 255, bl = (col & 255) / 255;
+    if (l === L.HOT) { const mx = Math.max(r, g, bl); if (mx > HOT_MAX) { const k = HOT_MAX / mx; r *= k; g *= k; bl *= k; } al = Math.min(al, HOT_MAX_A); }
+    if (al <= 0.003) return;
+    const B = batch(l), W = this.world;
+    for (const [p, q] of [[a, 0], [b, 0], [c, 0], [a, 0], [c, 0], [d, 0]]) { B.p.push(W.x + p.x, W.y + p.y, W.z + p.z); B.c.push(r, g, bl, al); }
+  }
+  quad4(l, a, b, c, d, ca, cb, cc, cd) { // per-vertex colours (Java: FxCanvas has no such call; used only in preview helpers)
+    this.quad(l, a, b, c, d, ca);
+  }
+  billboard(l, at, half, roll, col) {
+    const cr = Math.cos(roll * Math.PI / 180), sr = Math.sin(roll * Math.PI / 180);
+    const A = this.camLeft.scale(cr).add(this.camUp.scale(sr)).scale(half), Bv = this.camUp.scale(cr).sub(this.camLeft.scale(sr)).scale(half);
+    this.quad(l, at.sub(A).sub(Bv), at.add(A).sub(Bv), at.add(A).add(Bv), at.sub(A).add(Bv), col);
+  }
+  ribbon(l, a, b, wa, wb, ca, cb) {
+    if (wb === undefined) { wb = wa; ca = cb = undefined; }
+    const dir = b.sub(a), mid = a.add(b).scale(0.5);
+    let side = dir.cross(this.cam.sub(mid)); if (side.len() < 1e-6) return; side = side.norm();
+    const sa = side.scale(wa / 2), sb = side.scale(wb / 2);
+    const col = ca === undefined ? arguments[4] : ca;
+    if (ca === undefined || ca === cb) { this.quad(l, a.sub(sa), a.add(sa), b.add(sb), b.sub(sb), ca === undefined ? arguments[4] : ca); return; }
+    // gradient: split into two halves (FxCanvas.ribbon blends per vertex; close enough for the preview)
+    const m = a.add(b).scale(0.5), sm = side.scale((wa + wb) / 4);
+    const mc = (((((ca >>> 24) + (cb >>> 24)) >> 1) << 24) | lerpC(ca & 0xFFFFFF, cb & 0xFFFFFF, 0.5)) >>> 0;
+    this.quad(l, a.sub(sa), a.add(sa), m.add(sm), m.sub(sm), ca);
+    this.quad(l, m.sub(sm), m.add(sm), b.add(sb), b.sub(sb), mc);
+  }
+}
+
+// ======================================================================= the Ten Shadows draw functions
+// Each mirrors a Java draw in client/spell/tenshadows (TsDraw.java): same constants, same order of layers.
+
+/** Pool outline radius multiplier at angle th: lobes, slow liquid wobble, creeping fingers. */
+function blob(th, seed, age, grow, stretchAng, stretch) {
+  const p1 = hash(seed, 1) * 6.283, p2 = hash(seed, 2) * 6.283, p3 = hash(seed, 3) * 6.283, p4 = hash(seed, 4) * 6.283;
+  let m = 1 + 0.15 * Math.sin(3 * th + p1 + age * 0.035) + 0.09 * Math.sin(5 * th + p2 - age * 0.05) + 0.045 * Math.sin(9 * th + p3 + age * 0.08);
+  for (let k = 0; k < 5; k++) {
+    const a = p4 + k * 1.2566 + 0.5 * (hash(seed, 10 + k) - 0.5);
+    let d = Math.abs(((th - a) % 6.2832 + 9.4248) % 6.2832 - 3.1416);
+    const w = 0.15 + 0.09 * hash(seed, 20 + k), len = (0.12 + 0.22 * hash(seed, 30 + k)) * grow;
+    m += len * Math.exp(-(d / w) * (d / w));
+  }
+  const c = Math.cos(th - stretchAng);
+  return m * (1 + stretch * c * c);
+}
+
+/** One irregular ink blob: rim glow pass or ink pass, rings hugging the ground. */
+function blobShape(c, ctr, r, seed, grow, stretchAng, stretch, pass, alpha, segs) {
+  const rings = pass === 'rim' ? [[0.97, 1.1, argb(0.42 * alpha, PAL.accent)], [1.1, 1.22, argb(0.1 * alpha, PAL.accent)]]
+    : [[0, 0.55, argb(0.97 * alpha, 0x050409)], [0.55, 0.86, argb(0.96 * alpha, 0x06050B)], [0.86, 1.0, argb(0.92 * alpha, PAL.dark)], [1.0, 1.06, argb(0.45 * alpha, PAL.dark)]];
+  const lift = pass === 'rim' ? 0.018 : 0.028;
+  const pt = (i, f) => {
+    const th = i / segs * 6.2832, m = blob(th, seed, c.age, grow, stretchAng, stretch) * r * f;
+    return c.onGround(ctr.add(v3(Math.cos(th) * m, 0, Math.sin(th) * m)), lift);
+  };
+  for (const [f0, f1, col] of rings) for (let i = 0; i < segs; i++) {
+    c.quad(pass === 'rim' ? L.GLOW : L.INK, pt(i, f0), pt(i + 1, f0), pt(i + 1, f1), pt(i, f1), col);
+  }
+}
+
+/** ts_pool: liquid shadow that runs out of the caster's shadow (target) and spreads at the shape. */
+function drawPool(c) {
+  const R = c.size(), seed = c.style(), a = c.age, life = c.fx.life;
+  const open = smooth((a - 2) / 8) * (1 + 0.05 * Math.sin(clamp((a - 2) / 8, 0, 1) * Math.PI));
+  const close = smooth((life - a) / 12);
+  const r = R * open * (0.35 + 0.65 * close), alpha = clamp(a / 2, 0, 1) * clamp((life - a) / 6, 0, 1) * (0.55 + 0.45 * close);
+  const dirAng = Math.atan2(c.fwd.z, c.fwd.x);
+  const grow = smooth((a - 4) / 10);
+  // the stream from the caster's feet
+  const blobs = [];
+  const tgt = c.fx.target ? c.fx.target.sub(c.world) : null;
+  if (tgt) {
+    const flat = v3(-tgt.x, 0, -tgt.z), D = flat.len();
+    const flow = clamp(a / 5, 0, 1), retract = clamp((a - life * 0.5) / (life * 0.35), 0, 1);
+    blobs.push([tgt, 0.62 * (1 - retract) * smooth(a / 3), seed + 7, 0.5]);
+    const n = Math.max(1, Math.ceil(D / 0.42));
+    for (let i = 1; i < n; i++) {
+      const s = i / n;
+      if (s * D > D - r * 0.6) break;
+      if (flow < s || retract > s) continue;
+      const wob = 0.82 + 0.3 * hash(seed, 50 + i);
+      const p = tgt.add(flat.scale(s)).add(v3(-flat.z, 0, flat.x).norm().scale(0.12 * Math.sin(i * 1.7 + seed)));
+      blobs.push([p, lerp(0.38, 0.62, s) * wob * smooth((flow - s) * 6), seed + 100 + i, 0]);
+    }
+  }
+  blobs.push([ZERO, r, seed, 0.14]);
+  for (const [p, br, sd, st] of blobs) if (br > 0.02) blobShape(c, p, br, sd, p === ZERO ? grow : 0.4, dirAng, st, 'rim', alpha, p === ZERO ? 56 : 16);
+  for (const [p, br, sd, st] of blobs) if (br > 0.02) blobShape(c, p, br, sd, p === ZERO ? grow : 0.4, dirAng, st, 'ink', alpha, p === ZERO ? 56 : 16);
+  // liquid sheen: a few short highlight strokes drifting on the surface, and one ripple that follows the outline
+  if (r > 0.2) {
+    for (let k = 0; k < 3; k++) {
+      const a0 = hash(seed, 60 + k) * 6.283 + a * 0.02 * (k % 2 ? 1 : -1), span = 0.5 + 0.5 * hash(seed, 70 + k), f = 0.45 + 0.3 * hash(seed, 80 + k);
+      let prev = null;
+      for (let j = 0; j <= 6; j++) {
+        const th = a0 + span * j / 6, m = blob(th, seed, a, grow, dirAng, 0.14) * r * f;
+        const q = c.onGround(v3(Math.cos(th) * m, 0, Math.sin(th) * m), 0.04);
+        if (prev) c.ribbon(L.HOT, prev, q, 0.05, 0.05, argb(0.18 * alpha * Math.sin(j / 6 * Math.PI + 0.3), PAL.light), argb(0.18 * alpha * Math.sin(j / 6 * Math.PI + 0.3), PAL.light));
+        prev = q;
+      }
+    }
+    const rp = clamp((a - 5) / 10, 0, 1);
+    if (rp > 0 && rp < 1) {
+      const f = 0.25 + 0.75 * rp, ra = (1 - rp) * 0.45 * alpha;
+      let prev = null;
+      for (let j = 0; j <= 40; j++) {
+        const th = j / 40 * 6.2832, m = blob(th, seed, a, grow, dirAng, 0.14) * r * f;
+        const q = c.onGround(v3(Math.cos(th) * m, 0, Math.sin(th) * m), 0.045);
+        if (prev) c.ribbon(L.HOT, prev, q, 0.04, 0.04, argb(ra, PAL.light), argb(ra, PAL.light));
+        prev = q;
+      }
+    }
+  }
+}
+
+/** ts_emerge: ink pulled up the body as the shikigami rises, then sliding off in drips. */
+function drawEmerge(c) {
+  const ent = c.fx.ent, R = c.size(), rise = c.len(), a = c.age, seed = c.style();
+  const H = ent ? ent.h : 1.8, W = ent ? ent.w : 1;
+  const N = 9;
+  for (let i = 0; i < N; i++) {
+    const ang = (i + 0.35 * hash(seed, i)) / N * 6.2832;
+    const ex = W * 0.55, ez = Math.max(W * 0.55, R * 0.62);
+    const base = c.local(Math.cos(ang) * ex, 0, Math.sin(ang) * ez);
+    const hf = 0.45 + 0.55 * hash(seed, 40 + i);
+    const up = smooth(a / (rise * 0.8));
+    const fall = clamp((a - rise) / 10, 0, 1);
+    const h = H * hf * up * (1 - fall * fall) * (0.75 + 0.25 * Math.sin(a * 0.4 + i));
+    if (h < 0.05) continue;
+    const g = c.onGround(base, 0.02);
+    const inward = v3(-base.x, 0, -base.z).scale(0.35);
+    const pts = [g, g.add(v3(0, h * 0.4, 0)).add(inward.scale(0.4)), g.add(v3(0, h * 0.75, 0)).add(inward.scale(0.8)), g.add(v3(0, h, 0)).add(inward)];
+    const w0 = 0.32 * Math.min(1.4, R / 1.5);
+    for (let k = 0; k < 3; k++) c.ribbon(L.GLOW, pts[k], pts[k + 1], w0 * (1.5 - k * 0.45), w0 * (1.5 - (k + 1) * 0.45), argb(0.22, PAL.accent), argb(0.12, PAL.accent));
+    for (let k = 0; k < 3; k++) c.ribbon(L.INK, pts[k], pts[k + 1], w0 * (1 - k * 0.3), w0 * Math.max(0.04, 1 - (k + 1) * 0.3), argb(0.92, 0x07060B), argb(0.9, PAL.dark));
+    // drips off the tip once the body is out
+    for (let d = 0; d < 2; d++) {
+      const t0 = rise * 0.7 + d * 4 + hash(seed, 90 + i * 2 + d) * 4, dt = a - t0;
+      if (dt < 0 || dt > 9) continue;
+      const y = h * 0.9 + (H * hf * 0.6) * (1 - fall) - 0.5 * 0.05 * dt * dt * 4;
+      const gy = g.y;
+      const p = v3(pts[3].x, Math.max(gy + 0.05, pts[0].y + y), pts[3].z);
+      c.billboard(L.INK, p, 0.05 + 0.03 * hash(seed, i + d), 45, argb(0.9 * (1 - dt / 9), 0x07060B));
+    }
+  }
+}
+
+/** dog_bite: upper and lower jaw arcs snapping shut in front of the target, then an ink spatter thrown forward. */
+function drawBite(c) {
+  const s = c.size(), a = c.age, white = c.style() === 0;
+  const shut = smooth(a / 3), h = lerp(0.55, 0.06, shut) * s, w = 0.62 * s;
+  const fadeA = clamp((10 - a) / 6, 0, 1);
+  const edge = white ? 0xF2EEFF : PAL.light;
+  for (const sgn of [1, -1]) {
+    let prev = null, prevI = null;
+    for (let j = 0; j <= 10; j++) {
+      const u = j / 5 - 1;
+      const p = c.local(u * w, sgn * (h - 0.2 * s * u * u), -0.16 * s * (1 - u * u));
+      if (prev) {
+        c.ribbon(L.GLOW, prev, p, 0.16 * s, 0.16 * s, argb(0.45 * fadeA, PAL.accent), argb(0.45 * fadeA, PAL.accent));
+        c.ribbon(L.INK, prev, p, 0.08 * s, 0.08 * s, argb(0.9 * fadeA, 0x07060B), argb(0.9 * fadeA, 0x07060B));
+        c.ribbon(L.HOT, prev, p, 0.035 * s, 0.035 * s, argb(0.75 * fadeA, edge), argb(0.75 * fadeA, edge));
+      }
+      if (j % 3 === 1) { // fangs pointing at the other jaw
+        const tip = p.add(c.local(0, -sgn * 0.17 * s * (1 - 0.4 * Math.abs(u)), 0));
+        c.ribbon(L.HOT, p, tip, 0.07 * s, 0.0, argb(0.85 * fadeA, edge), argb(0.2 * fadeA, edge));
+      }
+      prev = p;
+    }
+  }
+  if (a > 2.5) {
+    const k = clamp((a - 2.5) / 7, 0, 1);
+    for (let i = 0; i < 7; i++) {
+      const ang = (i / 7 - 0.5) * 2.4 + 0.3 * (hash(c.style() + 3, i) - 0.5);
+      const dir = c.local(Math.sin(ang) * 0.8, Math.cos(ang * 1.7) * 0.5 * (i % 2 ? 1 : -1), 0.9).norm();
+      const len = (0.35 + 0.45 * hash(c.style() + 5, i)) * s;
+      const p0 = dir.scale(0.2 * s + len * k * 0.6), p1 = dir.scale(0.2 * s + len * k);
+      c.ribbon(L.INK, p0, p1, 0.09 * s * (1 - k), 0.02, argb(0.9 * (1 - k), 0x07060B), argb(0.6 * (1 - k), PAL.dark));
+    }
+  }
+}
+
+/** A jagged bolt from a to b (midpoint displacement), glow sheath + hot core. */
+function bolt(c, a, b, seed, rough, wGlow, wCore, alpha, depth, ground) {
+  let pts = [a, b];
+  for (let d = 0; d < depth; d++) {
+    const nx = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p = pts[i], q = pts[i + 1], m = p.add(q).scale(0.5), L2 = q.sub(p).len();
+      const off = v3(hash(seed, d * 97 + i * 3) - 0.5, (hash(seed, d * 97 + i * 3 + 1) - 0.5) * (ground ? 0 : 1), hash(seed, d * 97 + i * 3 + 2) - 0.5).scale(L2 * rough);
+      nx.push(p, ground ? c.onGround(m.add(off), 0.06) : m.add(off));
+    }
+    nx.push(pts[pts.length - 1]); pts = nx;
+  }
+  for (let i = 0; i < pts.length - 1; i++) c.ribbon(L.GLOW, pts[i], pts[i + 1], wGlow, wGlow, argb(0.42 * alpha, PAL.accent), argb(0.42 * alpha, PAL.accent));
+  for (let i = 0; i < pts.length - 1; i++) c.ribbon(L.HOT, pts[i], pts[i + 1], wCore, wCore, argb(0.95 * alpha, 0xEDE8FF), argb(0.95 * alpha, 0xEDE8FF));
+  return pts;
+}
+
+/** nue_arc: lightning crawling over the Nue's body and wings; a storm of it while it dives. */
+function drawNueArc(c) {
+  const e = c.fx.ent; if (!e) return;
+  const a = c.age, seed = c.style(), dive = e.diving ? 1 : 0;
+  const n = dive ? 5 : (Math.floor(a / 3) % 3 === 0 ? 1 : 0);
+  const fl = Math.floor(a / 2);
+  const ctr = v3(0, e.h * 0.5, 0), span = e.w * 0.9;
+  const yaw = e.yaw * Math.PI / 180, f = v3(-Math.sin(yaw), 0, Math.cos(yaw)), rt = v3(-f.z, 0, f.x);
+  const P = k => { // a point on the body/wing ellipsoid
+    const u = hash(seed + fl, k) * 2 - 1, v = hash(seed + fl, k + 50) * 2 - 1, w = hash(seed + fl, k + 90) * 2 - 1;
+    return ctr.add(rt.scale(u * span)).add(v3(0, v * e.h * 0.35, 0)).add(f.scale(w * 0.6));
+  };
+  for (let i = 0; i < n; i++) bolt(c, P(i * 2), P(i * 2 + 1), seed * 31 + fl * 7 + i, 0.45, 0.22, 0.05, 0.9, 3, false);
+  if (dive) { // trailing streaks behind the wing tips
+    const back = e.vel.norm().scale(-1);
+    for (const s of [-1, 1]) {
+      const tip = ctr.add(rt.scale(s * span));
+      bolt(c, tip, tip.add(back.scale(2.4 + hash(seed + fl, s + 5))).add(rt.scale(s * 0.3)), seed * 13 + fl + s, 0.35, 0.26, 0.06, 0.85, 3, false);
+    }
+  }
+}
+
+/** nue_strike: the bolt from the Nue to the ground at the target, forks running out along the ground, a scorch. */
+function drawNueStrike(c) {
+  const a = c.age, seed = c.style(), s = c.size();
+  const fl = Math.floor(a / 2), on = a < 6 ? 1 : clamp((12 - a) / 6, 0, 1) * (fl % 2 ? 0.4 : 0.8);
+  // scorch: a small ink splat that lingers
+  const sc = smooth(a / 2) * clamp((c.fx.life - a) / 6, 0, 1);
+  blobShape(c, ZERO, 0.55 * s * smooth(a / 2), seed, 0.6, 0, 0.1, 'ink', sc * 0.85, 24);
+  if (c.fx.target && a < 7) bolt(c, c.fx.target.sub(c.world), v3(0, 0.05, 0), seed * 3 + fl, 0.3, 0.5, 0.11, on, 4, false);
+  const fan = Math.atan2(c.fwd.z, c.fwd.x);
+  for (let i = 0; i < 6; i++) {
+    const ang = fan + (i - 2.5) * 0.42 + (hash(seed, i) - 0.5) * 0.3 + (i === 5 ? Math.PI : 0);
+    const len = (1.2 + 1.8 * hash(seed, 10 + i)) * s * 0.75 * smooth(a / 2.5);
+    const end = c.onGround(v3(Math.cos(ang) * len, 0, Math.sin(ang) * len), 0.06);
+    if (len > 0.1) bolt(c, v3(0, 0.06, 0), end, seed * 7 + i * 11 + fl, 0.3, 0.3, 0.06, on, 3, true);
+  }
+  // crackle around the body that was hit
+  const h = c.len();
+  if (a < 8) for (let i = 0; i < 3; i++) {
+    const y0 = h * (0.2 + 0.3 * i), ang = hash(seed + fl, i) * 6.283;
+    const p = v3(Math.cos(ang) * 0.45, y0, Math.sin(ang) * 0.45), q = v3(Math.cos(ang + 2.2) * 0.45, y0 + 0.4, Math.sin(ang + 2.2) * 0.45);
+    bolt(c, p, q, seed + fl * 5 + i, 0.5, 0.18, 0.04, on, 2, false);
+  }
+}
+
+/** toad_bind: the tongue wound round the body in a tightening spiral. */
+function drawBind(c) {
+  const w = c.size(), h = c.len(), a = c.age;
+  const tight = lerp(1.6, 1.0, smooth(a / 4)), fadeA = clamp((c.fx.life - a) / 5, 0, 1) * clamp(a / 2, 0, 1);
+  const turns = 2.4, N = 44, rad = Math.max(0.32, w * 0.62) * tight;
+  let prev = null;
+  const camFlat = v3(c.cam.x, 0, c.cam.z).norm();
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, th = u * turns * 6.2832 + a * 0.05;
+    const r = rad * (1 + 0.08 * Math.sin(th * 2.0)) * (1 - 0.12 * Math.abs(u - 0.5));
+    const p = v3(Math.cos(th) * r, h * (0.18 + 0.66 * u), Math.sin(th) * r);
+    if (prev) {
+      const facing = v3(p.x, 0, p.z).norm().dot(camFlat);
+      const col = lerpC(TONGUE.dark, TONGUE.flesh, 0.5 + 0.5 * facing);
+      c.ribbon(L.GLOW, prev, p, 0.2, 0.2, argb(0.97 * fadeA, col), argb(0.97 * fadeA, col));
+      if (facing > 0.2) c.ribbon(L.HOT, prev.add(v3(0, 0.05, 0)), p.add(v3(0, 0.05, 0)), 0.04, 0.04, argb(0.3 * fadeA * facing, TONGUE.wet), argb(0.3 * fadeA * facing, TONGUE.wet));
+    }
+    prev = p;
+  }
+}
+
+/** Front of the flood along its path at age a (matches MaxElephant.front). */
+function floodFront(len, travelT, a) { const p = clamp(a / travelT, 0, 1); return len * (1 - (1 - p) * (1 - p)); }
+
+/** flood_wave: the torrent from the trunk and a wall of water rolling forward over the ground, then draining. */
+function drawFlood(c) {
+  const W = c.size(), Ltot = c.len(), tt = c.style() || 22, a = c.age, life = c.fx.life;
+  const s = floodFront(Ltot, tt, a);
+  const drain = clamp((a - tt) / (life - tt), 0, 1), depthK = 1 - smooth(drain);
+  const spread = 1 + 0.15 * drain, hw = W / 2 * spread;
+  const F = c.fwd, Rt = c.right;
+  const at = (u, v, lift) => c.onGround(F.scale(u).add(Rt.scale(v)), lift);
+  const NV = 12, du = 0.5;
+  const edge = v => Math.sqrt(clamp((hw - Math.abs(v)) / 0.9, 0, 1));
+  const bend = v => 0.6 * (v / hw) * (v / hw) * Math.min(1, s / 3);
+  const depth = (u, v) => (0.16 + 0.62 * Math.exp(-Math.max(0, s - bend(v) - u) / 1.4)) * edge(v) * depthK + 0.03;
+  // water body
+  if (s > 0.1) for (let i = 0; i < NV; i++) {
+    const v0 = -hw + 2 * hw * i / NV, v1 = -hw + 2 * hw * (i + 1) / NV;
+    const se = s - bend((v0 + v1) / 2);
+    for (let u = 0; u < se; u += du) {
+      const u1 = Math.min(se, u + du);
+      const wob = (uu, vv) => 0.05 * Math.sin(uu * 2.3 - a * 0.6 + vv * 1.7) * depthK;
+      const p = (uu, vv) => at(uu, vv, depth(uu, vv) + wob(uu, vv));
+      const near = Math.exp(-(s - u) / 2.5);
+      const col = lerpC(WATER.deep, WATER.mid, 0.35 + 0.65 * near);
+      c.quad(L.GLOW, p(u, v0), p(u1, v0), p(u1, v1), p(u, v1), argb((0.66 + 0.16 * near) * (1 - drain * 0.85), col));
+    }
+  }
+  // the front wall with a curling lip, while it still rolls
+  const wallK = 1 - clamp((a - tt) / 8, 0, 1);
+  if (wallK > 0 && s > 0.2) {
+    const Hc = (2.0 - 0.7 * clamp(a / tt, 0, 1)) * wallK;
+    for (let i = 0; i < NV; i++) {
+      const vs = [-hw + 2 * hw * i / NV, -hw + 2 * hw * (i + 1) / NV];
+      const prof = vs.map(v => {
+        const e = edge(v), hh = Hc * e + 0.1, ph = Math.sin(v * 1.3 + a * 0.5) * 0.1, f = s - bend(v);
+        return [at(f - 0.6, v, depth(f - 0.6, v)), at(f + 0.1, v, hh * 0.5), at(f - 0.05 + ph, v, hh), at(f + 0.45 + ph, v, hh * 0.95), at(f + 0.7 + ph, v, hh * 0.6)];
+      });
+      const cols = [argb(0.78, lerpC(WATER.deep, WATER.mid, 0.6)), argb(0.75, lerpC(WATER.mid, WATER.foam, 0.3)), argb(0.88, WATER.foam), argb(0.8, WATER.foam)];
+      for (let k = 0; k < 4; k++) c.quad(L.GLOW, prof[0][k], prof[1][k], prof[1][k + 1], prof[0][k + 1], cols[k]);
+    }
+    // spray off the lip
+    for (let i = 0; i < 26; i++) {
+      const v = (hash(i, 7) * 2 - 1) * hw * 0.95, ph = (a * 0.9 + hash(i, 9) * 8) % 8, e = edge(v);
+      const up = Hc * e + 0.2 + ph * 0.32 - ph * ph * 0.045, fw = s - bend(v) + 0.5 + ph * 0.18;
+      c.billboard(L.GLOW, at(fw, v, up), 0.06 + 0.05 * hash(i, 3), i * 40, argb(0.7 * (1 - ph / 8) * wallK, WATER.spray));
+    }
+  }
+  // foam streaks riding the surface
+  for (let i = 0; i < 14; i++) {
+    const v = (hash(i, 21) * 2 - 1) * hw * 0.85, len = 0.6 + 0.9 * hash(i, 22);
+    const u0 = ((a * 0.25 + hash(i, 23) * 6) % Math.max(1, s)) , u1 = Math.min(s, u0 + len);
+    if (u1 - u0 < 0.1) continue;
+    const d0 = depth(u0, v) + 0.03, d1 = depth(u1, v) + 0.03;
+    c.ribbon(L.GLOW, at(u0, v, d0), at(u1, v, d1), 0.09, 0.03, argb(0.38 * depthK, WATER.foam), argb(0.1 * depthK, WATER.foam));
+  }
+  // the torrent from the trunk
+  if (c.fx.target && a < tt + 6) {
+    const T0 = c.fx.target.sub(c.world), end = v3(0, 0.1, 0), k = clamp((tt + 6 - a) / 6, 0, 1);
+    let prev = null;
+    for (let j = 0; j <= 10; j++) {
+      const u = j / 10, p = T0.scale(1 - u).add(end.scale(u)).add(v3(0, 0.6 * Math.sin(u * Math.PI), 0)).add(F.scale(0.8 * Math.sin(u * Math.PI)));
+      if (prev) {
+        c.ribbon(L.GLOW, prev, p, 0.7 + 0.8 * u, 0.7 + 0.8 * (u + 0.1), argb(0.72 * k, WATER.mid), argb(0.72 * k, WATER.mid));
+        c.ribbon(L.GLOW, prev, p, 0.3 + 0.3 * u, 0.3 + 0.3 * u, argb(0.8 * k, WATER.foam), argb(0.8 * k, WATER.foam));
+      }
+      prev = p;
+    }
+  }
+}
+
+/** elephant_stomp: a crown of water thrown up at each front foot, and ink cracks under them. */
+function drawStomp(c) {
+  const a = c.age, s = c.size(), seed = c.style(), life = c.fx.life;
+  const k = clamp(a / life, 0, 1);
+  for (const side of [-1, 1]) {
+    const foot = c.local(side * 0.6, 0, 0);
+    for (let i = 0; i < 11; i++) {
+      const ang = (i / 11) * 6.2832 + hash(seed + side, i) * 0.4;
+      const out = v3(Math.cos(ang), 0, Math.sin(ang)), sp = 1.4 + 1.6 * hash(seed + side, 20 + i), up = 1.2 + 1.0 * hash(seed + side, 40 + i);
+      const pt = t => c.onGround(foot, 0).add(out.scale(sp * t * 0.6 * s * 1.6)).add(v3(0, (up * t - 2.2 * t * t) * s * 1.6, 0));
+      const t1 = Math.min(1, a / life * 1.3), t0 = Math.max(0, t1 - 0.18);
+      if (t1 > 0.02) c.ribbon(L.GLOW, pt(t0), pt(t1), 0.13 * s, 0.05 * s, argb(0.7 * (1 - k), WATER.foam), argb(0.5 * (1 - k), WATER.mid));
+    }
+    for (let i = 0; i < 6; i++) {
+      const ang = hash(seed + side, 60 + i) * 6.2832, ln = (0.6 + 0.8 * hash(seed + side, 70 + i)) * smooth(a / 3);
+      let prev = c.onGround(foot, 0.03);
+      for (let j = 1; j <= 3; j++) {
+        const q = c.onGround(foot.add(v3(Math.cos(ang + 0.3 * (hash(i, j) - 0.5)) * ln * j / 3, 0, Math.sin(ang + 0.3 * (hash(i, j) - 0.5)) * ln * j / 3)), 0.03);
+        c.ribbon(L.INK, prev, q, 0.1 * (1 - j / 4), 0.1 * (1 - (j + 1) / 4), argb(0.85 * (1 - k * 0.7), 0x07060B), argb(0.85 * (1 - k * 0.7), 0x07060B));
+        prev = q;
+      }
+    }
+  }
+}
+
+/** st_pool: the shadow the caster travels in, with a wake of ink behind it; ink climbs the body while sinking. */
+function drawStPool(c) {
+  const a = c.age, seed = c.style(), e = c.fx.ent, R = c.size();
+  const hist = c.fx.hist || [];
+  const alpha = clamp(a / 3, 0, 1);
+  // wake: older positions, shrinking
+  const wake = [];
+  for (let i = 1; i < hist.length; i++) {
+    const p = hist[i].sub(c.world), k = i / hist.length;
+    wake.push([v3(p.x, 0, p.z), R * 0.7 * (1 - k * 0.85), seed + i]);
+  }
+  const vel = hist.length > 2 ? c.world.sub(hist[2]) : ZERO, ang = Math.atan2(vel.z, vel.x), st = Math.min(0.45, vel.len() * 0.6);
+  const r = R * smooth(a / 6);
+  for (const [p, br, sd] of wake) blobShape(c, p, br, sd, 0.2, ang, 0, 'rim', alpha * 0.7, 14);
+  blobShape(c, ZERO, r, seed, 0.3, ang, st, 'rim', alpha, 40);
+  for (const [p, br, sd] of wake) blobShape(c, p, br, sd, 0.2, ang, 0, 'ink', alpha * 0.85, 14);
+  blobShape(c, ZERO, r, seed, 0.3, ang, st, 'ink', alpha, 40);
+  if (a < 14 && e) { // ink climbing the legs as the body goes down
+    const up = smooth(a / 5) * (1 - smooth((a - 7) / 7));
+    for (let i = 0; i < 7; i++) {
+      const th = i / 7 * 6.2832 + 0.4 * hash(seed, i), b = c.onGround(v3(Math.cos(th) * 0.36, 0, Math.sin(th) * 0.3), 0.02);
+      const h = e.h * (0.5 + 0.4 * hash(seed, 9 + i)) * up;
+      if (h > 0.05) c.ribbon(L.INK, b, b.add(v3(-Math.cos(th) * 0.12, h, -Math.sin(th) * 0.1)), 0.2, 0.02, argb(0.92, 0x07060B), argb(0.85, PAL.dark));
+    }
+  }
+}
+
+/** st_rise: coming back up: the ink pours off the body into a pool that closes. */
+function drawStRise(c) {
+  const a = c.age, seed = c.style(), e = c.fx.ent, R = c.size(), life = c.fx.life;
+  const r = R * (1 - smooth((a - 6) / (life - 6)));
+  if (r > 0.05) { blobShape(c, ZERO, r, seed, 0.3, 0, 0.1, 'rim', 1, 36); blobShape(c, ZERO, r, seed, 0.3, 0, 0.1, 'ink', 1, 36); }
+  if (!e) return;
+  const down = smooth(a / 9);
+  for (let i = 0; i < 9; i++) {
+    const th = i / 9 * 6.2832 + 0.4 * hash(seed, i), top = e.h * (0.95 - 0.15 * hash(seed, 20 + i)) * (1 - down);
+    const b = c.onGround(v3(Math.cos(th) * 0.38, 0, Math.sin(th) * 0.3), 0.02);
+    if (top > 0.05) c.ribbon(L.INK, b.add(v3(0, top, 0)), b, 0.05, 0.22, argb(0.85, PAL.dark), argb(0.92, 0x07060B));
+    const dt = a - 3 - hash(seed, 40 + i) * 4;
+    if (dt > 0 && dt < 8) c.billboard(L.INK, b.add(v3(0.1 * Math.cos(th), Math.max(0.05, e.h * 0.6 - 0.04 * dt * dt), 0.1 * Math.sin(th))), 0.05, 45, argb(0.9, 0x07060B));
+  }
+}
+
+const DRAW = {ts_pool: drawPool, ts_emerge: drawEmerge, dog_bite: drawBite, nue_arc: drawNueArc, nue_strike: drawNueStrike,
+  toad_bind: drawBind, flood_wave: drawFlood, elephant_stomp: drawStomp, st_pool: drawStPool, st_rise: drawStRise};
+
+// ======================================================================= GeckoLib models (faithful to BakedModelFactory)
+const MODELS = {};
+async function loadModel(id, texNames) {
+  const geo = (await load.json(DIR + id + '.geo.json'))['minecraft:geometry'][0];
+  const anims = (await load.json(DIR + id + '.animation.json')).animations;
+  const texs = {};
+  for (const tn of texNames) {
+    const prep = t => { t.flipY = false; t.magFilter = T.NearestFilter; t.minFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; };
+    texs[tn] = [prep(await load.tex(DIR + tn + '.png')), prep(await load.tex(DIR + tn + '_glowmask.png'))];
+  }
+  MODELS[id] = {geo, anims, texs};
+}
+function buildCube(c, TW, TH) {
+  const inflate = (c.inflate || 0) / 16, size = c.size.map(v => v / 16);
+  const o = [-(c.origin[0] + c.size[0]) / 16, c.origin[1] / 16, c.origin[2] / 16];
+  const x0 = o[0] - inflate, y0 = o[1] - inflate, z0 = o[2] - inflate, x1 = o[0] + size[0] + inflate, y1 = o[1] + size[1] + inflate, z1 = o[2] + size[2] + inflate;
+  const BLB = [x0, y0, z0], BRB = [x0, y0, z1], TLB = [x0, y1, z0], TRB = [x0, y1, z1], TLF = [x1, y1, z0], TRF = [x1, y1, z1], BLF = [x1, y0, z0], BRF = [x1, y0, z1];
+  const Q = {W: [TRB, TLB, BLB, BRB], E: [TLF, TRF, BRF, BLF], N: [TLB, TLF, BLF, BLB], S: [TRF, TRB, BRB, BRF], U: [TRB, TRF, TLF, TLB], D: [BLB, BLF, BRF, BRB]};
+  const mirror = c.mirror === true, [u, v] = c.uv, sx = Math.floor(c.size[0]), sy = Math.floor(c.size[1]), sz = Math.floor(c.size[2]);
+  const uvd = {W: [[u + sz + sx, v + sz], [sz, sy]], E: [[u, v + sz], [sz, sy]], N: [[u + sz, v + sz], [sx, sy]], S: [[u + sz + sx + sz, v + sz], [sx, sy]], U: [[u + sz, v], [sx, sz]], D: [[u + sz + sx, v + sz], [sx, -sz]]};
+  const pos = [], uv = [], idx = [];
+  for (const dir of ['W', 'E', 'N', 'S', 'U', 'D']) {
+    let verts = Q[dir]; if (dir === 'W' && mirror) verts = Q.E; if (dir === 'E' && mirror) verts = Q.W;
+    const [[uu, vv], [us, vs]] = uvd[dir];
+    let uW = (uu + us) / TW, vH = (vv + vs) / TH, u0 = uu / TW, v0 = vv / TH;
+    if (!mirror) { const t = uW; uW = u0; u0 = t; }
+    const uvs = [[u0, v0], [uW, v0], [uW, vH], [u0, vH]], b = pos.length / 3;
+    verts.forEach((p, i) => { pos.push(...p); uv.push(...uvs[i]); });
+    idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+function instance(id, tex) {
+  const M = MODELS[id], geo = M.geo, TW = geo.description.texture_width, TH = geo.description.texture_height;
+  const [tx, gx] = M.texs[tex];
+  const mat = new T.MeshLambertMaterial({map: tx, side: T.DoubleSide, alphaTest: 0.1});
+  const gmat = new T.MeshBasicMaterial({map: gx, side: T.DoubleSide, transparent: true, blending: T.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1});
+  const root = new T.Group(), ent = new T.Group(); root.add(ent);
+  const bones = {}, order = [];
+  for (const b of geo.bones) {
+    const grp = new T.Group(); grp.matrixAutoUpdate = false;
+    const bone = {def: b, grp, pivot: b.pivot || [0, 0, 0], rot0: b.rotation || [0, 0, 0], ov: null};
+    bones[b.name] = bone; order.push(bone);
+    for (const c of (b.cubes || [])) {
+      const g = buildCube(c, TW, TH), holder = new T.Group(); holder.matrixAutoUpdate = false;
+      if (c.rotation) {
+        const p = [-(c.pivot[0]) / 16, c.pivot[1] / 16, c.pivot[2] / 16], r = [-(c.rotation[0]) * Math.PI / 180, -(c.rotation[1]) * Math.PI / 180, c.rotation[2] * Math.PI / 180];
+        holder.matrix.copy(new T.Matrix4().makeTranslation(...p).multiply(new T.Matrix4().makeRotationZ(r[2])).multiply(new T.Matrix4().makeRotationY(r[1]))
+          .multiply(new T.Matrix4().makeRotationX(r[0])).multiply(new T.Matrix4().makeTranslation(-p[0], -p[1], -p[2])));
+      }
+      holder.add(new T.Mesh(g, mat)); holder.add(new T.Mesh(g, gmat)); grp.add(holder);
+    }
+  }
+  for (const b of order) (b.def.parent ? bones[b.def.parent].grp : ent).add(b.grp);
+  scene.add(root);
+  return {id, root, ent, bones, order, anims: M.anims, w: 1, h: 1,
+    pose(anim, t, overrides) {
+      const an = anim ? this.anims[anim] : null;
+      if (an && an.loop === true) t = t % an.animation_length;
+      for (const b of this.order) {
+        const ab = an && an.bones[b.def.name] || {}, ov = overrides && overrides[b.def.name] || {};
+        const r = ov.rot || sample(ab.rotation, t) || [0, 0, 0], p = ov.pos || sample(ab.position, t) || [0, 0, 0], s = ov.scale || sample(ab.scale, t) || [1, 1, 1];
+        // GeckoLib: geo/anim rotations x and y negated, position x negated, /16 at render
+        const rx = ov.radX !== undefined ? ov.radX : -(b.rot0[0] + r[0]) * Math.PI / 180, ry = ov.radY !== undefined ? ov.radY : -(b.rot0[1] + r[1]) * Math.PI / 180, rz = (b.rot0[2] + r[2]) * Math.PI / 180;
+        const pv = [-b.pivot[0] / 16, b.pivot[1] / 16, b.pivot[2] / 16];
+        b.grp.matrix.copy(new T.Matrix4().makeTranslation(-p[0] / 16, p[1] / 16, p[2] / 16).multiply(new T.Matrix4().makeTranslation(...pv))
+          .multiply(new T.Matrix4().makeRotationZ(rz)).multiply(new T.Matrix4().makeRotationY(ry)).multiply(new T.Matrix4().makeRotationX(rx))
+          .multiply(new T.Matrix4().makeScale(s[0], s[1], s[2])).multiply(new T.Matrix4().makeTranslation(-pv[0], -pv[1], -pv[2])));
+      }
+    },
+    place(pos, yaw) { this.root.position.set(pos.x, pos.y, pos.z); this.ent.rotation.y = (180 - yaw) * Math.PI / 180; this.root.visible = true; },
+  };
+}
+function sample(ch, t) {
+  if (!ch) return null;
+  if (Array.isArray(ch)) return ch;
+  const keys = Object.keys(ch).map(Number).sort((a, b) => a - b);
+  const val = k => { const e = ch[Object.keys(ch).find(s => Number(s) === k)]; return Array.isArray(e) ? e : (e.post || e.vector); };
+  if (t <= keys[0]) return val(keys[0]);
+  if (t >= keys[keys.length - 1]) return val(keys[keys.length - 1]);
+  for (let i = 0; i < keys.length - 1; i++) if (t >= keys[i] && t <= keys[i + 1]) {
+    const a = val(keys[i]), b = val(keys[i + 1]), f = (t - keys[i]) / (keys[i + 1] - keys[i]);
+    return a.map((v, j) => v + (b[j] - v) * f);
+  }
+}
+
+// ======================================================================= the caster (a plain blocky sorcerer) and targets
+function biped(colors) {
+  const g = new T.Group(), parts = {};
+  const m = c => new T.MeshLambertMaterial({color: c});
+  const part = (n, w, h, d, x, y, z, c, parent = g, py = 0) => {
+    const grp = new T.Group(); grp.position.set(x, y, z); parent.add(grp);
+    const b = new T.Mesh(new T.BoxGeometry(w, h, d), m(c)); b.position.y = py; grp.add(b); parts[n] = grp; return grp;
+  };
+  part('legL', 0.25, 0.75, 0.25, 0.125, 0.75, 0, colors.legs, g, -0.375); part('legR', 0.25, 0.75, 0.25, -0.125, 0.75, 0, colors.legs, g, -0.375);
+  part('body', 0.5, 0.75, 0.25, 0, 1.125, 0, colors.body);
+  part('head', 0.5, 0.5, 0.5, 0, 1.5, 0, colors.skin, g, 0.25);
+  if (colors.hair) { const h = new T.Mesh(new T.BoxGeometry(0.56, 0.2, 0.56), m(colors.hair)); h.position.y = 0.48; parts.head.add(h);
+    for (let i = 0; i < 6; i++) { const s = new T.Mesh(new T.BoxGeometry(0.14, 0.18, 0.14), m(colors.hair)); s.position.set(-0.2 + 0.08 * i, 0.62, -0.1 + 0.04 * (i % 3)); s.rotation.z = (i - 2.5) * 0.25; parts.head.add(s); } }
+  part('armL', 0.25, 0.75, 0.25, 0.375, 1.375, 0, colors.arms || colors.body, g, -0.3); part('armR', 0.25, 0.75, 0.25, -0.375, 1.375, 0, colors.arms || colors.body, g, -0.3);
+  scene.add(g);
+  return {g, parts, h: 1.8, w: 0.6, place(p, yaw) { g.position.set(p.x, p.y, p.z); g.rotation.y = -yaw * Math.PI / 180; g.visible = true; }};
+}
+const caster = biped({legs: 0x161826, body: 0x1d2030, skin: 0xd9b08c, hair: 0x14131a, arms: 0x1d2030});
+const husk = biped({legs: 0x3b3a5c, body: 0x3f7f7a, skin: 0x5a8a4a, arms: 0x5a8a4a});
+
+// ======================================================================= move scripts
+// Every position is laid out in the caster's frame: f = flat look, r = right hand. yaw 0 looks along +Z.
+let ANGLE = 0;
+function frame0() {
+  const y = ANGLE * Math.PI / 180, f = v3(-Math.sin(y), 0, Math.cos(y)), r = v3(-f.z, 0, f.x);
+  const C = v3(0.5, 0, -2.5);
+  const P = (ahead, side) => { const p = C.add(f.scale(ahead)).add(r.scale(side)); return v3(p.x, groundY(p.x, p.z), p.z); };
+  return {f, r, C, P, yaw: ANGLE};
+}
+const yawOf = d => Math.atan2(-d.x, d.z) * 180 / Math.PI;
+
+function signPose(t) { // the summon sign: hands up to the chest 3..10, held, down by 16
+  const k = smooth(t / 3) * (1 - smooth((t - 12) / 4));
+  return k;
+}
+function poseCaster(t, k) {
+  const p = caster.parts;
+  p.armL.rotation.set(-1.35 * k, 0, 0.55 * k); p.armR.rotation.set(-1.35 * k, 0, -0.55 * k);
+  p.legL.rotation.x = 0; p.legR.rotation.x = 0;
+}
+
+const ENT = {};
+function ent(key, id, tex) { return ENT[key] || (ENT[key] = instance(id, tex)); }
+function hideAll() { for (const k in ENT) ENT[k].root.visible = false; husk.g.visible = false; }
+
+/** A shikigami that rises at t0 for rise ticks; returns the entity info the fx read. */
+function riser(key, id, tex, pos, yaw, t, t0, extra) {
+  const e = ent(key, id, tex);
+  if (t < t0) { e.root.visible = false; return null; }
+  e.place(pos, yaw);
+  return e;
+}
+
+const MOVES = [
+{
+  id: 'divine_dogs', name: 'Divine Dogs (Z)', len: 64,
+  beats: [[0, 'Dog sign (sign_summon): hands come together, the tell.'], [2, 'The caster\'s shadow runs out along the ground to two spots, left and right, and spreads into uneven ink pools with a violet rim.'],
+    [6, 'White and black wolves rise out of the pools (14 t), ink pulled up their flanks, dripping off as they clear it.'], [20, 'They split to flank the target: white to its left, black to its right.'],
+    [34, 'Lunge and bite (bite clip): the jaws shut at 0.30 s, 5 HP each, jaw-arc slash and an ink spatter thrown forward.']],
+  run(t, F, fx) {
+    poseCaster(t, signPose(t));
+    const tgt = F.P(8.5, 0.3);
+    husk.place(tgt, F.yaw + 180); husk.parts.armL.rotation.x = husk.parts.armR.rotation.x = -1.4;
+    for (const [key, tex, side, bite0] of [['dw', 'divine_dog_white', -1.35, 34], ['db', 'divine_dog_black', 1.35, 36]]) {
+      const at = F.P(1.5, side);
+      fx.push({kind: 'ts_pool', pos: at, t0: 2, life: 34, size: 1.45, style: side > 0 ? 11 : 5, yaw: F.yaw, target: F.C});
+      const e = riser(key, 'divine_dog', tex, at, F.yaw, t, 6);
+      if (!e) continue;
+      const flank = tgt.add(F.r.scale(Math.sign(side) * 1.45)).sub(F.f.scale(0.4));
+      let pos = at, anim = 'summon', at2 = (t - 6) / 20, yaw = F.yaw;
+      if (t > 20) {
+        const k = smooth((t - 20) / (bite0 - 20)); pos = at.add(flank.sub(at).scale(k)); pos = v3(pos.x, groundY(pos.x, pos.z), pos.z);
+        yaw = yawOf(flank.sub(at)); anim = 'run'; at2 = (t - 20) / 20;
+      }
+      if (t >= bite0) { pos = flank; yaw = yawOf(tgt.sub(flank)); anim = 'bite'; at2 = (t - bite0) / 20; }
+      e.place(pos, yaw); e.pose(anim, at2);
+      fx.push({kind: 'ts_emerge', pos: at, t0: 6, life: 30, size: 1.45, len: 14, style: side > 0 ? 3 : 8, yaw: F.yaw, ent: {h: 1.9, w: 1.1}});
+      fx.push({kind: 'dog_bite', pos: tgt.add(v3(0, 1.0, 0)).sub(tgt.sub(flank).norm().scale(0.3)), t0: bite0 + 6, life: 10, size: 0.95, style: side > 0 ? 1 : 0, yaw: yawOf(tgt.sub(flank))});
+    }
+    return {focus: F.P(4, 0).add(v3(0, 1.2, 0)), dist: 9, theta: 2.3, phi: 0.38};
+  },
+},
+{
+  id: 'totality', name: 'Totality (hold Z)', len: 60,
+  beats: [[0, 'Hold Z with the white dog destroyed: the black dog that is out sinks back into a pool where it stands (dispel).'], [2, 'A wide pool flows out in front of the caster.'],
+    [8, 'Divine Dog: Totality rises (17 t), half again as tall, ink sheeting off its mane.'], [26, 'Out: it hunts with an 80 HP body and a 9 HP bite; from now on Z summons Totality.']],
+  run(t, F, fx) {
+    poseCaster(t, signPose(t));
+    const old = F.P(1.6, 1.6);
+    const eb = ent('db2', 'divine_dog', 'divine_dog_black');
+    if (t < 24) { eb.place(old, F.yaw - 30); eb.pose('dispel', t / 20); } else eb.root.visible = false;
+    fx.push({kind: 'ts_pool', pos: old, t0: 0, life: 28, size: 1.5, style: 21, yaw: F.yaw});
+    const at = F.P(2.6, 0);
+    fx.push({kind: 'ts_pool', pos: at, t0: 2, life: 42, size: 2.4, style: 17, yaw: F.yaw, target: F.C});
+    const e = riser('tot', 'divine_dog_totality', 'divine_dog_totality', at, F.yaw, t, 8);
+    if (e) { e.pose(t < 52 ? 'summon' : 'idle', (t - 8) / 20); fx.push({kind: 'ts_emerge', pos: at, t0: 8, life: 33, size: 2.4, len: 17, style: 4, yaw: F.yaw, ent: {h: 3.0, w: 1.8}}); }
+    return {focus: F.P(2.2, 0).add(v3(0, 1.5, 0)), dist: 8.5, theta: 2.5, phi: 0.25};
+  },
+},
+{
+  id: 'nue', name: 'Nue tap (X)', len: 64,
+  beats: [[0, 'Bird sign, thumbs linked.'], [2, 'A pool runs out to the caster\'s right.'], [6, 'Nue rises out of it (13 t), wings folded, then opens and climbs.'],
+    [19, 'Takeoff: 10 t climb to dive height above and behind.'], [29, 'Dive clip: a 5 t fold, then the drop, wrapped in crawling lightning with streaks off the wing tips.'],
+    [38, 'Contact: 10 HP, 20 t stun. One bolt from the Nue to the ground, forks running out along the ground in the dive direction, a scorch of ink.'], [40, 'Pull up and circle; it dives again at whatever the caster fights.']],
+  run(t, F, fx) {
+    poseCaster(t, signPose(t));
+    const tgt = F.P(9, -0.8); husk.place(tgt, F.yaw + 180);
+    const at = F.P(0.6, 1.7);
+    fx.push({kind: 'ts_pool', pos: at, t0: 2, life: 32, size: 1.9, style: 31, yaw: F.yaw, target: F.C});
+    const e = riser('nue', 'nue', 'nue', at, F.yaw, t, 6);
+    if (!e) return {focus: F.P(3, 0).add(v3(0, 1.5, 0)), dist: 9, theta: 0.9, phi: 0.3};
+    let pos = at, yaw = F.yaw, anim = 'summon', aT = (t - 6) / 20, diving = false, vel = v3(0, 0, 0);
+    const hover = F.P(-1, 2.5).add(v3(0, 5, 0));
+    if (t >= 19) { const k = smooth((t - 19) / 10); pos = at.add(hover.sub(at).scale(k)); anim = 'fly'; aT = (t - 19) / 20; vel = hover.sub(at).scale(0.1); }
+    if (t >= 29) {
+      const k = clamp((t - 34) / 4.5, 0, 1); const aim = tgt.add(v3(0, 1, 0));
+      pos = t < 34 ? hover.add(v3(0, 0.12 * (t - 29), 0)) : hover.add(aim.sub(hover).scale(k * k));
+      yaw = yawOf(aim.sub(hover)); anim = 'dive'; aT = (t - 29) / 20; diving = true; vel = aim.sub(hover).norm();
+    }
+    if (t >= 38.5) { const k = (t - 38.5); pos = tgt.add(v3(0, 1, 0)).add(F.f.scale(0.3 * k)).add(v3(0, 0.45 * k - 0.004 * k * k, 0)); anim = 'fly'; aT = (t - 38.5) / 20; diving = false; vel = F.f; }
+    e.place(pos, yaw); e.pose(anim, aT);
+    if (t >= 19) fx.push({kind: 'nue_arc', pos, t0: 19, life: 0, size: 1.3, style: 9, yaw, ent: {h: 2.4, w: 1.6, yaw, diving, vel}});
+    fx.push({kind: 'nue_strike', pos: tgt, t0: 38.5, life: 12, size: 1.8, len: 1.9, style: 77, yaw: F.yaw, target: F.P(7, -0.5).add(v3(0, 4.5, 0))});
+    return {focus: F.P(5, 0).add(v3(0, 2.6, 0)), dist: 11, theta: 1.0, phi: 0.2};
+  },
+},
+{
+  id: 'nue_carry', name: 'Nue hold (X)', len: 72,
+  beats: [[2, 'A pool behind the caster.'], [6, 'Nue rises (13 t).'], [19, 'It climbs over the caster.'], [30, 'Takes them by the shoulders: carry clip, the caster hangs under it, steering with their look for 15 s.'],
+    [72, 'Sneak or time up: let go with slow falling, so the landing is safe; the Nue lands and sinks.']],
+  run(t, F, fx) {
+    poseCaster(t, signPose(t));
+    const at = F.P(-1.4, 0.6);
+    fx.push({kind: 'ts_pool', pos: at, t0: 2, life: 32, size: 1.9, style: 41, yaw: F.yaw, target: F.C});
+    const e = riser('nue2', 'nue', 'nue', at, F.yaw, t, 6);
+    let cpos = F.C;
+    if (e) {
+      let pos = at, anim = 'summon', aT = (t - 6) / 20;
+      const over = F.C.add(v3(0, 1.95, 0));
+      if (t >= 19) { const k = smooth((t - 19) / 11); pos = at.add(over.sub(at).scale(k)).add(v3(0, 1.2 * Math.sin(k * Math.PI), 0)); anim = 'fly'; aT = (t - 19) / 20; }
+      if (t >= 30) { const k = t - 30; pos = over.add(F.f.scale(0.45 * k * smooth(k / 10))).add(v3(0, 2.2 * smooth(k / 14), 0)); anim = 'carry'; aT = k / 20; cpos = pos.sub(v3(0, 1.85, 0)); }
+      e.place(pos, F.yaw); e.pose(anim, aT);
+      if (t >= 19) fx.push({kind: 'nue_arc', pos, t0: 19, life: 0, size: 1.3, style: 9, yaw: F.yaw, ent: {h: 2.4, w: 1.6, yaw: F.yaw, diving: false, vel: F.f}});
+    }
+    caster.place(cpos, F.yaw);
+    if (t >= 30) { caster.parts.armL.rotation.set(Math.PI, 0, 0.15); caster.parts.armR.rotation.set(Math.PI, 0, -0.15); }
+    return {focus: (t >= 30 ? cpos : F.C).add(v3(0, 2, 0)), dist: 8, theta: 1.2, phi: 0.15};
+  },
+},
+{
+  id: 'toad', name: 'Toad (C)', len: 80,
+  beats: [[0, 'Toad sign.'], [1, 'A pool runs to the caster\'s right hand.'], [4, 'The toad rises (13 t), already turned to the target.'],
+    [21, 'Jaw open (tongue clip), the tongue lashes out over 5 t, stretched to the real distance and aimed at the target.'],
+    [26, 'Grab. Standing: reeled in over 10 t to just in front of the caster. Sneaking: bound where it stands.'], [36, 'Bound for 2 s: the tongue wound round the body, rooted.'], [76, 'Let go; the tongue snaps back and the toad sinks.']],
+  run(t, F, fx) {
+    poseCaster(t, signPose(t));
+    const at = F.P(1.0, 1.5), start = F.P(10, -0.3), hold = F.P(2.2, 0);
+    fx.push({kind: 'ts_pool', pos: at, t0: 1, life: 30, size: 1.8, style: 51, yaw: F.yaw, target: F.C});
+    let tp = start;
+    const lash = t - 21;
+    if (lash > 5 && lash <= 15) { const k = smooth((lash - 5) / 10); tp = start.add(hold.sub(start).scale(k)); tp = v3(tp.x, groundY(tp.x, tp.z) + 0.35 * Math.sin(k * Math.PI), tp.z); }
+    if (lash > 15) tp = hold;
+    husk.place(tp, F.yaw + 180);
+    const e = riser('toad', 'toad', 'toad', at, yawOf(tp.sub(at)), t, 4);
+    if (e) {
+      const yaw = yawOf(tp.sub(at));
+      let ext = 0;
+      if (lash >= 0 && lash < 5) ext = (lash + 1) / 5; else if (lash >= 5 && lash < 55) ext = 1; else if (lash >= 55) ext = Math.max(0, 1 - (lash - 55) / 5);
+      const mouth = at.add(v3(-Math.sin(yaw * Math.PI / 180), 0, Math.cos(yaw * Math.PI / 180)).scale(15 / 16)).add(v3(0, 0.5, 0));
+      const end = tp.add(v3(0, 1.0, 0));
+      const sinking = lash > 62;
+      const an = sinking ? 'dispel' : (t < 21 ? 'summon' : 'tongue'), aT = sinking ? (lash - 62) / 20 : (t < 21 ? (t - 4) / 20 : Math.min(lash, 16) / 20);
+      // the tongue is aimed in world space: take off whatever pitch the clip gives the body and head
+      const pr = b => { const ch = e.anims[an].bones[b]; return ch && ch.rotation ? sample(ch.rotation, aT)[0] : 0; };
+      const ov = tongueOverrides(mouth, end, yaw, ext, t, pr('body') + pr('head'));
+      e.place(at, yaw); e.pose(an, aT, ov);
+      fx.push({kind: 'ts_emerge', pos: at, t0: 4, life: 29, size: 1.8, len: 13, style: 2, yaw, ent: {h: 1.2, w: 2.0}});
+      if (lash > 62) fx.push({kind: 'ts_pool', pos: at, t0: 21 + 62, life: 26, size: 1.9, style: 52, yaw});
+    }
+    fx.push({kind: 'toad_bind', pos: tp, t0: 36, life: 42, size: 0.6, len: 1.95, style: 3, yaw: 0, follow: true});
+    return {focus: F.P(4.5, 0.5).add(v3(0, 1.0, 0)), dist: 9.5, theta: 1.25, phi: 0.35};
+  },
+},
+{
+  id: 'max_elephant', name: 'Max Elephant (V)', len: 112,
+  beats: [[0, 'Palms pressed, one thumb out.'], [2, 'The widest pool: ink runs out 3 blocks ahead and opens to 2.8 blocks.'], [6, 'Max Elephant rises (18 t).'],
+    [26, 'Stomp clip: it rears; the front feet land at 38: water thrown up at each foot, cracks of ink.'], [46, 'Spray clip: the trunk comes up.'],
+    [62, 'Water: a torrent from the trunk, and a 6-block-wide wave rolls 12 blocks over the ground in 22 t, a curling white lip and spray on its front. 8 HP and a 1.5 shove to all it passes, once each.'],
+    [84, 'The water drains and spreads thin; nothing is left behind.'], [86, 'The elephant sinks.']],
+  run(t, F, fx) {
+    poseCaster(t, signPose(t));
+    const at = F.P(3.0, 0);
+    fx.push({kind: 'ts_pool', pos: at, t0: 2, life: 44, size: 2.8, style: 61, yaw: F.yaw, target: F.C});
+    husk.place(F.P(10, 0.6), F.yaw + 180);
+    const e = riser('ele', 'max_elephant', 'max_elephant', at, F.yaw, t, 6);
+    if (e) {
+      const s = t - 24;
+      let anim = 'summon', aT = (t - 6) / 20;
+      if (s >= 2 && s < 22) { anim = 'stomp'; aT = (s - 2) / 20; }
+      if (s >= 22) { anim = 'spray'; aT = Math.min(1.4, (s - 22) / 20); }
+      if (s >= 62) { anim = 'dispel'; aT = (s - 62) / 20; }
+      e.place(at, F.yaw); e.pose(anim, aT);
+      fx.push({kind: 'ts_emerge', pos: at, t0: 6, life: 34, size: 2.8, len: 18, style: 6, yaw: F.yaw, ent: {h: 3.1, w: 2.0}});
+      if (s >= 62) fx.push({kind: 'ts_pool', pos: at, t0: 86, life: 32, size: 2.8, style: 62, yaw: F.yaw});
+    }
+    fx.push({kind: 'elephant_stomp', pos: F.P(4.0, 0), t0: 38, life: 16, size: 0.55, style: 4, yaw: F.yaw});
+    const start = F.P(5.4, 0);
+    fx.push({kind: 'flood_wave', pos: start, t0: 62, life: 66, size: 6, len: 12, style: 22, yaw: F.yaw, target: at.add(F.f.scale(2.2)).add(v3(0, 3.3, 0))});
+    return {focus: F.P(6, 0).add(v3(0, 1.2, 0)), dist: 13, theta: 0.75, phi: 0.38};
+  },
+},
+{
+  id: 'rabbit_escape', name: 'Rabbit Escape (hold V)', len: 96,
+  beats: [[0, 'Hold V: the sign held.'], [2, 'The caster\'s own shadow spreads wide under them.'], [5, '30 rabbits burst out of it over half a second, each from its own spot, white against the ink.'],
+    [15, 'They swirl round the caster in a loose churning ring, hopping (0.5 s hops), hiding who is in the middle.'], [16, 'Every 4 t, hostile mobs after the caster are turned onto a rabbit.'], [85, 'After 4 s they sink back, one small pool each.']],
+  run(t, F, fx) {
+    poseCaster(t, signPose(Math.min(t, 11)));
+    fx.push({kind: 'ts_pool', pos: F.C, t0: 2, life: 92, size: 2.3, style: 71, yaw: F.yaw});
+    for (let i = 0; i < 30; i++) {
+      const d0 = 5 + Math.floor(i * 10 / 30);
+      const e = ent('r' + i, 'shadow_rabbit', 'shadow_rabbit');
+      if (t < d0) { e.root.visible = false; continue; }
+      const spin = i % 2 ? -1 : 1, ang0 = i * 2.39996 + hash(i, 1) * 0.6, rr0 = 0.5 + hash(i, 2) * 1.4;
+      const tt = t - d0 - 8;
+      const rad = tt < 0 ? rr0 : lerp(rr0, 2.6 + 4.2 * hash(i, 3), smooth(tt / 18)) + 0.4 * Math.sin(tt * 0.2 + i);
+      const ang = ang0 + (tt > 0 ? spin * tt * 0.05 * (0.7 + 0.6 * hash(i, 4)) : 0);
+      const hopPh = tt > 0 ? ((tt + i * 3) % 10) / 10 : 0;
+      const p = F.C.add(v3(Math.cos(ang) * rad, 0, Math.sin(ang) * rad));
+      const gy = groundY(p.x, p.z);
+      const end = t > 85 + (i % 6);
+      const yaw = yawOf(v3(-Math.sin(ang) * spin, 0, Math.cos(ang) * spin));
+      e.place(v3(p.x, gy + (tt > 0 && !end ? 0.55 * Math.sin(hopPh * Math.PI) : 0), p.z), yaw);
+      e.pose(end ? 'dispel' : tt < 0 ? 'summon' : 'hop', end ? (t - 85 - (i % 6)) / 20 : tt < 0 ? (t - d0) / 20 : hopPh * 0.5);
+      if (end) fx.push({kind: 'ts_pool', pos: v3(p.x, gy, p.z), t0: 85 + (i % 6), life: 18, size: 0.55, style: 200 + i, yaw: 0});
+    }
+    return {focus: F.C.add(v3(0, 1.0, 0)), dist: 10, theta: 0.6 + t * 0.004, phi: 0.55};
+  },
+},
+{
+  id: 'shadow_travel', name: 'Shadow Travel (B)', len: 72,
+  beats: [[0, 'Toggle on: the shadow_sink clip (12 t) takes the caster down; ink climbs their legs as they go.'], [12, 'Under: hidden and untargetable, unable to attack, fast (0.35 b/t). Only the pool slides over the ground, leaving a wake that closes behind.'],
+    [12, 'Light 12 or brighter refuses the sink, or throws you out. Sneak opens the 9-slot shadow store.'], [56, 'Toggle off: the caster comes up through the pool and the ink pours off them.']],
+  run(t, F, fx) {
+    const travel = clamp(t - 12, 0, 44) * 0.35;
+    const p = F.C.add(F.f.scale(travel)).add(F.r.scale(1.2 * Math.sin(travel * 0.25)));
+    const pg = v3(p.x, groundY(p.x, p.z), p.z);
+    const sink = t < 12 ? smooth(t / 12) * 1.0 : t < 56 ? 3 : Math.max(0, 1 - smooth((t - 56) / 8));
+    caster.place(pg.sub(v3(0, sink, 0)), F.yaw);
+    caster.parts.armL.rotation.set(0.3 * Math.min(1, t / 6), 0, 0.1); caster.parts.armR.rotation.set(0.3 * Math.min(1, t / 6), 0, -0.1);
+    if (t >= 12 && t < 56) caster.g.visible = false;
+    const hist = [];
+    for (let k = 0; k < 14; k++) { const tr = clamp(t - k - 12, 0, 44) * 0.35, q = F.C.add(F.f.scale(tr)).add(F.r.scale(1.2 * Math.sin(tr * 0.25))); hist.push(v3(q.x, groundY(q.x, q.z), q.z)); }
+    if (t < 56) fx.push({kind: 'st_pool', pos: pg, t0: 0, life: 0, size: 0.95, style: 13, yaw: F.yaw, ent: {h: 1.8, w: 0.6}, hist});
+    fx.push({kind: 'st_rise', pos: pg, t0: 56, life: 16, size: 0.95, style: 13, yaw: F.yaw, ent: {h: 1.8, w: 0.6}});
+    return {focus: pg.add(v3(0, 0.8, 0)), dist: 7, theta: 0.7, phi: 0.5};
+  },
+},
+];
+
+// ======================================================================= toad tongue: same maths as client/tenshadows/ToadModel
+function tongueOverrides(mouth, end, yawDeg, ext, t, parentDeg) {
+  const d = end.sub(mouth), y = yawDeg * Math.PI / 180;
+  const f = v3(-Math.sin(y), 0, Math.cos(y)), left = v3(Math.cos(y), 0, Math.sin(y));
+  const L0 = d.len() * ext, rotY = Math.atan2(d.dot(left), d.dot(f)), rotX = Math.atan2(d.y, Math.hypot(d.dot(left), d.dot(f)));
+  const ov = {tongue: {radX: rotX + parentDeg * Math.PI / 180, radY: rotY}, jaw: ext > 0 ? {rot: [30, 0, 0]} : undefined};
+  const sag = Math.min(6, L0 * 0.9) * (1 - ext * 0.6);
+  for (let k = 1; k <= 8; k++) ov['tongue_' + k] = {pos: [0, -sag * Math.sin(Math.PI * (k - 1) / 8), -2 * L0 * (k - 1)], scale: [1, 1, Math.max(0.001, L0)]};
+  ov.tongue_tip = {pos: [0, 0, -16 * L0], scale: [1.15, 1.15, 1]};
+  if (ext <= 0) for (let k = 1; k <= 8; k++) ov['tongue_' + k].scale = [1, 1, 0.001];
+  return ov;
+}
+
+// ======================================================================= run loop
+let cur = 0, t = 0, playing = true, last = 0, night = false, CAMOV = {};
+const ui = id => document.getElementById(id);
+const toggle = (b, v) => { b.setAttribute('aria-pressed', String(v)); return v; };
+function setMove(i) {
+  cur = i; t = 0; const M = MOVES[i];
+  ui('scrub').max = M.len;
+  ui('mname').textContent = M.name;
+  ui('beats').innerHTML = M.beats.map(([k, s]) => '<li><b>tick ' + k + '</b><span>' + s + '</span></li>').join('');
+  [...ui('moves').children].forEach((b, j) => toggle(b, j === i));
+}
+MOVES.forEach((M, i) => { const b = document.createElement('button'); b.textContent = M.name; b.onclick = () => setMove(i); ui('moves').appendChild(b); });
+ui('play').onclick = () => { playing = !playing; ui('play').textContent = playing ? 'Pause' : 'Play'; toggle(ui('play'), playing); };
+ui('angled').onclick = () => { ANGLE = toggle(ui('angled'), ANGLE === 0) ? 35 : 0; };
+ui('slope').onclick = () => { SLOPE = toggle(ui('slope'), !SLOPE); buildTerrain(); };
+ui('night').onclick = () => { night = toggle(ui('night'), !night); };
+ui('scrub').addEventListener('input', e => { t = +e.target.value; playing = false; ui('play').textContent = 'Play'; toggle(ui('play'), false); });
+
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now;
+  const M = MOVES[cur];
+  if (playing) { t += dt * 20; if (t > M.len + 10) t = 0; }
+  scene.background = new T.Color(night ? 0x141a2e : 0x9cc0e8);
+  scene.fog = new T.Fog(night ? 0x141a2e : 0x9cc0e8, 22, 48);
+  hemi.intensity = night ? 0.38 : 0.85; sun.intensity = night ? 0.18 : 0.75;
+  hideAll();
+  const F = frame0();
+  caster.place(F.C, F.yaw); poseCaster(t, 0);
+  const fx = [];
+  const camInfo = M.run(Math.min(t, M.len), F, fx);
+  const tt = Math.min(t, M.len);
+  // camera in the caster's frame: theta 0 = behind the caster, positive = round to their right
+  const th = (CAMOV.theta ?? camInfo.theta), d = (CAMOV.dist ?? camInfo.dist), ph = (CAMOV.phi ?? camInfo.phi);
+  const back = F.f.scale(-Math.cos(th) * Math.cos(ph) * d).add(F.r.scale(Math.sin(th) * Math.cos(ph) * d));
+  cam.position.set(camInfo.focus.x + back.x, camInfo.focus.y + Math.sin(ph) * d, camInfo.focus.z + back.z);
+  cam.lookAt(camInfo.focus.x, camInfo.focus.y, camInfo.focus.z);
+  cam.updateMatrixWorld();
+  // fx: built fresh every frame, in call order like the game's buffer source
+  fxRoot.children.forEach(m => m.geometry.dispose()); fxRoot.clear(); batches = [];
+  const cp = v3(cam.position.x, cam.position.y, cam.position.z);
+  for (const f of fx) {
+    const age = tt - f.t0;
+    if (age < 0 || (f.life > 0 && age > f.life)) continue;
+    // fx yaw is the shape's aim (Fx.aim: atan2(dx, dz)), the negative of an entity's yaw
+    const c = new Canvas({...f, age, pos: f.pos, life: f.life, size: f.size, len: f.len || 0, style: f.style || 0, yaw: -(f.yaw || 0), target: f.target}, cp);
+    DRAW[f.kind](c);
+  }
+  batches.forEach((b, i) => {
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(b.p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(b.c, 4));
+    const m = new T.Mesh(g, fxMats[b.l]); m.renderOrder = 10 + i; m.frustumCulled = false; fxRoot.add(m);
+  });
+  R.render(scene, cam);
+  ui('tick').textContent = 'tick ' + tt.toFixed(1) + ' / ' + M.len;
+  ui('scrub').value = tt;
+}
+function resize() { const w = cv.clientWidth || 960, h = cv.clientHeight || 540; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+const ready = (async () => {
+  await loadModel('divine_dog', ['divine_dog_white', 'divine_dog_black']);
+  await loadModel('divine_dog_totality', ['divine_dog_totality']);
+  await loadModel('nue', ['nue']);
+  await loadModel('toad', ['toad']);
+  await loadModel('max_elephant', ['max_elephant']);
+  await loadModel('shadow_rabbit', ['shadow_rabbit']);
+  buildTerrain(); setMove(0); resize();
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
+  if (!window.__headless) { const loop = n => { frame(n); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+  const shots = document.getElementById('shots');
+  (window.SHOTS || []).forEach(([src, cap]) => { const f = document.createElement('figure'); f.innerHTML = '<img loading="lazy" src="' + src + '" alt="' + cap + '"><figcaption>' + cap + '</figcaption>'; shots.appendChild(f); });
+})();
+window.__jjk = {ready, frame, moves: MOVES.map(m => m.id),
+  set(v) { t = v; playing = false; }, opt(o) { if (o.move !== undefined) setMove(MOVES.findIndex(m => m.id === o.move)); if (o.angle !== undefined) ANGLE = o.angle; if (o.slope !== undefined && o.slope !== SLOPE) { SLOPE = o.slope; buildTerrain(); } if (o.night !== undefined) night = o.night; CAMOV = o.cam || {}; }};
+}
+</script>
+</body>
+</html>

@@ -19,7 +19,10 @@
     "dive_damage": 10,
     "stun_t": 20,
     "hold": "carry_flight",
-    "carry_t": 300
+    "carry_t": 300,
+    "dur_t": 1200,
+    "redive_t": 100,
+    "carry_speed": 0.72
   },
   "tags": [
     "summon",

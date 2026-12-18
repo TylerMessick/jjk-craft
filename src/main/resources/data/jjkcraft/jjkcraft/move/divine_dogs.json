@@ -18,7 +18,9 @@
     "range": 24,
     "dur_t": 1200,
     "hold": "merge_totality_if_one_dead",
-    "totality_entity": "jjkcraft:divine_dog_totality"
+    "totality_entity": "jjkcraft:divine_dog_totality",
+    "totality_hp": 80,
+    "totality_bite": 9
   },
   "tags": [
     "summon",

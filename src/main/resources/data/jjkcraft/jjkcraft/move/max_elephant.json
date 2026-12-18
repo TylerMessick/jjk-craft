@@ -15,7 +15,9 @@
     "damage": 8,
     "range": 12,
     "width": 6,
-    "knockback": 1.5
+    "knockback": 1.5,
+    "travel_t": 22,
+    "hp": 120
   },
   "tags": [
     "summon",
