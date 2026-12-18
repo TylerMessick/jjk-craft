@@ -26,7 +26,7 @@
     { "t": 1.82, "chromatic": 0.3, "radial_blur": 0.15, "saturation": 0.4 },
     { "t": 3.0, "letterbox": 0, "saturation": 1, "keep_hues": [], "chromatic": 0, "vignette": 0, "radial_blur": 0 }
   ],
-  "title": { "t": 1.05, "kanji": "虚式「茈」", "en": "Hollow Purple", "hold": 1.0 },
+  "title": { "t": 1.05, "kanji": "虚式「茈」", "en": "Hollow Purple", "hold": 1.0, "size": "small" },
   "vfx": [
     { "t": 0.3, "preset": "purple_charge:blue_orb", "anchor": "left_hand" },
     { "t": 0.6, "preset": "purple_charge:red_orb", "anchor": "right_hand" },
