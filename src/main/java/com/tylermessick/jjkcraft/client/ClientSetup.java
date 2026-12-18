@@ -17,6 +17,8 @@ public final class ClientSetup {
         e.registerEntityRenderer(com.tylermessick.jjkcraft.registry.ModRegistries.TRAINING_DUMMY.get(),
                 ctx -> new software.bernie.geckolib.renderer.GeoEntityRenderer<>(ctx,
                         new software.bernie.geckolib.model.DefaultedEntityGeoModel<>(JjkCraft.id("training_dummy"))));
+        e.registerEntityRenderer(com.tylermessick.jjkcraft.registry.ModRegistries.DOMAIN_BARRIER.get(),
+                com.tylermessick.jjkcraft.client.domain.BarrierRenderer::new);
         e.registerEntityRenderer(com.tylermessick.jjkcraft.registry.ModRegistries.SPELL_FX.get(),
                 com.tylermessick.jjkcraft.client.spell.SpellFxRenderer::new);
     }

@@ -35,6 +35,12 @@ public final class ModRegistries {
                     .sized(0.25f, 0.25f).clientTrackingRange(10).updateInterval(1).noSave().noSummon().fireImmune()
                     .build(JjkCraft.id("spell_fx").toString()));
 
+    /** A closed domain's barrier shell (M3). Never saved: the domain core rebuilds or collapses domains on load. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.tylermessick.jjkcraft.entity.domain.BarrierEntity>> DOMAIN_BARRIER = ENTITIES.register("domain_barrier",
+            () -> EntityType.Builder.<com.tylermessick.jjkcraft.entity.domain.BarrierEntity>of(com.tylermessick.jjkcraft.entity.domain.BarrierEntity::new, MobCategory.MISC)
+                    .sized(1f, 1f).clientTrackingRange(16).updateInterval(2).noSave().noSummon().fireImmune()
+                    .build(JjkCraft.id("domain_barrier").toString()));
+
     public static final DeferredHolder<Item, TrainingDummyItem> TRAINING_DUMMY_ITEM = ITEMS.register("training_dummy",
             () -> new TrainingDummyItem(new Item.Properties().stacksTo(16)));
 

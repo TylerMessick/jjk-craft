@@ -26,3 +26,6 @@ domain JSON 113-126), tools/spec/design.txt (Domains 395-460, interiors 765-775,
   barrier look (client renderer for the core's BarrierEntity), sure-hit executors freeze_info and free_summons,
   expansion cinematics + title cards, hand signs, sounds, preview page tools/preview/m3.html.
 - m3-red-2c: Red impact redo; two-client CI harness (dedicated server + 2 clients) that the core plugs its clash into.
+- entity.domain.BarrierEntity + ModRegistries.DOMAIN_BARRIER (jjkcraft:domain_barrier): core owns behaviour, content owns
+  client.domain.BarrierRenderer (already registered in ClientSetup). Synced getters: domainId, radius, hpFraction,
+  phase (S2CDomainState constants), ownerId, inner, phaseTick.

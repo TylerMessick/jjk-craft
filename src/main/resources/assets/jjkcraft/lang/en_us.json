@@ -180,5 +180,6 @@
   "jjkcraft.straw_doll.no_nails": "No embedded nails within reach",
   "key.jjkcraft.domain": "Domain Expansion (hold)",
   "key.jjkcraft.simple_domain": "Simple Domain (Alt: Domain Amplification)",
-  "key.jjkcraft.rct": "Reverse Cursed Technique (hold; tap to cleanse; Alt to clear burnout)"
+  "key.jjkcraft.rct": "Reverse Cursed Technique (hold; tap to cleanse; Alt to clear burnout)",
+  "entity.jjkcraft.domain_barrier": "Domain Barrier"
 }
