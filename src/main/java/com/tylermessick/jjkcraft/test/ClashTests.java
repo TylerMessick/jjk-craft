@@ -48,7 +48,7 @@ public final class ClashTests {
         ServerPlayer a = DomainTests.caster(h, "limitless", 4, new Vec3(1.5, 1, 1.5));
         ServerPlayer b = DomainTests.caster(h, "ten_shadows", 5, new Vec3(3.5, 1, 3.5));
         DomainInstance da = DomainManager.cast(a, DomainTests.def(h, "unlimited_void"), 4, 0, 0f);
-        h.runAfterDelay(3, () -> {
+        h.runAfterDelay(3, DomainTests.once(() -> {
             DomainInstance db = DomainManager.cast(b, DomainTests.def(h, "chimera_shadow_garden"), 5, 0, 0f);
             Clash c = Clash.of(db);
             h.assertTrue(c != null && Clash.of(da) == c, "casting within reach 3t apart starts a clash: da " + da + " db " + db
@@ -70,7 +70,7 @@ public final class ClashTests {
                 h.assertTrue(b.position().distanceTo(h.absoluteVec(new Vec3(3.5, 1, 3.5))) < 0.01, "the loser is returned after");
                 h.succeed();
             });
-        });
+        }));
     }
 
     @GameTest(template = "empty", batch = "clash_tie", timeoutTicks = 260)
@@ -78,7 +78,7 @@ public final class ClashTests {
         ServerPlayer a = DomainTests.caster(h, "limitless", 4, new Vec3(1.5, 1, 1.5));
         ServerPlayer b = DomainTests.caster(h, "limitless", 4, new Vec3(3.5, 1, 3.5));
         DomainInstance da = DomainManager.cast(a, DomainTests.def(h, "unlimited_void"), 4, 0, 0f);
-        h.runAfterDelay(5, () -> {
+        h.runAfterDelay(5, DomainTests.once(() -> {
             DomainInstance db = DomainManager.cast(b, DomainTests.def(h, "unlimited_void"), 4, 0, 0f);
             Clash c = Clash.of(db);
             h.assertTrue(c != null, "a clash starts: da " + da + " db " + db + " clash(da) " + (Clash.of(da) == null ? "-" : Clash.of(da).a + "/" + Clash.of(da).b));
@@ -94,6 +94,6 @@ public final class ClashTests {
                 h.assertTrue(da.cell() == null && db.cell() == null, "neither keeps a cell");
                 h.succeed();
             });
-        });
+        }));
     }
 }
