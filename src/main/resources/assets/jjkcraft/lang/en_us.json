@@ -274,7 +274,7 @@
   "jjkcraft.mission.kind.cleanse": "Purification",
   "jjkcraft.mission.kind.deliver": "Requisition",
   "jjkcraft.mission.goal.exorcise": "Exorcise %s %s curses",
-  "jjkcraft.mission.goal.cleanse": "Bring the area's Negative Energy below %s",
+  "jjkcraft.mission.goal.cleanse": "Purify the area to under %s Negative Energy",
   "jjkcraft.mission.goal.deliver": "Bring %s x %s",
   "jjkcraft.mission.area": "%s, %s m %s",
   "jjkcraft.mission.area.board": "Hand in at the board",

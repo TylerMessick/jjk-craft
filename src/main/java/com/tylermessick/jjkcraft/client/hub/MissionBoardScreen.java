@@ -122,7 +122,7 @@ public class MissionBoardScreen extends Screen {
         int ty = y + 25;
         ty = wrap(g, HubClient.goal(m), x + 7, ty, CARD_W - 14, ink, 4);
         ty += 3;
-        ty = wrap(g, HubClient.area(m), x + 7, ty, CARD_W - 14, soft, 3);
+        ty = wrap(g, HubClient.area(m), x + 7, ty, CARD_W - 14, soft, 2);
         int ry = y + CARD_H - 34;
         g.drawString(font, "+" + nf.format(m.xp()) + " XP", x + 7, ry, 0xFF3E5A2A, false);
         g.drawString(font, "\u00A5" + nf.format(m.yen()), x + 7, ry + 10, 0xFF7A5A16, false);
