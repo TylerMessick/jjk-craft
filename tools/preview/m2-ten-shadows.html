@@ -824,7 +824,7 @@ const MOVES = [
 },
 {
   id: 'nue_carry', name: 'Nue hold (X)', len: 72,
-  beats: [[2, 'A pool beside the caster (right, a little behind), so the camera keeps them in view.'], [6, 'Nue rises (13 t).'], [19, 'It climbs over the caster.'], [30, 'The caster grabs its talons and hangs under it (Epic Fight loop nue_hang: hands up on the talons, legs swinging), steering with their look for 15 s; a short hint replaces vanilla\'s dismount message.'],
+  beats: [[2, 'A pool beside the caster (right, a little behind), so the camera keeps them in view.'], [6, 'Nue rises (13 t).'], [19, 'It climbs over the caster.'], [30, 'The caster grabs its talons and hangs under it (hands up on the talons, legs swinging), steering with their look for 15 s; a short hint replaces vanilla\'s dismount message.'],
     [72, 'Sneak or time up: let go with slow falling, so the landing is safe; the Nue lands and sinks.']],
   run(t, F, fx) {
     poseCaster(t, signPose(t));
@@ -841,7 +841,7 @@ const MOVES = [
       if (t >= 19) fx.push({kind: 'nue_arc', pos, t0: 19, life: 0, size: 1.3, style: 9, yaw: F.yaw, ent: {h: 2.4, w: 1.6, yaw: F.yaw, diving: false, vel: F.f}});
     }
     caster.place(cpos, F.yaw);
-    if (t >= 30) { // nue_hang: hands up on the talons, legs swinging (40 t loop)
+    if (t >= 30) { // TenShadowsClient.hangPose: hands up on the talons, legs swinging (40 t cycle)
       const sw = Math.sin((t - 30) / 40 * 2 * Math.PI);
       caster.parts.armL.rotation.set(Math.PI - 0.05 * sw, 0, 0.2); caster.parts.armR.rotation.set(Math.PI + 0.05 * sw, 0, -0.2);
       caster.parts.legL.rotation.x = 0.22 * sw; caster.parts.legR.rotation.x = -0.22 * sw;

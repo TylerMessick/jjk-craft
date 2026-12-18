@@ -2,7 +2,6 @@ package com.tylermessick.jjkcraft.entity.tenshadows;
 
 import com.tylermessick.jjkcraft.combat.EpicFightBridge;
 import com.tylermessick.jjkcraft.combat.Freeze;
-import com.tylermessick.jjkcraft.anim.JjkAnimations;
 import com.tylermessick.jjkcraft.entity.SpellFx;
 import com.tylermessick.jjkcraft.move.Fx;
 import com.tylermessick.jjkcraft.move.Moves;
@@ -161,9 +160,6 @@ public class Nue extends Shikigami {
                 }
             }
             case M_CARRY -> {
-                // the hanging loop starts a moment after the ride (Epic Fight switches the rider's motion to SIT on its
-                // first riding tick and would replace a clip started with it), then is renewed once per 40-tick cycle
-                if (modeT % 40 == 3) JjkAnimations.play(o, "nue_hang");
                 if (getControllingPassenger() == null) {
                     endCarry();
                 } else if (--carryLeft <= 0) {
@@ -287,7 +283,6 @@ public class Nue extends Shikigami {
     private void endCarry() {
         LivingEntity o = owner();
         if (o != null) {
-            JjkAnimations.stop(o, "nue_hang");
             o.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 80, 0, false, false, true));
             o.resetFallDistance();
         }
@@ -320,19 +315,14 @@ public class Nue extends Shikigami {
     @Override
     protected void positionRider(Entity passenger, MoveFunction f) {
         if (!hasPassenger(passenger)) return;
-        // hanging from the talons (nue_hang pose: hands up over the head, so the head sits HANG under the feet)
+        // hanging from the talons (TenShadowsClient.hangPose: hands up over the head, so the head sits HANG under the feet)
         f.accept(passenger, getX(), getY() - passenger.getBbHeight() - HANG, getZ());
     }
 
-    /** Gap from the rider's head to the Nue's feet: the raised hands (nue_hang) close it at the talons. */
+    /** Gap from the rider's head to the Nue's feet: the raised hands close it at the talons. */
     private static final double HANG = 0.14;
 
-    @Override
-    public void remove(RemovalReason reason) {
-        // discarded mid-carry (technique change, logout): never leave the rider in the hanging loop
-        if (!level().isClientSide && mode() == M_CARRY && owner() instanceof LivingEntity o) JjkAnimations.stop(o, "nue_hang");
-        super.remove(reason);
-    }
+
 
     @Override
     public boolean shouldRiderSit() { return false; }

@@ -8,8 +8,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Ten Shadows: a player hanging from the Nue gets the hanging pose on the vanilla model (Epic Fight's own model plays
- *  the nue_hang clip). Runs before PlayerModel copies the limbs onto its sleeves and trousers. */
+/** Ten Shadows: a player hanging from the Nue gets the hanging pose (TenShadowsClient.hangPose). Runs before PlayerModel
+ *  copies the limbs onto its sleeves and trousers. */
 @Mixin(HumanoidModel.class)
 public abstract class HumanoidModelMixin<T extends LivingEntity> {
     @Inject(method = "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V", at = @At("TAIL"))

@@ -389,10 +389,6 @@ LAYER_FILES = {
               'masks': [{'livingmotion': 'ALL', 'type': 'upper_joints'}]},
     # whole body, like Epic Fight's emotes and skills
     'full': {'layer': 'BASE_LAYER', 'priority': 'HIGHEST'},
-    # whole body over a living motion that keeps replacing the base layer (riding): Epic Fight's 'none' mask lists
-    # every joint, and a listed joint is one the clip drives (JointMaskEntry.isMasked = not listed)
-    'hang': {'layer': 'COMPOSITE_LAYER', 'priority': 'HIGHEST',
-             'masks': [{'livingmotion': 'ALL', 'type': 'none'}]},
 }
 
 def write_clip(clip):

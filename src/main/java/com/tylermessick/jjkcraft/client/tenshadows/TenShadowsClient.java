@@ -56,6 +56,11 @@ public final class TenShadowsClient {
         }
 
         @SubscribeEvent
+        static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) {
+            if (net.neoforged.fml.ModList.get().isLoaded("epicfight")) e.enqueueWork(TsEpicFight::register);
+        }
+
+        @SubscribeEvent
         static void layers(RegisterGuiLayersEvent e) {
             e.registerBelow(VanillaGuiLayers.CROSSHAIR, JjkCraft.id("shadow_travel"), TenShadowsClient::vignette);
         }
@@ -99,8 +104,8 @@ public final class TenShadowsClient {
         }
     }
 
-    /** Vanilla model pose while hanging from the Nue (HumanoidModelMixin): both arms straight up on the talons, the legs
-     *  swinging slowly against each other, like the nue_hang clip Epic Fight's model plays. */
+    /** Pose while hanging from the Nue (HumanoidModelMixin; with Epic Fight the rider is handed to the vanilla model by
+     *  TsEpicFight): both arms straight up on the talons, the legs swinging slowly against each other (40-tick cycle). */
     /** How often the vanilla hanging pose was applied (smoke diagnostics). */
     public static int hangPoseCalls;
 

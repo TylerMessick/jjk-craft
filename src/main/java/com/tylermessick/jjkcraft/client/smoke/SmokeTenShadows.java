@@ -164,7 +164,7 @@ final class SmokeTenShadows {
         add(10, () -> cmd("effect give @e[tag=jjk_smoke] minecraft:slowness 1200 6 true"));
 
         // ---- Divine Dogs: two pools flow out of the caster's shadow, the wolves rise, flank and bite. The bites are
-        // timed by the dogs' AI, so the two bite shots are taken when a bite mark (dog_bite) is 2 ticks old: jaws shut
+        // timed by the dogs' AI, so the two bite shots are taken when a bite mark (dog_bite) is 1 to 2 ticks old: jaws shut
         // over the target, the body still flashing white, the mark at full strength. The summoner stays where they cast
         // (moving them would change the dogs' target and flanks) and watches in first person: the dogs flank left and
         // right of the husk in frame.
@@ -181,7 +181,7 @@ final class SmokeTenShadows {
                 if (bitesShot[0] >= biteShots.length || mc.level == null) return;
                 for (var en : mc.level.entitiesForRendering()) {
                     if (en instanceof com.tylermessick.jjkcraft.entity.SpellFx fx && "dog_bite".equals(fx.kind())
-                            && fx.tickCount >= 2 && seenBites.add(fx.getId())) {
+                            && fx.tickCount >= 1 && seenBites.add(fx.getId())) {
                         log("SMOKE dog bite seen (bite mark " + fx.getId() + ", age " + fx.tickCount + ")");
                         shot(biteShots[bitesShot[0]++]);
                         return;
