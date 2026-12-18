@@ -19,7 +19,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -39,7 +38,7 @@ public final class Missions {
         int value(ServerLevel level, BlockPos pos);
     }
 
-    public static volatile NeView NE;
+    public static volatile NeView NE = com.tylermessick.jjkcraft.world.NegativeEnergy::value;
 
     /** Curse grade indices that have curses (Grade 4, 3, 2, 1, Special; nothing is Semi-1). */
     static final int[] CURSE_GRADES = {0, 1, 2, 4, 5};
@@ -108,10 +107,18 @@ public final class Missions {
         return best;
     }
 
-    /** The Cursed Core item of a curse grade (jjkcraft:<grade id>_core), or null if it is not registered. */
+    /** The Cursed Core item of a curse grade (the world system's cursed_core_g4 .. _special), or null if none is registered. */
     public static ResourceLocation coreItem(int grade) {
-        ResourceLocation id = JjkCraft.id(GameData.grade(grade).id() + "_core");
-        return BuiltInRegistries.ITEM.containsKey(id) ? id : null;
+        String suffix = switch (grade) {
+            case 0 -> "g4";
+            case 1 -> "g3";
+            case 2 -> "g2";
+            case 4 -> "g1";
+            case 5 -> "special";
+            default -> "";
+        };
+        ResourceLocation id = JjkCraft.id("cursed_core_" + suffix);
+        return !suffix.isEmpty() && BuiltInRegistries.ITEM.containsKey(id) ? id : null;
     }
 
     static BlockPos areaPoint(ServerLevel level, BlockPos from, Random r, HubTables.Missions t) {
@@ -208,20 +215,10 @@ public final class Missions {
 
     // ---------------------------------------------------------------- progress
 
-    /** Credit for a curse's exorcism: the killer, or the owner of whatever killed it (shikigami). */
-    static ServerPlayer creditOf(LivingDeathEvent e) {
-        Entity k = e.getSource().getEntity();
-        if (k instanceof ServerPlayer sp) return sp;
-        if (k instanceof OwnableEntity o && o.getOwner() instanceof ServerPlayer sp) return sp;
-        if (e.getEntity().getKillCredit() instanceof ServerPlayer sp) return sp;
-        return null;
-    }
-
+    /** The world system's exorcism event carries the credited player (killer, or a shikigami's owner). */
     @SubscribeEvent
-    static void onDeath(LivingDeathEvent e) {
-        if (!(e.getEntity() instanceof CurseEntity c) || c.level().isClientSide) return;
-        ServerPlayer p = creditOf(e);
-        if (p != null) exorcised(p, c);
+    static void onExorcised(com.tylermessick.jjkcraft.world.CurseExorcisedEvent e) {
+        if (e.player() != null) exorcised(e.player(), e.curse());
     }
 
     /** Counts an exorcism toward the player's exorcise mission. Public so the world system can credit kills it makes. */

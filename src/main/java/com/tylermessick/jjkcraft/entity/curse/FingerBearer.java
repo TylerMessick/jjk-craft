@@ -546,16 +546,18 @@ public class FingerBearer extends CurseEntity {
         }
     }
 
+    /** The death clip holds 2.5 s before the body dissolves. */
+    @Override
+    public int deathHoldTicks() {
+        return 50;
+    }
+
     @Override
     protected void tickDeath() {
-        // hold the death clip 2.5 s before the body goes, ichor seeping out
-        ++deathTime;
-        if (deathTime % 6 == 0 && level() instanceof ServerLevel sl && deathTime < 40) {
+        super.tickDeath();
+        // ichor seeps out of it while it lies there
+        if (deathTime % 6 == 0 && deathTime < 40 && level() instanceof ServerLevel sl) {
             fx(sl, "fb_ichor", position().add(0, 0.6 + random.nextDouble(), 0), Vec3.directionFromRotation(0, getYRot()), 1.4f, 24, deathTime & 3);
-        }
-        if (deathTime >= 50 && !level().isClientSide()) {
-            level().broadcastEntityEvent(this, (byte) 60);
-            remove(RemovalReason.KILLED);
         }
     }
 
@@ -588,7 +590,7 @@ public class FingerBearer extends CurseEntity {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         entityData.set(PHASE, Math.max(1, tag.getInt("Phase")));
-        scaledPlayers = Math.max(1, tag.getInt("Scaled"));
+        scaledPlayers = 1; // the base HP is applied again on load, so scale again from one player
         if (phase() == 2) bar.setColor(BossEvent.BossBarColor.PURPLE);
     }
 

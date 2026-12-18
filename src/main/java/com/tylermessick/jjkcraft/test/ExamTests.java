@@ -153,6 +153,7 @@ public final class ExamTests {
             b.invulnerableTime = 0;
             b.hurt(h.getLevel().damageSources().magic(), 20);
             h.assertTrue(b.getHealth() == hp, "no damage during the phase change");
+            com.tylermessick.jjkcraft.cinematic.CinematicLock.stop(b);
             b.discard();
             h.succeed();
         });

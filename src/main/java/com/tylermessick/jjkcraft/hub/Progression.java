@@ -24,9 +24,9 @@ public final class Progression {
     /** Adds Sorcerer XP (missions, exorcisms, Black Flashes) and promotes when no exam stands in the way. */
     public static void addXp(ServerPlayer p, long amount) {
         SorcererData d = p.getData(ModAttachments.SORCERER);
-        d.xp += Math.max(0, amount);
-        check(p);
-        CeSystem.sync(p, true);
+        int before = d.gradeIndex;
+        com.tylermessick.jjkcraft.world.Exorcism.grantXp(p, Math.max(0, amount));   // one promotion rule with the world system
+        if (d.gradeIndex != before) fanfare(p);
     }
 
     /** Promotes while the XP covers the next grade and that grade needs no exam. Returns true if the grade changed. */
@@ -63,7 +63,12 @@ public final class Progression {
         Stats.apply(p);
         d.ce = Math.min(CeSystem.maxCe(d), d.ce);
         CeSystem.sync(p, true);
-        if (!quiet && p.connection != null) {
+        if (!quiet) fanfare(p);
+    }
+
+    static void fanfare(ServerPlayer p) {
+        SorcererData d = p.getData(ModAttachments.SORCERER);
+        if (p.connection != null) {
             p.connection.send(new ClientboundSetTitlesAnimationPacket(6, 50, 14));
             p.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("jjkcraft.hub.promoted")));
             p.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("grade.jjkcraft." + d.gradeIndex)));
