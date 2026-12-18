@@ -142,8 +142,6 @@ public final class TwoClient {
         if (!joinedLogged) {
             joinedLogged = true;
             log("TWOCLIENT joined as " + mc.player.getGameProfile().getName() + " at tick " + mc.level.getGameTime());
-            scenarios = ONLY.isEmpty() ? TwoClientScenarios.ALL
-                    : TwoClientScenarios.ALL.stream().filter(s -> ONLY.contains(s.name())).toList();
         }
         long now = mc.level.getGameTime();
         if (phase == Phase.FINISHING) {
@@ -187,11 +185,17 @@ public final class TwoClient {
         }
     }
 
+    private static List<TwoClientScenario> scenarios() {
+        if (scenarios == null) scenarios = ONLY.isEmpty() ? TwoClientScenarios.ALL
+                : TwoClientScenarios.ALL.stream().filter(s -> ONLY.contains(s.name())).toList();
+        return scenarios;
+    }
+
     private static void announce(long now) {
         announcedFor = nextIndex;
         long at = now + LEAD_T;
-        if (nextIndex >= scenarios.size()) cmd("tellraw @a \"TWOCLIENT finish " + at + "\"");
-        else cmd("tellraw @a \"TWOCLIENT start " + nextIndex + " " + scenarios.get(nextIndex).name() + " " + at + "\"");
+        if (nextIndex >= scenarios().size()) cmd("tellraw @a \"TWOCLIENT finish " + at + "\"");
+        else cmd("tellraw @a \"TWOCLIENT start " + nextIndex + " " + scenarios().get(nextIndex).name() + " " + at + "\"");
     }
 
     @SubscribeEvent
@@ -207,7 +211,7 @@ public final class TwoClient {
                 log("TWOCLIENT finishing at " + finishAt);
             } else if (w[1].equals("start") && w.length >= 5) {
                 int i = Integer.parseInt(w[2]);
-                TwoClientScenario sc = scenarios == null ? null : scenarios.stream().filter(s -> s.name().equals(w[3])).findFirst().orElse(null);
+                TwoClientScenario sc = scenarios().stream().filter(s -> s.name().equals(w[3])).findFirst().orElse(null);
                 if (sc == null) {
                     fail("asked to start unknown scenario " + w[3]);
                     return;
