@@ -70,6 +70,9 @@ public final class ProgressionTests {
         for (CurseEntity c : CurseSpawner.spawnGroup(L, first.get(), here)) fight(p, c);
         h.assertTrue(d.awakened() && d.technique != null, "killing a Grade 4 curse should awaken the player");
         h.assertTrue(d.gradeIndex == 0, "awakening starts at Grade 4");
+        String tech = d.technique.getPath();
+        h.assertTrue(JjkRegistries.moves(L.registryAccess()).stream().anyMatch(m -> m.technique().equals(tech)),
+                "awakened into " + tech + ", a technique with no moves in this build");
 
         // 2. The climb
         int[] kills = new int[6], missions = new int[6], examTries = new int[6];

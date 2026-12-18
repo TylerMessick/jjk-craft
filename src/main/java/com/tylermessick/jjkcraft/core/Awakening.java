@@ -78,8 +78,14 @@ public final class Awakening {
         var server = player.server;
         TechniqueHolders holders = TechniqueHolders.get(server);
         boolean unique = JjkConfig.uniqueTechniques();
+        // only techniques this build can play (they have moves in the data) are rolled; the rest join as their
+        // milestones land, so nobody awakens into a technique with an empty bar
+        java.util.Set<String> playable = new java.util.HashSet<>();
+        JjkRegistries.moves(server.registryAccess()).forEach(m -> playable.add(m.technique()));
+        List<Technique> pool = JjkRegistries.techniques(server.registryAccess()).stream().filter(t -> playable.contains(t.id())).toList();
+        if (pool.isEmpty()) pool = JjkRegistries.techniques(server.registryAccess());
         Result res = roll(server.getWorldData().worldGenOptions().seed(), player.getUUID(),
-                JjkRegistries.techniques(server.registryAccess()), holders.takenBy(player.getUUID()), unique, GameData.origins());
+                pool, holders.takenBy(player.getUUID()), unique, GameData.origins());
         d.origin = res.origin();
         d.technique = null;
         if (res.technique() != null && !(res.origin() == Origin.SORCERER && "admin".equals(JjkConfig.techniqueAssignment()))) {
