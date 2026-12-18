@@ -71,6 +71,18 @@ for t in order:
 <div class='scroll'><table><thead><tr><th>Key</th><th>Move</th><th>CE</th><th>Cooldown</th><th>Damage</th><th>Unlock</th><th>Status</th></tr></thead><tbody>{''.join(mrows)}</tbody></table></div></article>""")
 
 grade_rows = ''.join(f"<tr><td>{e(LANG.get(f'grade.jjkcraft.{i}', g['id']))}</td><td>{g['max_ce']:g}</td><td>{g['output']:.2f}x</td><td>{g['control'] * 100:.0f}%</td><td>{g['regen']:g}/s</td><td>+{g['bonus_hp']:g}</td><td>{e(g['exam'] if g['exam'] != 'none' else '-')}</td></tr>" for i, g in enumerate(grades))
+REINF = json.load(open(os.path.join(ROOT, 'src/main/resources/data/jjkcraft/jjkcraft/move/ce_reinforcement.json')))
+bf_rows = ''.join(f"<tr><td>{e(LANG.get(f'grade.jjkcraft.{i}', g['id']))}</td><td>{2 + round(g['control'] / 0.225)} t</td><td>{3 + round(g['control'] / 0.225)} t</td></tr>" for i, g in enumerate(grades))
+combat = f"""<h2 id="combat">Combat core</h2>
+<div class="grid"><article class="tech" style="--d:#05061A;--m:#3A5BFF;--l:#9DB4FF;--a:#DCE6FF"><header><h3>{e(LANG.get('move.jjkcraft.ce_reinforcement', 'Cursed Energy Reinforcement'))}</h3></header>
+<p>Hold Left Alt. Costs {REINF['ce_per_s']:g} CE per second: +{REINF['params']['melee'] * 100:.0f}% melee damage, +{REINF['params']['armor']:g} armor, {REINF['params']['kbres'] * 100:.0f}% knockback resistance, and a cursed energy aura you can see from outside. Required for Black Flash.</p></article>
+<article class="tech" style="--d:#1a0000;--m:#FF1E1E;--l:#ff8a8a;--a:#000"><header><h3>Black Flash</h3></header>
+<p>While reinforced, hit something, then attack again within the window after contact. The hit deals {2.5:g}x damage, plays a short cinematic (black lightning, inverted impact frame, 黒閃), gives {250} XP and puts you in The Zone. Ping is compensated.</p>
+<div class="scroll"><table><thead><tr><th>Grade</th><th>Window</th><th>In the Zone</th></tr></thead><tbody>{bf_rows}</tbody></table></div></article>
+<article class="tech" style="--d:#1b0710;--m:#c21f3a;--l:#ff6f86;--a:#fff"><header><h3>The Zone</h3></header>
+<p>Each Black Flash adds 30 s, up to 90 s. In the Zone your output is x1.25, CE regen keeps running in combat and the Black Flash window is one tick wider. Red static crackles around you.</p></article>
+<article class="tech" style="--d:#2a1a0c;--m:#a8763e;--l:#e7c48a;--a:#fff"><header><h3>Training Dummy</h3></header>
+<p>Place it from the Jujutsu Craft tab. It never dies, shows the damage of every hit, marks Black Flashes, and tells you how many ticks late a missed one was. Sneak and use it to pick it up.</p></article></div>"""
 miles = ''.join(f"<li class='{'done' if m['done'] else ''}'><b>{e(m['id'])}</b> {e(m['name'])}<span>{e(m['note'])}</span></li>" for m in SHIPPED['milestones'])
 
 page = f"""<!DOCTYPE html>
@@ -95,11 +107,12 @@ ol{{list-style:none;padding:0;display:grid;gap:8px}}li{{background:var(--panel);
 nav{{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}}nav a{{color:var(--ink)}}
 </style></head><body>
 <div class="top"><div class="w"><h1>Jujutsu Craft codex</h1><p>Every innate technique, what each key does, what it costs and when you unlock it. Built from the mod's own data files, version {e(SHIPPED['version'])}.</p>
-<nav><a href="#techniques">Techniques</a><a href="#grades">Grades</a><a href="#milestones">Milestones</a></nav></div></div>
+<nav><a href="#techniques">Techniques</a><a href="#combat">Combat</a><a href="#grades">Grades</a><a href="#milestones">Milestones</a></nav></div></div>
 <main class="w">
 <h2 id="techniques">Innate techniques</h2>
 <p>Awakening rolls your origin first: Sorcerer {origins['sorcerer'] * 100:.0f}%, Heavenly Restriction {origins['heavenly_restriction'] * 100:.0f}%, Vessel {origins['vessel'] * 100:.0f}%. Sorcerers then roll a technique by weight; with unique techniques on, a held technique is skipped. Moves list damage in HP before Output.</p>
 <div class="grid">{''.join(cards)}</div>
+{combat}
 <h2 id="grades">Grades</h2><div class="scroll"><table><thead><tr><th>Grade</th><th>Max CE</th><th>Output</th><th>Control</th><th>Regen</th><th>Bonus HP</th><th>Exam</th></tr></thead><tbody>{grade_rows}</tbody></table></div>
 <p>Heavenly Restriction: no cursed energy, +{origins['hr_damage'] * 100:.0f}% damage, +{origins['hr_speed'] * 100:.0f}% speed, +{origins['hr_armor']:g} armor, immune to sure-hit.</p>
 <h2 id="milestones">Milestones</h2><ol>{miles}</ol>

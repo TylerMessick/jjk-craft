@@ -102,7 +102,7 @@ public final class ClientFx {
             }
             switch (fx.p().kind()) {
                 case "black_flash" -> blackFlash(buf, m, camPos, fx, age);
-                case "dummy_dmg", "dummy_bf", "dummy_late" -> readout(buf, pose, cam, fx, age);
+                case "dummy_dmg", "dummy_bf", "dummy_late" -> { if (!com.tylermessick.jjkcraft.client.cinematic.CinematicDirector.active()) readout(buf, pose, cam, fx, age); }
                 default -> {}
             }
         }
@@ -163,13 +163,6 @@ public final class ClientFx {
             }
         }
 
-        // shock ring facing the camera, expanding over 8 ticks
-        if (age < 9) {
-            float t = age / 9f;
-            float radius = 0.3f + 2.4f * easeOut(t);
-            ring(glow, ink, m, cam, c, radius, 0.18f * (1 - t) + 0.04f, 1 - t);
-        }
-
         // red-black sparks thrown along the hit direction
         RandomSource sr = RandomSource.create(p.seed() * 131L);
         for (int i = 0; i < 26; i++) {
@@ -209,59 +202,117 @@ public final class ClientFx {
         }
     }
 
-    private static void ring(VertexConsumer glow, VertexConsumer ink, Matrix4f m, Vec3 cam, Vec3 c, float radius, float width, float alpha) {
-        Vec3 view = c.subtract(cam).normalize();
-        Vec3 a = view.cross(new Vec3(0, 1, 0));
-        if (a.lengthSqr() < 1e-4) a = new Vec3(1, 0, 0);
-        a = a.normalize();
-        Vec3 b = a.cross(view).normalize();
-        int n = 40;
-        for (int i = 0; i < n; i++) {
-            double t0 = Math.PI * 2 * i / n, t1 = Math.PI * 2 * (i + 1) / n;
-            Vec3 d0 = a.scale(Math.cos(t0)).add(b.scale(Math.sin(t0))), d1 = a.scale(Math.cos(t1)).add(b.scale(Math.sin(t1)));
-            quad(glow, m, cam, c.add(d0.scale(radius)), c.add(d1.scale(radius)), c.add(d1.scale(radius + width * 1.8)),
-                    c.add(d0.scale(radius + width * 1.8)), 1f, 0.1f, 0.1f, 0.7f * alpha);
-            quad(ink, m, cam, c.add(d0.scale(radius - width)), c.add(d1.scale(radius - width)), c.add(d1.scale(radius)),
-                    c.add(d0.scale(radius)), 0f, 0f, 0f, 0.95f * alpha);
-        }
-    }
-
     // ---------------------------------------------------------------- auras
 
+    /** Half-width of a standing body at height y (fraction of bbHeight): legs, shoulders and arms, head. */
+    static float bodyHalfWidth(float y) {
+        if (y < 0.40f) return 0.24f;
+        if (y < 0.48f) return Mth.lerp((y - 0.40f) / 0.08f, 0.24f, 0.40f);
+        if (y < 0.72f) return 0.40f;
+        if (y < 0.78f) return Mth.lerp((y - 0.72f) / 0.06f, 0.40f, 0.27f);
+        return 0.27f;
+    }
+
+    /** Half-depth of the body at height y: limbs and torso are thin front to back, the head is square. */
+    static float bodyHalfDepth(float y) {
+        return y < 0.76f ? 0.14f : 0.27f;
+    }
+
+    /** Silhouette half-width seen along an axis: blends width and depth by how the body is turned to it. */
+    static float silhouette(float y, Vec3 side, float bodyYawDeg) {
+        double yaw = Math.toRadians(bodyYawDeg);
+        double rx = -Math.cos(yaw), rz = -Math.sin(yaw);   // body right
+        double across = Math.abs(side.x * rx + side.z * rz);
+        return (float) (bodyHalfWidth(y) * across + bodyHalfDepth(y) * Math.sqrt(Math.max(0, 1 - across * across)));
+    }
+
+    /**
+     * Cursed energy reinforcement: flame tongues that ride the body's outline as seen from the camera and stream
+     * upward along it, plus a crown over the head. Placement follows the silhouette, never random.
+     */
     private static void aura(MultiBufferSource buf, Matrix4f m, Camera cam, Player pl, float partial, float time, float scale) {
         VertexConsumer body = buf.getBuffer(FxRenderTypes.AURA_BODY);
         VertexConsumer rim = buf.getBuffer(FxRenderTypes.AURA_RIM);
         Vec3 base = pl.getPosition(partial);
         Vec3 camPos = cam.getPosition();
-        Vector3f left = cam.getLeftVector(), up = cam.getUpVector();
-        float s = 0.8f + 0.3f * Mth.clamp(scale, 1f, 2.2f);
+        Vector3f up = new Vector3f(0, 1, 0);
+        // sideways axis of the silhouette: perpendicular to the view, kept horizontal
+        Vec3 view = base.add(0, pl.getBbHeight() * 0.5, 0).subtract(camPos);
+        Vec3 side = new Vec3(view.z, 0, -view.x);
+        if (side.lengthSqr() < 1e-6) side = new Vec3(1, 0, 0);
+        side = side.normalize();
+        Vector3f left = new Vector3f((float) side.x, 0, (float) side.z);
+        float s = 0.9f + 0.2f * Mth.clamp(scale, 1f, 2.2f);
         float h = pl.getBbHeight();
-        int layers = 3, per = 9;
-        for (int L = 0; L < layers; L++) {
-            float speed = 0.5f + L * 0.2f;
+        float bodyYaw = Mth.rotLerp(partial, pl.yBodyRotO, pl.yBodyRot);
+        // back sheet: a row of tall tongues just behind the body; the body hides the middle, so only a
+        // flickering outline shows around the silhouette
+        Vec3 away = new Vec3(view.x, 0, view.z);
+        away = away.lengthSqr() < 1e-6 ? Vec3.ZERO : away.normalize().scale(0.32);
+        float sheetHw = silhouette(0.6f, side, bodyYaw) * s + 0.1f;
+        int cols = 5;
+        for (int c = 0; c < cols; c++) {
+            float u = (c + 0.5f) / cols * 2 - 1;
+            Vec3 at = base.add(away).add(side.scale(u * sheetHw)).add(0, -0.05, 0);
+            float wob = 0.92f + 0.08f * Mth.sin(time * 0.45f + c * 1.7f);
+            float w = sheetHw * 2 / cols * 1.7f, th = (h + 0.45f) * (1f - 0.12f * Math.abs(u)) * wob;
+            int frame = Math.floorMod((int) (time * 0.55f) + c * 3, FLAME_FRAMES);
+            billboard(body, m, camPos, at, left, up, w, th, frame, 0.7f);
+            rimTint();
+            billboard(rim, m, camPos, at, left, up, w, th, frame, 0.65f);
+            noTint();
+        }
+        int per = 11;
+        for (int sgn = -1; sgn <= 1; sgn += 2) {
             for (int i = 0; i < per; i++) {
-                float ang = (float) (Math.PI * 2 * i / per) + L * 0.7f + time * 0.025f * (L % 2 == 0 ? 1 : -1);
-                float rad = (0.30f + 0.09f * L) * s;
-                float y = h * (0.02f + 0.7f * ((i * 0.37f + L * 0.21f) % 1f));
-                Vec3 at = base.add(Mth.cos(ang) * rad, y, Mth.sin(ang) * rad);
-                int frame = Math.floorMod((int) (time * speed) + i * 3 + L, FLAME_FRAMES);
-                float w = (0.36f + 0.07f * L) * s, hh = w * 2.1f;
-                billboard(body, m, camPos, at, left, up, w, hh, frame, 0.8f - 0.15f * L);
-                billboard(rim, m, camPos, at, left, up, w, hh, frame, 0.75f - 0.15f * L);
+                // each tongue streams up the outline and loops; even spacing keeps the edge continuous
+                float phase = (time * 0.035f + (float) i / per) % 1f;
+                float y = phase * 0.92f;
+                float hw = silhouette(y, side, bodyYaw) * s;
+                Vec3 at = base.add(side.scale(sgn * (hw + 0.06))).add(0, y * h - 0.05, 0);
+                float fade = Mth.clamp(phase / 0.12f, 0, 1) * Mth.clamp((1f - phase) / 0.25f, 0, 1);
+                float w = 0.42f * s, th = 0.75f * s * (0.85f + 0.3f * fade);
+                // lean outward so the edge flares like a flame sheet
+                Vector3f tilt = new Vector3f(up).mul(0.93f).add(new Vector3f(left).mul(0.37f * sgn)).normalize();
+                int frame = Math.floorMod((int) (time * 0.6f) + i * 3 + (sgn > 0 ? 4 : 0), FLAME_FRAMES);
+                billboard(body, m, camPos, at, left, tilt, w, th, frame, 0.85f * fade);
+                rimTint();
+                billboard(rim, m, camPos, at, left, tilt, w, th, frame, 0.8f * fade);
+                noTint();
             }
+        }
+        // crown: three tongues over the head, flickering in place
+        for (int i = -1; i <= 1; i++) {
+            Vec3 at = base.add(side.scale(i * 0.14 * s)).add(0, h * 0.97, 0);
+            float flick = 0.85f + 0.15f * Mth.sin(time * 0.9f + i * 2.1f);
+            Vector3f tilt = new Vector3f(up).add(new Vector3f(left).mul(0.25f * i)).normalize();
+            int frame = Math.floorMod((int) (time * 0.6f) + i * 5 + 2, FLAME_FRAMES);
+            float w = 0.32f * s, th = (i == 0 ? 0.62f : 0.48f) * s * flick;
+            billboard(body, m, camPos, at, left, tilt, w, th, frame, 0.8f);
+            rimTint();
+            billboard(rim, m, camPos, at, left, tilt, w, th, frame, 0.75f);
+            noTint();
         }
     }
 
+    /** The Zone: short red-black arcs that jump off the body's outline, a few times a second. */
     private static void zoneCrackle(MultiBufferSource buf, Matrix4f m, Vec3 cam, Player pl, float partial, long now) {
         VertexConsumer glow = buf.getBuffer(FxRenderTypes.GLOW);
         VertexConsumer ink = buf.getBuffer(FxRenderTypes.INK);
         long slot = now / 3;
         RandomSource r = RandomSource.create(slot * 7919L + pl.getId());
-        if (r.nextFloat() > 0.65f) return;
-        Vec3 base = pl.getPosition(partial).add(0, pl.getBbHeight() * (0.3 + r.nextFloat() * 0.6), 0);
+        if (r.nextFloat() > 0.7f) return;
+        Vec3 base = pl.getPosition(partial);
+        Vec3 view = base.add(0, pl.getBbHeight() * 0.5, 0).subtract(cam);
+        Vec3 side = new Vec3(view.z, 0, -view.x);
+        if (side.lengthSqr() < 1e-6) side = new Vec3(1, 0, 0);
+        side = side.normalize();
         for (int i = 0; i < 2; i++) {
-            Vec3 from = base.add(randomDir(r).scale(0.35));
-            bolt(glow, ink, m, cam, from, randomDir(r), 0.35f + r.nextFloat() * 0.4f, 4, r, 0.035f, 0.9f, 1);
+            int sgn = r.nextBoolean() ? 1 : -1;
+            float y = 0.15f + r.nextFloat() * 0.8f;
+            Vec3 from = base.add(side.scale(sgn * silhouette(y, side, pl.yBodyRot))).add(0, y * pl.getBbHeight(), 0);
+            Vec3 dir = side.scale(sgn).add(0, 0.6 + r.nextFloat() * 0.6, 0).normalize();
+            bolt(glow, ink, m, cam, from, dir, 0.4f + r.nextFloat() * 0.35f, 4, r, 0.05f, 0.95f, 1);
         }
     }
 
@@ -342,6 +393,13 @@ public final class ClientFx {
         vc.addVertex(m, (float) (p.x - cam.x), (float) (p.y - cam.y), (float) (p.z - cam.z)).setColor(r, g, b, a);
     }
 
+    private static float tintR = 1, tintG = 1, tintB = 1;
+
+    /** The additive rim pass is tinted toward the technique's blue so it glows without washing to white. */
+    private static void rimTint() { tintR = 0.35f; tintG = 0.55f; tintB = 1f; }
+
+    private static void noTint() { tintR = tintG = tintB = 1f; }
+
     private static void billboard(VertexConsumer vc, Matrix4f m, Vec3 cam, Vec3 at, Vector3f left, Vector3f up, float w, float h,
                                   int frame, float alpha) {
         float u0 = (float) frame / FLAME_FRAMES, u1 = (float) (frame + 1) / FLAME_FRAMES;
@@ -355,7 +413,7 @@ public final class ClientFx {
     }
 
     private static void ev(VertexConsumer vc, Matrix4f m, float x, float y, float z, float u, float v, float a) {
-        vc.addVertex(m, x, y, z).setColor(1f, 1f, 1f, a).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
+        vc.addVertex(m, x, y, z).setColor(tintR, tintG, tintB, a).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
                 .setLight(LightTexture.FULL_BRIGHT).setNormal(0, 1, 0);
     }
 }
