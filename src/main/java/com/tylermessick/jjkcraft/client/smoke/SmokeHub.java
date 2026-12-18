@@ -103,9 +103,11 @@ final class SmokeHub {
         add(40, () -> shot("81a_hub_board_block"));
         add(2, () -> {
             int opened = HubClient.opened;
-            ui(12, () -> shot("81b_hub_board_screen"));
-            ui(2, () -> PacketDistributor.sendToServer(new HubNet.C2SBoardAction(HubNet.C2SBoardAction.TAKE, 0)));
-            ui(12, () -> {
+            // ui(n, r) runs r and then waits n ticks
+            ui(12, () -> {});
+            ui(2, () -> shot("81b_hub_board_screen"));
+            ui(12, () -> PacketDistributor.sendToServer(new HubNet.C2SBoardAction(HubNet.C2SBoardAction.TAKE, 0)));
+            ui(2, () -> {
                 shot("81c_hub_board_taken");
                 var s = HubClient.state;
                 log(s != null && s.active() == 0 ? "SMOKE hub mission taken: " + s.offers().get(0).type() : "SMOKE FAIL hub mission not taken");
@@ -123,9 +125,10 @@ final class SmokeHub {
         add(4, () -> cmd("jjk hub mission progress 9"));
         add(10, () -> {
             long before = mc.player.getData(ModAttachments.SORCERER).xp;
-            ui(12, () -> shot("81e_hub_board_complete"));
-            ui(2, () -> PacketDistributor.sendToServer(new HubNet.C2SBoardAction(HubNet.C2SBoardAction.TURN_IN, 0)));
-            ui(14, () -> {
+            ui(12, () -> {});
+            ui(2, () -> shot("81e_hub_board_complete"));
+            ui(14, () -> PacketDistributor.sendToServer(new HubNet.C2SBoardAction(HubNet.C2SBoardAction.TURN_IN, 0)));
+            ui(2, () -> {
                 shot("81f_hub_board_turned_in");
                 var s = HubClient.state;
                 boolean done = s != null && (s.doneMask() & 1) != 0 && s.active() < 0;
@@ -141,7 +144,14 @@ final class SmokeHub {
             cmd("give @s minecraft:iron_sword");
             cmd("jjk hub tp arena_start");
         });
-        add(30, () -> { cmd("jjk hub exam"); mc.options.setCameraType(FP); });
+        double[] ac = new double[3];   // arena centre: 7 north of arena_start (the campus is never rotated)
+        add(30, () -> {
+            ac[0] = mc.player.getX();
+            ac[1] = Math.floor(mc.player.getY());
+            ac[2] = mc.player.getZ() - 7;
+            cmd("jjk hub exam");
+            mc.options.setCameraType(FP);
+        });
         add(14, () -> shot("82a_hub_exam_bow"));
         add(26, () -> shot("82b_hub_exam_engage"));
         for (int k = 0; k < 4; k++) {
@@ -149,11 +159,24 @@ final class SmokeHub {
         }
         add(6, () -> shot("82c_hub_exam_fight"));
         add(16, () -> attackExaminer(mc));
-        add(10, () -> { mc.options.setCameraType(BACK); SmokeDriver.turn(mc, 35); });
+        // a side view from a stand on the arena's east wall, the examinee pulled back to the middle
+        add(6, () -> {
+            cmd(String.format(java.util.Locale.ROOT, "tp @s %.2f %.2f %.2f 180 0", ac[0], ac[1], ac[2] + 2));
+            cmd(String.format(java.util.Locale.ROOT, "tp @e[type=jjkcraft:examiner,limit=1,sort=nearest] %.2f %.2f %.2f 0 0", ac[0], ac[1], ac[2] - 2));
+            lairCam(mc, ac, 8.5, 3.2, 0.5, 0, 1.2, 0);
+        });
+        add(2, () -> pickCam(mc, ac, 8.5, 3.2, 0.5));
+        add(4, () -> attackExaminer(mc));
         add(8, () -> shot("82d_hub_exam_fight_side"));
-        add(4, () -> cmd("damage @e[type=jjkcraft:examiner,limit=1,sort=nearest] 400 minecraft:player_attack by @s"));
-        add(12, () -> { mc.options.setCameraType(FP); faceExaminer(mc); shot("82e_hub_exam_yield"); });
-        add(20, () -> {
+        add(14, () -> cmd("damage @e[type=jjkcraft:examiner,limit=1,sort=nearest] 400 minecraft:player_attack by @s"));
+        add(20, () -> shot("82e_hub_exam_yield"));
+        add(4, () -> {
+            mc.setCameraEntity(mc.player);
+            cmd("kill @e[type=minecraft:armor_stand,tag=jjk_cam]");
+            mc.options.setCameraType(FP);
+            faceExaminer(mc);
+        });
+        add(10, () -> {
             shot("82f_hub_promoted");
             int g = grade(mc);
             log(g == 2 ? "SMOKE hub exam won: promoted to Grade 2" : "SMOKE FAIL hub exam did not promote (grade index " + g + ")");
@@ -188,7 +211,7 @@ final class SmokeHub {
         add(20, () -> { cmd("jjk hub detention look vault"); cmd("tp @s ~3 ~ ~3 135 25"); });
         add(4, () -> shot("83g_hub_vault_room"));
         // ------------------------------------------------------------ the Finger Bearer: wake, climb and pounce, Phase 2, death and drop
-        // a fixed camera high in a lair corner watches the whole room; the player stands 7 south of the centre
+        // a fixed camera on the lair's west side watches the player (7 south of the centre) and what comes at them
         double[] lc = new double[3];
         add(40, () -> {
             cmd("jjk hub detention look lair");
@@ -202,9 +225,9 @@ final class SmokeHub {
             lc[0] = Math.floor(mc.player.getX()) + 0.5;
             lc[1] = Math.floor(mc.player.getY());
             lc[2] = Math.floor(mc.player.getZ()) + 0.5 - 7;
-            lairCam(mc, lc, 7.5, 5.4, -7.5, 0, 1.2, 2.5);
+            lairCam(mc, lc, -7.5, 3.8, 4, 0, 1.0, 4.5);
         });
-        add(2, () -> pickCam(mc, lc, 7.5, 5.4, -7.5));
+        add(2, () -> pickCam(mc, lc, -7.5, 3.8, 4));
         add(30, () -> shot("84a_hub_bearer_awake"));
         add(30, () -> shot("84b_hub_bearer_t30"));
         add(30, () -> shot("84c_hub_bearer_t60"));
