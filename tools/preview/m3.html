@@ -143,8 +143,8 @@ const moteGeo = new T.BufferGeometry(); {
 }
 const motes = new T.Points(moteGeo, new T.PointsMaterial({color: 0xbfe6ff, size: 0.12, transparent: true, opacity: 0.8, blending: T.AdditiveBlending, depthWrite: false}));
 voidGroup.add(motes);
-const caster = sorcerer({blindfold: true, sign: 'cross'}); scene.add(caster);
-const casterM = sorcerer({blindfold: true, sign: 'cross'}); mirror.add(casterM);
+const caster = sorcerer({sign: 'cross'}); scene.add(caster);
+const casterM = sorcerer({sign: 'cross'}); mirror.add(casterM);
 const victim = sorcerer({uniform: 0x3a2a24, hair: 0x5a3a22}); victim.position.set(2.4, 0, 6.6); victim.rotation.y = Math.PI; scene.add(victim);
 const victimM = sorcerer({uniform: 0x3a2a24, hair: 0x5a3a22}); victimM.position.copy(victim.position); victimM.rotation.y = Math.PI; mirror.add(victimM);
 // threads of light pouring into the frozen victim's head (as the uv_overload kind draws them)
@@ -204,7 +204,7 @@ const MOVES = {
   uv: {name: 'Unlimited Void', key: '無量空処', total: 200, cine: CINE.domain_unlimited_void, swatch: [0x02040c, 0x0b1e5c, 0x2e6bff, 0xa8e6ff, 0xeaf6ff],
     beats: [['0.00 s', 'Front close-up of the crossed-finger sign; breath, then silence'], ['0.60 s', 'Pull back fast to a wide high angle: the near-black ink barrier closes from the ground up over 1 s'],
       ['1.60 s', 'Black for 6 frames, title 領域展開「無量空処」; everyone moves into the instance (impact mark)'], ['1.62 s', 'Slow push in from the targets\' side: the starfield void, galaxies turning, the white rim, the mirror floor'],
-      ['3.00 s', 'Extreme close-up: the blindfold lifts, the eyes glow #A8E6FF; a chime'], ['3.60 s', 'Blend back over the shoulder; release at 4.0 s (SHORT plays 1.1 to 2.6 s)'],
+      ['3.00 s', 'Extreme close-up: the eyes glow #A8E6FF; a chime'], ['3.60 s', 'Blend back over the shoulder; release at 4.0 s (SHORT plays 1.1 to 2.6 s)'],
       ['after', 'The sure-hit: everyone without a counter frozen, light pouring into the head (players 4 s on, 1 s off; mobs for the whole domain)']],
     notes: 'Inside the void the level\'s blocks are not drawn: the sky shader paints the void above and its reflection below the horizon, everyone is drawn again upside down under the floor, and a thin dark film with ripples at their feet lies over the reflections. Motes of light drift at every distance so the space reads as deep.'},
   overload: {name: 'Information overload', key: '情報過多', total: 100, swatch: [0x0a1a47, 0x2e6bff, 0x73d9ff, 0xd8f2ff],

@@ -37,7 +37,7 @@ import java.util.Set;
  * barrier shell at all (a cinematic played on its own) the closing ink dome is drawn here, around the caster's start;</li>
  * <li>"ink_spread" (over): Chimera Shadow Garden's floor spreads around the caster (InkFloor) before the domain starts;</li>
  * <li>"black" (frames): the screen goes black for that many ticks (under the title card);</li>
- * <li>"eyes" (color): the caster's blindfold lifts and their eyes glow.</li>
+ * <li>"eyes" (color): the caster's eyes glow.</li>
  * </ul>
  */
 @EventBusSubscriber(modid = JjkCraft.MOD_ID, value = Dist.CLIENT)
@@ -118,7 +118,7 @@ public final class DomainCinematics {
         g.fill(0, 0, g.guiWidth(), g.guiHeight(), 0xFF000000);
     }
 
-    // ---------------------------------------------------------------- world: fallback closing dome, blindfold and eyes
+    // ---------------------------------------------------------------- world: fallback closing dome and eyes
 
     @SubscribeEvent
     static void onStage(RenderLevelStageEvent e) {
@@ -175,8 +175,7 @@ public final class DomainCinematics {
     }
 
     /**
-     * The blindfold (a dark band round the head) until {@code since} = 0, then it slides up and off the head over 0.35 s
-     * while the eyes light up: two small glowing irises with a cross glint and a soft halo.
+     * At {@code since} = 0 the eyes light up: two small glowing irises with a cross glint and a soft halo.
      */
     private static void head(PoseStack pose, MultiBufferSource buf, LivingEntity le, Vec3 cam, float partial, float since, int rgb) {
         float yaw = Mth.rotLerp(partial, le.yHeadRotO, le.yHeadRot);
@@ -190,22 +189,7 @@ public final class DomainCinematics {
         Vec3 up = right.cross(fwd).scale(-1);
         if (up.y < 0) up = up.scale(-1);
         Matrix4f m = pose.last().pose();
-        // blindfold
-        float lift = Mth.clamp(since / 0.35f, 0, 1);
-        if (lift < 1) {
-            VertexConsumer ink = buf.getBuffer(FxRenderTypes.INK);
-            float a = 1 - lift;
-            double y0 = 0.17 + lift * 0.45, y1 = 0.30 + lift * 0.47;
-            double h = 0.27 + lift * 0.04;
-            int col = argb(0.97f * a, 0x0A0A10);
-            Vec3[] dirs = {fwd, right, fwd.scale(-1), right.scale(-1)};
-            Vec3[] sides = {right, fwd.scale(-1), right.scale(-1), fwd};
-            for (int i = 0; i < 4; i++) {
-                Vec3 face = dirs[i].scale(h * sc), s = sides[i].scale(h * sc);
-                Vec3 b0 = pivot.add(face).add(up.scale(y0 * sc)), b1 = pivot.add(face).add(up.scale(y1 * sc));
-                quad(ink, m, b0.subtract(s), b0.add(s), b1.add(s), b1.subtract(s), col);
-            }
-        }
+        // (no blindfold: a band over the eyes is one character's signature look, and the mod draws none)
         if (since <= 0) return;
         float glow = Mth.clamp(since / 0.25f, 0, 1);
         VertexConsumer hot = buf.getBuffer(FxRenderTypes.HOT);

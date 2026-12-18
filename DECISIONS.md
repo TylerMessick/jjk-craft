@@ -154,3 +154,5 @@ One line per choice the Build spec left open (Build spec section 0), newest at t
 - M3 content: the Unlimited Void interior appears from the expansion cinematic's impact mark (1.6 s, the black frames) even when the core moves everyone into the cell earlier, so the cinematic's world beats keep their terrain; the information-overload screen waits for a locked cinematic to end.
 - M3 content: the expansion cinematics' client cues live in their "vfx" track (hand_sign, barrier_close, ink_spread, black, eyes), read by client.domain.DomainCinematics; the black frames are drawn under the title card (RenderGuiEvent.Pre). CinematicDirector looks its caster and participants up again by id after a dimension change.
 - M3 content: domain sounds are in tools/sound/gen.py's domains block (expansion casts and swells, ambience loops, sure-hit pulses, barrier crack and shards); the barrier's close, hit, break and collapse sounds are the core's.
+- M3 (lead): the Unlimited Void cinematic's "blindfold lifts" beat is drawn as the eyes lighting up only. A band over the
+  eyes is one character's signature look, and the content rules forbid character likenesses.
