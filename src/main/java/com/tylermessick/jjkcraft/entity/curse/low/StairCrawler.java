@@ -31,6 +31,7 @@ public final class StairCrawler {
 
             @Override
             public void tick(CurseEntity e) {
+                LowKit.senseThroughWalls(e, 16);   // hears its prey on the other side of a wall or floor
                 var st = e.state();
                 boolean climbing = st.getBoolean("climbing");
                 if (e.horizontalCollision && e.getTarget() != null && !st.getBoolean("swing")) {

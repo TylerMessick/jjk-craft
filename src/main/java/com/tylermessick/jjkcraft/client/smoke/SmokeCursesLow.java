@@ -120,15 +120,17 @@ final class SmokeCursesLow {
             else log("SMOKE curse ok " + id + " spawned (" + c.getBbWidth() + "x" + c.getBbHeight() + ", grade " + c.grade() + ")");
         });
         tl.shot(32, "cl_" + nn + "a_" + id + "_idle");
+        // the server syncs the time to the client about once a second: leave room before the night shot
         tl.at(34, () -> cmd("time set 18000"));
-        tl.shot(44, "cl_" + nn + "b_" + id + "_night");
-        int t0 = 48;
+        tl.shot(64, "cl_" + nn + "b_" + id + "_night");
+        tl.at(66, () -> cmd("time set 6000"));
+        int t0 = 70;
         // ---- curse-specific set-up before the fight
         switch (id) {
             case "jar_head" -> {
                 tl.at(t0, () -> cmd("damage @e[tag=" + TAG + ",limit=1] 8 minecraft:player_attack by @s"));
-                tl.shot(t0 + 5, "cl_" + nn + "e_jar_head_shatter");
-                t0 += 16;
+                tl.shot(t0 + 10, "cl_" + nn + "e_jar_head_shatter");
+                t0 += 20;
             }
             case "hospital_hand" -> tl.at(t0, () -> cmd(String.format(Locale.ROOT, "fill %.0f %.0f %.0f %.0f %.0f %.0f minecraft:stone_bricks",
                     x - 2, Y, z - 3, x + 2, Y + 2, z - 3)));   // a wall 1 thick between it and the player
@@ -138,7 +140,6 @@ final class SmokeCursesLow {
         }
         final int fight = t0 + 2;
         tl.at(fight, () -> {
-            cmd("time set 6000");
             // facing the curse (yaw 0 looks along +z); Bus Stop Mother is watched first, then turned from
             cmd(String.format(Locale.ROOT, "tp @s %.2f %.2f %.2f %.1f %.1f", ax, Y, az, 0f, s.hover() > 1.5 ? -12f : 10f));
             mc.options.hideGui = true;
@@ -195,6 +196,7 @@ final class SmokeCursesLow {
         tl.at(to, () -> {
             if (!hit[0]) {
                 log("SMOKE FAIL curse " + id + ": its attack did not land on the player within " + s.window() / 20 + " s");
+                diagnose(mc, id, x, z);
                 shot("cl_" + nn + "c_" + id + "_" + s.sig() + "_missed");
             }
         });
@@ -251,6 +253,26 @@ final class SmokeCursesLow {
             mc.options.hideGui = false;
         });
         tl.commit(dd + 62);
+    }
+
+    /** Why an attack never landed: the server-side curse's target, gap, walls in between, state and NoAI. */
+    static void diagnose(Minecraft mc, String id, double x, double z) {
+        var srv = mc.getSingleplayerServer();
+        if (srv == null) return;
+        var lvl = srv.overworld();
+        for (CurseEntity c : lvl.getEntitiesOfClass(CurseEntity.class, new AABB(x - 16, Y - 4, z - 16, x + 16, Y + 12, z + 16))) {
+            if (!c.curseId().equals(id)) continue;
+            var t = c.getTarget();
+            String walls = t == null ? "-" : String.valueOf(com.tylermessick.jjkcraft.entity.curse.low.LowKit.blocksBetween(c,
+                    c.position().add(0, c.getBbHeight() * 0.72, 0), t.position().add(0, t.getBbHeight() * 0.6, 0)));
+            StringBuilder goals = new StringBuilder();
+            c.goalSelector.getAvailableGoals().forEach(g -> goals.append(g.getGoal().getClass().getSimpleName()).append(g.isRunning() ? "*" : "").append(' '));
+            c.targetSelector.getAvailableGoals().forEach(g -> goals.append("T:").append(g.getGoal().getClass().getSimpleName()).append(g.isRunning() ? "*" : "").append(' '));
+            log("SMOKE diag " + id + ": target " + (t == null ? "none" : t.getName().getString()) + ", gap "
+                    + (t == null ? "-" : String.format(Locale.ROOT, "%.2f", com.tylermessick.jjkcraft.entity.curse.CurseMelee.gap(c, t)))
+                    + ", walls " + walls + ", noAI " + c.isNoAi() + ", pos " + String.format(Locale.ROOT, "%.1f %.1f %.1f", c.getX(), c.getY(), c.getZ())
+                    + ", state " + c.state() + ", goals " + goals);
+        }
     }
 
     /** Every curse of this kind on its patch (Roppongi Lump's second half carries no tag). */

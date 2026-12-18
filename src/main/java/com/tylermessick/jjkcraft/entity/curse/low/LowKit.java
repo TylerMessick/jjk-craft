@@ -145,6 +145,16 @@ public final class LowKit {
         }
     }
 
+    /**
+     * Picks the nearest player within {@code range} as the target without needing line of sight (vanilla's target goals
+     * always need it to pick, whatever mustSee says). Checked every 10 ticks while the curse has no target.
+     */
+    public static void senseThroughWalls(CurseEntity e, double range) {
+        if (e.getTarget() != null || e.tickCount % 10 != 0 || e.isNoAi()) return;
+        Player p = e.level().getNearestPlayer(net.minecraft.world.entity.ai.targeting.TargetingConditions.forCombat().range(range).ignoreLineOfSight(), e);
+        if (p != null) e.setTarget(p);
+    }
+
     public static long now(CurseEntity e) {
         return e.level().getGameTime();
     }

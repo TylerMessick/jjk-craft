@@ -10,8 +10,6 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -29,9 +27,12 @@ public final class HospitalHand {
         CurseBehaviors.register("wall_reach", new CurseBehavior() {
             @Override
             public void goals(CurseEntity e) {
-                // senses its prey through walls (no line of sight needed to choose a target)
-                e.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(e, Player.class, 10, false, false, p -> true));
                 e.goalSelector.addGoal(2, new Reach(e));
+            }
+
+            @Override
+            public void tick(CurseEntity e) {
+                LowKit.senseThroughWalls(e, 24);   // knows where its prey is through walls
             }
         });
     }
