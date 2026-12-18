@@ -73,10 +73,10 @@ final class SmokeTenShadows {
         }
 
         /**
-         * The hand sign, seen from the front: from the tick the cast starts on this client (the sign starts with it), the
-         * camera turns to the front (HUD hidden) for a shot at sign age 5, then first person (HUD on: the hand pass only
-         * runs with it) for a shot at age 8, both inside sign_summon's ticks 3 to 10, then back behind. {@code from} is
-         * the tick the slot is pressed.
+         * The hand sign as its caster sees it: from the tick the cast starts on this client (the sign starts with it), first
+         * person with the HUD hidden (by {@link #hudOff}: F1 would hide the hand pass too) for a shot at sign age 7, inside
+         * sign_summon's ticks 3 to 10, then back behind. {@code from} is the tick the slot is pressed. (From the front in
+         * third person the shikigami rising ahead of the caster stand between the camera and the hands.)
          */
         TL sign(int from, String name) {
             int[] before = new int[1], st = {-1};
@@ -90,11 +90,12 @@ final class SmokeTenShadows {
                     }
                     Minecraft m = Minecraft.getInstance();
                     switch (kk - st[0]) {
-                        case 3 -> { m.options.setCameraType(FRONT); m.options.hideGui = true; }
-                        case 5 -> SmokeDriver.shot(name + "_front");
-                        case 6 -> { m.options.setCameraType(FP); m.options.hideGui = false; }
-                        case 8 -> SmokeDriver.shot(name + "_fp");
-                        case 9 -> m.options.setCameraType(BACK);
+                        case 5 -> { m.options.setCameraType(FP); hudOff = true; }
+                        case 7 -> SmokeDriver.shot(name);
+                        case 8 -> {
+                            hudOff = false;
+                            if (!m.options.hideGui) m.options.setCameraType(BACK); // unless a side view has begun
+                        }
                         default -> {}
                     }
                 });
@@ -102,18 +103,37 @@ final class SmokeTenShadows {
             return this;
         }
 
+        /** Shoots {@code name} on the first tick in [from, to) that {@code moment} holds (or at {@code to}, noted). */
+        TL when(int from, int to, java.util.function.BooleanSupplier moment, String name) {
+            boolean[] done = {false};
+            for (int k = from; k < to; k++) {
+                at(k, () -> {
+                    if (!done[0] && moment.getAsBoolean()) {
+                        done[0] = true;
+                        SmokeDriver.shot(name);
+                    }
+                });
+            }
+            return at(to, () -> {
+                if (done[0]) return;
+                log("SMOKE note " + name + ": its moment was not seen, shot at the end of its window");
+                SmokeDriver.shot(name);
+            });
+        }
+
         /** Shots {@code names} as dog bite marks (dog_bite) turn 1 to 2 ticks old between {@code from} and {@code to}. */
         TL bites(int from, int to, String... names) {
             int[] taken = {0};
             java.util.Set<Integer> seen = new java.util.HashSet<>();
             for (int k = from; k < to; k++) {
+                int kk = k;
                 at(k, () -> {
                     Minecraft m = Minecraft.getInstance();
                     if (taken[0] >= names.length || m.level == null) return;
                     for (var en : m.level.entitiesForRendering()) {
                         if (en instanceof com.tylermessick.jjkcraft.entity.SpellFx fx && "dog_bite".equals(fx.kind())
                                 && fx.tickCount >= 1 && seen.add(fx.getId())) {
-                            log("SMOKE dog bite seen (bite mark " + fx.getId() + ", age " + fx.tickCount + ")");
+                            log("SMOKE dog bite seen (bite mark " + fx.getId() + ", age " + fx.tickCount + ", tick " + kk + ")");
                             SmokeDriver.shot(names[taken[0]++]);
                             return;
                         }
@@ -149,6 +169,57 @@ final class SmokeTenShadows {
     /** Yaw (vanilla) for looking from (x, z) toward (tx, tz). */
     static float yawTo(double x, double z, double tx, double tz) {
         return (float) Math.toDegrees(Math.atan2(-(tx - x), tz - z));
+    }
+
+    /** Hides the whole HUD while true (hand pass still drawn, unlike F1). */
+    static boolean hudOff;
+    private static boolean hudHook;
+
+    static void hookHud() {
+        if (hudHook) return;
+        hudHook = true;
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, true,
+                (net.neoforged.neoforge.client.event.RenderGuiEvent.Pre e) -> { if (hudOff) e.setCanceled(true); });
+    }
+
+    static <T extends net.minecraft.world.entity.Entity> List<T> all(Class<T> type) {
+        List<T> out = new ArrayList<>();
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return out;
+        for (var en : mc.level.entitiesForRendering()) if (type.isInstance(en)) out.add(type.cast(en));
+        return out;
+    }
+
+    /** The Toad's tongue more than half out. */
+    static boolean toadLash() {
+        for (var t : all(com.tylermessick.jjkcraft.entity.tenshadows.Toad.class))
+            if (t.actionId() == com.tylermessick.jjkcraft.entity.tenshadows.Toad.TONGUE && t.clientExt >= 0.55f) return true;
+        return false;
+    }
+
+    /** A Nue diving and already below 3.2 blocks over the caster's feet. */
+    static boolean nueLowDive() {
+        Minecraft mc = Minecraft.getInstance();
+        for (var n : all(com.tylermessick.jjkcraft.entity.tenshadows.Nue.class))
+            if (n.diving() && mc.player != null && n.getY() < mc.player.getY() + 3.2) return true;
+        return false;
+    }
+
+    /** A Nue strike mark one tick old or more. */
+    static boolean nueStruck() {
+        for (var fx : all(com.tylermessick.jjkcraft.entity.SpellFx.class))
+            if ("nue_strike".equals(fx.kind()) && fx.tickCount >= 1) return true;
+        return false;
+    }
+
+    /** Logs each Nue's mode and where it is from the caster's spot (cx, cz) along {@code yaw}: ahead, right, up. */
+    static void logNue(String tag, double cx, double cz, float yaw) {
+        double fx = ax(yaw), fz = az(yaw);
+        for (var n : all(com.tylermessick.jjkcraft.entity.tenshadows.Nue.class)) {
+            double dx = n.getX() - cx, dz = n.getZ() - cz;
+            log(String.format(Locale.ROOT, "SMOKE nue %s: mode %d, ahead %.1f, right %.1f, up %.1f, facing %.0f (look %.0f)", tag, n.mode(),
+                    dx * fx + dz * fz, dx * -fz + dz * fx, n.getY() - OY, net.minecraft.util.Mth.wrapDegrees(n.getYRot()), yaw));
+        }
     }
 
     /** Flat look direction for a vanilla yaw: x and z. */
@@ -220,6 +291,7 @@ final class SmokeTenShadows {
     }
 
     static void scene(Minecraft mc) {
+        hookHud();
         add(10, () -> {
             cmd("jjk technique jjkcraft:ten_shadows");
             cmd("jjk debug grade 3");
@@ -265,10 +337,9 @@ final class SmokeTenShadows {
         new TL().cam(0, BACK)
                 .sign(1, "52g_dogs_sign_dog")
                 .press(1, "z", 2, "divine_dogs", 20)
-                .shot(24, "52h_dogs_angled_out")
-                .view(28, OX + dax * 5 + drx * 7, OY, OZ + daz * 5 + drz * 7, OX + dax * 8, OY + 0.8, OZ + daz * 8)
-                .shot(31, "52i_dogs_angled_flank")
-                .bites(32, 90, "52j_dogs_angled_bite")
+                .view(15, OX + dax * 5 + drx * 6, OY, OZ + daz * 5 + drz * 6, OX + dax * 8, OY + 0.8, OZ + daz * 8)
+                .shot(17, "52h_dogs_angled_run")
+                .bites(18, 90, "52i_dogs_angled_bite")
                 .unview(92)
                 .at(93, SmokeTenShadows::unpark)
                 .commit(94);
@@ -310,11 +381,13 @@ final class SmokeTenShadows {
                 .sign(1, "54g_nue_sign_bird")
                 .press(1, "x", 2, "nue", 20)
                 .shot(22, "54h_nue_angled_out")
-                .view(24, OX + nax * 4 - nrx * 8, OY, OZ + naz * 4 - nrz * 8, OX + nax * 8, OY + 2.6, OZ + naz * 8)
-                .shot(31, "54i_nue_angled_dive").shot(40, "54j_nue_angled_strike")
-                .unview(50)
-                .at(51, SmokeTenShadows::unpark)
-                .commit(52);
+                .view(23, OX + nax * 4 - nrx * 8, OY, OZ + naz * 4 - nrz * 8, OX + nax * 6, OY + 2.6, OZ + naz * 6)
+                .at(24, () -> logNue("takeoff", OX, OZ, nYaw)).at(30, () -> logNue("t30", OX, OZ, nYaw)).at(36, () -> logNue("t36", OX, OZ, nYaw))
+                .when(24, 60, SmokeTenShadows::nueLowDive, "54i_nue_angled_dive")
+                .when(26, 64, SmokeTenShadows::nueStruck, "54j_nue_angled_strike")
+                .unview(66)
+                .at(67, SmokeTenShadows::unpark)
+                .commit(68);
 
         // ---- Nue (hold): carried in flight, steered forward, let go safely
         add(4, () -> {
@@ -356,9 +429,9 @@ final class SmokeTenShadows {
         new TL().cam(0, BACK)
                 .sign(1, "56g_toad_sign_toad")
                 .press(1, "c", 2, "toad", 20)
-                .shot(22, "56h_toad_angled_tongue")
-                .view(23, OX + tax * 4 + trx * 6, OY, OZ + taz * 4 + trz * 6, OX + tax * 4, OY + 0.4, OZ + taz * 4)
-                .shot(27, "56i_toad_angled_reel")
+                .view(14, OX + tax * 4 + trx * 6, OY, OZ + taz * 4 + trz * 6, OX + tax * 4.5, OY + 0.4, OZ + taz * 4.5)
+                .when(15, 40, SmokeTenShadows::toadLash, "56h_toad_angled_lash")
+                .shot(40, "56i_toad_angled_bound")
                 .unview(44)
                 .at(45, SmokeTenShadows::unpark)
                 .commit(46);
@@ -408,8 +481,8 @@ final class SmokeTenShadows {
         });
         new TL().cam(0, BACK)
                 .press(1, "c", 2, "toad", 20)
-                .view(20, 27.5, -59, -3.5, 26.5, -58.2, 4.5)
-                .shot(22, "56j_toad_slope_tongue").shot(30, "56k_toad_slope_reel")
+                .view(12, 27.5, -59, -3.5, 26.5, -58.2, 4.5)
+                .when(13, 40, SmokeTenShadows::toadLash, "56j_toad_slope_lash").shot(30, "56k_toad_slope_reel")
                 .unview(44)
                 .commit(46);
 
@@ -478,22 +551,25 @@ final class SmokeTenShadows {
         // must lie on each tread and riser), turn round and back down. Off the dummy's line (z 5.5).
         add(4, () -> {
             fresh();
-            cmd("tp @s 23.5 -60 5.5 -90 30");
+            cmd("tp @s 23.5 -60 5.5 -90 -35");
         });
+        // the camera looks back from in front of the traveler (ahead and above), so it sees the treads the pool lies on
         double[] stY = new double[2];
         new TL().cam(0, BACK)
                 .press(1, "b", 2, "shadow_travel", 20)
+                .cam(16, FRONT)
                 .key(18, 36, mc.options.keyUp)
-                .shot(29, "5i_st_slope_up")
+                .shot(27, "5i_st_slope_up")
                 .at(37, () -> { if (mc.player != null) stY[0] = mc.player.getY(); })
-                .at(38, () -> cmd("tp @s ~ ~ ~ 90 34"))
+                .at(38, () -> cmd("tp @s ~ ~ ~ 90 -35"))
                 .key(42, 58, mc.options.keyUp)
-                .shot(49, "5j_st_slope_down")
+                .shot(48, "5j_st_slope_down")
                 .at(59, () -> {
                     if (mc.player != null) stY[1] = mc.player.getY();
                     log(String.format(Locale.ROOT, "SMOKE shadow travel slope: up to y %.2f, back down to y %.2f", stY[0], stY[1]));
                     if (stY[0] < OY + 1.5) log("SMOKE FAIL shadow travel did not climb the steps (y " + stY[0] + ")");
                 })
+                .cam(59, BACK)
                 .press(60, "b", 2, null, 0)
                 .at(68, () -> { if (CastClient.toggleOn("shadow_travel")) log("SMOKE FAIL shadow travel still on after the slope run"); })
                 .commit(70);
@@ -502,6 +578,7 @@ final class SmokeTenShadows {
             mc.options.keyUp.setDown(false);
             mc.options.keyShift.setDown(false);
             mc.options.hideGui = false;
+            hudOff = false;
             clearHusks();
             cmd("effect clear @s");
             efTargetGuide(true);

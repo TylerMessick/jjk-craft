@@ -423,11 +423,11 @@ final class TsDraw {
                 for (int k = 0; k < cols.length; k++) c.quad(Layer.GLOW, prof[0][k], prof[1][k], prof[1][k + 1], prof[0][k + 1], cols[k]);
             }
             // foam clumps tumbling along the crest and lace running down the face
-            for (int i = 0; i < 36; i++) {
+            for (int i = 0; i < 44; i++) {
                 double vv = (hash(i, 31) * 2 - 1) * hw * 0.95, e = fl.edge(vv), f = s - fl.bend(vv), ph = Math.sin(vv * 1.3 + a * 0.5) * 0.1;
                 double u = f + 0.02 + 0.5 * hash(i, 32) + ph, h = Hc * e * (0.8 + 0.22 * hash(i, 33)) + 0.1 + 0.05 * Math.sin(a * 0.7 + i);
-                float al = (float) ((0.3 + 0.3 * hash(i, 35)) * wallK * e);
-                c.billboard(Layer.GLOW, fl.at(u, vv, h), (float) (0.06 + 0.09 * hash(i, 34)), (float) (i * 37 + a * 6),
+                float al = (float) ((0.45 + 0.35 * hash(i, 35)) * wallK * e);
+                c.billboard(Layer.GLOW, fl.at(u, vv, h), (float) (0.07 + 0.1 * hash(i, 34)), (float) (i * 37 + a * 6),
                         argb(al, Pal.lerp(froth, WATER_FOAM, (float) hash(i, 36))));
             }
             for (int i = 0; i < 12; i++) {
@@ -459,7 +459,8 @@ final class TsDraw {
                 Vec3 p = t0.scale(1 - u).add(end.scale(u)).add(0, 0.6 * Math.sin(u * Math.PI), 0).add(F.scale(0.8 * Math.sin(u * Math.PI)));
                 if (prev != null) {
                     c.ribbon(Layer.GLOW, prev, p, (float) (0.7 + 0.8 * u), (float) (0.7 + 0.8 * (u + 0.1)), argb(0.72f * k, WATER_MID), argb(0.72f * k, WATER_MID));
-                    c.ribbon(Layer.GLOW, prev, p, (float) (0.3 + 0.3 * u), (float) (0.3 + 0.3 * u), argb(0.8f * k, WATER_FOAM), argb(0.8f * k, WATER_FOAM));
+                    int core = Pal.lerp(WATER_MID, WATER_FOAM, 0.7f);
+                    c.ribbon(Layer.GLOW, prev, p, (float) (0.3 + 0.3 * u), (float) (0.3 + 0.3 * u), argb(0.6f * k, core), argb(0.6f * k, core));
                 }
                 prev = p;
             }

@@ -39,6 +39,9 @@ public final class HandSigns {
     public static final int HOLD_T = 8, FADE_T = 6;
     /** First person: wrist position in camera space (blocks) and scale (model pixels are 1/16 block at scale 1). */
     static final float FP_Y = -0.40f, FP_Z = -0.70f, FP_SCALE = 0.60f;
+    /** First person: extra lift for signs held with the fingers pointing ahead (toad), which would otherwise lie along
+     *  the bottom edge of the screen while the upright signs stand in the lower middle. */
+    static final Map<String, Float> FP_LIFT = Map.of("toad", 0.13f);
     /** Third person: wrist height above the feet, distance in front of the chest, scale. */
     static final float TP_Y = 1.02f, TP_FWD = 0.36f, TP_SCALE = 0.85f, TP_CROUCH = 0.22f;
 
@@ -116,7 +119,7 @@ public final class HandSigns {
             act.anim.alpha = a;
             PoseStack ps = e.getPoseStack();
             ps.pushPose();
-            ps.translate(0, FP_Y - (1 - a) * 0.12f, FP_Z);
+            ps.translate(0, FP_Y + FP_LIFT.getOrDefault(act.anim.clip, 0f) - (1 - a) * 0.12f, FP_Z);
             ps.scale(FP_SCALE, FP_SCALE, FP_SCALE);
             renderer().render(ps, act.anim, e.getMultiBufferSource(), null, null, e.getPackedLight(), e.getPartialTick());
             ps.popPose();
