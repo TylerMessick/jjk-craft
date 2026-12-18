@@ -238,7 +238,7 @@ final class SmokeTenShadows {
                 .commit(112);
 
         // ---- Max Elephant on the slope: the wave climbs the stone-brick steps (and hits the dummy). The camera
-        // watches from the front-left, so the steps and the water climbing them are seen side-on.
+        // stands on a barrier block off to the front-left, looking down on the treads, so the water is seen climbing them.
         add(4, () -> {
             fresh();
             cmd("tp @s 19 -60 0 -90 14");
@@ -246,9 +246,10 @@ final class SmokeTenShadows {
         new TL().cam(0, BACK)
                 .press(1, "v", 2, "max_elephant", 20)
                 .shot(28, "58a_elephant_slope")
-                .view(34, 20.5, -60, -6.5, 28.5, -58, 0)
+                .at(32, () -> cmd("setblock 24 -57 -7 minecraft:barrier"))
+                .view(34, 24, -56, -7, 29.5, -57.6, 0)
                 .shot(66, "58b_flood_slope").shot(74, "58c_flood_slope_b").shot(86, "58d_flood_slope_drain")
-                .unview(92)
+                .unview(92).tp(92, 19, -60, 0, -90, 14).at(93, () -> cmd("setblock 24 -57 -7 minecraft:air"))
                 .commit(96);
 
         // ---- Rabbit Escape: husks closing in are turned onto the rabbits
