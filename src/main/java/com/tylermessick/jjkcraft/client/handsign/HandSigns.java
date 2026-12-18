@@ -40,7 +40,7 @@ public final class HandSigns {
     /** First person: wrist position in camera space (blocks) and scale (model pixels are 1/16 block at scale 1). */
     static final float FP_Y = -0.40f, FP_Z = -0.70f, FP_SCALE = 0.60f;
     /** Third person: wrist height above the feet, distance in front of the chest, scale. */
-    static final float TP_Y = 1.02f, TP_FWD = 0.36f, TP_SCALE = 0.72f, TP_CROUCH = 0.22f;
+    static final float TP_Y = 1.02f, TP_FWD = 0.36f, TP_SCALE = 0.85f, TP_CROUCH = 0.22f;
 
     private record Active(HandSignAnimatable anim, long start, int length) {}
 

@@ -30,6 +30,12 @@ public record CinematicData(String id, float length, float shortStart, float sho
         return CACHE.computeIfAbsent(path, CinematicData::load);
     }
 
+    /** True if the cinematic file exists in the jar (no logging; for callers that can play without it). */
+    public static boolean exists(String id) {
+        String path = id.contains(":") ? id.substring(id.indexOf(':') + 1) : id;
+        return CinematicData.class.getResource("/assets/" + JjkCraft.MOD_ID + "/cinematics/" + path + ".json") != null;
+    }
+
     /** Ticks from the start of the played range to its end. */
     public int ticks(boolean shortMode) {
         float s = shortMode ? shortEnd - shortStart : length;

@@ -46,3 +46,4 @@ One line per choice the Build spec left open (Build spec section 0), newest at t
 - M2: Rejections play a local fizzle (a quiet, high-pitched vanilla extinguish plus a hat tick) and flash the slot red for 10t; nothing is shown to other players.
 - M2: S2C_CastEnd{caster, moveId, reason} added next to the spec's payloads so clients know when a toggle switches off or a cast is interrupted (HUD rims, hand signs).
 - M2: The client smoke check also fails on any ERROR from a jjkcraft logger or any exception with a jjkcraft stack frame in the client log.
+- M2: The Zone crackle is no longer drawn around your own body in first person (it filled the view during the M2 first-person casts), matching the CE aura.

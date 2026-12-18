@@ -89,7 +89,7 @@ public final class ClientFx {
             if (ts == null) continue;
             boolean firstPersonSelf = pl == mc.player && !cam.isDetached();
             if ((ts.flags() & TrackedState.REINFORCING) != 0 && !firstPersonSelf && !com.tylermessick.jjkcraft.client.cinematic.CinematicDirector.active()) aura(buf, m, cam, pl, partial, time, ts.auraScale());
-            if ((ts.flags() & TrackedState.ZONE) != 0) zoneCrackle(buf, m, camPos, pl, partial, now);
+            if ((ts.flags() & TrackedState.ZONE) != 0 && !firstPersonSelf) zoneCrackle(buf, m, camPos, pl, partial, now);
         }
 
         Iterator<Fx> it = ACTIVE.iterator();

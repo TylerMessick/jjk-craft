@@ -97,6 +97,7 @@ public final class CastPipeline {
     }
 
     private static final Map<UUID, State> STATES = new HashMap<>();
+    private static final java.util.Set<String> MISSING_CINEMATICS = new java.util.HashSet<>();
 
     private static State state(ServerPlayer p) {
         return STATES.computeIfAbsent(p.getUUID(), k -> new State());
@@ -216,11 +217,16 @@ public final class CastPipeline {
         Ctx ctx = c.ctx;
         ctx.phase = Ctx.Phase.ACTIVE;
         ctx.activeStart = p.level().getGameTime();
-        if (c.move.cinematic().isPresent()) {
+        String cine = c.move.cinematic().orElse(null);
+        if (cine != null && !com.tylermessick.jjkcraft.cinematic.CinematicData.exists(cine)) {
+            if (MISSING_CINEMATICS.add(cine)) JjkCraft.LOG.warn("move {}: cinematic {} is not authored yet; casting without it", c.move.id(), cine);
+            cine = null;
+        }
+        if (cine != null) {
             c.waitingImpact = true;
             List<Entity> targets = new ArrayList<>();
             safe(p, c, () -> targets.addAll(c.exec.previewTargets(ctx)));
-            CinematicLock.begin(c.move.cinematic().get(), p, targets, () -> {
+            CinematicLock.begin(cine, p, targets, () -> {
                 c.waitingImpact = false;
                 ctx.inCinematic = true;
                 ctx.activeStart = p.level().getGameTime();
