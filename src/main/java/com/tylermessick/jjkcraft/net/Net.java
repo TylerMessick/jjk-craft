@@ -45,6 +45,7 @@ public final class Net {
             }
         }));
         DomainNet.register(r);
+        WorldNet.register(r);
         r.playToServer(C2SAttackStamp.TYPE, C2SAttackStamp.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) BlackFlash.onAttackInput(sp, p.clientTick());
         }));
