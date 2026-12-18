@@ -185,7 +185,7 @@ final class SmokeStrawDoll {
             cmd("effect give @e[type=minecraft:villager] minecraft:slowness 30 255 true");
         });
         add(6, () -> cmd("tp @e[type=minecraft:villager] 28.5 -58 1.2 90 0"));
-        multi(mc, "v", "hammer_slam", BACK, new int[]{7, 10}, "65l_hammer_impact_slope", "65m_hammer_launch_slope");
+        multi(mc, "v", "hammer_slam", BACK, new int[]{7, 12}, "65l_hammer_impact_slope", "65m_hammer_launch_slope");
         add(6, () -> {
             cmd("tp @e[type=minecraft:villager] 0 -250 0");
             cmd("time set 13000");
