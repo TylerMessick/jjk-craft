@@ -15,3 +15,4 @@ One line per choice the Build spec left open (Build spec section 0), newest at t
 - M0: CE bar sits on the row above hunger using NeoForge's right-side HUD stack, so the air bubbles move up above it underwater. A small grade seal sits left of the bar (the Design tab's grade badge, kept by the bar until the XP-bar badge lands with the Profile screen).
 - M0: Heavenly Restriction body stats (+60% damage, +40% speed, +8 armor) apply from Awakening, numbers in origins.json.
 - M0: GameTests live in com.tylermessick.jjkcraft.test (spec layout) and use the 5x3x5 template jjkcraft:empty.
+- M0: neoforge.mods.toml accepts GeckoLib 4.7+ (compiled against 4.9.6) so the jar loads in existing 1.21.1 packs; raise the floor only when an API from a newer GeckoLib is used.
