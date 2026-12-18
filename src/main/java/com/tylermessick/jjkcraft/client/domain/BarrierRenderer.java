@@ -120,7 +120,12 @@ public class BarrierRenderer extends EntityRenderer<BarrierEntity> {
             DomainDraw.draw(DomainDraw.sphere(), mv, RenderSystem.getProjectionMatrix(), sh);
             DomainDraw.restore();
         }
-        if (ph == S2CDomainState.COLLAPSE && !e.inner()) shards(e, age, r, t, pose, buffers);
+        if (ph == S2CDomainState.COLLAPSE && !e.inner()) {
+            // ink and glow are filled interleaved, so they go through our own fixed buffers, drawn right away
+            MultiBufferSource.BufferSource own = com.tylermessick.jjkcraft.client.fx.ClientFx.own();
+            shards(e, age, r, t, pose, own);
+            own.endBatch();
+        }
     }
 
     /** Shards of the shell thrown outward on COLLAPSE: dark ink plates rimmed in the tint, tumbling as they fall and fade. */

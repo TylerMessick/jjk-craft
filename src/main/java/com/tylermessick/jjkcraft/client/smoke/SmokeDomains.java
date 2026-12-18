@@ -67,11 +67,20 @@ final class SmokeDomains {
             mc.options.setCameraType(FP);
             cmd("jjk domain time 40");
         });
-        add(4, () -> {
+        // the collapse can wait on the expansion cinematic, so watch for the return for up to 6 s
+        boolean[] home = {false};
+        for (int i = 0; i < 24; i++) add(5, () -> {
+            if (home[0]) return;
             boolean back = mc.level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD);
             double off = entry[0] == null ? -1 : mc.player.position().distanceTo(entry[0]);
-            log(back && off < 1.5 ? "SMOKE dom: returned to entry (off " + String.format("%.2f", off) + ")"
-                    : "SMOKE FAIL dom: not returned (dim " + mc.level.dimension().location() + ", off " + off + ")");
+            if (back && off >= 0 && off < 1.5) {
+                home[0] = true;
+                log("SMOKE dom: returned to entry (off " + String.format("%.2f", off) + ")");
+            }
+        });
+        add(4, () -> {
+            if (!home[0]) log("SMOKE FAIL dom: not returned (dim " + mc.level.dimension().location() + ", off "
+                    + (entry[0] == null ? -1 : mc.player.position().distanceTo(entry[0])) + ")");
             int pigs = mc.level.getEntitiesOfClass(net.minecraft.world.entity.animal.Pig.class, mc.player.getBoundingBox().inflate(12)).size();
             log("SMOKE dom: pigs near the entry after collapse " + pigs);
             shot("72_dom_returned_burnout");
@@ -98,9 +107,17 @@ final class SmokeDomains {
         add(4, () -> entry[1] = mc.player.position());
         expand(mc, "74", "yaw135", BACK);
         add(30, () -> cmd("jjk domain end"));
-        add(4, () -> {
+        boolean[] home2 = {false};
+        for (int i = 0; i < 24; i++) add(5, () -> {
+            if (home2[0]) return;
             double off = entry[1] == null ? -1 : mc.player.position().distanceTo(entry[1]);
-            log(off >= 0 && off < 1.5 ? "SMOKE dom: angled cast returned (off " + String.format("%.2f", off) + ")" : "SMOKE FAIL dom: angled cast not returned, off " + off);
+            if (mc.level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD) && off >= 0 && off < 1.5) {
+                home2[0] = true;
+                log("SMOKE dom: angled cast returned (off " + String.format("%.2f", off) + ")");
+            }
+        });
+        add(4, () -> {
+            if (!home2[0]) log("SMOKE FAIL dom: angled cast not returned, off " + (entry[1] == null ? -1 : mc.player.position().distanceTo(entry[1])));
             cmd("jjk debug burnout 0");
         });
 
