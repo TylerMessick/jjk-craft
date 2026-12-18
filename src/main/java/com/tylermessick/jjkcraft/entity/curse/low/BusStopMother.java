@@ -27,7 +27,7 @@ public final class BusStopMother {
         CurseBehaviors.register("unseen_approach", new CurseBehavior() {
             @Override
             public void goals(CurseEntity e) {
-                e.goalSelector.addGoal(2, new Approach(e));
+                LowKit.goal(e, 2, new Approach(e));
             }
 
             @Override

@@ -25,7 +25,7 @@ public final class StairCrawler {
         CurseBehaviors.register("wall_climber", new CurseBehavior() {
             @Override
             public void goals(CurseEntity e) {
-                e.goalSelector.addGoal(2, new Hunt(e));
+                LowKit.goal(e, 2, new Hunt(e));
                 e.state().putBoolean("climbing", false);
             }
 

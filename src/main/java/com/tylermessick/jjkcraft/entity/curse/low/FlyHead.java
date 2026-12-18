@@ -34,7 +34,7 @@ public final class FlyHead {
                 }
                 e.goalSelector.removeAllGoals(g -> g instanceof RandomStrollGoal);
                 e.setNoGravity(true);
-                e.goalSelector.addGoal(2, new Swarm(e));
+                LowKit.goal(e, 2, new Swarm(e));
             }
 
             @Override

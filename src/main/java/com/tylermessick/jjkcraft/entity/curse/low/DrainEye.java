@@ -30,7 +30,7 @@ public final class DrainEye {
                 e.goalSelector.removeAllGoals(g -> g instanceof RandomStrollGoal);
                 var kb = e.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
                 if (kb != null) kb.setBaseValue(1.0);
-                e.goalSelector.addGoal(2, new Stare(e));
+                LowKit.goal(e, 2, new Stare(e));
                 if (e.state().getBoolean("sub")) e.playAction("submerge");
             }
 

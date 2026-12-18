@@ -25,7 +25,7 @@ public final class MirrorTwin {
         CurseBehaviors.register("mirror_copy", new CurseBehavior() {
             @Override
             public void goals(CurseEntity e) {
-                e.goalSelector.addGoal(2, new Copy(e));
+                LowKit.goal(e, 2, new Copy(e));
             }
 
             @Override
@@ -69,7 +69,7 @@ public final class MirrorTwin {
 
         @Override
         protected void approach(LivingEntity t, double gap) {
-            if (gap > 2.6) {
+            if (gap > 1.9) {
                 super.approach(t, gap);
                 return;
             }
@@ -79,7 +79,7 @@ public final class MirrorTwin {
             Vec3 axis = t.position().subtract(e.position()).multiply(1, 0, 1);
             if (axis.lengthSqr() > 1e-4) axis = axis.normalize();
             Vec3 lat = move.subtract(axis.scale(move.dot(axis)));
-            Vec3 keep = gap < 1.2 ? axis.scale(-0.08) : Vec3.ZERO;
+            Vec3 keep = gap < 0.8 ? axis.scale(-0.08) : gap > 1.5 ? axis.scale(0.1) : Vec3.ZERO;
             e.getNavigation().stop();
             e.setDeltaMovement(lat.x + keep.x, e.getDeltaMovement().y, lat.z + keep.z);
             LowKit.face(e, t.position());

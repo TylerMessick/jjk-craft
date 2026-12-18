@@ -26,7 +26,7 @@ public final class CrawlingMouth {
         CurseBehaviors.register("ambush_grab", new CurseBehavior() {
             @Override
             public void goals(CurseEntity e) {
-                e.goalSelector.addGoal(2, new Ambush(e));
+                LowKit.goal(e, 2, new Ambush(e));
                 if (!e.state().contains("hidden")) hide(e);
                 else if (e.state().getBoolean("hidden")) e.playAction("hide");
             }

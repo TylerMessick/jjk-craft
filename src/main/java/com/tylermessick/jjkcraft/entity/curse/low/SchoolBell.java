@@ -25,7 +25,7 @@ public final class SchoolBell {
         CurseBehaviors.register("bell_toll", new CurseBehavior() {
             @Override
             public void goals(CurseEntity e) {
-                e.goalSelector.addGoal(2, new Toll(e));
+                LowKit.goal(e, 2, new Toll(e));
             }
 
             @Override

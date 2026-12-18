@@ -27,7 +27,7 @@ public final class GrassLurker {
         CurseBehaviors.register("snare_rake", new CurseBehavior() {
             @Override
             public void goals(CurseEntity e) {
-                e.goalSelector.addGoal(2, new Fight(e));
+                LowKit.goal(e, 2, new Fight(e));
             }
         });
     }

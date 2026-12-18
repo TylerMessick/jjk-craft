@@ -27,7 +27,7 @@ public final class HospitalHand {
         CurseBehaviors.register("wall_reach", new CurseBehavior() {
             @Override
             public void goals(CurseEntity e) {
-                e.goalSelector.addGoal(2, new Reach(e));
+                LowKit.goal(e, 2, new Reach(e));
             }
 
             @Override

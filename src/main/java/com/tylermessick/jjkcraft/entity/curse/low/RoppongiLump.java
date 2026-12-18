@@ -30,7 +30,7 @@ public final class RoppongiLump {
         CurseBehaviors.register("lump_split", new CurseBehavior() {
             @Override
             public void goals(CurseEntity e) {
-                e.goalSelector.addGoal(2, new Fight(e));
+                LowKit.goal(e, 2, new Fight(e));
                 if (e.state().getBoolean("small")) small(e);
                 if (e.state().contains("hp0")) {
                     e.setHealth(Math.min(e.getMaxHealth(), e.state().getFloat("hp0")));

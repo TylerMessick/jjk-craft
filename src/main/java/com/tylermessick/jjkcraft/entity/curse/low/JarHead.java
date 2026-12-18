@@ -27,7 +27,7 @@ public final class JarHead {
         CurseBehaviors.register("jar_shell", new CurseBehavior() {
             @Override
             public void goals(CurseEntity e) {
-                e.goalSelector.addGoal(2, new Fight(e));
+                LowKit.goal(e, 2, new Fight(e));
                 if (e.state().getBoolean("broken")) applyBroken(e);
             }
 

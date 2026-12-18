@@ -28,7 +28,7 @@ public final class LampMoth {
             public void goals(CurseEntity e) {
                 e.goalSelector.removeAllGoals(g -> g instanceof RandomStrollGoal);
                 e.setNoGravity(true);
-                e.goalSelector.addGoal(2, new Dive(e));
+                LowKit.goal(e, 2, new Dive(e));
             }
 
             @Override

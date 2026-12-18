@@ -155,6 +155,16 @@ public final class LowKit {
         if (p != null) e.setTarget(p);
     }
 
+    /**
+     * Adds {@code g} to the curse's goals after removing any goal of the same class, so goals() is idempotent: an
+     * entity whose NBT is rewritten (e.g. /data merge) is loaded again and has its goals added a second time.
+     */
+    public static void goal(CurseEntity e, int priority, net.minecraft.world.entity.ai.goal.Goal g) {
+        Class<?> k = g.getClass();
+        e.goalSelector.removeAllGoals(x -> x.getClass() == k);
+        e.goalSelector.addGoal(priority, g);
+    }
+
     public static long now(CurseEntity e) {
         return e.level().getGameTime();
     }
