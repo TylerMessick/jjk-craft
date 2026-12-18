@@ -175,15 +175,16 @@ final class SmokeStrawDoll {
         add(6, () -> {});
         multi(mc, "v", "hammer_slam", FP, new int[]{3, 6, 8, 11}, "65h_fp_hammer_windup", "65i_fp_hammer_swing",
                 "65j_fp_hammer_impact", "65k_fp_hammer_launch");
-        // Hammer Slam on the stepped slope: caster on the first step, the villager a step higher
+        // Hammer Slam on the stepped slope: caster on the first step, the villager a step higher (centred on its
+        // step, clear of the next one, so nothing stops the launch)
         add(30, () -> {
             cmd("jjk debug cooldowns");
             cmd("jjk debug ce 100");
             cmd("tp @s 27.5 -59 0.5 -75 2");
-            cmd("tp @e[type=minecraft:villager] 28.9 -58 1.3 90 0");
+            cmd("tp @e[type=minecraft:villager] 28.5 -58 1.2 90 0");
             cmd("effect give @e[type=minecraft:villager] minecraft:slowness 30 255 true");
         });
-        add(6, () -> cmd("tp @e[type=minecraft:villager] 28.9 -58 1.3 90 0"));
+        add(6, () -> cmd("tp @e[type=minecraft:villager] 28.5 -58 1.2 90 0"));
         multi(mc, "v", "hammer_slam", BACK, new int[]{7, 10}, "65l_hammer_impact_slope", "65m_hammer_launch_slope");
         add(6, () -> {
             cmd("tp @e[type=minecraft:villager] 0 -250 0");
