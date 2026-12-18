@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1 (M0)",
+  "technique_milestone": {
+    "limitless": "M2", "ten_shadows": "M2", "straw_doll": "M2",
+    "shrine": "M5", "cursed_speech": "M5", "ratio": "M5", "boogie_woogie": "M5", "blood_manipulation": "M5",
+    "idle_transfiguration": "M5", "disaster_flames": "M5", "deadly_sentencing": "M5", "cursed_spirit_manipulation": "M5"
+  },
+  "milestones": [
+    {"id": "M0", "name": "Foundation", "done": true, "note": "Cursed energy, grades, Awakening roll, CE bar"},
+    {"id": "M1", "name": "Combat core", "done": false, "note": "Epic Fight bridge, CE Reinforcement, Black Flash, The Zone, cinematic lock"},
+    {"id": "M2", "name": "First techniques", "done": false, "note": "Limitless, Ten Shadows, Straw Doll, Hollow Purple cinematic, hand signs"},
+    {"id": "M3", "name": "Domains", "done": false, "note": "Domain dimension, barrier, sure-hit, clash, Simple Domain, RCT"},
+    {"id": "M4", "name": "Curses and world", "done": false, "note": "30 curses, Negative Energy, Jujutsu High, missions, exams"},
+    {"id": "M5", "name": "Remaining techniques", "done": false, "note": "The other 9 techniques, vows, cursed tools, fingers, Takeover"},
+    {"id": "M6", "name": "Bosses and events", "done": false, "note": "Rootmaw, Tidewyrm, Cindercrown, Patchwork, Mahoraga, Night Parade"},
+    {"id": "M7", "name": "Shibuya and the Calamity King", "done": false, "note": "Raid, all 20 fingers, King's Vessel form"},
+    {"id": "M8", "name": "v1.0", "done": false, "note": "Culling Game, PvP tuning, performance, config screens"}
+  ]
+}

@@ -72,22 +72,37 @@ public final class CeBar implements LayeredDraw.Layer {
             float edge = i >= len - 3 ? 1f : 0f;
             float flow = noise(i * 0.42f - t * 0.33f) * 0.55f + noise(i * 0.17f + t * 0.21f + 3f) * 0.45f;
             float shimmer = frac >= 0.999f && ((i - t * 1.2f) % 70 + 70) % 70 < 3 ? 1f : 0f;
-            // body rows: light edge on top, dark core, mid underneath
-            int top = lerp(pal[3], pal[4], Math.max(edge, shimmer) * 0.8f);
-            g.fill(x, y, x + 1, y + 1, argb(alpha, top));
-            g.fill(x, y + 1, x + 1, y + 2, argb(alpha, lerp(pal[2], pal[3], 0.35f + flow * 0.4f)));
-            g.fill(x, y + 2, x + 1, y + 4, argb(alpha, lerp(pal[1], pal[2], 0.25f + flow * 0.35f)));
-            g.fill(x, y + 4, x + 1, y + 5, argb(alpha, lerp(pal[2], pal[3], 0.15f + flow * 0.3f)));
-            // flame tongues above the body
-            int tip = Math.round(flow * 3.2f + edge * 1.5f + (i % 9 == 4 ? 0.6f : 0f));
+            // body: bright rim on top, dark core in the middle, mid rim underneath (darker core than edge)
+            g.fill(x, y, x + 1, y + 1, argb(alpha, lerp(pal[3], pal[4], Math.max(edge, shimmer) * 0.85f + flow * 0.15f)));
+            g.fill(x, y + 1, x + 1, y + 2, argb(alpha, lerp(pal[2], pal[3], 0.2f + flow * 0.5f)));
+            g.fill(x, y + 2, x + 1, y + 3, argb(alpha, lerp(pal[0], pal[1], 0.55f + flow * 0.45f)));
+            g.fill(x, y + 3, x + 1, y + 4, argb(alpha, lerp(pal[1], pal[2], 0.3f + flow * 0.35f)));
+            g.fill(x, y + 4, x + 1, y + 5, argb(alpha, lerp(pal[2], pal[3], 0.25f)));
+            // flame tongues: sharp peaks, mid at the base fading to a light, thin tip
+            float peak = flow * flow * 1.25f;
+            int tip = Math.round(peak * 5.5f + edge * 1.5f + shimmer);
             for (int k = 1; k <= tip; k++) {
                 float f = (float) k / (tip + 1);
-                g.fill(x, y - k, x + 1, y - k + 1, argb(alpha * (0.85f - 0.6f * f), lerp(pal[3], pal[2], f)));
+                int c = k == tip ? lerp(pal[3], pal[4], 0.3f) : lerp(pal[2], pal[3], f);
+                g.fill(x, y - k, x + 1, y - k + 1, argb(alpha * (0.9f - 0.65f * f), c));
             }
         }
         if (len > 0 && len < WIDTH) {
             // soft glow just past the leading edge
             g.fill(x0 + len, y, x0 + len + 1, y + BODY, argb(alpha * 0.45f, pal[3]));
+        }
+        // embers: a few sparks that peel off the flame and drift up
+        if (len > 4) {
+            for (int s = 0; s < 4; s++) {
+                float cycle = 36f + s * 7f;
+                float phase = ((t + s * 13.7f) % cycle) / cycle;
+                int seed = (int) Math.floor((t + s * 13.7f) / cycle) * 31 + s * 977;
+                int col = Math.floorMod(seed * 2654435 + 12345, len);
+                float rise = phase * 10f;
+                float drift = Mth.sin(phase * 6.28f + s) * 1.5f;
+                int ex = x0 + col + Math.round(drift), ey = y - 3 - Math.round(rise);
+                g.fill(ex, ey, ex + 1, ey + 1, argb(alpha * (1f - phase) * 0.9f, s % 2 == 0 ? pal[3] : pal[4]));
+            }
         }
 
         // grade seal: a small diamond left of the bar

@@ -38,6 +38,7 @@ neoForge {
         smokeClient {
             client()
             systemProperty 'jjkcraft.smoke', 'true'
+            programArguments.addAll '--width', '1280', '--height', '720'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             gameDirectory = project.file('run-smoke')
         }

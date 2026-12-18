@@ -84,13 +84,15 @@ function draw(){
  fill(x0-1,y-1,x0+WID+1,y+BODY+1,.75,0x05060C);fill(x0,y,x0+WID,y+BODY,.55,pal[1]);fill(x0,y+BODY-1,x0+WID,y+BODY,.35,pal[0]);
  const len=Math.round(WID*frac);
  for(let i=0;i<len;i++){const x=x0+i,edge=i>=len-3?1:0,flow=noise(i*.42-t*.33)*.55+noise(i*.17+t*.21+3)*.45,shim=frac>=.999&&((i-t*1.2)%70+70)%70<3?1:0;
-  fill(x,y,x+1,y+1,alpha,lerp(pal[3],pal[4],Math.max(edge,shim)*.8));
-  fill(x,y+1,x+1,y+2,alpha,lerp(pal[2],pal[3],.35+flow*.4));
-  fill(x,y+2,x+1,y+4,alpha,lerp(pal[1],pal[2],.25+flow*.35));
-  fill(x,y+4,x+1,y+5,alpha,lerp(pal[2],pal[3],.15+flow*.3));
-  const tip=Math.round(flow*3.2+edge*1.5+(i%9==4?.6:0));
-  for(let k=1;k<=tip;k++){const f=k/(tip+1);fill(x,y-k,x+1,y-k+1,alpha*(.85-.6*f),lerp(pal[3],pal[2],f))}}
+  fill(x,y,x+1,y+1,alpha,lerp(pal[3],pal[4],Math.max(edge,shim)*.85+flow*.15));
+  fill(x,y+1,x+1,y+2,alpha,lerp(pal[2],pal[3],.2+flow*.5));
+  fill(x,y+2,x+1,y+3,alpha,lerp(pal[0],pal[1],.55+flow*.45));
+  fill(x,y+3,x+1,y+4,alpha,lerp(pal[1],pal[2],.3+flow*.35));
+  fill(x,y+4,x+1,y+5,alpha,lerp(pal[2],pal[3],.25));
+  const tip=Math.round(flow*flow*1.25*5.5+edge*1.5+shim);
+  for(let k=1;k<=tip;k++){const f=k/(tip+1),c=k==tip?lerp(pal[3],pal[4],.3):lerp(pal[2],pal[3],f);fill(x,y-k,x+1,y-k+1,alpha*(.9-.65*f),c)}}
  if(len>0&&len<WID)fill(x0+len,y,x0+len+1,y+BODY,alpha*.45,pal[3]);
+ if(len>4)for(let s=0;s<4;s++){const cyc=36+s*7,ph=((t+s*13.7)%cyc)/cyc,seed=Math.floor((t+s*13.7)/cyc)*31+s*977,col=(((seed*2654435+12345)%len)+len)%len,ex=x0+col+Math.round(sin(ph*6.28+s)*1.5),ey=y-3-Math.round(ph*10);fill(ex,ey,ex+1,ey+1,alpha*(1-ph)*.9,s%2==0?pal[3]:pal[4])}
  const sx=x0-8,sy=y+2;
  for(let r=-4;r<=4;r++){const h=4-Math.abs(r);fill(sx-h,sy+r,sx+h+1,sy+r+1,.9,r==-4||r==4?pal[3]:pal[1])}
  for(let r=-3;r<=3;r++){const h=3-Math.abs(r);fill(sx-h,sy+r,sx+h+1,sy+r+1,.95,pal[0])}

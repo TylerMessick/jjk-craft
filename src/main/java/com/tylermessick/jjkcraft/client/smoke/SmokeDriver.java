@@ -72,6 +72,7 @@ public final class SmokeDriver {
         if (inWorldTicks < 0) {
             inWorldTicks = 0;
             log("SMOKE in world");
+            mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN);
             buildScene(mc);
         }
         inWorldTicks++;
