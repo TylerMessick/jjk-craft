@@ -1,0 +1,42 @@
+{
+  "id": "hanging_shrine",
+  "grade": 4,
+  "hp": 160,
+  "armor": 6,
+  "speed": 0.22,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 76,
+    "ne_max": 90,
+    "weight": 6,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "hanging_shrine",
+  "attacks": [
+    {
+      "id": "noose",
+      "damage": 6,
+      "reach": 8,
+      "cooldown_t": 90,
+      "anim": "attack_noose"
+    },
+    {
+      "id": "toll",
+      "damage": 7,
+      "reach": 7,
+      "cooldown_t": 140,
+      "anim": "toll"
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g1",
+      "chance": 1.0
+    }
+  ],
+  "model": "jjkcraft:hanging_shrine"
+}

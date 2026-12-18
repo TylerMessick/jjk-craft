@@ -1,0 +1,49 @@
+{
+  "id": "kiln_father",
+  "grade": 4,
+  "hp": 175,
+  "armor": 10,
+  "speed": 0.2,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 76,
+    "ne_max": 90,
+    "weight": 6,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "kiln_father",
+  "attacks": [
+    {
+      "id": "throw",
+      "damage": 6,
+      "reach": 16,
+      "cooldown_t": 50,
+      "anim": "attack_throw"
+    },
+    {
+      "id": "breath",
+      "damage": 3,
+      "reach": 7,
+      "cooldown_t": 160,
+      "anim": "attack_breath"
+    },
+    {
+      "id": "slam",
+      "damage": 11,
+      "reach": 3.5,
+      "cooldown_t": 60,
+      "anim": "attack_slam"
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g1",
+      "chance": 1.0
+    }
+  ],
+  "model": "jjkcraft:kiln_father"
+}

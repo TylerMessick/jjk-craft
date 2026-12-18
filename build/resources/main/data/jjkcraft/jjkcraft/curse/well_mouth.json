@@ -1,0 +1,49 @@
+{
+  "id": "well_mouth",
+  "grade": 2,
+  "hp": 75,
+  "armor": 6,
+  "speed": 0.12,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 56,
+    "ne_max": 75,
+    "weight": 8,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "well_mouth",
+  "attacks": [
+    {
+      "id": "snatch",
+      "damage": 6,
+      "reach": 3.2,
+      "cooldown_t": 30,
+      "anim": "attack_snatch"
+    },
+    {
+      "id": "pull",
+      "damage": 0,
+      "reach": 9,
+      "cooldown_t": 160,
+      "anim": "pull"
+    },
+    {
+      "id": "swallow",
+      "damage": 10,
+      "reach": 2.2,
+      "cooldown_t": 40,
+      "anim": "swallow"
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g2",
+      "chance": 1.0
+    }
+  ],
+  "model": "jjkcraft:well_mouth"
+}

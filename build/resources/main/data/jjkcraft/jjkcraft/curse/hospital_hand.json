@@ -1,0 +1,46 @@
+{
+  "id": "hospital_hand",
+  "grade": 1,
+  "hp": 24,
+  "armor": 1,
+  "speed": 0.22,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 31,
+    "ne_max": 55,
+    "weight": 22,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "wall_reach",
+  "attacks": [
+    {
+      "id": "grab",
+      "damage": 4,
+      "reach": 5.0,
+      "cooldown_t": 70,
+      "anim": "attack_grab",
+      "contact_t": 14,
+      "recovery_t": 18
+    },
+    {
+      "id": "claw",
+      "damage": 3,
+      "reach": 1.8,
+      "cooldown_t": 25,
+      "anim": "attack_claw",
+      "contact_t": 8,
+      "recovery_t": 8
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g3",
+      "chance": 0.6
+    }
+  ],
+  "model": "jjkcraft:hospital_hand"
+}

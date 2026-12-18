@@ -1,0 +1,46 @@
+{
+  "id": "jar_head",
+  "grade": 0,
+  "hp": 14,
+  "armor": 6,
+  "speed": 0.23,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 0,
+    "ne_max": 30,
+    "weight": 20,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "jar_shell",
+  "attacks": [
+    {
+      "id": "headbutt",
+      "damage": 3,
+      "reach": 1.6,
+      "cooldown_t": 30,
+      "anim": "attack_headbutt",
+      "contact_t": 9,
+      "recovery_t": 9
+    },
+    {
+      "id": "spill",
+      "damage": 2,
+      "reach": 3.5,
+      "cooldown_t": 90,
+      "anim": "attack_spill",
+      "contact_t": 10,
+      "recovery_t": 19
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g4",
+      "chance": 0.5
+    }
+  ],
+  "model": "jjkcraft:jar_head"
+}
