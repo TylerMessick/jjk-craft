@@ -72,7 +72,8 @@ public class CurseRenderer extends GeoEntityRenderer<CurseEntity> {
 
     @Override
     public RenderType getRenderType(CurseEntity e, ResourceLocation texture, MultiBufferSource buf, float pt) {
-        return shimmer ? RenderType.entityTranslucentEmissive(SHIMMER) : super.getRenderType(e, texture, buf, pt);
+        // outline false: an outline pass (Epic Fight highlights its target with the glowing outline) must not give the unseen curse away
+        return shimmer ? RenderType.entityTranslucentEmissive(SHIMMER, false) : super.getRenderType(e, texture, buf, pt);
     }
 
     @Override
