@@ -123,21 +123,24 @@ public final class StrawDollKinds {
             if (t < 2) p.star(HOT, FxCanvas.ORIGIN, 0.3, 0.03, 20, argb(0.8f, c.pal.light()));
             return;
         }
-        // the hammer meets the nails: three forward streaks (one per nail), a cross of sparks, a hot core
+        // the hammer meets the nails: three forward streaks (one per nail), a cross of sparks, a hot core. In front of the
+        // caster's own eyes (first person, the strike point is under a block away) it is drawn smaller so it reads as a
+        // flash at the hammer, not beams across the screen.
+        double near = Mth.clamp(c.cam.length() / 1.6, 0.45, 1.0);
         Vec3 right = d.cross(new Vec3(0, 1, 0));
         right = right.lengthSqr() < 1e-6 ? new Vec3(-1, 0, 0) : right.normalize();
         Vec3 up = right.cross(d).normalize();
         for (int k = -1; k <= 1; k++) {
             Vec3 base = right.scale(k * 0.2);
-            p.thorn(base, Painter.tilt(d, right, k * 6), (k == 0 ? 1.4 : 1.05) * e, 0.05, 45, glow, c.pal.light(), c.pal.dark(), f);
+            p.thorn(base, Painter.tilt(d, right, k * 6), (k == 0 ? 1.4 : 1.05) * e * near, 0.05 * near, 45, glow, c.pal.light(), c.pal.dark(), f);
         }
         if (t < 4) {
             float g = 1 - t / 4f;
             for (Vec3 s : new Vec3[]{up, up.scale(-1), right, right.scale(-1)}) {
-                p.thorn(FxCanvas.ORIGIN, Painter.tilt(s, d.scale(-1), 25), 0.42 * g, 0.04, 45, glow, c.pal.light(), c.pal.dark(), g);
+                p.thorn(FxCanvas.ORIGIN, Painter.tilt(s, d.scale(-1), 25), 0.42 * g * near, 0.04 * near, 45, glow, c.pal.light(), c.pal.dark(), g);
             }
-            p.star(HOT, FxCanvas.ORIGIN, 0.6 * g + 0.1, 0.05, 45, argb(0.85f * g, c.pal.light()));
-            p.diamond(HOT, FxCanvas.ORIGIN, d, 0.35, 0.1 * g, argb(0.8f * g, c.pal.light()));
+            p.star(HOT, FxCanvas.ORIGIN, (0.6 * g + 0.1) * near, 0.05 * near, 45, argb(0.85f * g, c.pal.light()));
+            p.diamond(HOT, FxCanvas.ORIGIN, d, 0.35 * near, 0.1 * g * near, argb(0.8f * g, c.pal.light()));
         }
     }
 

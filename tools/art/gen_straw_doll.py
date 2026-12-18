@@ -315,18 +315,21 @@ def doll_model():
     cord = faces_all(t, U['cord'], U['cord_end'])
     head = faces_all(t, U['head'], U['head_top'], U['tuft'])
     els = [
-        box([6.0, 0.0, 7.1], [7.8, 6.2, 8.9], straw, name='leg_r'),
-        box([8.2, 0.0, 7.1], [10.0, 6.2, 8.9], straw, name='leg_l'),
-        box([5.9, 1.0, 7.0], [7.9, 1.8, 9.0], cord, name='ankle_r'),
-        box([8.1, 1.0, 7.0], [10.1, 1.8, 9.0], cord, name='ankle_l'),
+        # same boxes as the held doll (StrawDollProps.doll): cords wrapped 0.4 px proud of the straw
+        box([6.0, 0.0, 7.1], [7.8, 6.4, 8.9], straw, name='leg_r'),
+        box([8.2, 0.0, 7.1], [10.0, 6.4, 8.9], straw, name='leg_l'),
+        box([5.6, 1.1, 6.7], [8.2, 2.1, 9.3], cord, name='ankle_r'),
+        box([7.8, 1.1, 6.7], [10.4, 2.1, 9.3], cord, name='ankle_l'),
         box([5.6, 6.0, 6.7], [10.4, 11.2, 9.3], straw, name='body'),
-        box([5.4, 6.2, 6.5], [10.6, 7.2, 9.5], cord, name='waist_cord'),
+        box([5.2, 6.5, 6.3], [10.8, 7.7, 9.7], cord, name='waist_cord'),
+        box([6.8, 11.0, 7.2], [9.2, 12.0, 8.8], straw, name='neck'),
         box([1.6, 9.0, 7.2], [14.4, 10.6, 8.8], arms, name='arms'),
-        box([2.6, 8.8, 7.0], [3.6, 10.8, 9.0], cord, name='wrist_r'),
-        box([12.4, 8.8, 7.0], [13.4, 10.8, 9.0], cord, name='wrist_l'),
-        box([6.6, 11.0, 7.1], [9.4, 11.9, 8.9], cord, name='neck_cord'),
+        box([2.4, 8.6, 6.8], [3.7, 11.0, 9.2], cord, name='wrist_r'),
+        box([12.3, 8.6, 6.8], [13.6, 11.0, 9.2], cord, name='wrist_l'),
+        box([6.4, 11.1, 6.8], [9.6, 12.0, 9.2], cord, name='neck_cord'),
         box([5.7, 11.8, 6.7], [10.3, 15.4, 9.3], head, name='head'),
-        box([6.7, 15.4, 7.4], [9.3, 16.4, 8.6], faces_all(t, U['tuft']), name='topknot'),
+        box([7.0, 15.4, 7.5], [9.0, 16.6, 8.5], faces_all(t, U['tuft']), name='topknot'),
+        box([6.7, 15.5, 7.2], [9.3, 16.1, 8.8], cord, name='topknot_cord'),
     ]
     return {'credit': 'Jujutsu Craft, tools/art/gen_straw_doll.py', 'texture_size': [32, 32], 'gui_light': 'front',
             'textures': {'0': 'jjkcraft:item/straw_doll', 'particle': 'jjkcraft:item/straw_doll'},
