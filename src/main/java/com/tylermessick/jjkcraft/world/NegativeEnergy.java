@@ -70,7 +70,9 @@ public final class NegativeEnergy {
         int nt = night(level);
         int st = structures(level, chunk.getPos());
         int rel = Math.round(Math.min(MAX_RELIEF, ChunkNegativeEnergy.fading(d.relief, now)));
-        int v = Mth.clamp(vil + dead + nt + st - rel, 0, MAX);
+        // exorcisms take off what villagers, deaths and night add, but never wear a cursed structure's (or an open
+        // mission's) source away: its area keeps spawning its grade until the source itself goes
+        int v = Mth.clamp(Math.max(st, vil + dead + nt + st - rel), 0, MAX);
         return new Breakdown(v, vil, dead, nt, st, rel, false);
     }
 
