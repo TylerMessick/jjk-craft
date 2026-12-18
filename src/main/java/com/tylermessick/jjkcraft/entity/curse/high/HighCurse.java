@@ -95,18 +95,25 @@ public abstract class HighCurse implements CurseBehavior {
 
     @Override
     public void goals(CurseEntity e) {
-        e.goalSelector.addGoal(2, new HoldGoal(e));
-        if (flier()) {
-            e.setNoGravity(true);
-            e.goalSelector.removeAllGoals(g -> g instanceof WaterAvoidingRandomStrollGoal);
-        }
+        ensureGoals(e);
         if (!e.state().contains("phase")) e.state().putInt("phase", 1);
         sound(e, "spawn", 1.2f, 1f);
         HighCurses.note(id, "spawned");
     }
 
+    /** Its own goals (also after a reload, where the entity skips goals()). */
+    private void ensureGoals(CurseEntity e) {
+        if (e.goalSelector.getAvailableGoals().stream().anyMatch(w -> w.getGoal() instanceof HoldGoal)) return;
+        e.goalSelector.addGoal(2, new HoldGoal(e));
+        if (flier()) {
+            e.setNoGravity(true);
+            e.goalSelector.removeAllGoals(g -> g instanceof WaterAvoidingRandomStrollGoal);
+        }
+    }
+
     @Override
     public void tick(CurseEntity e) {
+        if (e.tickCount % 20 == 1) ensureGoals(e);
         LivingEntity target = target(e);
         var s = e.state();
         String atk = s.getString("atk");

@@ -118,6 +118,12 @@ public final class HighWorld {
     }
 
     @SubscribeEvent
+    static void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent e) {
+        PROJ.clear();
+        TASKS.clear();
+    }
+
+    @SubscribeEvent
     static void onLevelTick(LevelTickEvent.Post e) {
         if (!(e.getLevel() instanceof ServerLevel level)) return;
         if (!PROJ.isEmpty()) {

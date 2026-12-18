@@ -191,7 +191,7 @@ def smile_curse():
 SKIN_BW = ramp_of('#1d2a33', '#2f4552', '#4c6b78', '#7895a0', '#a9c3c9')
 HAIR_BW = ramp_of('#050807', '#0b1311', '#142420', '#1f3530')
 ROBE_BW = ramp_of('#0b1014', '#16202a', '#24333f', '#364a58')
-TEAR_C, TEAR_G = H('#c6fbff'), (150, 240, 255, 230)
+TEAR_C, TEAR_G = H('#6fd8ea'), (120, 225, 255, 190)
 
 
 def bridge_weeper():
