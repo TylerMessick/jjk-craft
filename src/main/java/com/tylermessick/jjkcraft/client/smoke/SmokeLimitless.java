@@ -129,7 +129,8 @@ final class SmokeLimitless {
         add(8, () -> shot("44b_red_charge_glint"));
         // turn after it fires so the beam shows beside the player rather than behind the head
         add(1, () -> turn(mc, -45));
-        add(5, () -> shot("44c_red_fire"));
+        add(2, () -> shot("44c_red_fire"));
+        add(3, () -> shot("44cc_red_burst"));
         add(12, () -> shot("44d_red_impact"));
         add(10, () -> { up("c"); expect("red"); shot("44e_red_aftermath"); });
 
@@ -184,9 +185,9 @@ final class SmokeLimitless {
         add(6, () -> shot("47a_purple_blue_left"));
         add(5, () -> shot("47b_purple_red_right"));
         add(7, () -> shot("47c_purple_orbit_title"));
-        add(2, () -> shot("47d_purple_fusion"));
-        add(4, () -> shot("47e_purple_closeup"));
-        add(8, () -> shot("47f_purple_launch_wide"));
+        add(1, () -> shot("47d_purple_fusion"));
+        add(2, () -> shot("47e_purple_closeup")); // 1.68 s close-up, before the 1.65 s white frame lands on the CI clock
+        add(11, () -> shot("47f_purple_launch_wide"));
         add(12, () -> shot("47g_purple_tearing"));
         add(8, () -> { expect("hollow_purple"); shot("47h_purple_wide_tunnel"); });
         add(16, () -> shot("47i_purple_full_end"));

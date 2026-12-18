@@ -189,7 +189,7 @@ final class PullField implements MoveExecutor {
                 Vec3 ref = maximum ? new Vec3(ground.x, Math.max(ground.y, Math.min(ec.y, center.y)), ground.z) : center;
                 double dist = ec.distanceTo(ref);
                 if (maximum ? horizontal(ec, ground) > radius || ec.y < ground.y - 2 || ec.y > center.y + 3 : dist > radius) continue;
-                Vec3 target = maximum ? columnSlot(e, t) : center;
+                Vec3 target = maximum ? columnSlot(e, t) : holdSlot(e, t);
                 Vec3 to = target.subtract(ec);
                 double len = to.length();
                 Vec3 dir = len < 1e-4 ? Vec3.ZERO : to.scale(1 / len);
@@ -229,6 +229,18 @@ final class PullField implements MoveExecutor {
             double a = ((h >>> 11) & 255) / 255.0 * Math.PI * 2 + t * (0.15 + 0.3 / r);
             double y = ground.y + lift - band + Math.sin(t * 0.21 + h) * 0.35 - e.getBbHeight() * 0.3;
             return new Vec3(ground.x + Math.cos(a) * r, y, ground.z + Math.sin(a) * r);
+        }
+
+        /**
+         * Where entity e churns round Blue's pull point: a ring just outside the orb's shell and a little below it, turning
+         * the way the inward spiral arms turn, so dragged bodies swirl round the core instead of covering it.
+         */
+        private Vec3 holdSlot(Entity e, int t) {
+            int h = e.getId() * 7919;
+            double r = 1.5 + e.getBbWidth() * 0.5 + ((h >>> 5) & 3) * 0.15;
+            double a = ((h >>> 11) & 255) / 255.0 * Math.PI * 2 + t * 0.22;
+            double y = center.y - 0.5 - e.getBbHeight() * 0.2 + Math.sin(t * 0.3 + h) * 0.25;
+            return new Vec3(center.x + Math.cos(a) * r, y, center.z + Math.sin(a) * r);
         }
 
         private void liftBlock(int t) {

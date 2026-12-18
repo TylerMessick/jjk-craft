@@ -53,7 +53,7 @@ figcaption{font-size:14px;color:var(--dim);margin-top:6px}
 <h2>In game (CI smoke run)</h2>
 <div class="grid" id="shots"></div>
 </main>
-<script>window.SHOTS = [["m2-limitless/game/41a_infinity_on_shimmer.jpg", "Infinity: the switch-on shimmer along the body outline"], ["m2-limitless/game/41_infinity_arrows_hang.jpg", "Infinity: arrows hang 1 block out, space dimpled"], ["m2-limitless/game/42_blue_tap_blink_slope.jpg", "Blue tap: space pinches in where you land, after-image line behind"], ["m2-limitless/game/43_blue_hold_pull.jpg", "Blue hold: mobs dragged into the orb"], ["m2-limitless/game/44b_red_charge_glint.jpg", "Red: spiked crimson orb at the fingertips"], ["m2-limitless/game/44c_red_fire.jpg", "Red: the outlined lance, cone pressure shells"], ["m2-limitless/game/45_red_angled_slope.jpg", "Red: angled cast into the slope"], ["m2-limitless/game/46c_maximum_blue_column_angle.jpg", "Maximum Blue: the vortex and its core"], ["m2-limitless/game/47a_purple_blue_left.jpg", "Hollow Purple: Blue, left"], ["m2-limitless/game/47c_purple_orbit_title.jpg", "Hollow Purple: Red and Blue held apart"], ["m2-limitless/game/47d_purple_fusion.jpg", "Hollow Purple: fusion, title low in frame"], ["m2-limitless/game/47e_purple_closeup.jpg", "Hollow Purple: the mass between the hands"], ["m2-limitless/game/47g_purple_tearing.jpg", "Hollow Purple: the sphere tears the line"], ["m2-limitless/game/47h_purple_wide_tunnel.jpg", "Hollow Purple: the tunnel rims lit"], ["m2-limitless/game/47k_purple_aftermath_front.jpg", "Hollow Purple: the erased trench"]];</script>
+<script>window.SHOTS = [["m2-limitless/game/41a_infinity_on_shimmer.jpg", "Infinity: the switch-on shimmer along the body outline"], ["m2-limitless/game/41_infinity_arrows_hang.jpg", "Infinity: arrows hang 1 block out, space dimpled"], ["m2-limitless/game/42_blue_tap_blink_slope.jpg", "Blue tap: space pinches in where you land, after-image line behind"], ["m2-limitless/game/43_blue_hold_pull.jpg", "Blue hold: the inky orb, lens and spiral arms read from 12 blocks; mobs churn round it"], ["m2-limitless/game/43b_blue_hold_debris.jpg", "Blue hold: torn-up ground orbiting the core"], ["m2-limitless/game/44b_red_charge_glint.jpg", "Red: spiked crimson orb at the fingertips"], ["m2-limitless/game/44c_red_fire.jpg", "Red: the explosion where it first hits, streaks thrown back"], ["m2-limitless/game/44d_red_impact.jpg", "Red: the fireball hollowing out, smoke rolling off"], ["m2-limitless/game/45_red_angled_slope.jpg", "Red: angled cast into the slope, burst at the first block it hits"], ["m2-limitless/game/46c_maximum_blue_column_angle.jpg", "Maximum Blue: the vortex and its dark-rimmed core"], ["m2-limitless/game/47a_purple_blue_left.jpg", "Hollow Purple: Blue, left"], ["m2-limitless/game/47c_purple_orbit_title.jpg", "Hollow Purple: Red and Blue held apart"], ["m2-limitless/game/47d_purple_fusion.jpg", "Hollow Purple: fusion, the mass in the cupped palms"], ["m2-limitless/game/47e_purple_closeup.jpg", "Hollow Purple: three-quarter close-up, face clear of the mass"], ["m2-limitless/game/47g_purple_tearing.jpg", "Hollow Purple: the sphere tears the line"], ["m2-limitless/game/47h_purple_wide_tunnel.jpg", "Hollow Purple: the tunnel rims lit"], ["m2-limitless/game/47k_purple_aftermath_front.jpg", "Hollow Purple: the erased trench"]];</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
 {
@@ -280,6 +280,8 @@ function blueOrb(c, at, r, t, seed, alpha, swirl) {
   const ax = rotate(unit(seed * 3 + 1).add(0, 1.6, 0).norm(), UP, t * 0.03);
   if (swirl > 0) blueStreaks(c, at, r, t, seed, alpha * swirl);
   globe(c, 'GLOW', at, r * 1.16, {in: BLUE_DEEP, out: BLUE, aIn: 0.0, aOut: 0.55 * alpha, pow: 2.4, bands: 6, twist: 3, bandAmt: 0.55, bandSpeed: -0.5, noise: 0.05, axis: ax, spin: t * 0.12}, t, seed);
+  // a dark inky rim so the orb reads against bright sky as well as ground
+  globe(c, 'GLOW', at, r * 1.05, {in: BLUE_INK, out: BLUE_INK, aIn: 0.0, aOut: 0.92 * alpha, pow: 4.5, noise: 0.03, axis: ax, spin: t * 0.2}, t, seed + 1);
   globe(c, 'INK', at, r, {in: BLUE_INK, out: BLUE_DEEP, aIn: 0.92 * alpha, aOut: 0.8 * alpha, pow: 1.4, bands: 5, twist: 4, bandAmt: 0.35, bandSpeed: -0.7, noise: 0.03, axis: ax, spin: t * 0.2}, t, seed + 1);
   globe(c, 'HOT', at, r * 0.98, {in: BLUE_DEEP, out: BLUE_MID, aIn: 0.14 * alpha, aOut: 0.65 * alpha, pow: 1.6, bands: 5, twist: 4, bandAmt: 0.85, bandSpeed: -0.7, noise: 0.03, axis: ax, spin: t * 0.2}, t, seed + 1);
   const pul = 1 + 0.1 * Math.sin(t * 0.9);
@@ -345,9 +347,9 @@ function redOrb(c, at, r, t, seed, alpha) {
 function purpleMass(c, at, r, t, seed, alpha) {
   if (r <= 0.01 || alpha <= 0.01) return;
   const ax = rotate(v3(0.3, 1, 0.2).norm(), UP, t * 0.04);
-  globe(c, 'GLOW', at, r * 1.07, {in: PURPLE_INK, out: PURPLE_INK, aIn: 0.0, aOut: 0.9 * alpha, pow: 4.5, noise: 0.07, lat: 11, lon: 20, axis: ax, spin: t * 0.15}, t * 1.4, seed);
-  globe(c, 'GLOW', at, r, {in: PURPLE, out: PURPLE_DEEP, aIn: 0.9 * alpha, aOut: 0.95 * alpha, pow: 1.4, bands: 3, twist: 5, bandAmt: 0.4, bandSpeed: 1.1, noise: 0.06, lat: 11, lon: 20, axis: ax, spin: t * 0.3}, t * 1.4, seed + 1);
-  globe(c, 'HOT', at, r * 0.96, {in: PURPLE_MID, out: PURPLE_LIGHT, aIn: 0.0, aOut: 0.45 * alpha, pow: 2.5, bands: 4, twist: -3, bandAmt: 0.6, bandSpeed: -1.3, noise: 0.06, lat: 11, lon: 20, axis: ax, spin: -t * 0.2}, t * 1.4, seed + 1);
+  globe(c, 'GLOW', at, r * 1.07, {in: PURPLE_INK, out: PURPLE_INK, aIn: 0.0, aOut: 0.9 * alpha, pow: 4.5, noise: 0.07, lat: 16, lon: 30, axis: ax, spin: t * 0.15}, t * 1.4, seed);
+  globe(c, 'GLOW', at, r, {in: PURPLE, out: PURPLE_DEEP, aIn: 0.9 * alpha, aOut: 0.95 * alpha, pow: 1.4, bands: 3, twist: 5, bandAmt: 0.4, bandSpeed: 1.1, noise: 0.06, lat: 16, lon: 30, axis: ax, spin: t * 0.3}, t * 1.4, seed + 1);
+  globe(c, 'HOT', at, r * 0.96, {in: PURPLE_MID, out: PURPLE_LIGHT, aIn: 0.0, aOut: 0.45 * alpha, pow: 2.5, bands: 4, twist: -3, bandAmt: 0.6, bandSpeed: -1.3, noise: 0.06, lat: 16, lon: 30, axis: ax, spin: -t * 0.2}, t * 1.4, seed + 1);
   globe(c, 'HOT', at, r * 0.55 * (1 + 0.06 * Math.sin(t * 1.3)), {in: LAVENDER, out: PURPLE, aIn: 0.5 * alpha, aOut: 0.0, pow: 1, lat: 7, lon: 12}, t, seed + 2);
   // blue and red filaments twisting inside
   for (let k = 0; k < 4; k++) {
@@ -358,26 +360,28 @@ function purpleMass(c, at, r, t, seed, alpha) {
       const wv = Math.sin(a * 3 + t * 0.8 + k) * 0.25 * rr;
       pts.push(at.add(b[0].scale(Math.cos(a) * rr)).add(b[1].scale(Math.sin(a) * rr)).add(n.scale(wv)));
     }
-    line(c, 'HOT', pts, 0.02 + 0.05 * r, 0.02 + 0.05 * r, k % 2 ? RED : BLUE_MID, k % 2 ? RED_HOT : SIX, 0.0, 0.7 * alpha);
+    line(c, 'HOT', pts, 0.012 + 0.04 * r, 0.012 + 0.04 * r, k % 2 ? RED : BLUE_MID, k % 2 ? RED_HOT : SIX, 0.0, 0.7 * alpha);
   }
-  // white noise inside, re-seeded every tick
-  const tick = Math.floor(t), specks = Math.min(70, 16 + Math.floor(r * 18));
+  // white noise inside: fine short hairline flecks (not squares), re-seeded every tick, drifting with the churn
+  const tick = Math.floor(t), specks = Math.min(90, 24 + Math.floor(r * 22)), sk = Math.max(0.6, r);
   for (let i = 0; i < specks; i++) {
-    const d = unit(tick * 977 + i * 31 + seed), rr = Math.cbrt(hash(tick * 31 + i, seed)) * r * 0.85, sz = (0.012 + 0.025 * hash(i, tick)) * Math.max(0.6, r);
-    c.billboard('HOT', at.add(d.scale(rr)), sz, i * 37, argb(0.55 * hash(i + 7, tick) * alpha, 0xF2EEFF));
+    const d = unit(tick * 977 + i * 31 + seed), rr = Math.cbrt(hash(tick * 31 + i, seed)) * r * 0.85, p = at.add(d.scale(rr));
+    let tan = ax.cross(d); if (tan.lenSq() < 1e-4) tan = unit(i + 5);
+    tan = tan.norm().scale((0.02 + 0.04 * hash(i, tick)) * sk);
+    c.ribbon('HOT', p.sub(tan), p.add(tan), (0.004 + 0.005 * hash(i + 3, tick)) * sk, 0, argb(0.7 * hash(i + 7, tick) * alpha, 0xF2EEFF), argb(0, LAVENDER));
   }
-  // crackling arcs on the near surface, re-seeded every 2 ticks
+  // crackling arcs on the near surface: thin, many-jointed, re-seeded every 2 ticks
   const slot = Math.floor(t / 2), vc = toCam(c, at);
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 6; i++) {
     let d = unit(slot * 131 + i * 7 + seed); if (d.dot(vc) < 0.1) d = d.sub(vc.scale(2 * d.dot(vc) - 0.2)).norm();
-    const tan = basis(d)[hash(slot, i) < 0.5 ? 0 : 1], pts = [];
-    for (let j = 0; j < 6; j++) {
-      const q = d.add(tan.scale((j - 2.5) * 0.14)).add(basis(d)[1].scale((hash(slot * 7 + i, j) - 0.5) * 0.12)).norm();
-      pts.push(at.add(q.scale(r * (1.03 + 0.06 * hash(slot + i, j)))));
+    const bd = basis(d), tan = bd[hash(slot, i) < 0.5 ? 0 : 1], pts = [];
+    for (let j = 0; j < 10; j++) {
+      const q = d.add(tan.scale((j - 4.5) * 0.09)).add(bd[1].scale((hash(slot * 7 + i, j) - 0.5) * 0.08)).norm();
+      pts.push(at.add(q.scale(r * (1.02 + 0.05 * hash(slot + i, j)))));
     }
     const al = (0.5 + 0.5 * hash(slot, i + 3)) * alpha;
-    line(c, 'GLOW', pts, 0.06 + 0.04 * r, 0.06 + 0.04 * r, PURPLE_INK, PURPLE_INK, 0.6 * al, 0.6 * al);
-    line(c, 'HOT', pts, 0.025 + 0.02 * r, 0.025 + 0.02 * r, i % 2 ? SIX : LAVENDER, LAVENDER, 0.85 * al, 0.6 * al);
+    line(c, 'GLOW', pts, 0.025 + 0.03 * r, 0.025 + 0.03 * r, PURPLE_INK, PURPLE_INK, 0.55 * al, 0.55 * al);
+    line(c, 'HOT', pts, 0.008 + 0.012 * r, 0.004, i % 2 ? SIX : LAVENDER, LAVENDER, 0.9 * al, 0.5 * al);
   }
 }
 
@@ -459,10 +463,35 @@ K.blue_fold = (fx, c) => {
     blueOrb(c, end, 0.3 * Math.sin(Math.min(1, t / 8) * Math.PI) + 0.02, t, seed + 1, fade, 0);
   }
 };
+// Blue's pull at range: a lens of bent space round the core (only its dark rim and winding bands show) and five spiral
+// arms streaming inward, each in its own tilted plane (a 3D funnel, not a disc); widths grow with the camera's distance
+// so the pull still reads from 15 blocks without crowding a close view.
+function blueVortex(c, at, s, t, seed, far, alpha) {
+  if (alpha <= 0.01) return;
+  const ax = rotate(unit(seed * 3 + 1).add(0, 1.6, 0).norm(), UP, t * 0.03), wk = 1 + 2.4 * far;
+  globe(c, 'GLOW', at, 2.1 * s, {in: BLUE_INK, out: BLUE_DEEP, aIn: 0.0, aOut: 0.45 * alpha, pow: 3.2, bands: 4, twist: 6, bandAmt: 0.55, bandSpeed: -1.2, noise: 0.06, lat: 12, lon: 22, axis: ax, spin: t * 0.3}, t, seed + 20);
+  const arms = 5, m = 18;
+  for (let i = 0; i < arms; i++) {
+    const n = rotate(ax, unit(seed * 5 + i + 70), (hash(seed, i + 90) - 0.5) * 1.3), b = basis(n), pts = [], al = [];
+    for (let j = 0; j <= m; j++) {
+      const u = j / m, rad = lerp(Math.pow(u, 1.3), 3.6 * s, 0.55 * s), th = i * Math.PI * 2 / arms + u * 4.6 + t * 0.35;
+      pts.push(at.add(b[0].scale(Math.cos(th) * rad)).add(b[1].scale(Math.sin(th) * rad)));
+      al.push(alpha * Math.sin(Math.PI * Math.min(1, u * 1.15)) * (0.55 + 0.45 * Math.sin(u * 9 - t * 0.9 + i)));
+    }
+    for (let j = 0; j < m; j++) { const w0 = lerp(j / m, 0.11, 0.04) * wk, w1 = lerp((j + 1) / m, 0.11, 0.04) * wk;
+      c.ribbon('GLOW', pts[j], pts[j + 1], w0, w1, argb(0.5 * al[j], BLUE_INK), argb(0.5 * al[j + 1], BLUE_INK)); }
+    for (let j = 0; j < m; j++) { const w0 = lerp(j / m, 0.05, 0.015) * wk, w1 = lerp((j + 1) / m, 0.05, 0.015) * wk;
+      c.ribbon('HOT', pts[j], pts[j + 1], w0, w1, argb(0.75 * al[j], lerpRgb(BLUE, SIX, j / m)), argb(0.75 * al[j + 1], lerpRgb(BLUE, SIX, (j + 1) / m))); }
+  }
+}
 K.blue_core = (fx, c) => {
   const t = c.age, life = Math.max(1, fx.life), grow = easeOut3(t / 6), end = clamp01((life - t) / 6), s = c.size() * grow * (0.15 + 0.85 * end);
   if (s <= 0.01) return;
-  blueOrb(c, ZERO, 0.65 * s, t, fx.id, 1, 1);
+  const far = clamp01((c.cam.len() - 5) / 10);
+  blueVortex(c, ZERO, c.size() * grow * (0.4 + 0.6 * end), t, fx.id, far, grow * end);
+  const ro = 0.65 * s * (1 + 0.8 * far);
+  if (far > 0) globe(c, 'HOT', ZERO, ro * 1.9, {in: BLUE, out: BLUE_DEEP, aIn: 0.3 * far, aOut: 0.0, pow: 0.8, lat: 8, lon: 14}, t, fx.id + 30); // a soft glow that carries at range
+  blueOrb(c, ZERO, ro, t, fx.id, 1, 1);
   if (t > life - 3) glint(c, ZERO, 1.2 * (life - t) / 3, 0.06, SIX, 0.8, 45);
 };
 
@@ -532,47 +561,100 @@ function coneShell(c, apex, f, len, rad, alpha, t, seed) {
     if (al > 0.004) c.quad('GLOW', P[i][j], P[i][j + 1], P[i + 1][j + 1], P[i + 1][j], argb(al, lerpRgb(RED, RED_DARK, u)));
   }
 }
+// the compressed crimson core: a dark torn outline, an opaque crimson body with turbulent bands, a hot heart, a bright pinpoint
+function redCore(c, at, r, t, seed, alpha) {
+  if (r <= 0.01 || alpha <= 0.01) return;
+  const ax = rotate(unit(seed + 5), UP, t * 0.3);
+  globe(c, 'GLOW', at, r * 1.18, {in: RED_INK, out: RED_INK, aIn: 0.0, aOut: 0.95 * alpha, pow: 4, noise: 0.12, lat: 10, lon: 18, axis: ax, spin: t * 0.4}, t * 2, seed);
+  globe(c, 'INK', at, r, {in: RED, out: RED_DARK, aIn: 0.97 * alpha, aOut: 0.95 * alpha, pow: 1.2, bands: 4, twist: 5, bandAmt: 0.35, bandSpeed: 2.2, noise: 0.1, lat: 10, lon: 18, axis: ax, spin: t * 0.6}, t * 2, seed + 1);
+  globe(c, 'HOT', at, r * 0.72, {in: RED_HOT, out: RED, aIn: 0.85 * alpha, aOut: 0.0, pow: 0.9, lat: 7, lon: 12}, t, seed + 2);
+  globe(c, 'HOT', at, r * 0.3, {in: 0xFFE6EA, out: RED_HOT, aIn: 0.8 * alpha, aOut: 0.2 * alpha, pow: 1, lat: 6, lon: 10}, t, seed + 3);
+}
+// bold tapered tongues of blast on a cone round `f` (radius at s: rad(s)), wide and hot at `s0`, tapering to a dark tip
+// toward `s1`; a dark outline under each so they read against sky and ground; a slight twist and flutter, no scatter
+function blastStreaks(c, base, f, n, s0, s1, rad, t, seed, alpha, w, headHot) {
+  const b = basis(f);
+  for (let i = 0; i < n; i++) {
+    const a0 = (i + 0.5) / n * Math.PI * 2 + (hash(seed, i) - 0.5) * 0.5, q = 0.62 + 0.38 * hash(seed, i + 40), lenK = 0.6 + 0.4 * hash(seed, i + 80);
+    const e1 = lerp(lenK, s0, s1), pts = [], m = 7;
+    for (let j = 0; j <= m; j++) {
+      const u = j / m, s = lerp(u, s0, e1);
+      const tw = a0 + s * 0.22 * (i % 2 ? 1 : -1) + Math.sin(s * 2.3 + t * 1.7 + i) * 0.08;
+      const rr = rad(s) * q * (1 + 0.1 * Math.sin(s * 3.3 - t * 2.3 + i * 1.3));
+      pts.push(base.add(f.scale(s)).add(b[0].scale(Math.cos(tw) * rr)).add(b[1].scale(Math.sin(tw) * rr)));
+    }
+    const a = alpha * (0.7 + 0.3 * hash(seed, i + 120)), ww = w * (0.7 + 0.6 * hash(seed, i + 160));
+    line(c, 'GLOW', pts, ww * 1.9, 0.0, RED_INK, RED_INK, 0.7 * a, 0.1 * a);
+    line(c, 'INK', pts, ww * 1.2, 0.0, RED, RED_DARK, 0.9 * a, 0.2 * a);
+    line(c, 'HOT', pts, ww * 0.5, 0.0, headHot ? RED_HOT : RED, RED, 0.9 * a, 0);
+  }
+}
 K.red_beam = (fx, c) => {
   const t = c.age, L = Math.max(1, c.len()), r = c.size(), seed = fx.id, f = c.fwd(), ux = c.right(), uy = c.up();
-  const vis = 1 - smooth((t - 8) / 10), w = (t < 1.5 ? lerp(t / 1.5, 1.6, 1) : 1) * (1 - 0.55 * smooth((t - 7) / 11));
-  const front = L * smooth(t / 4) + 0.01, reach = Math.min(L, front * 1.3 + 1);
-  // pressure waves: cone shells flaring back toward the caster as the front passes
-  for (let st = 2.5; st <= L; st += 3.5) {
-    const la = t - 4 * smooth(st / L) * 0.9; if (la < 0 || la > 8) continue; const e = la / 8;
-    coneShell(c, f.scale(st + 0.4), f, (1.0 + 2.2 * easeOut(e)) * r, (0.7 + 2.0 * easeOut(e)) * r, 0.55 * Math.pow(1 - e, 1.3), t, st);
+  const H = fx.target ? Math.min(L, Math.max(0.8, fx.target.sub(fx.pos).dot(f))) : L;
+  const tHit = 1 + 2.4 * H / 30, front = H * easeOut(t / tHit);
+  // 1. the blast out of the fingertips: a short thick cone of turbulent crimson streaks and pressure shells, gone in 7 ticks
+  const mz = 1 - smooth((t - 2) / 5);
+  if (mz > 0.01) {
+    const e = easeOut(t / 4), cl = (1.2 + 2.4 * e) * r, cr = (0.35 + 0.9 * e) * r;
+    coneShell(c, ZERO, f.scale(-1), cl, cr, 0.7 * mz, t, seed);
+    coneShell(c, ZERO, f.scale(-1), cl * 0.7, cr * 0.75, 0.5 * mz, t, seed + 2);
+    blastStreaks(c, ZERO, f, 9, 0.15, cl * 1.05, s => cr * Math.pow(Math.min(1, s / cl), 0.7), t, seed, mz, 0.3, true);
+    if (t < 3) redCore(c, ZERO, 0.5 * r * (1 - t / 3) + 0.05, t, seed + 2, 1);
   }
-  if (vis > 0.01) {
-    const n = Math.max(2, Math.floor(reach / 1.5)), axis = []; for (let i = 0; i <= n; i++) axis.push(f.scale(reach * i / n));
-    const k = d => Math.min(1, d / 1.2 + 0.15);
-    for (let i = 0; i < n; i++) { const d0 = reach * i / n, d1 = reach * (i + 1) / n;
-      c.ribbon('GLOW', axis[i], axis[i + 1], 2.2 * r * w * k(d0), 2.2 * r * w * k(d1), argb(0.22 * vis, RED_DARK), argb(0.22 * vis, RED_DARK)); }
-    for (let i = 0; i < n; i++) { const d0 = reach * i / n, d1 = reach * (i + 1) / n;
-      c.ribbon('INK', nudge(c, axis[i], -0.08), nudge(c, axis[i + 1], -0.08), 1.15 * r * w * k(d0), 1.15 * r * w * k(d1), argb(0.9 * vis, RED_INK), argb(0.9 * vis, RED_INK)); }
-    for (let i = 0; i < n; i++) { const d0 = reach * i / n, d1 = reach * (i + 1) / n;
-      c.ribbon('INK', axis[i], axis[i + 1], 0.85 * r * w * k(d0), 0.85 * r * w * k(d1), argb(0.97 * vis, RED), argb(0.97 * vis, RED)); }
-    for (let s = 0; s < 2; s++) { const m = Math.max(4, Math.floor(reach * 2)), h = [];
-      for (let i = 0; i <= m; i++) { const d = reach * i / m, ph = d * 2.1 + t * 0.9 + s * Math.PI, rad = 0.5 * r * w * Math.min(1, d / 1.5); h.push(nudge(c, f.scale(d).add(ux.scale(Math.cos(ph) * rad)).add(uy.scale(Math.sin(ph) * rad)), 0.06)); }
-      line(c, 'INK', h, 0.1, 0.1, RED_INK, RED_DARK, 0.7 * vis, 0.7 * vis); }
-    for (let i = 0; i < n; i++) { const d0 = reach * i / n, d1 = reach * (i + 1) / n;
-      c.ribbon('HOT', axis[i], axis[i + 1], 0.4 * r * w * k(d0), 0.4 * r * w * k(d1), argb(0.8 * vis, RED_HOT), argb(0.8 * vis, RED_HOT)); }
-    // a bright crimson head with spikes riding the front while it travels
-    if (front < L) redOrb(c, f.scale(front), 0.6 * r, t, seed + 4, 1);
+  // 2. the compressed core tearing down the line, a bow shock flaring back off it, streaks peeling off the shock
+  if (t < tHit + 0.5) {
+    const at = f.scale(front), rc = 0.42 * r;
+    coneShell(c, at.add(f.scale(rc * 0.5)), f, 2.8 * r, 1.05 * r, 0.75, t, seed + 4);
+    blastStreaks(c, at.add(f.scale(rc * 0.2)), f.scale(-1), 8, 0.0, Math.min(front, 3.2 * r), s => rc * 0.95 + s * 0.3, t, seed + 7, 1, 0.22, true);
+    redCore(c, at, rc, t, seed + 4, 1);
+    glint(c, at, 1.2 * r, 0.08, RED_HOT, 0.7, 30 + t * 20);
   }
-  // dust shoved out from the path
-  for (let i = 0; i < 22; i++) { const st = hash(seed, i) * L, la = t - 4 * smooth(st / L) * 0.9; if (la < 0 || la > 9) continue;
+  // 3. the wake: pressure shells flaring back along the path as the core passes, two dark strands, dust shoved out
+  for (let st = 1.6; st < H - 0.5; st += 2.4) {
+    const la = t - tHit * Math.sqrt(st / H); if (la < 0 || la > 8) continue; const e = la / 8;
+    coneShell(c, f.scale(st + 0.4), f, (1.0 + 1.8 * easeOut(e)) * r, (0.6 + 1.7 * easeOut(e)) * r, 0.5 * Math.pow(1 - e, 1.4), t, st);
+  }
+  const wk = 1 - smooth((t - tHit) / 8);
+  if (wk > 0.01) {
+    const reach = Math.min(front, H);
+    for (let s = 0; s < 3; s++) { const m = Math.max(4, Math.floor(reach * 2.5)), h = [];
+      for (let i = 0; i <= m; i++) { const d = reach * i / m, ph = d * 1.7 + t * 1.3 + s * 2.1, rad = (0.25 + 0.35 * Math.min(1, d / 2)) * r * (1 + 0.4 * (1 - wk)); h.push(f.scale(d).add(ux.scale(Math.cos(ph) * rad)).add(uy.scale(Math.sin(ph) * rad))); }
+      line(c, 'GLOW', h, 0.05, 0.16, RED_DARK, RED_INK, 0.0, 0.55 * wk);
+      line(c, 'HOT', h, 0.02, 0.05, RED, RED_HOT, 0.0, 0.5 * wk); }
+  }
+  for (let i = 0; i < 18; i++) { const st = hash(seed, i) * H, la = t - tHit * Math.sqrt(st / H); if (la < 0 || la > 9) continue;
     const e = la / 9, ang = hash(seed, i + 50) * Math.PI * 2, q = ux.scale(Math.cos(ang)).add(uy.scale(Math.sin(ang))), base = f.scale(st);
-    c.ribbon('GLOW', base.add(q.scale(r * (0.7 + 2.0 * easeOut(e)))), base.add(q.scale(r * (1.0 + 2.6 * easeOut(e)))), 0.06, 0, argb(0.45 * (1 - e), 0xF0C8CC), argb(0, RED)); }
-  // muzzle
-  if (t < 4) redOrb(c, ZERO, 0.55 * r * (1 - t / 4), t, seed + 2, 1);
-  // the burst where it stops: a swelling red shell, spikes thrown out, held a moment
-  const bt = t - 4 * 0.9;
-  if (bt >= 0 && bt < 22) {
-    const e = bt / 22, E = f.scale(L), a = 1 - smooth((bt - 10) / 12);
-    globe(c, 'GLOW', E, r * (1.2 + 2.4 * easeOut3(bt / 6)), {in: RED_DARK, out: RED, aIn: 0.12 * a, aOut: 0.55 * a, pow: 1.8, noise: 0.12, bands: 3, twist: 4, bandAmt: 0.4, bandSpeed: 1}, t, seed + 8);
-    if (bt < 14) redOrb(c, E, r * 1.1 * (1 - bt / 14) + 0.1, t, seed + 9, 1);
-    for (let j = 0; j < 16; j++) { let d = unit(seed * 7 + j); if (d.dot(f) > 0.2) d = d.sub(f.scale(2 * d.dot(f)));
-      const len = (1.2 + 3.0 * easeOut(e)) * r * (0.7 + 0.6 * hash(seed, j + 9));
-      spike(c, E.add(d.scale(0.4 * r)), E.add(d.scale(len)), (0.16 * (1 - e) + 0.03), RED_HOT, 0.85 * a, 1); }
+    c.ribbon('GLOW', base.add(q.scale(r * (0.6 + 2.0 * easeOut(e)))), base.add(q.scale(r * (1.0 + 2.6 * easeOut(e)))), 0.07, 0, argb(0.5 * (1 - e), 0xF0C8CC), argb(0, RED)); }
+  // 4. the explosion where it hits: a white-hot flash, a crimson fireball with a dark torn rim, a shock shell racing out,
+  // outlined streaks and embers thrown back toward the caster and sideways, dark smoke rolling off; about 1.5 s
+  const tb = t - tHit;
+  if (tb >= 0 && tb < 32) {
+    const E = f.scale(Math.max(0.3, H - 0.6)), a = 1 - smooth((tb - 6) / 14), ax = rotate(unit(seed + 9), f, tb * 0.05);
+    const R1 = Math.min(r * (0.6 + 1.0 * easeOut3(tb / 6)) * (1 + 0.15 * smooth((tb - 6) / 16)), 0.3 + 0.55 * H);
+    if (tb > 3) for (let k = 0; k < 5; k++) { // smoke rolls out behind the fire
+      let d = unit(seed * 13 + k); if (d.dot(f) > 0) d = d.sub(f.scale(1.6 * d.dot(f))).norm();
+      const ks = smooth((tb - 3) / 10), sr = r * (0.45 + 0.6 * ks) * (0.8 + 0.4 * hash(seed, k + 3)), sa = 0.3 * ks * (1 - smooth((tb - 10) / 14));
+      globe(c, 'GLOW', E.add(d.scale(R1 * (0.75 + 0.35 * ks))).add(0, 0.5 * ks * r, 0), sr, {in: 0x2A0E10, out: 0x120608, aIn: sa, aOut: sa * 0.8, pow: 1.5, noise: 0.2, lat: 7, lon: 12, axis: unit(seed + k), spin: tb * 0.05}, tb * 0.6, seed + 40 + k);
+    }
+    globe(c, 'GLOW', E, R1 * 1.1, {in: RED_INK, out: RED_INK, aIn: 0.0, aOut: 0.9 * a, pow: 3.5, noise: 0.2, lat: 16, lon: 30, axis: ax, spin: tb * 0.1}, tb, seed + 11);
+    globe(c, 'INK', E, R1, {in: RED, out: RED_DARK, aIn: 0.85 * a * a, aOut: 0.92 * a, pow: 1.2, bands: 5, twist: 7, bandAmt: 0.3, bandSpeed: 1.6, noise: 0.18, lat: 16, lon: 30, axis: ax, spin: tb * 0.15}, tb, seed + 12);
+    globe(c, 'HOT', E, R1 * 0.7, {in: RED_HOT, out: RED, aIn: 0.75 * a * (1 - smooth(tb / 18)), aOut: 0.1 * a, pow: 1.1, noise: 0.15, lat: 12, lon: 22, axis: ax, spin: -tb * 0.2}, tb, seed + 13);
+    if (tb < 5) globe(c, 'HOT', E, r * (0.5 + 1.2 * easeOut(tb / 3)), {in: 0xFFE6EA, out: RED_HOT, aIn: 0.85 * (1 - tb / 5), aOut: 0.2 * (1 - tb / 5), pow: 1, lat: 7, lon: 12}, tb, seed + 14);
+    const sk = tb / 9; // the shock shell: only its rim shows, so it reads as a sphere tearing outward, not a disc
+    if (sk < 1) { const sr = Math.min(r * (1 + 4.2 * easeOut(sk)), 0.85 * c.cam.dist(E));
+      globe(c, 'HOT', E, sr, {in: RED, out: RED_HOT, aIn: 0.0, aOut: 0.55 * (1 - sk), pow: 9, noise: 0.05, lat: 16, lon: 30}, tb, seed + 15); }
+    for (let j = 0; j < 30; j++) { // streaks thrown out, back toward the caster and sideways (the surface takes the rest)
+      let d = unit(seed * 7 + j); if (d.dot(f) > 0.15) d = d.sub(f.scale(1.7 * d.dot(f))).norm();
+      const e = clamp01(tb / 12), go = easeOut(tb / 9), len0 = (1.2 + 2.2 * hash(seed, j + 9)) * r;
+      const head = E.add(d.scale(R1 * 0.5 + len0 * go)).add(0, -0.25 * r * e * e, 0), tail = E.add(d.scale(R1 * 0.4 + len0 * go * 0.45));
+      spike(c, head, tail, 0.2 * (1 - e) + 0.03, j % 3 ? RED_HOT : 0xFFE6EA, 0.9 * (1 - smooth((tb - 6) / 10)), 1);
+    }
+    for (let j = 0; j < 16; j++) { // embers on arcs
+      let d = unit(seed * 3 + j + 200); if (d.dot(f) > 0) d = d.sub(f.scale(1.8 * d.dot(f))).norm();
+      const e = clamp01(tb / 22), q = E.add(d.scale(R1 * 0.6 + (2 + 3 * hash(seed, j)) * r * easeOut(e))).add(0, -1.2 * r * e * e, 0);
+      c.ribbon('HOT', q, q.add(d.scale(-0.18)), 0.05, 0, argb(0.85 * (1 - e), RED_HOT), argb(0, RED));
+    }
   }
 };
 
@@ -589,7 +671,7 @@ K.purple_charge = (fx, c) => {
     if (bs > 0.5 && rs > 0.5 && t > 14) { const arc = []; for (let i = 0; i < 12; i++) { const u = i / 11; arc.push(bp.lerp(rp, u).add(0, 0.05 * Math.sin(u * Math.PI * 3 + t * 0.9), 0)); } line(c, 'HOT', arc, 0.02, 0.02, BLUE_MID, RED, 0.35, 0.35); }
   }
   if (t >= fuse - 0.5) {
-    const k = t - fuse, m = lh.add(rh).scale(0.5);
+    const k = t - fuse, cup = smooth(k / 4), m = lh.add(rh).scale(0.5).add(body(c, 0, -0.16 * cup, 0.16 * cup));
     const r = 0.1 + 0.17 * easeOut3(Math.max(0, k) / (T2 - fuse));
     // the collision: blue and red sparks thrown out along crossing lines, a bright pulse in the middle
     if (k < 6) { const kk = clamp01(k / 6);
@@ -734,16 +816,16 @@ const MOVES = {
     beats: [['tick 0', 'blue_tap: two fingers point. Released before 6 ticks, the press is a tap.'], ['tick 3', 'Contact: space pinches shut where you stood (streaks on a sphere collapse into a shrinking Blue orb, then a glint), you reappear 8 blocks along the look on the nearest safe footing, here up the slope.'], ['tick 3 to 13', 'A compressed after-image line (bright core, dark-blue sheath, speed lines round it) joins the two points and fades over 12 ticks; space pinches in round you where you land.']],
     notes: 'Executor pull_field, tap = blink. Params: blink_distance 8, max_drop 4 (the landing must have ground within 4 blocks).'},
   blue_hold: {name: 'Blue: pull', key: 'X hold', total: 72, swatch: [BLUE_INK, BLUE, SIX],
-    beats: [['tick 0', 'Held 6 ticks: blue_hold loops; a Blue orb opens 12 blocks out (or short of a wall) and follows your look while held: a navy body with bands winding round it, a luminous heart, a cyan limb, two orbit ribbons, streaks and grit spiralling in.'], ['tick 0 to 60', 'Mobs, items and loose ground within 5 blocks are dragged in and swirl; 4 HP/s. Grass and soil tear free and orbit the core in tilted planes (TerrainChange, restored after 60 s).'], ['tick 54 to 60', 'It implodes: the debris is crushed into the core and everything drops.']],
+    beats: [['tick 0', 'Held 6 ticks: blue_hold loops; a Blue orb opens 12 blocks out (or short of a wall) and follows your look while held: a navy body with a dark inky rim and bands winding round it, a luminous heart, two orbit ribbons, streaks and grit spiralling in; round it a lens of bent space and five spiral arms streaming in, each in its own tilted plane. Seen from further away the orb, the arms and a soft glow grow so the pull still reads at 15 blocks.'], ['tick 0 to 60', 'Mobs and items within 5 blocks are dragged in and churn on a ring just outside the orb (so they never cover it); loose ground tears free; 4 HP/s. Grass and soil tear free and orbit the core in tilted planes (TerrainChange, restored after 60 s).'], ['tick 54 to 60', 'It implodes: the debris is crushed into the core and everything drops.']],
     notes: 'Params: range 12, radius 5, hold_t 60, dps 4, pull_strength 0.35, swirl 0.35, debris_max 10, lift_hardness 0.8.'},
-  red: {name: 'Red', key: 'C charge', total: 50, swatch: [RED, RED_DARK, RED_HOT],
-    beats: [['tick 0 to 16', 'red_charge: the hand draws back; a crimson orb grows at the fingertips: dark outline, plasma body, bright heart, outlined spikes pushing out and heat shimmer rising, its pulse quickening. A glint flares as the charge tops out.'], ['tick 18', 'Contact: the thrust. Red fires from the fingertips: 14 HP along the beam, 5-tick hitstop, then a 20-block shove. The impact frame: the screen inverted for about two game ticks, then a crimson tint (Reduced Flashing: a soft tint only).'], ['tick 18 to 30', 'The lance: a dark outline, a crimson body and a hot core, a spiked head riding the front. Cone-shaped pressure shells flare back along the path as it passes; dust is shoved out; blocks of hardness 3 or less are blasted out and thrown; a red shell swells where it ends and throws outlined spikes, held about a second.']],
+  red: {name: 'Red', key: 'C charge', total: 56, swatch: [RED, RED_DARK, RED_HOT],
+    beats: [['tick 0 to 16', 'red_charge: the hand draws back; a crimson orb grows at the fingertips: dark outline, plasma body, bright heart, outlined spikes pushing out and heat shimmer rising, its pulse quickening. A glint flares as the charge tops out.'], ['tick 18', 'Contact: the thrust. Red fires from the fingertips: 14 HP along the beam, 5-tick hitstop, then a 20-block shove. The impact frame: the screen inverted for about two game ticks, then a crimson tint (Reduced Flashing: a soft tint only).'], ['tick 18 to 25', 'A repulsive blast, not a beam: a short thick cone of crimson tongues and pressure shells bursts out of the fingertips; a compressed crimson core (dark torn rim, opaque body, white-hot heart) tears down the line under a bow shock with tongues peeling back off it; pressure shells flare along the wake and dust is shoved out; blocks of hardness 3 or less are blasted out and flung.'], ['tick 19 to 50', 'Where it first hits (the nearest body or solid block, so it is never hidden inside the hole it blasts): a white-hot flash, a crimson fireball with a dark torn rim that swells and hollows out, a shock sphere racing out (only its rim shows), outlined streaks and embers thrown back and sideways, smoke rolling off.']],
     notes: 'Executor push_beam. Params: damage 14, length 30, radius 1.2, knockback 20, break_hardness 3, break_budget 90, hitstop_t 5.'},
   maximum_blue: {name: 'Maximum Blue', key: 'V', total: 120, swatch: [BLUE_DEEP, BLUE, SIX],
     beats: [['tick 7', 'Contact: arms sweep up. A well opens on the ground under your look (12 blocks), its core rising 4 blocks.'], ['tick 7 to 107', 'Dashed pull lines run inward along the terrain; six spiral arms wind up from the ground into a big Blue core; everything within 6 blocks is lifted into a vortex turning the same way as the arms, wider lower down and faster near the axis: 6 HP/s.'], ['last 12 ticks', 'Everything speeds up and is crushed into the core; the column lets go and drops.']],
     notes: 'Executor pull_field (tag maximum). Params: range 12, radius 6, dur_t 100, dps 6, lift 4, pull_strength 0.5, swirl 0.55, debris_max 26.'},
   hollow_purple: {name: 'Hollow Purple', key: 'B', total: 82, cine: true, swatch: [PURPLE, PURPLE_DEEP, LAVENDER],
-    beats: [['0.00 s', 'Letterbox, saturation to 60% with purple kept. Low angle behind the right shoulder; the arms gather.'], ['0.30 to 0.70 s', 'Close on the left hand: Blue grows there as the arms spread, pulling dust in. Then the right: Red, pushing out.'], ['1.05 s', 'Orbit across the front; title 虚式「茈」 (light brush strokes, dark outline) / Hollow Purple. The hands come together; the two orbs circle each other.'], ['1.40 s (tick 28)', 'They collide in a spray of blue and red sparks, then the imaginary mass swells between the hands (kept under 0.3 blocks): a churning violet sphere with a dark torn outline, blue and red filaments twisting inside, white noise and crackling arcs. Close-up framed from further back so the hands and face stay in view; the crossed-fingers sign.'], ['1.65 to 1.70 s', 'One white frame, one inverted frame. Tick 34, the flick: launch and the impact mark.'], ['1.70 to 3.40 s', 'Wide side shot: a 3-block sphere tears 60 blocks down the line at 3 b/t, 40 HP to all it touches (ignores Infinity), trailing a dark gash of erased space and sheared streaks; the tunnel rims glow where the cut meets the ground and violet motes drift up out of it. Blend back.']],
+    beats: [['0.00 s', 'Letterbox, saturation to 60% with purple kept. Low angle behind the right shoulder; the arms gather.'], ['0.30 to 0.70 s', 'Close on the left hand: Blue grows there as the arms spread, pulling dust in. Then the right: Red, pushing out.'], ['1.05 s', 'Orbit across the front; title 虚式「茈」 (light brush strokes, dark outline) / Hollow Purple. The hands come together; the two orbs circle each other.'], ['1.40 s (tick 28)', 'They collide in a spray of blue and red sparks, then the imaginary mass swells between the hands (kept under 0.3 blocks): a churning violet sphere with a dark torn outline, blue and red filaments twisting inside, white noise and crackling arcs. The mass settles into the cupped palms, below the fingertips; the close-up looks down from just above eye level so the face stays clear; the crossed-fingers sign. Fine hairline white flecks and thin arcs inside.'], ['1.65 to 1.70 s', 'One white frame, one inverted frame. Tick 34, the flick: launch and the impact mark.'], ['1.70 to 3.40 s', 'Wide side shot: a 3-block sphere tears 60 blocks down the line at 3 b/t, 40 HP to all it touches (ignores Infinity), trailing a dark gash of erased space and sheared streaks; the tunnel rims glow where the cut meets the ground and violet motes drift up out of it. Blend back.']],
     notes: 'Executor beam. Cinematic hollow_purple.json, 3.4 s; SHORT [0, 2.2] for PvP. Params: damage 40, length 60, radius 3, speed 3, erase_max_hardness 100, launch_t 34, hand_sign cross_fingers at 25.'}
 };
 
@@ -782,7 +864,7 @@ function scenario(move, t) {
     const ctr = v3(P0.x - 12, 1.62, P0.z), life = 62;
     if (t < 62) shapes.push(fxo('blue_core', 4, ctr, fwd, {size: 1, len: 5, life, age: t}));
     [[MOBS.pig, v3(-9, 0, 3)], [MOBS.sheep, v3(-10.5, 0, -2.5)], [MOBS.husk, v3(-8, 0, -1)]].forEach(([m, p], i) => {
-      m.visible = true; const k = smooth((t - 2) / 22) * (t < 60 ? 1 : 0.85), ang = t * 0.25 + i * 2.1, orbit = ctr.add(Math.cos(ang) * 0.8, -0.6 + i * 0.2, Math.sin(ang) * 0.8);
+      m.visible = true; const k = smooth((t - 2) / 22) * (t < 60 ? 1 : 0.85), ang = t * 0.22 + i * 2.1, rr = 1.8 + 0.15 * i, orbit = ctr.add(Math.cos(ang) * rr, -1.2 + 0.1 * i, Math.sin(ang) * rr);
       const q = p.lerp(orbit, k); m.position.set(q.x, Math.max(0, q.y - (t > 60 ? (t - 60) * 0.4 : 0)), q.z); m.rotation.y = ang;
     });
     liftDebris(ctr, 5, 0, t, 3, 8, life, 41, false);
@@ -793,7 +875,7 @@ function scenario(move, t) {
     if (t < 19) shapes.push(fxo('red_charge', 5, pos, fwd, {size: 16, life: 0, age: t, style: t >= 16 ? 1 : 0}));
     const origin = P0.add(0, 1.38, 0).add(v3(0, 0, -0.3)).add(fwd.scale(0.78)), L = 30;
     if (t >= 18) {
-      shapes.push(fxo('red_beam', 6, origin, fwd, {size: 1.2, len: L, life: 26, age: t - 18}));
+      shapes.push(fxo('red_beam', 6, origin, fwd, {size: 1.2, len: L, life: 34, age: t - 18, target: origin.add(fwd.scale(3.2))}));
       // blast the slope along the line, fling a few blocks
       let n = 0; for (let s = 0.5; s <= L; s += 0.5) { const q = origin.add(fwd.scale(s)); for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) for (let dz = -2; dz <= 2; dz++) { const bx = Math.floor(q.x) + dx, by = Math.floor(q.y) + dy, bz = Math.floor(q.z) + dz; if (v3(bx + 0.5, by + 0.5, bz + 0.5).distSq(q) > 1.44) continue; const b = blocks.get(key(bx, by, bz)); if (b && b.kind === 'bricks' && b.m.visible) { b.m.visible = false; if (n < 14 && (bx + bz) % 2 === 0) { debris.push({id: 600 + n, block: 'bricks', pos: v3(bx + 0.5, by + 0.5, bz + 0.5), len: 2, size: 0.4, life: 26, age: t - 18, target: v3(0.6 + hash(n, 1) * 0.4, 0.25 + hash(n, 2) * 0.3, (hash(n, 3) - 0.5) * 0.6)}); n++; } } } }
     }
@@ -846,7 +928,7 @@ const CINE = [
   {t: 0.35, pos: [-2.9, 1.6, 2.6], look: [-0.7, 1.4, 0.15], fov: 44, ease: 'snap'}, {t: 0.68, pos: [-2.6, 1.55, 2.3], look: [-0.85, 1.42, 0.14], fov: 40, ease: 'in_out'},
   {t: 0.7, pos: [2.9, 1.6, 2.6], look: [0.7, 1.4, 0.15], fov: 44, ease: 'snap'}, {t: 1.03, pos: [2.6, 1.55, 2.3], look: [0.85, 1.42, 0.14], fov: 40, ease: 'in_out'},
   {t: 1.05, orbit: {deg: 100, radius: 3.0, from: -50, over: 0.35}, look: 'hands', fov: 50, ease: 'snap'},
-  {t: 1.4, pos: [0.75, 1.55, 4.4], look: 'hands', fov: 38, ease: 'snap'}, {t: 1.68, pos: [0.6, 1.5, 3.9], look: 'hands', fov: 34, ease: 'in_out'},
+  {t: 1.4, pos: [1.9, 1.75, 3.7], look: 'hands', fov: 38, ease: 'snap'}, {t: 1.68, pos: [1.7, 1.72, 3.2], look: 'hands', fov: 34, ease: 'in_out'},
   {t: 1.7, pos: [-22.0, 7.0, 2.0], look: [0.0, 2.0, 14.0], fov: 56, ease: 'snap'}, {t: 3.0, pos: [-22.0, 7.5, 12.0], look: [0.0, 1.6, 28.0], fov: 58, ease: 'in_out'},
   {t: 3.4, pos: [-22.0, 7.6, 13.0], look: [0.0, 1.6, 29.0], fov: 58, ease: 'linear'}];
 const POST = [{t: 0, lb: 0.12, sat: 0.6}, {t: 1.4, sat: 0.3}, {t: 3.0, lb: 0, sat: 1}];
