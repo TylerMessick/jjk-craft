@@ -257,6 +257,28 @@ public class CurseEntity extends Monster implements GeoEntity {
         }));
     }
 
+    // ---- sound hook (m4-curses-low): a curse's own jjkcraft:curse.<id>.ambient / hurt / death when that event is
+    // registered (curse owners register theirs, e.g. entity/curse/low/CurseLowSounds), the vanilla monster sounds otherwise
+    private net.minecraft.sounds.SoundEvent curseSound(String layer, net.minecraft.sounds.SoundEvent fallback) {
+        net.minecraft.sounds.SoundEvent s = BuiltInRegistries.SOUND_EVENT.get(com.tylermessick.jjkcraft.JjkCraft.id("curse." + curseId() + "." + layer));
+        return s != null ? s : fallback;
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getAmbientSound() {
+        return curseSound("ambient", super.getAmbientSound());
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource src) {
+        return curseSound("hurt", super.getHurtSound(src));
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        return curseSound("death", super.getDeathSound());
+    }
+
     @Override
     protected int getBaseExperienceReward() {
         return 3 + 4 * CurseGrades.tier(grade());

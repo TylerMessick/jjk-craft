@@ -37,3 +37,7 @@ ExamTests.passPromotes
 NegativeEnergyTests.villagersRaiseValue
 NegativeEnergyTests.exorcismLowersValue
 SpawnTests.gradeFollowsValue
+# M4 curses G4-G3
+CursesLowTests.dataAndBehaviours
+CursesLowTests.jarHeadShatters
+CursesLowTests.lumpSplits

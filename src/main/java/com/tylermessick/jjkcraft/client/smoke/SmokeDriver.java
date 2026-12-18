@@ -219,6 +219,7 @@ public final class SmokeDriver {
         SmokeCounters.scene(mc);
         SmokeDomains.scene(mc);
         SmokeDomainContent.scene(mc);
+        SmokeCursesLow.scene(mc);
         SmokeHub.scene(mc);
         SmokeWorld.scene(mc);
         add(10, () -> {

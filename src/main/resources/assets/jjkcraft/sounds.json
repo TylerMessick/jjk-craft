@@ -712,5 +712,329 @@
     "sounds": [
       "jjkcraft:finger_bearer/skitter"
     ]
+  },
+  "curse.fly_head.ambient": {
+    "subtitle": "subtitles.jjkcraft.curse.fly_head.ambient",
+    "sounds": [
+      "jjkcraft:curse/fly_head/ambient"
+    ]
+  },
+  "curse.fly_head.attack": {
+    "subtitle": "subtitles.jjkcraft.curse.fly_head.attack",
+    "sounds": [
+      "jjkcraft:curse/fly_head/attack"
+    ]
+  },
+  "curse.fly_head.hurt": {
+    "subtitle": "subtitles.jjkcraft.curse.fly_head.hurt",
+    "sounds": [
+      "jjkcraft:curse/fly_head/hurt"
+    ]
+  },
+  "curse.fly_head.death": {
+    "subtitle": "subtitles.jjkcraft.curse.fly_head.death",
+    "sounds": [
+      "jjkcraft:curse/fly_head/death"
+    ]
+  },
+  "curse.crawling_mouth.ambient": {
+    "subtitle": "subtitles.jjkcraft.curse.crawling_mouth.ambient",
+    "sounds": [
+      "jjkcraft:curse/crawling_mouth/ambient"
+    ]
+  },
+  "curse.crawling_mouth.attack": {
+    "subtitle": "subtitles.jjkcraft.curse.crawling_mouth.attack",
+    "sounds": [
+      "jjkcraft:curse/crawling_mouth/attack"
+    ]
+  },
+  "curse.crawling_mouth.hurt": {
+    "subtitle": "subtitles.jjkcraft.curse.crawling_mouth.hurt",
+    "sounds": [
+      "jjkcraft:curse/crawling_mouth/hurt"
+    ]
+  },
+  "curse.crawling_mouth.death": {
+    "subtitle": "subtitles.jjkcraft.curse.crawling_mouth.death",
+    "sounds": [
+      "jjkcraft:curse/crawling_mouth/death"
+    ]
+  },
+  "curse.grass_lurker.ambient": {
+    "subtitle": "subtitles.jjkcraft.curse.grass_lurker.ambient",
+    "sounds": [
+      "jjkcraft:curse/grass_lurker/ambient"
+    ]
+  },
+  "curse.grass_lurker.attack": {
+    "subtitle": "subtitles.jjkcraft.curse.grass_lurker.attack",
+    "sounds": [
+      "jjkcraft:curse/grass_lurker/attack"
+    ]
+  },
+  "curse.grass_lurker.hurt": {
+    "subtitle": "subtitles.jjkcraft.curse.grass_lurker.hurt",
+    "sounds": [
+      "jjkcraft:curse/grass_lurker/hurt"
+    ]
+  },
+  "curse.grass_lurker.death": {
+    "subtitle": "subtitles.jjkcraft.curse.grass_lurker.death",
+    "sounds": [
+      "jjkcraft:curse/grass_lurker/death"
+    ]
+  },
+  "curse.jar_head.ambient": {
+    "subtitle": "subtitles.jjkcraft.curse.jar_head.ambient",
+    "sounds": [
+      "jjkcraft:curse/jar_head/ambient"
+    ]
+  },
+  "curse.jar_head.attack": {
+    "subtitle": "subtitles.jjkcraft.curse.jar_head.attack",
+    "sounds": [
+      "jjkcraft:curse/jar_head/attack"
+    ]
+  },
+  "curse.jar_head.hurt": {
+    "subtitle": "subtitles.jjkcraft.curse.jar_head.hurt",
+    "sounds": [
+      "jjkcraft:curse/jar_head/hurt"
+    ]
+  },
+  "curse.jar_head.shatter": {
+    "subtitle": "subtitles.jjkcraft.curse.jar_head.shatter",
+    "sounds": [
+      "jjkcraft:curse/jar_head/shatter"
+    ]
+  },
+  "curse.jar_head.death": {
+    "subtitle": "subtitles.jjkcraft.curse.jar_head.death",
+    "sounds": [
+      "jjkcraft:curse/jar_head/death"
+    ]
+  },
+  "curse.lamp_moth.ambient": {
+    "subtitle": "subtitles.jjkcraft.curse.lamp_moth.ambient",
+    "sounds": [
+      "jjkcraft:curse/lamp_moth/ambient"
+    ]
+  },
+  "curse.lamp_moth.attack": {
+    "subtitle": "subtitles.jjkcraft.curse.lamp_moth.attack",
+    "sounds": [
+      "jjkcraft:curse/lamp_moth/attack"
+    ]
+  },
+  "curse.lamp_moth.hurt": {
+    "subtitle": "subtitles.jjkcraft.curse.lamp_moth.hurt",
+    "sounds": [
+      "jjkcraft:curse/lamp_moth/hurt"
+    ]
+  },
+  "curse.lamp_moth.death": {
+    "subtitle": "subtitles.jjkcraft.curse.lamp_moth.death",
+    "sounds": [
+      "jjkcraft:curse/lamp_moth/death"
+    ]
+  },
+  "curse.drain_eye.ambient": {
+    "subtitle": "subtitles.jjkcraft.curse.drain_eye.ambient",
+    "sounds": [
+      "jjkcraft:curse/drain_eye/ambient"
+    ]
+  },
+  "curse.drain_eye.attack": {
+    "subtitle": "subtitles.jjkcraft.curse.drain_eye.attack",
+    "sounds": [
+      "jjkcraft:curse/drain_eye/attack"
+    ]
+  },
+  "curse.drain_eye.glare": {
+    "subtitle": "subtitles.jjkcraft.curse.drain_eye.glare",
+    "sounds": [
+      "jjkcraft:curse/drain_eye/glare"
+    ]
+  },
+  "curse.drain_eye.hurt": {
+    "subtitle": "subtitles.jjkcraft.curse.drain_eye.hurt",
+    "sounds": [
+      "jjkcraft:curse/drain_eye/hurt"
+    ]
+  },
+  "curse.drain_eye.death": {
+    "subtitle": "subtitles.jjkcraft.curse.drain_eye.death",
+    "sounds": [
+      "jjkcraft:curse/drain_eye/death"
+    ]
+  },
+  "curse.roppongi_lump.ambient": {
+    "subtitle": "subtitles.jjkcraft.curse.roppongi_lump.ambient",
+    "sounds": [
+      "jjkcraft:curse/roppongi_lump/ambient"
+    ]
+  },
+  "curse.roppongi_lump.attack": {
+    "subtitle": "subtitles.jjkcraft.curse.roppongi_lump.attack",
+    "sounds": [
+      "jjkcraft:curse/roppongi_lump/attack"
+    ]
+  },
+  "curse.roppongi_lump.hurt": {
+    "subtitle": "subtitles.jjkcraft.curse.roppongi_lump.hurt",
+    "sounds": [
+      "jjkcraft:curse/roppongi_lump/hurt"
+    ]
+  },
+  "curse.roppongi_lump.split": {
+    "subtitle": "subtitles.jjkcraft.curse.roppongi_lump.split",
+    "sounds": [
+      "jjkcraft:curse/roppongi_lump/split"
+    ]
+  },
+  "curse.roppongi_lump.death": {
+    "subtitle": "subtitles.jjkcraft.curse.roppongi_lump.death",
+    "sounds": [
+      "jjkcraft:curse/roppongi_lump/death"
+    ]
+  },
+  "curse.hospital_hand.ambient": {
+    "subtitle": "subtitles.jjkcraft.curse.hospital_hand.ambient",
+    "sounds": [
+      "jjkcraft:curse/hospital_hand/ambient"
+    ]
+  },
+  "curse.hospital_hand.attack": {
+    "subtitle": "subtitles.jjkcraft.curse.hospital_hand.attack",
+    "sounds": [
+      "jjkcraft:curse/hospital_hand/attack"
+    ]
+  },
+  "curse.hospital_hand.hurt": {
+    "subtitle": "subtitles.jjkcraft.curse.hospital_hand.hurt",
+    "sounds": [
+      "jjkcraft:curse/hospital_hand/hurt"
+    ]
+  },
+  "curse.hospital_hand.death": {
+    "subtitle": "subtitles.jjkcraft.curse.hospital_hand.death",
+    "sounds": [
+      "jjkcraft:curse/hospital_hand/death"
+    ]
+  },
+  "curse.stair_crawler.ambient": {
+    "subtitle": "subtitles.jjkcraft.curse.stair_crawler.ambient",
+    "sounds": [
+      "jjkcraft:curse/stair_crawler/ambient"
+    ]
+  },
+  "curse.stair_crawler.attack": {
+    "subtitle": "subtitles.jjkcraft.curse.stair_crawler.attack",
+    "sounds": [
+      "jjkcraft:curse/stair_crawler/attack"
+    ]
+  },
+  "curse.stair_crawler.hurt": {
+    "subtitle": "subtitles.jjkcraft.curse.stair_crawler.hurt",
+    "sounds": [
+      "jjkcraft:curse/stair_crawler/hurt"
+    ]
+  },
+  "curse.stair_crawler.death": {
+    "subtitle": "subtitles.jjkcraft.curse.stair_crawler.death",
+    "sounds": [
+      "jjkcraft:curse/stair_crawler/death"
+    ]
+  },
+  "curse.bus_stop_mother.ambient": {
+    "subtitle": "subtitles.jjkcraft.curse.bus_stop_mother.ambient",
+    "sounds": [
+      "jjkcraft:curse/bus_stop_mother/ambient"
+    ]
+  },
+  "curse.bus_stop_mother.attack": {
+    "subtitle": "subtitles.jjkcraft.curse.bus_stop_mother.attack",
+    "sounds": [
+      "jjkcraft:curse/bus_stop_mother/attack"
+    ]
+  },
+  "curse.bus_stop_mother.wail": {
+    "subtitle": "subtitles.jjkcraft.curse.bus_stop_mother.wail",
+    "sounds": [
+      "jjkcraft:curse/bus_stop_mother/wail"
+    ]
+  },
+  "curse.bus_stop_mother.hurt": {
+    "subtitle": "subtitles.jjkcraft.curse.bus_stop_mother.hurt",
+    "sounds": [
+      "jjkcraft:curse/bus_stop_mother/hurt"
+    ]
+  },
+  "curse.bus_stop_mother.death": {
+    "subtitle": "subtitles.jjkcraft.curse.bus_stop_mother.death",
+    "sounds": [
+      "jjkcraft:curse/bus_stop_mother/death"
+    ]
+  },
+  "curse.mirror_twin.ambient": {
+    "subtitle": "subtitles.jjkcraft.curse.mirror_twin.ambient",
+    "sounds": [
+      "jjkcraft:curse/mirror_twin/ambient"
+    ]
+  },
+  "curse.mirror_twin.attack": {
+    "subtitle": "subtitles.jjkcraft.curse.mirror_twin.attack",
+    "sounds": [
+      "jjkcraft:curse/mirror_twin/attack"
+    ]
+  },
+  "curse.mirror_twin.reflect": {
+    "subtitle": "subtitles.jjkcraft.curse.mirror_twin.reflect",
+    "sounds": [
+      "jjkcraft:curse/mirror_twin/reflect"
+    ]
+  },
+  "curse.mirror_twin.hurt": {
+    "subtitle": "subtitles.jjkcraft.curse.mirror_twin.hurt",
+    "sounds": [
+      "jjkcraft:curse/mirror_twin/hurt"
+    ]
+  },
+  "curse.mirror_twin.death": {
+    "subtitle": "subtitles.jjkcraft.curse.mirror_twin.death",
+    "sounds": [
+      "jjkcraft:curse/mirror_twin/death"
+    ]
+  },
+  "curse.school_bell.ambient": {
+    "subtitle": "subtitles.jjkcraft.curse.school_bell.ambient",
+    "sounds": [
+      "jjkcraft:curse/school_bell/ambient"
+    ]
+  },
+  "curse.school_bell.attack": {
+    "subtitle": "subtitles.jjkcraft.curse.school_bell.attack",
+    "sounds": [
+      "jjkcraft:curse/school_bell/attack"
+    ]
+  },
+  "curse.school_bell.toll": {
+    "subtitle": "subtitles.jjkcraft.curse.school_bell.toll",
+    "sounds": [
+      "jjkcraft:curse/school_bell/toll"
+    ]
+  },
+  "curse.school_bell.hurt": {
+    "subtitle": "subtitles.jjkcraft.curse.school_bell.hurt",
+    "sounds": [
+      "jjkcraft:curse/school_bell/hurt"
+    ]
+  },
+  "curse.school_bell.death": {
+    "subtitle": "subtitles.jjkcraft.curse.school_bell.death",
+    "sounds": [
+      "jjkcraft:curse/school_bell/death"
+    ]
   }
 }
