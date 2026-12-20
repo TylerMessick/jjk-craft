@@ -117,6 +117,25 @@ public final class SmokeDriver {
         STEPS.add(new Step(wait, r));
     }
 
+    /** Checks {@code cond} once a tick for up to {@code max} ticks: runs {@code act} the tick it holds and the scene goes
+     *  straight on, or {@code onTimeout} after the last check. */
+    static void await(java.util.function.BooleanSupplier cond, int max, Runnable act, Runnable onTimeout) {
+        int[] left = {max};
+        Runnable[] self = new Runnable[1];
+        self[0] = () -> {
+            if (cond.getAsBoolean()) {
+                act.run();
+                return;
+            }
+            if (--left[0] <= 0) {
+                onTimeout.run();
+                return;
+            }
+            STEPS.addFirst(new Step(0, self[0]));
+        };
+        add(0, self[0]);
+    }
+
     private static void buildScene(Minecraft mc) {
         add(60, () -> {
             cmd("gamerule doDaylightCycle false");

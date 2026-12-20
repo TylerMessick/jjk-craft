@@ -56,7 +56,7 @@ public final class Trial implements SureHit {
     public static final int READ = 0, ANSWER = 1, VERDICT = 2, DONE = 3;
 
     /** Court layout: the stands 3 blocks behind the centre and 2.5 to either side, the bench 7 ahead. */
-    public static final double STAND_BACK = 3.0, STAND_SIDE = 2.5, BENCH_AHEAD = 7.0, SEAT_UP = 2.6;
+    public static final double STAND_BACK = 3.0, STAND_SIDE = 2.5, BENCH_AHEAD = 7.0, SEAT_UP = 2.2, SEAT_BACK = 1.5;
 
     public static final class Session {
         public final DomainView domain;
@@ -186,7 +186,8 @@ public final class Trial implements SureHit {
         ServerLevel level = s.domain.level();
         Judgeman j = SentencingMoves.JUDGEMAN.get().create(level);
         if (j == null) return;
-        Vec3 at = s.bench().add(0, SEAT_UP, 0);
+        // on the seat behind the bench (the client draws the judge 2.1x: it looms over the bench)
+        Vec3 at = s.bench().add(s.axis.scale(SEAT_BACK)).add(0, SEAT_UP, 0);
         float yaw = (float) Math.toDegrees(Math.atan2(-s.axis.x, s.axis.z)) + 180f;
         j.moveTo(at.x, at.y, at.z, yaw, 0);
         j.setYHeadRot(yaw);

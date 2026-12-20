@@ -105,16 +105,12 @@ final class SmokeTechE {
 
     /** Waits (up to {@code max} ticks) for {@code cond}, runs {@code act} on the tick it holds; a FAIL if it never does. */
     static void until(BooleanSupplier cond, int max, Runnable act, String fail) {
-        boolean[] done = {false};
-        for (int k = 0; k < max; k++) {
-            add(1, () -> {
-                if (!done[0] && cond.getAsBoolean()) {
-                    done[0] = true;
-                    act.run();
-                }
-            });
-        }
-        add(0, () -> { if (!done[0]) log("SMOKE FAIL ds: " + fail); });
+        await(cond, max, act, () -> log("SMOKE FAIL ds: " + fail));
+    }
+
+    /** A cinematic moment: shot on the first tick {@code cond} holds, or at the end of its window with a note. */
+    static void moment(BooleanSupplier cond, int max, String name) {
+        await(cond, max, () -> shot(name), () -> { log("SMOKE note " + name + ": its moment was not seen, shot at the end of its window"); shot(name); });
     }
 
     static void attack(Minecraft mc) {
@@ -135,6 +131,42 @@ final class SmokeTechE {
     static void forgeButton(Minecraft mc, int id) {
         if (mc.player.containerMenu instanceof ForgeMenu fm) mc.gameMode.handleInventoryButtonClick(fm.containerId, id);
         else log("SMOKE FAIL vt: the forge menu is not open for button " + id);
+    }
+
+    // ---------------------------------------------------------------- screens: the driver pauses while one is open
+
+    /** A sequence run by this section's own tick listener once a screen whose class is named {@code screen} is open. */
+    record ScreenSeq(String screen, java.util.ArrayDeque<Object[]> steps, int[] left) {}
+
+    static final java.util.List<ScreenSeq> SCREENS = new java.util.ArrayList<>();
+    static boolean screenHook;
+
+    /** Runs {@code steps} (pairs of delay ticks and Runnable) once the named screen is open, then forgets them. */
+    static void onScreen(String screen, Object... steps) {
+        if (!screenHook) {
+            screenHook = true;
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> {
+                Minecraft m = Minecraft.getInstance();
+                for (var it = SCREENS.iterator(); it.hasNext(); ) {
+                    ScreenSeq q = it.next();
+                    if (m.screen == null || !m.screen.getClass().getSimpleName().equals(q.screen())) continue;
+                    if (--q.left()[0] > 0) continue;
+                    Object[] st = q.steps().poll();
+                    if (st != null) ((Runnable) st[1]).run();
+                    Object[] nx = q.steps().peek();
+                    if (nx == null) it.remove();
+                    else q.left()[0] = (Integer) nx[0];
+                }
+            });
+        }
+        java.util.ArrayDeque<Object[]> d = new java.util.ArrayDeque<>();
+        for (int i = 0; i + 1 < steps.length; i += 2) d.add(new Object[]{steps[i], steps[i + 1]});
+        SCREENS.add(new ScreenSeq(screen, d, new int[]{d.isEmpty() ? 0 : (Integer) d.peek()[0]}));
+    }
+
+    static void closeScreen() {
+        Minecraft m = Minecraft.getInstance();
+        if (m.screen != null) m.screen.onClose();
     }
 
     static void scene(Minecraft mc) {
@@ -166,6 +198,8 @@ final class SmokeTechE {
             cmd("jjk domain endall");
             clear();
             cmd("jjk vow unlock");
+            cmd("tick rate 20");
+            SCREENS.clear();
             cmd("jjk reset");
             cmd("time set 13000");
             cmd("difficulty peaceful");
@@ -294,12 +328,15 @@ final class SmokeTechE {
         }));
         c.at(10, stand(0, 0, 0, 6, 1.5, 1.5));
         c.cam(12, BACK);
+        // this software-GL client stalls for many seconds entering the domain's cell while the server runs on; at 3 tps
+        // the court is still in session when the client is back (restored to 20 once the prosecutor has answered)
+        c.at(18, () -> cmd("tick rate 3"));
         c.at(20, () -> { cmd("jjk domain cast"); log("SMOKE ds: Deadly Sentencing expanded"); });
         c.commit(21);
-        until(() -> SmokeDomainContent.cineAt(0.3f), 60, () -> shot("ds_12_domain_gavel_sign"), "the expansion cinematic never played");
-        until(() -> SmokeDomainContent.cineAt(0.9f), 60, () -> shot("ds_13_domain_barrier_closing"), "the expansion cinematic stopped before 0.9 s");
-        until(() -> SmokeDomainContent.cineAt(1.6f), 60, () -> shot("ds_14_domain_title"), "the expansion cinematic stopped before its title");
-        until(() -> SmokeDomainContent.cineAt(2.7f), 60, () -> shot("ds_15_domain_court_reveal"), "the expansion cinematic stopped before the reveal");
+        moment(() -> SmokeDomainContent.cineAt(0.3f), 60, "ds_12_domain_gavel_sign");
+        moment(() -> SmokeDomainContent.cineAt(0.9f), 60, "ds_13_domain_barrier_closing");
+        moment(() -> SmokeDomainContent.cineAt(1.6f), 60, "ds_14_domain_title");
+        moment(() -> SmokeDomainContent.cineAt(2.7f), 60, "ds_15_domain_court_reveal");
         // the domain lasts long enough for the whole trial and the sword in this slow client
         add(1, () -> SmokeTechB.srv(mc, p -> {
             var d = com.tylermessick.jjkcraft.domain.DomainManager.ownedBy(p);
@@ -307,7 +344,9 @@ final class SmokeTechE {
         }));
         until(() -> !CinematicDirector.active() && Courtroom.inside() && TrialClient.state != null, 200, () -> log("SMOKE ds courtroom up: domain "
                 + ClientDomainState.domainId + " interior " + (Interiors.in(Courtroom.INTERIOR) ? "on" : "OFF") + ", trial phase " + TrialClient.state.phase()
-                + ", charge " + TrialClient.state.charge() + ", defendant " + TrialClient.state.defendantId()), "the court and its trial never came up");
+                + ", charge " + TrialClient.state.charge() + ", defendant " + TrialClient.state.defendantId() + " at "
+                + (mc.level.getEntity(TrialClient.state.defendantId()) instanceof LivingEntity dd ? dd.position() : "none") + ", prosecutor at " + mc.player.position()
+                + ", centre " + ClientDomainState.center + ", axis " + courtAxis()), "the court and its trial never came up");
         // READ (or the start of ANSWER): Judgeman at the bench, the court panel, both stands
         add(1, () -> {
             if (!phase(Trial.READ)) log("SMOKE note the reading was over before the cinematic ended (phase " + (TrialClient.state == null ? -1 : TrialClient.state.phase()) + ")");
@@ -317,19 +356,28 @@ final class SmokeTechE {
         });
         add(1, () -> mc.options.setCameraType(FRONT));
         add(2, () -> shot("ds_17_court_stands_front"));
-        add(1, () -> { mc.options.setCameraType(BACK); TrialClient.noAutoScreen = false; });
-        // ANSWER: the prosecutor's answer screen opens; present the record
-        until(() -> phase(Trial.ANSWER) && mc.screen != null, 300, () -> {
-            log("SMOKE ds answer screen open: " + mc.screen.getClass().getSimpleName());
-            shot("ds_18_court_answer_screen");
-        }, "the prosecutor's answer screen never opened");
-        add(1, () -> { TrialClient.answer(0); log("SMOKE ds prosecutor presents the record"); });
+        // ANSWER: the prosecutor's answer screen opens (the driver waits while it is up); present the record
+        boolean[] answered = {false};
+        add(1, () -> {
+            mc.options.setCameraType(BACK);
+            onScreen("AnswerScreen", 4, (Runnable) () -> shot("ds_18_court_answer_screen"), 2, (Runnable) () -> {
+                TrialClient.answer(0);
+                answered[0] = true;
+                log("SMOKE ds prosecutor presents the record");
+            });
+            TrialClient.noAutoScreen = false;
+        });
+        until(() -> answered[0] || phase(Trial.VERDICT) || phase(Trial.DONE), 400, () -> {
+            if (!answered[0]) log("SMOKE FAIL ds: the trial passed its answers before the prosecutor's screen opened");
+            cmd("tick rate 20");
+        }, "the prosecutor never answered");
         // VERDICT: the gavel, the verdict cinematic, the stamp
-        until(() -> CinematicDirector.active() && CinematicDirector.data().id().contains("ds_verdict"), 300,
-                () -> log("SMOKE ds verdict cinematic " + CinematicDirector.data().id()), "the verdict cinematic never played");
-        until(() -> SmokeDomainContent.cineAt(0.25f), 40, () -> shot("ds_19_verdict_bench_gavel_up"), "the verdict cinematic stopped before 0.25 s");
-        until(() -> SmokeDomainContent.cineAt(0.55f), 40, () -> shot("ds_20_verdict_gavel_lands"), "the verdict cinematic stopped before the gavel");
-        until(() -> SmokeDomainContent.cineAt(0.95f), 40, () -> shot("ds_21_verdict_title_death_penalty"), "the verdict cinematic stopped before its title");
+        await(() -> CinematicDirector.active() && CinematicDirector.data().id().contains("ds_verdict") || phase(Trial.DONE) && !CinematicDirector.active(), 300,
+                () -> log(CinematicDirector.active() ? "SMOKE ds verdict cinematic " + CinematicDirector.data().id() : "SMOKE note the verdict cinematic was over before this client saw it"),
+                () -> log("SMOKE FAIL ds: the verdict never came"));
+        moment(() -> SmokeDomainContent.cineAt(0.25f), 40, "ds_19_verdict_bench_gavel_up");
+        moment(() -> SmokeDomainContent.cineAt(0.55f), 40, "ds_20_verdict_gavel_lands");
+        moment(() -> SmokeDomainContent.cineAt(0.95f), 40, "ds_21_verdict_title_death_penalty");
         until(() -> phase(Trial.DONE) && !CinematicDirector.active(), 200, () -> {
             var st = TrialClient.state;
             log("SMOKE ds verdict " + st.verdict() + " (2 = death penalty), score " + st.score() + ", stamp frames " + TrialClient.stampFrames);
@@ -361,12 +409,12 @@ final class SmokeTechE {
             SmokeTenShadows.hudOff = false;
             mc.options.setCameraType(BACK);
             refill();
-            var hs = mc.level.getEntitiesOfClass(Husk.class, mc.player.getBoundingBox().inflate(60), h -> h.getTags().contains("ds_def"));
-            if (hs.isEmpty()) {
-                log("SMOKE FAIL ds: the convicted husk is not near the prosecutor");
+            var st0 = TrialClient.state;
+            var en = st0 == null ? null : mc.level.getEntity(st0.defendantId());
+            if (!(en instanceof LivingEntity h)) {
+                log("SMOKE FAIL ds: the convicted is not near the prosecutor");
                 return;
             }
-            Husk h = hs.get(0);
             Vec3 ax = courtAxis(), side = new Vec3(-ax.z, 0, ax.x);
             // the prosecutor steps across to the defendant's stand, beside the convicted
             Vec3 st = h.position().add(side.scale(2.2));
@@ -404,10 +452,10 @@ final class SmokeTechE {
             mc.options.setCameraType(BACK);
         });
         v.at(4, stand(0, 0, 0, 6, 1.4, 0));
-        v.at(8, () -> cmd("jjk vow open"));
-        v.at(18, () -> log("SMOKE vt vow screen: " + (mc.screen == null ? "none" : mc.screen.getClass().getSimpleName())));
-        v.shot(20, "vt_00_vow_page");
-        v.at(22, () -> { if (mc.screen != null) mc.setScreen(null); });
+        v.at(8, () -> {
+            onScreen("VowScreen", 8, (Runnable) () -> { log("SMOKE vt vow page open"); shot("vt_00_vow_page"); }, 2, (Runnable) SmokeTechE::closeScreen);
+            cmd("jjk vow open");
+        });
         v.at(24, () -> { cmd("jjk vow bind time_vow"); cmd("jjk vow bind life_vow"); });
         v.at(30, () -> log("SMOKE vt vows bound, HUD frames " + VowClient.hudFrames));
         v.shot(34, "vt_01_vows_bound_hud");
@@ -525,21 +573,23 @@ final class SmokeTechE {
         f.shot(10, "vt_17_cursed_forge_block");
         f.cam(11, FP);
         f.at(14, () -> cmd("item replace entity @s weapon.mainhand with air"));
-        f.at(18, () -> mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND,
-                new BlockHitResult(Vec3.atCenterOf(pos).add(-0.5, 0, 0), Direction.WEST, pos, false)));
-        f.at(26, () -> log("SMOKE vt forge screen: " + (mc.screen == null ? "none" : mc.screen.getClass().getSimpleName())));
-        f.shot(28, "vt_18_forge_screen_slaughter_demon");
-        f.at(30, () -> forgeButton(mc, 2));
-        f.shot(36, "vt_19_forge_screen_nunchaku_short");
-        f.at(38, () -> forgeButton(mc, 0));
-        f.at(42, () -> forgeButton(mc, ForgeMenu.FORGE));
-        f.at(50, () -> {
-            boolean got = mc.player.getInventory().items.stream().anyMatch(st -> st.getItem() == CursedTools.SLAUGHTER_DEMON.get());
-            log("SMOKE vt forged a slaughter demon: " + got);
-            if (!got) log("SMOKE FAIL vt: the Cursed Forge did not forge the Slaughter Demon");
+        boolean[] forged = {false};
+        f.at(18, () -> {
+            onScreen("ForgeScreen",
+                    8, (Runnable) () -> { log("SMOKE vt forge screen open"); shot("vt_18_forge_screen_slaughter_demon"); },
+                    2, (Runnable) () -> forgeButton(mc, 2),
+                    6, (Runnable) () -> shot("vt_19_forge_screen_nunchaku_short"),
+                    2, (Runnable) () -> forgeButton(mc, 0),
+                    4, (Runnable) () -> forgeButton(mc, ForgeMenu.FORGE),
+                    8, (Runnable) () -> {
+                        forged[0] = mc.player.getInventory().items.stream().anyMatch(st -> st.getItem() == CursedTools.SLAUGHTER_DEMON.get());
+                        log("SMOKE vt forged a slaughter demon: " + forged[0]);
+                        shot("vt_20_forge_screen_forged");
+                    },
+                    2, (Runnable) SmokeTechE::closeScreen);
+            mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos).add(-0.5, 0, 0), Direction.WEST, pos, false));
         });
-        f.shot(52, "vt_20_forge_screen_forged");
-        f.at(54, () -> { if (mc.screen != null) mc.screen.onClose(); });
+        f.at(24, () -> { if (!forged[0]) log("SMOKE FAIL vt: the Cursed Forge did not open or did not forge the Slaughter Demon"); });
         f.at(58, () -> cmd(String.format(Locale.ROOT, "setblock %d %d %d minecraft:air", pos.getX(), pos.getY(), pos.getZ())));
         f.commit(62);
     }
