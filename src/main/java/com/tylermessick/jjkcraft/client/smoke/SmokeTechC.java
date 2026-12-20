@@ -273,11 +273,11 @@ final class SmokeTechC {
     static void idle(Minecraft mc) {
         SmokeTenShadows.TL i = new SmokeTenShadows.TL();
         tech(i, 0, "idle_transfiguration");
-        i.at(1, () -> { cmd("kill @e[tag=jjk_m5c]"); cmd("jjk domain endall");
-            // put out the Disaster Flames fire field, whose smoke would otherwise drift through every Idle shot
-            cmd("execute as @p at @s run fill ~-20 ~-6 ~-20 ~20 ~9 ~20 minecraft:air replace minecraft:fire"); });
+        i.at(1, () -> { cmd("kill @e[tag=jjk_m5c]"); cmd("jjk domain endall"); });
         dummies(i, 2);
         tp(i, 4, 0, 0, -90, 2);
+        // put out the Disaster Flames fire field here, whose smoke would otherwise drift through every Idle shot
+        i.at(5, () -> cmd("execute as @p at @s run fill ~-20 ~-6 ~-20 ~20 ~9 ~20 minecraft:air replace minecraft:fire"));
         i.cam(6, BACK);
         i.shot(10, "it_00_techbar_idle");
         // Soul Touch on the first dummy (stepped up to it): the handprint and the soul jolted out of the back

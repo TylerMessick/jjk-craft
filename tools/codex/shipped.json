@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0 (M4)",
+  "version": "0.5.0 (M5)",
   "technique_milestone": {
     "limitless": "M2",
     "ten_shadows": "M2",
@@ -48,8 +48,8 @@
     {
       "id": "M5",
       "name": "Remaining techniques",
-      "done": false,
-      "note": "The other 9 techniques, vows, cursed tools, fingers, Takeover"
+      "done": true,
+      "note": "The other 9 techniques with Malevolent Shrine, Coffin of the Iron Mountain, Self-Embodiment of Perfection and Deadly Sentencing; binding vows, 13 cursed tools, the Cursed Forge, Cursed Fingers and Takeover"
     },
     {
       "id": "M6",
