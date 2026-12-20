@@ -165,12 +165,15 @@ public abstract class DisasterBoss extends CurseEntity {
         super.remove(r);
     }
 
-    /** Players who count for the fight: alive, not spectating, within 48 blocks (test players too). */
+    /** Extra fighters for GameTests (FakePlayers are not in the level's player list). */
+    public static final Map<java.util.UUID, Player> TEST_FIGHTERS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Players who count for the fight: alive, not spectating, within 48 blocks (and test fighters). */
     public List<Player> fighters() {
         List<Player> out = new ArrayList<>();
         if (!(level() instanceof ServerLevel sl)) return out;
-        for (ServerPlayer p : sl.players()) if (counts(p)) out.add(p);
-        for (ServerPlayer p : CastPipeline.TEST_PLAYERS.values()) if (p.level() == sl && !out.contains(p) && counts(p)) out.add(p);
+        for (Object o : sl.players()) if (o instanceof ServerPlayer p && counts(p)) out.add(p);
+        for (Player p : TEST_FIGHTERS.values()) if (p.level() == sl && !out.contains(p) && counts(p)) out.add(p);
         return out;
     }
 
@@ -178,7 +181,7 @@ public abstract class DisasterBoss extends CurseEntity {
         return p.isAlive() && !p.isSpectator() && p.distanceTo(this) <= BOSS_RANGE;
     }
 
-    /** Max HP for a fight with {@code players} players (+60% per extra player). */
+    /** Effective HP multiplier for a fight with {@code players} players (+60% per extra player). */
     public static float scaledHp(float base, int players) {
         return base * (1 + PER_PLAYER * (Math.max(1, players) - 1));
     }
@@ -187,25 +190,27 @@ public abstract class DisasterBoss extends CurseEntity {
         return def().map(d -> d.hp()).orElse(600f);
     }
 
-    /** Re-reads who is fighting: bar members, and max HP scaled up (keeping the fraction). */
+    /**
+     * Re-reads who is fighting: bar members, and the HP scale (only ever up). Vanilla caps max health at 1024, under
+     * these bosses' scaled HP, so the scale divides incoming damage instead: the bar's fraction stays the same and the
+     * effective HP is max HP x scale.
+     */
     public void updateBar() {
         List<Player> near = fighters();
         for (ServerPlayer p : List.copyOf(bar.getPlayers())) if (!near.contains(p)) bar.removePlayer(p);
-        for (Player p : near) if (p instanceof ServerPlayer sp && sp.connection != null) bar.addPlayer(sp);
+        for (Player p : near) if (p instanceof ServerPlayer sp && sp.connection != null && !(p instanceof net.neoforged.neoforge.common.util.FakePlayer)) bar.addPlayer(sp);
         bar.setProgress(Mth.clamp(getHealth() / getMaxHealth(), 0, 1));
         int n = Math.max(1, near.size());
-        if (n > scaledPlayers) {
-            float frac = getHealth() / getMaxHealth();
-            var hp = getAttribute(Attributes.MAX_HEALTH);
-            if (hp != null) {
-                hp.setBaseValue(scaledHp(baseHp(), n));
-                setHealth(getMaxHealth() * frac);
-            }
-            scaledPlayers = n;
-        }
+        if (n > scaledPlayers) scaledPlayers = n;
     }
 
     public int scaledPlayers() { return scaledPlayers; }
+
+    /** Current damage divisor from the player count. */
+    public float hpScale() { return scaledHp(1f, scaledPlayers); }
+
+    /** Max HP counting the player scaling. */
+    public float effectiveMaxHp() { return getMaxHealth() * hpScale(); }
 
     private void barName() {
         bar.setName(Component.translatable("jjkcraft.boss." + bossId() + "_p" + phase()));
@@ -396,6 +401,11 @@ public abstract class DisasterBoss extends CurseEntity {
 
     public boolean inPhaseChange() { return state == S.PHASE; }
 
+    /** Ends the spawn hold at once (tests). */
+    public void finishSpawn() {
+        if (state == S.SPAWN) go(S.CHASE);
+    }
+
     protected void castDomain(ServerLevel sl) {
         String id = domain();
         var def = JjkRegistries.domain(sl.getServer(), id);
@@ -412,7 +422,7 @@ public abstract class DisasterBoss extends CurseEntity {
         if (src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return amount;   // /kill
         if (state == S.PHASE || state == S.SPAWN) return 0f;
         if (amount <= 0) return amount;
-        return defend(src, amount);
+        return defend(src, amount) / hpScale();
     }
 
     /** True if the hit strikes the soul (soul damage, Black Flash, a soul technique). */

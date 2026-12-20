@@ -8,7 +8,6 @@ import com.tylermessick.jjkcraft.boss.RerollToken;
 import com.tylermessick.jjkcraft.boss.Rootmaw;
 import com.tylermessick.jjkcraft.cinematic.CinematicLock;
 import com.tylermessick.jjkcraft.entity.curse.CurseEntities;
-import com.tylermessick.jjkcraft.move.CastPipeline;
 import com.tylermessick.jjkcraft.move.Hit;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -89,7 +88,7 @@ public final class BossTests {
             for (int i = 0; i < 3; i++) {
                 FakePlayer p = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), "jjk-boss" + i));
                 p.setPos(h.absoluteVec(new Vec3(1.5 + i, 1, i == 2 ? 70 : 4.5)));   // the third stands 70 blocks off
-                CastPipeline.TEST_PLAYERS.put(p.getUUID(), p);
+                DisasterBoss.TEST_FIGHTERS.put(p.getUUID(), p);
                 ps.add(p);
             }
             b.updateBar();
@@ -97,11 +96,16 @@ public final class BossTests {
         h.runAfterDelay(6, () -> {
             try {
                 h.assertTrue(b.fighters().size() == 2, "two players within 48 blocks, got " + b.fighters().size());
-                h.assertTrue(Math.abs(b.getMaxHealth() - DisasterBoss.scaledHp(700, 2)) < 0.5f, "one extra player: 700 * 1.6, got " + b.getMaxHealth());
+                h.assertTrue(Math.abs(b.effectiveMaxHp() - DisasterBoss.scaledHp(700, 2)) < 0.5f, "one extra player: 700 * 1.6, got " + b.effectiveMaxHp());
                 h.assertTrue(Math.abs(b.getHealth() / b.getMaxHealth() - 0.5f) < 0.01f, "the HP fraction is kept");
+                b.finishSpawn();
+                float before = b.getHealth();
+                b.invulnerableTime = 0;
+                b.hurt(h.getLevel().damageSources().magic(), 16);
+                h.assertTrue(Math.abs(before - b.getHealth() - 10) < 0.3f, "16 damage counts as 10 against 1.6x HP: lost " + (before - b.getHealth()));
                 h.assertTrue(Math.abs(DisasterBoss.scaledHp(600, 4) - 1680f) < 0.5f, "three extra players: +180%");
             } finally {
-                ps.forEach(p -> CastPipeline.TEST_PLAYERS.remove(p.getUUID()));
+                ps.forEach(p -> DisasterBoss.TEST_FIGHTERS.remove(p.getUUID()));
                 b.discard();
             }
             h.succeed();
