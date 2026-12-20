@@ -46,7 +46,10 @@ public final class BloodTests {
             for (int i = 0; i < 3; i++) {
                 if (line.get(i).getHealth() < hp0[i]) hit++;
             }
-            h.assertTrue(hit == 3, "the beam must pierce the first three dummies, hit " + hit);
+            StringBuilder dbg = new StringBuilder();
+            for (int i = 0; i < 4; i++) dbg.append(String.format(" [%d %.1f->%.1f at %s]", i, hp0[i], line.get(i).getHealth(), h.relativeVec(line.get(i).position())));
+            dbg.append(" caster ").append(h.relativeVec(p.position())).append(" yRot ").append(p.getYRot()).append(" body ").append(p.yBodyRot);
+            h.assertTrue(hit == 3, "the beam must pierce the first three dummies, hit " + hit + dbg);
             h.assertTrue(line.get(3).getHealth() == hp0[3], "the fourth body in line is past the pierce limit and untouched");
             CastPipeline.TEST_PLAYERS.remove(p.getUUID());
             for (TrainingDummy d : line) d.discard();
