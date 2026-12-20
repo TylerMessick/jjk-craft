@@ -1,0 +1,17 @@
+{
+  "id": "cursed_spectacles",
+  "grade": 0,
+  "weapon": "none",
+  "damage": 0,
+  "speed": 4,
+  "effects": [
+    {
+      "type": "reveal_curses"
+    },
+    {
+      "type": "awaken"
+    }
+  ],
+  "unique": false,
+  "source": "forge"
+}

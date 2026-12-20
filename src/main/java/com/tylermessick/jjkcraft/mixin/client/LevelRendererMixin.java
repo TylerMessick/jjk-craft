@@ -15,13 +15,13 @@ public abstract class LevelRendererMixin {
     @Inject(method = "renderSectionLayer(Lnet/minecraft/client/renderer/RenderType;DDDLorg/joml/Matrix4f;Lorg/joml/Matrix4f;)V",
             at = @At("HEAD"), cancellable = true)
     private void jjkcraft$voidHidesBlocks(RenderType type, double x, double y, double z, Matrix4f frustum, Matrix4f proj, CallbackInfo ci) {
-        if (VoidInterior.hideTerrain()) ci.cancel();
+        if (VoidInterior.hideTerrain() || com.tylermessick.jjkcraft.client.sentencing.Courtroom.hideTerrain()) ci.cancel();
     }
 
     @Inject(method = "renderClouds(Lcom/mojang/blaze3d/vertex/PoseStack;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;FDDD)V",
             at = @At("HEAD"), cancellable = true)
     private void jjkcraft$voidHasNoClouds(com.mojang.blaze3d.vertex.PoseStack pose, Matrix4f frustum, Matrix4f proj, float partial,
                                           double x, double y, double z, CallbackInfo ci) {
-        if (VoidInterior.hideTerrain()) ci.cancel();
+        if (VoidInterior.hideTerrain() || com.tylermessick.jjkcraft.client.sentencing.Courtroom.hideTerrain()) ci.cancel();
     }
 }

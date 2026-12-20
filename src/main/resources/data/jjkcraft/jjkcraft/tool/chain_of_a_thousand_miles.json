@@ -1,0 +1,16 @@
+{
+  "id": "chain_of_a_thousand_miles",
+  "grade": 5,
+  "weapon": "epicfight:spear",
+  "damage": 6,
+  "speed": 1.2,
+  "effects": [
+    {
+      "type": "reach",
+      "range": 30,
+      "pairs_with": "inverted_spear_of_heaven"
+    }
+  ],
+  "unique": true,
+  "source": "vault:veiled_star_temple"
+}

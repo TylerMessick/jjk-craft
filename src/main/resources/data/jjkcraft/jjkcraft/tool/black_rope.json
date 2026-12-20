@@ -1,0 +1,17 @@
+{
+  "id": "black_rope",
+  "grade": 5,
+  "weapon": "epicfight:fist",
+  "damage": 3,
+  "speed": 1.6,
+  "effects": [
+    {
+      "type": "wrap_dispel",
+      "range": 6,
+      "wrap_t": 40,
+      "uses": 5
+    }
+  ],
+  "unique": true,
+  "source": "event:night_parade"
+}

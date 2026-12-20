@@ -73,6 +73,11 @@ public final class JjkAnimations {
         add(new Clip("isomer_launch", Kind.UPPER, 14, 5, 0.06F, 0));
         add(new Clip("body_repel", Kind.UPPER, 12, 5, 0.06F, 0));
         add(new Clip("spirit_body", Kind.FULL, 30, 8, 0.1F, 24));
+        // Higuruma (m5-e)
+        add(new Clip("gavel_strike", Kind.FULL, 14, 7, 0.05F, 10));
+        add(new Clip("gavel_grow", Kind.FULL, 18, 9, 0.06F, 12));
+        add(new Clip("judgeman_call", Kind.UPPER, 20, 12, 0.08F, 0));
+        add(new Clip("execution", Kind.FULL, 18, 9, 0.05F, 12));
         // M3 counters (any technique)
         add(new Clip("simple_domain_stance", Kind.UPPER_LOOP, 40, 0, 0.12F, 0));
         add(new Clip("amplification_stance", Kind.UPPER_LOOP, 40, 0, 0.12F, 0));

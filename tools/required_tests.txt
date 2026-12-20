@@ -59,3 +59,8 @@ FlamesTests.coffinSureHitBurnsOccupantsNotOwner
 IdleTests.soulTouchIgnoresArmor
 IdleTests.idlePassiveHalvesNonSoul
 IdleTests.perfectionSureHitTransfiguresAtFiveStacks
+# M5 m5-e: binding vows, Deadly Sentencing trial, cursed tools
+VowTests.breakLocksTechniques
+SentencingTests.verdictUsesLogs
+SentencingTests.trialConfiscates
+ToolTests.spearBypassesInfinity

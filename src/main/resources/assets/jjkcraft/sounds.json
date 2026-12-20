@@ -2623,5 +2623,224 @@
   },
   "voice.domain_self_embodiment_of_perfection": {
     "sounds": []
+  },
+  "gavel_strike.cast": {
+    "subtitle": "subtitles.jjkcraft.gavel_strike.cast",
+    "sounds": [
+      "jjkcraft:gavel_strike/cast"
+    ]
+  },
+  "gavel_strike.travel": {
+    "subtitle": "subtitles.jjkcraft.gavel_strike.travel",
+    "sounds": [
+      "jjkcraft:gavel_strike/travel"
+    ]
+  },
+  "gavel_strike.impact": {
+    "subtitle": "subtitles.jjkcraft.gavel_strike.impact",
+    "sounds": [
+      "jjkcraft:gavel_strike/impact"
+    ]
+  },
+  "gavel_grow.cast": {
+    "subtitle": "subtitles.jjkcraft.gavel_grow.cast",
+    "sounds": [
+      "jjkcraft:gavel_grow/cast"
+    ]
+  },
+  "gavel_grow.travel": {
+    "subtitle": "subtitles.jjkcraft.gavel_grow.travel",
+    "sounds": [
+      "jjkcraft:gavel_grow/travel"
+    ]
+  },
+  "gavel_grow.impact": {
+    "subtitle": "subtitles.jjkcraft.gavel_grow.impact",
+    "sounds": [
+      "jjkcraft:gavel_grow/impact"
+    ]
+  },
+  "judgeman.cast": {
+    "subtitle": "subtitles.jjkcraft.judgeman.cast",
+    "sounds": [
+      "jjkcraft:judgeman/cast"
+    ]
+  },
+  "judgeman.travel": {
+    "subtitle": "subtitles.jjkcraft.judgeman.travel",
+    "sounds": [
+      "jjkcraft:judgeman/travel"
+    ]
+  },
+  "judgeman.impact": {
+    "subtitle": "subtitles.jjkcraft.judgeman.impact",
+    "sounds": [
+      "jjkcraft:judgeman/impact"
+    ]
+  },
+  "executioners_sword.cast": {
+    "subtitle": "subtitles.jjkcraft.executioners_sword.cast",
+    "sounds": [
+      "jjkcraft:executioners_sword/cast"
+    ]
+  },
+  "executioners_sword.travel": {
+    "subtitle": "subtitles.jjkcraft.executioners_sword.travel",
+    "sounds": [
+      "jjkcraft:executioners_sword/travel"
+    ]
+  },
+  "executioners_sword.impact": {
+    "subtitle": "subtitles.jjkcraft.executioners_sword.impact",
+    "sounds": [
+      "jjkcraft:executioners_sword/impact"
+    ]
+  },
+  "executioners_sword.execute": {
+    "subtitle": "subtitles.jjkcraft.executioners_sword.execute",
+    "sounds": [
+      "jjkcraft:executioners_sword/execute"
+    ]
+  },
+  "domain.ds_cast": {
+    "subtitle": "subtitles.jjkcraft.domain.ds_cast",
+    "sounds": [
+      "jjkcraft:domain/ds_cast"
+    ]
+  },
+  "domain.ds_swell": {
+    "subtitle": "subtitles.jjkcraft.domain.ds_swell",
+    "sounds": [
+      "jjkcraft:domain/ds_swell"
+    ]
+  },
+  "domain.ds_ambience": {
+    "subtitle": "subtitles.jjkcraft.domain.ds_ambience",
+    "sounds": [
+      "jjkcraft:domain/ds_ambience"
+    ]
+  },
+  "domain.ds_charge": {
+    "subtitle": "subtitles.jjkcraft.domain.ds_charge",
+    "sounds": [
+      "jjkcraft:domain/ds_charge"
+    ]
+  },
+  "domain.ds_gavel": {
+    "subtitle": "subtitles.jjkcraft.domain.ds_gavel",
+    "sounds": [
+      "jjkcraft:domain/ds_gavel"
+    ]
+  },
+  "domain.ds_guilty": {
+    "subtitle": "subtitles.jjkcraft.domain.ds_guilty",
+    "sounds": [
+      "jjkcraft:domain/ds_guilty"
+    ]
+  },
+  "domain.ds_not_guilty": {
+    "subtitle": "subtitles.jjkcraft.domain.ds_not_guilty",
+    "sounds": [
+      "jjkcraft:domain/ds_not_guilty"
+    ]
+  },
+  "domain.ds_confiscate": {
+    "subtitle": "subtitles.jjkcraft.domain.ds_confiscate",
+    "sounds": [
+      "jjkcraft:domain/ds_confiscate"
+    ]
+  },
+  "vow.bind": {
+    "subtitle": "subtitles.jjkcraft.vow.bind",
+    "sounds": [
+      "jjkcraft:vow/bind"
+    ]
+  },
+  "vow.break": {
+    "subtitle": "subtitles.jjkcraft.vow.break",
+    "sounds": [
+      "jjkcraft:vow/break"
+    ]
+  },
+  "tool.forge": {
+    "subtitle": "subtitles.jjkcraft.tool.forge",
+    "sounds": [
+      "jjkcraft:tool/forge"
+    ]
+  },
+  "tool.kamutoke": {
+    "subtitle": "subtitles.jjkcraft.tool.kamutoke",
+    "sounds": [
+      "jjkcraft:tool/kamutoke"
+    ]
+  },
+  "tool.chain": {
+    "subtitle": "subtitles.jjkcraft.tool.chain",
+    "sounds": [
+      "jjkcraft:tool/chain"
+    ]
+  },
+  "tool.black_rope": {
+    "subtitle": "subtitles.jjkcraft.tool.black_rope",
+    "sounds": [
+      "jjkcraft:tool/black_rope"
+    ]
+  },
+  "tool.spear_nullify": {
+    "subtitle": "subtitles.jjkcraft.tool.spear_nullify",
+    "sounds": [
+      "jjkcraft:tool/spear_nullify"
+    ]
+  },
+  "tool.soul_cut": {
+    "subtitle": "subtitles.jjkcraft.tool.soul_cut",
+    "sounds": [
+      "jjkcraft:tool/soul_cut"
+    ]
+  },
+  "tool.dragon_bone_jet": {
+    "subtitle": "subtitles.jjkcraft.tool.dragon_bone_jet",
+    "sounds": [
+      "jjkcraft:tool/dragon_bone_jet"
+    ]
+  },
+  "tool.nunchaku_stack": {
+    "subtitle": "subtitles.jjkcraft.tool.nunchaku_stack",
+    "sounds": [
+      "jjkcraft:tool/nunchaku_stack"
+    ]
+  },
+  "tool.prison_realm_open": {
+    "subtitle": "subtitles.jjkcraft.tool.prison_realm_open",
+    "sounds": [
+      "jjkcraft:tool/prison_realm_open"
+    ]
+  },
+  "tool.prison_realm_seal": {
+    "subtitle": "subtitles.jjkcraft.tool.prison_realm_seal",
+    "sounds": [
+      "jjkcraft:tool/prison_realm_seal"
+    ]
+  },
+  "tool.basket_weave": {
+    "subtitle": "subtitles.jjkcraft.tool.basket_weave",
+    "sounds": [
+      "jjkcraft:tool/basket_weave"
+    ]
+  },
+  "voice.gavel_strike": {
+    "sounds": []
+  },
+  "voice.gavel_grow": {
+    "sounds": []
+  },
+  "voice.judgeman": {
+    "sounds": []
+  },
+  "voice.executioners_sword": {
+    "sounds": []
+  },
+  "voice.domain_deadly_sentencing": {
+    "sounds": []
   }
 }

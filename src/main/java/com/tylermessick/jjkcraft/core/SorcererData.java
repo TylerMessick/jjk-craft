@@ -43,6 +43,10 @@ public final class SorcererData implements INBTSerializable<CompoundTag> {
     public long rctLockUntil;
     /** The burnoutUntil value whose burnout was already cleared by RCT (once per domain burnout). */
     public long burnoutClearedFor = Long.MIN_VALUE;
+    /** M5 binding vows: a broken vow locks every technique move until this server tick. */
+    public long vowLockUntil;
+    /** M5: technique moves sealed until this tick (Deadly Sentencing confiscation, Inverted Spear of Heaven). */
+    public long sealedUntil;
 
     // transient (not saved): last values sent to the owner, so sync only fires on change
     public transient float sentCe = Float.NaN;
@@ -102,6 +106,8 @@ public final class SorcererData implements INBTSerializable<CompoundTag> {
         t.putBoolean("amplificationOn", amplificationOn);
         t.putLong("rctLockUntil", rctLockUntil);
         t.putLong("burnoutClearedFor", burnoutClearedFor);
+        t.putLong("vowLockUntil", vowLockUntil);
+        t.putLong("sealedUntil", sealedUntil);
         return t;
     }
 
@@ -138,6 +144,8 @@ public final class SorcererData implements INBTSerializable<CompoundTag> {
         amplificationOn = t.getBoolean("amplificationOn");
         rctLockUntil = t.getLong("rctLockUntil");
         burnoutClearedFor = t.contains("burnoutClearedFor") ? t.getLong("burnoutClearedFor") : Long.MIN_VALUE;
+        vowLockUntil = t.getLong("vowLockUntil");
+        sealedUntil = t.getLong("sealedUntil");
     }
 
     /** Hash of everything the HUD shows except CE, so the server resyncs when any of it changes. */
@@ -151,6 +159,7 @@ public final class SorcererData implements INBTSerializable<CompoundTag> {
         h = h * 31 + fingers;
         h = h * 31 + (infinityOn ? 1 : 0) + (reinforcing ? 2 : 0) + (simpleDomainOn ? 4 : 0) + (amplificationOn ? 8 : 0);
         h = h * 31 + rctFatigue + (rctLockUntil > now ? 100 : 0);
+        h = h * 31 + vows.hashCode() + (vowLockUntil > now ? 1 : 0) + (sealedUntil > now ? 2 : 0);
         return h;
     }
 }

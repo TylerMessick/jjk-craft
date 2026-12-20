@@ -8,6 +8,7 @@ import com.tylermessick.jjkcraft.move.idle.IdleMoves;
 import com.tylermessick.jjkcraft.move.limitless.LimitlessMoves;
 import com.tylermessick.jjkcraft.move.ratio.RatioMoves;
 import com.tylermessick.jjkcraft.move.speech.SpeechMoves;
+import com.tylermessick.jjkcraft.move.sentencing.SentencingMoves;
 import com.tylermessick.jjkcraft.move.strawdoll.StrawDollMoves;
 import com.tylermessick.jjkcraft.move.tenshadows.TenShadowsMoves;
 import net.neoforged.bus.api.IEventBus;
@@ -29,6 +30,10 @@ public final class TechniqueBootstrap {
         BloodMoves.init(modBus);
         FlameMoves.init(modBus);
         IdleMoves.init(modBus);
+        SentencingMoves.init(modBus);
+        com.tylermessick.jjkcraft.vow.VowSounds.init(modBus); // m5-e: vows, cursed tools, the Cursed Forge
+        com.tylermessick.jjkcraft.vow.VowSystem.init();
+        com.tylermessick.jjkcraft.tool.CursedTools.init(modBus);
         modBus.addListener(FMLCommonSetupEvent.class, e -> e.enqueueWork(() -> {
             LimitlessMoves.register();
             TenShadowsMoves.register();
@@ -41,6 +46,7 @@ public final class TechniqueBootstrap {
             BloodMoves.register();
             FlameMoves.register();
             IdleMoves.register();
+            SentencingMoves.register();
         }));
     }
 }

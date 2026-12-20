@@ -51,8 +51,11 @@ public final class Counters {
 
     /** Hollow Wicker Basket (M5 cursed tool): held in either hand it works as Simple Domain against sure-hit. */
     static boolean holdsWickerBasket(Player p) {
-        return isBasket(p.getMainHandItem().getItem()) || isBasket(p.getOffhandItem().getItem());
+        return (isBasket(p.getMainHandItem().getItem()) || isBasket(p.getOffhandItem().getItem())) && BASKET_OK.test(p);
     }
+
+    /** M5: the basket works only while its holder can pay its upkeep (cursed tools, HollowWickerBasket). */
+    public static java.util.function.Predicate<Player> BASKET_OK = p -> true;
 
     private static boolean isBasket(net.minecraft.world.item.Item item) {
         var id = BuiltInRegistries.ITEM.getKey(item);
