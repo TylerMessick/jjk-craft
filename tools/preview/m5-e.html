@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jujutsu Craft M5: Deadly Sentencing, vows and cursed tools</title>
+<meta name="claude:search" content="Preview of Deadly Sentencing for Jujutsu Craft, a Jujutsu Kaisen inspired Minecraft mod: Gavel Strike, Gavel Grow, Judgeman and the Executioner's Sword with their timed phases, the courtroom domain with its trial, and the 13 cursed tools as 3D item models.">
+<style>
+:root{color-scheme:dark;--bg:#0d0b10;--ink:#ecebf2;--dim:#a9a3ad;--acc:#3A3480;--brass:#8A7238;--line:#2a2530}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 64px}
+h1{font-weight:300;font-size:clamp(30px,6vw,48px);margin:0 0 8px}
+h2{font-weight:500;font-size:21px;margin:32px 0 10px}
+p{max-width:72ch;color:var(--dim)}
+#stage{position:relative;width:100%;aspect-ratio:16/9;max-height:72vh;background:#000;border-radius:6px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+button{font:500 15px system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:#17141c;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#info{color:var(--dim);font-size:15px;margin:4px 0 0;min-height:3.2em}#info b{color:var(--ink);font-weight:500}
+.tl{position:relative;height:28px;border-radius:4px;background:#17141c;overflow:hidden;margin:6px 0}
+.tl span{position:absolute;top:0;bottom:0;font-size:12px;line-height:28px;padding-left:6px;color:#fff;white-space:nowrap;overflow:hidden}
+.tl i{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+input[type=range]{width:100%;min-height:44px}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.sw div{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:14px}.sw b{width:22px;height:22px;border-radius:4px;display:inline-block;border:1px solid #fff3}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:8px 14px 8px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--dim);font-weight:500}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>Deadly Sentencing</h1>
+<p>Milestone 5 of Jujutsu Craft: the judge's technique, the binding vows and the cursed tools. The technique fights with a gavel and a summoned Judgeman; its domain is a courtroom that holds a trial instead of dealing damage, read from what the defendant actually did. This preview replays each move with the mod's models, timings and effect shapes.</p>
+<div class="sw" aria-label="Technique palette">
+<div><b style="background:#15121A"></b>Ink #15121A</div><div><b style="background:#6E5A2E"></b>Brass #6E5A2E</div><div><b style="background:#E8D9A8"></b>Parchment #E8D9A8</div><div><b style="background:#3A3480"></b>Indigo #3A3480</div>
+</div>
+<div id="stage"><canvas id="c"></canvas></div>
+<div class="bar" id="modes" role="group" aria-label="View">
+<button data-mode="moves" aria-pressed="true">Moves</button><button data-mode="court" aria-pressed="false">Courtroom</button><button data-mode="tools" aria-pressed="false">Cursed tools</button>
+</div>
+<div class="bar" id="picks" role="group" aria-label="Pick"></div>
+<div class="tl" id="tl" aria-hidden="true"></div>
+<label for="scrub" style="color:var(--dim);font-size:14px">Tick</label>
+<input type="range" id="scrub" min="0" max="60" step="0.25" value="0">
+<div class="bar"><button id="play" aria-pressed="true">Play</button><button id="spin" aria-pressed="false">Orbit</button><button id="angle" aria-pressed="false">Cast at an angle</button></div>
+<p id="info" aria-live="polite"></p>
+<h2>The moves</h2>
+<div class="scroll"><table><thead><tr><th>Move</th><th>Slot</th><th>Timing (ticks)</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Gavel Strike</td><td>Z</td><td>antic 5, contact 7, recovery to 14</td><td>An overhead blow of the gavel, 9 HP. The gavel's seal stamps where it lands.</td></tr>
+<tr><td>Gavel Grow</td><td>X</td><td>antic 7, contact 9, recovery to 18</td><td>The gavel swells to 5 blocks as it is drawn back and sweeps one flat arc, 14 HP to everything inside.</td></tr>
+<tr><td>Judgeman</td><td>C</td><td>antic 10 (gavel sign), contact 12, recovery to 20</td><td>The gavel strikes the ground and Judgeman rises from a pool of ink and brass light as a 10 s decoy that draws every hostile within 16 blocks.</td></tr>
+<tr><td>Executioner's Sword</td><td>V</td><td>antic 6, contact 9, recovery to 18</td><td>Only after a Death Penalty verdict: 60 s of a sword whose hits kill the convicted outright.</td></tr>
+</tbody></table></div>
+<h2>The trial</h2>
+<p>Domain Expansion: Deadly Sentencing. Inside, no one can do violence until the verdict. Judgeman reads the heaviest count on the defendant's record (kills, harm, griefing and broken vows from the last hour of play), both sides answer, and the court scores it: under 4 is Not Guilty and the domain ends; under 20 is Confiscation of the defendant's technique; 20 or more is the Death Penalty, which hands the prosecutor the Executioner's Sword.</p>
+<h2>Cursed tools</h2>
+<p>Thirteen tools, each with its own cursed energy, usable under Heavenly Restriction. The Inverted Spear of Heaven goes through Infinity and nullifies techniques; the Split Soul Katana cuts the soul; Kamutoke calls lightning; the Prison Realm seals a boss-tier target for a minute. Four of them are forged at the Cursed Forge from Cursed Cores and metals; the rest are found.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+{
+const T = THREE, cv = document.getElementById('c');
+const R = new T.WebGLRenderer({canvas: cv, antialias: true});
+R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const scene = new T.Scene();
+const cam = new T.PerspectiveCamera(45, 16 / 9, 0.05, 200);
+const hemi = new T.HemisphereLight(0xf0ece0, 0x2a2430, 0.85); scene.add(hemi);
+const sun = new T.DirectionalLight(0xffffff, 0.75); sun.position.set(5, 10, -4); scene.add(sun);
+const DIR = 'm5-e/';
+const load = window.__load || {json: url => fetch(url).then(r => r.json()), tex: url => new Promise(res => new T.TextureLoader().load(url, res))};
+const prep = t => { t.flipY = false; t.magFilter = T.NearestFilter; t.minFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; };
+const v3 = (x, y, z) => new T.Vector3(x, y, z);
+const C = {ink: 0x15121A, brass: 0x6E5A2E, brassHi: 0x8A7238, parch: 0xE8D9A8, indigo: 0x3A3480, wood: 0x2E1C12};
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+
+// ======================================================================= item models (block-model JSON elements)
+const ITEMS = {}, IDS = ['slaughter_demon', 'cursed_nunchaku', 'dragon_bone', 'kamutoke', 'split_soul_katana', 'inverted_spear_of_heaven',
+  'chain_of_a_thousand_miles', 'playful_cloud', 'black_rope', 'inventory_curse', 'hollow_wicker_basket', 'cursed_spectacles', 'prison_realm'];
+const NAMES = {slaughter_demon: 'Slaughter Demon', cursed_nunchaku: 'Cursed Nunchaku', dragon_bone: 'Dragon-Bone', kamutoke: 'Kamutoke',
+  split_soul_katana: 'Split Soul Katana', inverted_spear_of_heaven: 'Inverted Spear of Heaven', chain_of_a_thousand_miles: 'Chain of a Thousand Miles',
+  playful_cloud: 'Playful Cloud', black_rope: 'Black Rope', inventory_curse: 'Inventory Curse', hollow_wicker_basket: 'Hollow Wicker Basket',
+  cursed_spectacles: 'Cursed Spectacles', prison_realm: 'Prison Realm', judgeman_gavel: "Judgeman's Gavel", executioners_sword: "Executioner's Sword"};
+const GRADES = ['Grade 4', 'Grade 3', 'Grade 2', 'Semi-Grade 1', 'Grade 1', 'Special Grade'];
+const SPEC = {slaughter_demon: [0, 'Forged. x1.5 against Grade 2 and lower curses.'], cursed_nunchaku: [1, 'Forged. Every fourth chained hit stacks; four stacks open a Black Flash window.'],
+  dragon_bone: [2, 'Forged. Stores the damage its holder takes and releases it as a jet on the next hit.'], kamutoke: [4, 'Lightning on the target under the crosshair, 16 HP, once a minute.'],
+  split_soul_katana: [5, 'Every hit is soul damage: ignores armor and passes Infinity.'], inverted_spear_of_heaven: [5, 'Passes Infinity; hits nullify techniques for 3 s.'],
+  chain_of_a_thousand_miles: [5, 'Lashes out 30 blocks; with the Spear in the other hand the spear flies on the chain.'], playful_cloud: [5, 'Hits harder the stronger its user is.'],
+  black_rope: [5, 'Wraps a target for 2 s and dispels one active technique. 5 uses.'], inventory_curse: [5, 'A 27-slot belly that holds anything, unique tools too.'],
+  hollow_wicker_basket: [4, 'Forged. Worn, it holds off a domain\'s sure-hit.'], cursed_spectacles: [0, 'Forged. Shows cursed energy and curses through walls.'],
+  prison_realm: [5, 'Opens on a boss-tier target within 4 blocks; held a second, it seals it for a minute. Once a week per world.']};
+async function loadItem(id) {
+  const m = await load.json(DIR + id + '.model.json');
+  const tex = prep(await load.tex(DIR + id + '.png'));
+  ITEMS[id] = {m, tex};
+}
+/** An item model as a group in blocks, centred on the model's (8, 8, 8); upright: the icon's 45 degree tilt left out. */
+function itemMesh(id, upright = true) {
+  const {m, tex} = ITEMS[id], g = new T.Group();
+  const mat = new T.MeshLambertMaterial({map: tex, alphaTest: 0.1, side: T.DoubleSide});
+  if (m.parent === 'minecraft:item/generated') {
+    // a flat sprite: every opaque pixel a 1 px cube (vanilla extrudes generated items the same way)
+    const img = tex.image, W = img.width, H = img.height;
+    let d = img.data;
+    if (!d) { const cn = document.createElement('canvas'); cn.width = W; cn.height = H; const cx = cn.getContext('2d'); cx.drawImage(img, 0, 0); d = cx.getImageData(0, 0, W, H).data; }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4; if (d[i + 3] < 30) continue;
+      const b = new T.Mesh(new T.BoxGeometry(1 / W, 1 / H, 1 / 16), new T.MeshLambertMaterial({color: new T.Color(d[i] / 255, d[i + 1] / 255, d[i + 2] / 255)}));
+      b.position.set((x + 0.5) / W - 0.5, 0.5 - (y + 0.5) / H, 0); g.add(b);
+    }
+    return g;
+  }
+  for (const e of m.elements) {
+    const [x0, y0, z0] = e.from, [x1, y1, z1] = e.to;
+    const geo = new T.BoxGeometry((x1 - x0) / 16, (y1 - y0) / 16, (z1 - z0) / 16);
+    // BoxGeometry face order: +x east, -x west, +y up, -y down, +z south, -z north; each face's uv rect from the model
+    const order = ['east', 'west', 'up', 'down', 'south', 'north'], uv = geo.attributes.uv;
+    order.forEach((f, fi) => {
+      const fc = e.faces[f]; if (!fc) return;
+      const [u0, v0, u1, v1] = fc.uv;
+      for (let k = 0; k < 4; k++) {
+        const s = uv.getX(fi * 4 + k), t = uv.getY(fi * 4 + k);
+        uv.setXY(fi * 4 + k, (u0 + (u1 - u0) * s) / 16, (v0 + (v1 - v0) * (1 - t)) / 16);
+      }
+    });
+    const mesh = new T.Mesh(geo, mat);
+    const c = v3((x0 + x1) / 32 - 0.5, (y0 + y1) / 32 - 0.5, (z0 + z1) / 32 - 0.5);
+    if (e.rotation && !upright) {
+      const o = v3(e.rotation.origin[0] / 16 - 0.5, e.rotation.origin[1] / 16 - 0.5, e.rotation.origin[2] / 16 - 0.5), a = e.rotation.angle * Math.PI / 180;
+      const holder = new T.Group(); holder.position.copy(o);
+      if (e.rotation.axis === 'x') holder.rotation.x = a; else if (e.rotation.axis === 'y') holder.rotation.y = a; else holder.rotation.z = a;
+      mesh.position.copy(c.clone().sub(o)); holder.add(mesh); g.add(holder);
+    } else { mesh.position.copy(c); g.add(mesh); }
+  }
+  return g;
+}
+
+// ======================================================================= Judgeman (GeckoLib geo + clips)
+let JM = null;
+function buildCube(c, TW, TH) {
+  const inflate = (c.inflate || 0) / 16, size = c.size.map(v => v / 16);
+  const o = [-(c.origin[0] + c.size[0]) / 16, c.origin[1] / 16, c.origin[2] / 16];
+  const x0 = o[0] - inflate, y0 = o[1] - inflate, z0 = o[2] - inflate, x1 = o[0] + size[0] + inflate, y1 = o[1] + size[1] + inflate, z1 = o[2] + size[2] + inflate;
+  const BLB = [x0, y0, z0], BRB = [x0, y0, z1], TLB = [x0, y1, z0], TRB = [x0, y1, z1], TLF = [x1, y1, z0], TRF = [x1, y1, z1], BLF = [x1, y0, z0], BRF = [x1, y0, z1];
+  const Q = {W: [TRB, TLB, BLB, BRB], E: [TLF, TRF, BRF, BLF], N: [TLB, TLF, BLF, BLB], S: [TRF, TRB, BRB, BRF], U: [TRB, TRF, TLF, TLB], D: [BLB, BLF, BRF, BRB]};
+  const mirror = c.mirror === true, [u, v] = c.uv, sx = Math.floor(c.size[0]), sy = Math.floor(c.size[1]), sz = Math.floor(c.size[2]);
+  const uvd = {W: [[u + sz + sx, v + sz], [sz, sy]], E: [[u, v + sz], [sz, sy]], N: [[u + sz, v + sz], [sx, sy]], S: [[u + sz + sx + sz, v + sz], [sx, sy]], U: [[u + sz, v], [sx, sz]], D: [[u + sz + sx, v + sz], [sx, -sz]]};
+  const pos = [], uv = [], idx = [];
+  for (const dir of ['W', 'E', 'N', 'S', 'U', 'D']) {
+    let verts = Q[dir]; if (dir === 'W' && mirror) verts = Q.E; if (dir === 'E' && mirror) verts = Q.W;
+    const [[uu, vv], [us, vs]] = uvd[dir];
+    let uW = (uu + us) / TW, vH = (vv + vs) / TH, u0 = uu / TW, v0 = vv / TH;
+    if (!mirror) { const t = uW; uW = u0; u0 = t; }
+    const uvs = [[u0, v0], [uW, v0], [uW, vH], [u0, vH]], b = pos.length / 3;
+    verts.forEach((p, i) => { pos.push(...p); uv.push(...uvs[i]); });
+    idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+function sample(ch, t) {
+  if (!ch) return null;
+  if (Array.isArray(ch)) return ch;
+  const keys = Object.keys(ch).map(Number).sort((a, b) => a - b);
+  const val = k => { const e = ch[Object.keys(ch).find(s => Number(s) === k)]; return Array.isArray(e) ? e : (e.post || e.vector); };
+  if (t <= keys[0]) return val(keys[0]);
+  if (t >= keys[keys.length - 1]) return val(keys[keys.length - 1]);
+  for (let i = 0; i < keys.length - 1; i++) if (t >= keys[i] && t <= keys[i + 1]) {
+    const a = val(keys[i]), b = val(keys[i + 1]), f = (t - keys[i]) / (keys[i + 1] - keys[i]);
+    return a.map((v, j) => v + (b[j] - v) * f);
+  }
+}
+async function loadJudgeman() {
+  const geo = (await load.json(DIR + 'judgeman.geo.json'))['minecraft:geometry'][0];
+  const anims = (await load.json(DIR + 'judgeman.animation.json')).animations;
+  const tx = prep(await load.tex(DIR + 'judgeman.png')), gx = prep(await load.tex(DIR + 'judgeman_glowmask.png'));
+  JM = {geo, anims, tx, gx};
+}
+function judgeman() {
+  const geo = JM.geo, TW = geo.description.texture_width, TH = geo.description.texture_height;
+  const mat = new T.MeshLambertMaterial({map: JM.tx, side: T.DoubleSide, alphaTest: 0.1, transparent: true});
+  const gmat = new T.MeshBasicMaterial({map: JM.gx, side: T.DoubleSide, transparent: true, blending: T.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1});
+  const root = new T.Group(), ent = new T.Group(); root.add(ent);
+  const bones = {}, order = [];
+  for (const b of geo.bones) {
+    const grp = new T.Group(); grp.matrixAutoUpdate = false;
+    const bone = {def: b, grp, pivot: b.pivot || [0, 0, 0], rot0: b.rotation || [0, 0, 0]};
+    bones[b.name] = bone; order.push(bone);
+    for (const c of (b.cubes || [])) {
+      const g = buildCube(c, TW, TH), holder = new T.Group(); holder.matrixAutoUpdate = false;
+      if (c.rotation) {
+        const p = [-(c.pivot[0]) / 16, c.pivot[1] / 16, c.pivot[2] / 16], r = [-(c.rotation[0]) * Math.PI / 180, -(c.rotation[1]) * Math.PI / 180, c.rotation[2] * Math.PI / 180];
+        holder.matrix.copy(new T.Matrix4().makeTranslation(...p).multiply(new T.Matrix4().makeRotationZ(r[2])).multiply(new T.Matrix4().makeRotationY(r[1]))
+          .multiply(new T.Matrix4().makeRotationX(r[0])).multiply(new T.Matrix4().makeTranslation(-p[0], -p[1], -p[2])));
+      }
+      holder.add(new T.Mesh(g, mat)); holder.add(new T.Mesh(g, gmat)); grp.add(holder);
+    }
+  }
+  for (const b of order) (b.def.parent ? bones[b.def.parent].grp : ent).add(b.grp);
+  scene.add(root);
+  return {root, ent, mat, gmat,
+    pose(anim, t) {
+      const an = JM.anims[anim];
+      if (an && an.loop === true) t = t % an.animation_length; else if (an) t = Math.min(t, an.animation_length);
+      for (const b of order) {
+        const ab = an && an.bones[b.def.name] || {};
+        const r = sample(ab.rotation, t) || [0, 0, 0], p = sample(ab.position, t) || [0, 0, 0], s = sample(ab.scale, t) || [1, 1, 1];
+        const rx = -(b.rot0[0] + r[0]) * Math.PI / 180, ry = -(b.rot0[1] + r[1]) * Math.PI / 180, rz = (b.rot0[2] + r[2]) * Math.PI / 180;
+        const pv = [-b.pivot[0] / 16, b.pivot[1] / 16, b.pivot[2] / 16];
+        b.grp.matrix.copy(new T.Matrix4().makeTranslation(-p[0] / 16, p[1] / 16, p[2] / 16).multiply(new T.Matrix4().makeTranslation(...pv))
+          .multiply(new T.Matrix4().makeRotationZ(rz)).multiply(new T.Matrix4().makeRotationY(ry)).multiply(new T.Matrix4().makeRotationX(rx))
+          .multiply(new T.Matrix4().makeScale(s[0], s[1], s[2])).multiply(new T.Matrix4().makeTranslation(-pv[0], -pv[1], -pv[2])));
+      }
+    },
+    /** yaw: the vanilla yaw the entity faces (0 = +Z). */
+    place(p, yaw, alpha = 1) { root.position.copy(p); ent.rotation.y = -yaw * Math.PI / 180; root.visible = alpha > 0.01; mat.opacity = alpha; gmat.opacity = alpha; },
+  };
+}
+
+// ======================================================================= a blocky caster and targets
+function biped(colors) {
+  const g = new T.Group(), parts = {};
+  const m = c => new T.MeshLambertMaterial({color: c});
+  const part = (n, w, h, d, x, y, z, c, parent = g, py = 0) => {
+    const grp = new T.Group(); grp.position.set(x, y, z); parent.add(grp);
+    const b = new T.Mesh(new T.BoxGeometry(w, h, d), m(c)); b.position.y = py; grp.add(b); parts[n] = grp; return grp;
+  };
+  const hip = new T.Group(); hip.position.y = 0.75; g.add(hip); parts.hip = hip;
+  part('legL', 0.25, 0.75, 0.25, 0.125, 0, 0, colors.legs, hip, -0.375); part('legR', 0.25, 0.75, 0.25, -0.125, 0, 0, colors.legs, hip, -0.375);
+  const chest = part('body', 0.5, 0.75, 0.25, 0, 0, 0, colors.body, hip, 0.375);
+  part('head', 0.5, 0.5, 0.5, 0, 0.75, 0, colors.skin, chest, 0.25);
+  if (colors.hair) { const h = new T.Mesh(new T.BoxGeometry(0.54, 0.16, 0.54), m(colors.hair)); h.position.y = 0.46; parts.head.add(h);
+    const b = new T.Mesh(new T.BoxGeometry(0.54, 0.3, 0.1), m(colors.hair)); b.position.set(0, 0.3, -0.23); parts.head.add(b); }
+  if (colors.tie) { const t = new T.Mesh(new T.BoxGeometry(0.08, 0.4, 0.02), m(colors.tie)); t.position.set(0, 0.48, 0.135); chest.add(t);
+    const sh = new T.Mesh(new T.BoxGeometry(0.2, 0.2, 0.02), m(0xe8e4dc)); sh.position.set(0, 0.62, 0.13); chest.add(sh); chest.add(t); }
+  part('armL', 0.25, 0.75, 0.25, 0.375, 0.625, 0, colors.arms || colors.body, chest, -0.3); part('armR', 0.25, 0.75, 0.25, -0.375, 0.625, 0, colors.arms || colors.body, chest, -0.3);
+  const hand = new T.Group(); hand.position.set(0, -0.62, 0.02); parts.armR.add(hand); parts.handR = hand;
+  scene.add(g);
+  return {g, parts, place(p, yaw) { g.position.copy(p); g.rotation.y = -yaw * Math.PI / 180; g.visible = true; }};
+}
+const caster = biped({legs: 0x1c1a22, body: 0x24222c, skin: 0xd6ad86, hair: 0x18161c, arms: 0x24222c, tie: 0x3A3480});
+const husks = [0, 1, 2].map(() => biped({legs: 0x3b3a5c, body: 0x7a6a4a, skin: 0x8a7a52, arms: 0x8a7a52}));
+const standDef = biped({legs: 0x3b3a5c, body: 0x7a6a4a, skin: 0x8a7a52, arms: 0x8a7a52});
+
+// ======================================================================= the clips, keyed like tools/anim/clips.py (ticks)
+// per key: arm R pitch (rad, - raises forward/up), arm R yaw out, arm L pitch, tool pitch in the hand, chest lean (+fwd) and yaw (deg), crouch
+const CLIPS = {
+  gavel_strike: {len: 14, ph: {antic: 5, contact: 7, rec: 14}, keys: [
+    [0, {aR: 0, aRy: 0, aL: 0, tool: 1.5, lean: 0, yaw: 0, low: 0}], [3, {aR: -2.6, aRy: 0.2, aL: -0.4, tool: 1.2, lean: -4, yaw: 10, low: 0}],
+    [5, {aR: -3.4, aRy: 0.15, aL: -0.5, tool: 1.0, lean: -12, yaw: 14, low: 0.02}], [7, {aR: -1.35, aRy: 0.05, aL: -0.2, tool: 2.25, lean: 18, yaw: -8, low: 0.1}],
+    [9, {aR: -1.3, aRy: 0.05, aL: -0.2, tool: 2.2, lean: 16, yaw: -7, low: 0.09}], [14, {aR: 0, aRy: 0, aL: 0, tool: 1.5, lean: 0, yaw: 0, low: 0}]]},
+  gavel_grow: {len: 18, ph: {antic: 7, contact: 9, rec: 18}, keys: [
+    [0, {aR: 0, aRy: 0, aL: 0, tool: 1.5, lean: 0, yaw: 0, low: 0}], [4, {aR: -1.3, aRy: 1.1, aL: -0.9, tool: 2.9, lean: -2, yaw: 26, low: 0.04}],
+    [7, {aR: -1.45, aRy: 1.5, aL: -0.8, tool: 3.0, lean: 4, yaw: 40, low: 0.12}], [9, {aR: -1.5, aRy: -0.2, aL: -0.4, tool: 3.0, lean: 10, yaw: -26, low: 0.14}],
+    [11, {aR: -1.4, aRy: -0.9, aL: -0.2, tool: 2.9, lean: 8, yaw: -40, low: 0.1}], [18, {aR: 0, aRy: 0, aL: 0, tool: 1.5, lean: 0, yaw: 0, low: 0}]]},
+  judgeman: {len: 20, ph: {antic: 10, contact: 12, rec: 20}, keys: [
+    [0, {aR: 0, aRy: 0, aL: 0, tool: 1.5, lean: 0, yaw: 0, low: 0}], [4, {aR: -2.9, aRy: 0.1, aL: -1.2, tool: 1.6, lean: -6, yaw: 0, low: 0}],
+    [10, {aR: -3.1, aRy: 0.1, aL: -1.3, tool: 1.6, lean: -10, yaw: 4, low: 0}], [12, {aR: -0.9, aRy: 0.05, aL: -0.5, tool: 2.4, lean: 20, yaw: -4, low: 0.12}],
+    [14, {aR: -0.85, aRy: 0.05, aL: -0.5, tool: 2.4, lean: 18, yaw: 0, low: 0.11}], [20, {aR: 0, aRy: 0, aL: 0, tool: 1.5, lean: 0, yaw: 0, low: 0}]]},
+  executioners_sword: {len: 18, ph: {antic: 6, contact: 9, rec: 18}, keys: [
+    [0, {aR: 0, aRy: 0, aL: 0, tool: 1.5, lean: 0, yaw: 0, low: 0}], [6, {aR: -3.1, aRy: -0.15, aL: -3.1, tool: 1.4, lean: -14, yaw: 0, low: 0.06}],
+    [9, {aR: -1.0, aRy: -0.3, aL: -1.0, tool: 1.9, lean: 24, yaw: 0, low: 0.16}], [11, {aR: -0.9, aRy: -0.3, aL: -0.9, tool: 1.95, lean: 26, yaw: 0, low: 0.16}],
+    [18, {aR: 0, aRy: 0, aL: 0, tool: 1.5, lean: 0, yaw: 0, low: 0}]]},
+};
+function clipAt(id, t) {
+  const k = CLIPS[id].keys; t = clamp(t, 0, CLIPS[id].len);
+  for (let i = 0; i < k.length - 1; i++) if (t >= k[i][0] && t <= k[i + 1][0]) {
+    const a = k[i][1], b = k[i + 1][1], f = smooth((t - k[i][0]) / (k[i + 1][0] - k[i][0])), o = {};
+    for (const n in a) o[n] = a[n] + (b[n] - a[n]) * f; return o;
+  }
+  return k[k.length - 1][1];
+}
+function poseCaster(p) {
+  const P = caster.parts;
+  P.armR.rotation.set(p.aR, 0, -p.aRy * 0.6); P.armR.rotation.order = 'YXZ'; P.armR.rotation.y = p.aRy;
+  P.armL.rotation.set(p.aL, 0, 0);
+  P.body.rotation.set(p.lean * Math.PI / 180, p.yaw * Math.PI / 180, 0);
+  P.hip.position.y = 0.75 - p.low; P.legL.rotation.x = -p.low * 2; P.legR.rotation.x = p.low * 1.4;
+  P.head.rotation.x = -p.lean * Math.PI / 360;
+}
+
+// ======================================================================= effect shapes (SentencingKinds, in the palette)
+const fx = new T.Group(); scene.add(fx);
+const M = {
+  ink: new T.MeshBasicMaterial({color: C.ink, transparent: true, side: T.DoubleSide}),
+  brass: new T.MeshBasicMaterial({color: 0xB89A52, transparent: true, side: T.DoubleSide}),
+  parch: new T.MeshBasicMaterial({color: C.parch, transparent: true, side: T.DoubleSide}),
+  indigo: new T.MeshBasicMaterial({color: 0x5a52c8, transparent: true, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false}),
+  gold: new T.MeshBasicMaterial({color: 0xE8C060, transparent: true, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false}),
+};
+function clearFx() { while (fx.children.length) { const c = fx.children.pop(); if (c === gavel || c === sword) continue; c.traverse(o => o.geometry && o.geometry.dispose()); } }
+function boxAt(w, h, d, mat, pos, op = 1, parent = fx) { const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat.clone()); m.material.opacity = op; m.position.copy(pos); parent.add(m); return m; }
+/** ds_impact: a square brass seal frame with depth bursting across the face of the blow, eight indigo rays, parchment sparks. */
+function impact(at, dir, age, ground) {
+  const life = 14, a = age / life; if (age < 0 || age > life) return;
+  const g = new T.Group(); g.position.copy(at); fx.add(g);
+  if (ground) g.rotation.x = -Math.PI / 2; else g.rotation.y = Math.atan2(dir.x, dir.z);
+  const s = 0.3 + 1.0 * (1 - Math.pow(1 - a, 2)), th = 0.12 * (1 - a) + 0.03, op = 1 - smooth((a - 0.5) * 2);
+  for (const [x, y, w, h] of [[0, s, 2 * s + th, th], [0, -s, 2 * s + th, th], [s, 0, th, 2 * s], [-s, 0, th, 2 * s]]) {
+    boxAt(w, h, 0.14, M.brass, v3(x, y, 0), op, g); boxAt(w * 0.96, h * 0.6, 0.16, M.parch, v3(x, y, 0), op * 0.8, g);
+  }
+  const inner = s * 0.55; for (const [x, y, w, h] of [[0, inner, 2 * inner, 0.04], [0, -inner, 2 * inner, 0.04], [inner, 0, 0.04, 2 * inner], [-inner, 0, 0.04, 2 * inner]]) boxAt(w, h, 0.08, M.ink, v3(x, y, 0.02), op, g);
+  for (let i = 0; i < 8; i++) {
+    const ang = i * Math.PI / 4, r0 = s * 1.05, len = 0.5 + 1.4 * a;
+    const ray = boxAt(len, 0.05, 0.05, M.indigo, v3(Math.cos(ang) * (r0 + len / 2), Math.sin(ang) * (r0 + len / 2), 0), op, g); ray.rotation.z = ang;
+  }
+  if (age < 3) boxAt(s * 1.6, s * 1.6, 0.02, M.gold, v3(0, 0, 0.05), (3 - age) / 3 * 0.7, g);
+  for (let i = 0; i < 10; i++) { const ang = i * 2.39996, r = s + a * (0.6 + (i % 3) * 0.3); boxAt(0.06, 0.06, 0.06, M.parch, v3(Math.cos(ang) * r, Math.sin(ang) * r, 0.1 * (i % 2)), op, g); }
+}
+/** ds_sweep: a tall smear of ink and brass following the grown gavel's arc at waist height, dust on the ground under it. */
+function sweep(origin, yaw, age, arc = 120, reach = 5) {
+  const travel = 4, trail = 1.6, life = 12; if (age < 0 || age > life) return;
+  const f = yaw * Math.PI / 180, op = 1 - smooth((age - 6) / 6);
+  const head = clamp(age / travel, 0, 1), tail = clamp((age - trail) / travel, 0, 1);
+  const segs = 24, pos = [], col = [], idx = [];
+  for (let i = 0; i <= segs; i++) {
+    const u = tail + (head - tail) * i / segs, ang = (arc / 2 - arc * u) * Math.PI / 180 + f;
+    const dx = -Math.sin(ang), dz = Math.cos(ang), k = i / segs;
+    pos.push(origin.x + dx * 1.2, origin.y + 0.75, origin.z + dz * 1.2, origin.x + dx * reach, origin.y + 0.75, origin.z + dz * reach,
+      origin.x + dx * reach, origin.y + 1.45, origin.z + dz * reach, origin.x + dx * 1.2, origin.y + 1.45, origin.z + dz * 1.2);
+    const hot = k > 0.8 ? 1 : 0;
+    for (let q = 0; q < 4; q++) col.push(...(hot ? [0.85, 0.72, 0.4] : (q === 1 || q === 2) ? [0.43, 0.35, 0.18] : [0.08, 0.07, 0.1]));
+    if (i > 0) { const b = (i - 1) * 4, c = i * 4; idx.push(b, c, c + 1, b, c + 1, b + 1, b + 1, c + 1, c + 2, b + 1, c + 2, b + 2, b + 2, c + 2, c + 3, b + 2, c + 3, b + 3); }
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+  fx.add(new T.Mesh(g, new T.MeshBasicMaterial({vertexColors: true, transparent: true, opacity: 0.85 * op, side: T.DoubleSide})));
+  for (let i = 0; i < 9; i++) {
+    const u = tail + (head - tail) * i / 8, ang = (arc / 2 - arc * u) * Math.PI / 180 + f;
+    const d = boxAt(0.5, 0.04, 0.12, M.parch, v3(origin.x - Math.sin(ang) * (reach - 0.4), origin.y + 0.03, origin.z + Math.cos(ang) * (reach - 0.4)), 0.5 * op);
+    d.rotation.y = -ang;
+  }
+}
+/** ds_judgeman: a pool of ink with a brass edge hugging the ground, six parchment ribbons winding up round the figure. */
+function rising(at, age) {
+  const life = 22; if (age < 0 || age > life) return;
+  const a = age / life, op = 1 - smooth((a - 0.6) / 0.4), r = 0.6 + 1.0 * smooth(a * 2);
+  const pool = new T.Mesh(new T.CircleGeometry(r, 40), M.ink.clone()); pool.material.opacity = 0.9 * op; pool.rotation.x = -Math.PI / 2; pool.position.copy(at).add(v3(0, 0.02, 0)); fx.add(pool);
+  const rim = new T.Mesh(new T.RingGeometry(r, r + 0.12, 40), M.brass.clone()); rim.material.opacity = op; rim.rotation.x = -Math.PI / 2; rim.position.copy(at).add(v3(0, 0.03, 0)); fx.add(rim);
+  const glow = new T.Mesh(new T.RingGeometry(r * 0.3, r, 40), M.gold.clone()); glow.material.opacity = 0.35 * op; glow.rotation.x = -Math.PI / 2; glow.position.copy(at).add(v3(0, 0.035, 0)); fx.add(glow);
+  for (let s = 0; s < 6; s++) {
+    const pts = [], top = 3.2 * smooth(a * 1.6);
+    for (let i = 0; i <= 20; i++) { const u = i / 20, h = u * top, ang = s * Math.PI / 3 + u * 4.2 + a * 3, rr = 0.75 + 0.2 * Math.sin(u * 6 + s);
+      pts.push(v3(at.x + Math.cos(ang) * rr, at.y + h, at.z + Math.sin(ang) * rr)); }
+    if (top < 0.1) continue;
+    const tube = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 30, 0.035, 4), M.parch.clone()); tube.material.opacity = op; fx.add(tube);
+  }
+}
+/** ds_execute: one vertical cut of black with gold edges through the body, shards of ink flung sideways, the gold flash. */
+function execute(at, dir, age) {
+  const life = 24; if (age < 0 || age > life) return;
+  const a = age / life, op = 1 - smooth((a - 0.5) * 2), h = 2.4 * smooth(age / 3);
+  const g = new T.Group(); g.position.copy(at); g.rotation.y = Math.atan2(dir.x, dir.z) + Math.PI / 2; fx.add(g);
+  boxAt(0.05, h, 0.5, M.ink, v3(0, 0, 0), op, g); boxAt(0.07, h * 1.02, 0.06, M.gold, v3(0, 0, 0.26), op, g); boxAt(0.07, h * 1.02, 0.06, M.gold, v3(0, 0, -0.26), op, g);
+  for (let i = 0; i < 12; i++) { const s = i % 2 ? 1 : -1, d = 0.3 + a * (0.8 + (i % 4) * 0.3); boxAt(0.1, 0.1, 0.03, M.ink, v3(s * d, (i / 12 - 0.5) * h, 0), op, g); }
+  if (age < 3) boxAt(0.5, h * 1.1, 0.02, M.gold, v3(0, 0, 0), (3 - age) / 3 * 0.5, g);
+}
+
+// ======================================================================= ground: a grass court with a slope
+const groundMat = new T.MeshLambertMaterial({color: 0x56703a});
+const ground = new T.Group(); scene.add(ground);
+{ const f = new T.Mesh(new T.PlaneGeometry(60, 60), groundMat); f.rotation.x = -Math.PI / 2; ground.add(f);
+  const gr = new T.GridHelper(60, 60, 0x4a6034, 0x4a6034); gr.position.y = 0.003; ground.add(gr); }
+
+// ======================================================================= the courtroom (client/sentencing/Courtroom.Geo, x right of the axis, z along it)
+const BENCH = 7, STAND_BACK = 3, STAND_SIDE = 2.5, SEAT_UP = 2.6, HEIGHT = 12.5, RAD = 16;
+let court = null;
+function buildCourt(r) {
+  const pos = [], col = [];
+  const P = (x, y, z) => [-x, y, z];  // axis +Z, right = -X
+  const v = (p, rgb, k) => { pos.push(...p); col.push(Math.min(1, ((rgb >> 16) & 255) / 255 * k), Math.min(1, ((rgb >> 8) & 255) / 255 * k), Math.min(1, (rgb & 255) / 255 * k)); };
+  const quad = (a, b, c, d, rgb, k) => { v(a, rgb, k); v(b, rgb, k); v(c, rgb, k); v(a, rgb, k); v(c, rgb, k); v(d, rgb, k); };
+  const quad4 = (a, b, c, d, rgb, ka, kb, kc, kd) => { v(a, rgb, ka); v(b, rgb, kb); v(c, rgb, kc); v(a, rgb, ka); v(c, rgb, kc); v(d, rgb, kd); };
+  const box = (x0, y0, z0, x1, y1, z1, rgb) => {
+    quad(P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1), rgb, 1.0); quad(P(x0, y0, z0), P(x0, y0, z1), P(x1, y0, z1), P(x1, y0, z0), rgb, 0.5);
+    quad(P(x0, y0, z0), P(x1, y0, z0), P(x1, y1, z0), P(x0, y1, z0), rgb, 0.86); quad(P(x0, y0, z1), P(x0, y1, z1), P(x1, y1, z1), P(x1, y0, z1), rgb, 0.62);
+    quad(P(x0, y0, z0), P(x0, y1, z0), P(x0, y1, z1), P(x0, y0, z1), rgb, 0.74); quad(P(x1, y0, z0), P(x1, y0, z1), P(x1, y1, z1), P(x1, y1, z0), rgb, 0.78);
+  };
+  const ring = (cz, rad, w, c, k, seg) => { for (let s = 0; s < seg; s++) { const a0 = Math.PI * 2 * s / seg, a1 = Math.PI * 2 * (s + 1) / seg;
+    quad(P(Math.cos(a0) * (rad - w), 0.006, cz + Math.sin(a0) * (rad - w)), P(Math.cos(a1) * (rad - w), 0.006, cz + Math.sin(a1) * (rad - w)),
+      P(Math.cos(a1) * (rad + w), 0.006, cz + Math.sin(a1) * (rad + w)), P(Math.cos(a0) * (rad + w), 0.006, cz + Math.sin(a0) * (rad + w)), c, k); } };
+  // floor
+  const t = 2, n = Math.ceil(r / t);
+  for (let i = -n; i < n; i++) for (let j = -n; j < n; j++) {
+    const x0 = i * t, z0 = j * t, cx = x0 + t / 2, cz = z0 + t / 2; if (cx * cx + cz * cz > (r - 0.6) * (r - 0.6)) continue;
+    let c = ((i + j) & 1) === 0 ? 0xD3CCBD : 0xEDE8DC; const d = Math.sqrt(cx * cx + cz * cz) / r, k = 1 - 0.22 * d * d;
+    if (Math.abs(cx) < 1 && cz > -STAND_BACK - 2 && cz < BENCH - 1) c = 0x3A3480;
+    const g = 0.06; quad(P(x0 + g, 0.003, z0 + g), P(x0 + g, 0.003, z0 + t - g), P(x0 + t - g, 0.003, z0 + t - g), P(x0 + t - g, 0.003, z0 + g), c, k);
+    quad(P(x0, 0, z0), P(x0, 0, z0 + t), P(x0 + t, 0, z0 + t), P(x0 + t, 0, z0), 0x9E9686, k);
+  }
+  ring(0, STAND_BACK + 1.6, 0.08, 0x8A7238, 1, 40); ring(0, 1.1, 0.12, 0x8A7238, 1, 24);
+  // walls
+  const band = (rr, c0, s0, c1, s1, y0, y1, c, k) => { const top = Math.min(1.1, k * (1 + 0.06 * y1 / HEIGHT)), bot = k * 0.92;
+    quad4(P(c0 * rr, y0, s0 * rr), P(c0 * rr, y1, s0 * rr), P(c1 * rr, y1, s1 * rr), P(c1 * rr, y0, s1 * rr), c, bot, top, top, bot); };
+  for (let s = 0; s < 48; s++) {
+    const a0 = Math.PI * 2 * s / 48, a1 = Math.PI * 2 * (s + 1) / 48, c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1), k = 0.78 + 0.16 * Math.sin((a0 + a1) / 2);
+    band(r, c0, s0, c1, s1, 0, 1.4, 0x3A2618, k); band(r - 0.05, c0, s0, c1, s1, 1.4, 1.62, 0x8A7238, k * 1.1);
+    if (s % 4 === 2) { band(r, c0, s0, c1, s1, 1.62, 6.8, 0xEDE8DC, k); band(r + 0.25, c0, s0, c1, s1, 6.8, 10, 0xFFF6DC, 1.15); band(r, c0, s0, c1, s1, 10, HEIGHT, 0xEDE8DC, k); }
+    else band(r, c0, s0, c1, s1, 1.62, HEIGHT, 0xEDE8DC, k);
+    if (s % 4 === 0) { const w = 0.35, ri = r - 0.3, tx = -s0, tz = c0;
+      quad(P(c0 * ri + tx * w, 1.62, s0 * ri + tz * w), P(c0 * ri + tx * w, 10.8, s0 * ri + tz * w), P(c0 * ri - tx * w, 10.8, s0 * ri - tz * w), P(c0 * ri - tx * w, 1.62, s0 * ri - tz * w), 0xF4F0E6, k * 1.05); }
+    band(r - 0.35, c0, s0, c1, s1, 10.8, 11.25, 0xD8D2C4, k * 0.9);
+    for (let rg = 0; rg < 4; rg++) { const r0 = 3 + (r - 3) * rg / 4, r1 = 3 + (r - 3) * (rg + 1) / 4;
+      quad(P(Math.cos(a0) * r0, HEIGHT, Math.sin(a0) * r0), P(Math.cos(a1) * r0, HEIGHT, Math.sin(a1) * r0), P(Math.cos(a1) * r1, HEIGHT, Math.sin(a1) * r1), P(Math.cos(a0) * r1, HEIGHT, Math.sin(a0) * r1), (s + rg) % 2 ? 0xE4DED0 : 0xF2EEE4, 0.85); }
+    quad(P(0, HEIGHT - 0.01, 0), P(Math.cos(a0) * 3, HEIGHT - 0.01, Math.sin(a0) * 3), P(Math.cos(a1) * 3, HEIGHT - 0.01, Math.sin(a1) * 3), P(0, HEIGHT - 0.01, 0), 0xFFF8E4, 1.15);
+  }
+  // the bench, the seat, the lecterns, the rail
+  const z = BENCH;
+  box(-5.5, 0, z - 1.8, 5.5, 0.4, z + 3.0, 0x3A2618); box(-4.8, 0.4, z - 1.2, 4.8, 0.8, z + 3.0, 0x2E1C12);
+  box(-4.2, 0.8, z - 1.0, 4.2, 3.4, z + 0.4, 0x2E1C12); box(-4.5, 3.4, z - 1.3, 4.5, 3.62, z + 0.6, 0x8A7238); box(-1.6, 1.3, z - 1.06, 1.6, 2.9, z - 1.0, 0xE8D9A8);
+  box(-1.0, 2.45, z - 1.1, 1.0, 2.55, z - 1.06, 0x6E5A2E); box(-0.06, 1.55, z - 1.1, 0.06, 2.6, z - 1.06, 0x6E5A2E); box(-1.1, 1.9, z - 1.1, -0.6, 2.0, z - 1.06, 0x6E5A2E); box(0.6, 1.9, z - 1.1, 1.1, 2.0, z - 1.06, 0x6E5A2E);
+  for (let k = -3; k <= 3; k++) if (Math.abs(k) >= 2) box(k * 1.2 - 0.08, 1.0, z - 1.08, k * 1.2 + 0.08, 3.3, z - 1.0, 0x6E5A2E);
+  box(-1.6, 0.8, z + 1.0, 1.6, 2.2, z + 2.2, 0x241812); box(-1.4, 2.2, z + 1.2, 1.4, 2.5, z + 2.0, 0x3A3480); box(-1.8, 2.2, z + 2.0, 1.8, 7.4, z + 2.5, 0x241812);
+  box(-1.2, 7.4, z + 2.05, 1.2, 8.0, z + 2.45, 0x8A7238); box(-0.3, 8.0, z + 2.1, 0.3, 8.6, z + 2.4, 0x8A7238); box(-1.4, 2.6, z + 1.95, 1.4, 7.0, z + 2.0, 0x3A3480);
+  const lz = -STAND_BACK + 1.1;
+  for (const sd of [-1, 1]) { const x = sd * STAND_SIDE; box(x - 0.6, 0, lz - 0.3, x + 0.6, 1.05, lz + 0.3, 0x3A2618); box(x - 0.7, 1.05, lz - 0.4, x + 0.7, 1.2, lz + 0.45, 0x8A7238); box(x - 0.5, 0.2, lz - 0.32, x + 0.5, 0.9, lz - 0.3, sd > 0 ? 0x3A3480 : 0x6E5A2E); }
+  const zr = -STAND_BACK - 2.2; box(-6, 0.9, zr - 0.08, 6, 1.05, zr + 0.08, 0x8A7238); for (let k = -6; k <= 6; k += 2) box(k - 0.07, 0, zr - 0.07, k + 0.07, 0.9, zr + 0.07, 0x3A2618);
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+  const m = new T.Mesh(g, new T.MeshBasicMaterial({vertexColors: true, side: T.DoubleSide})); scene.add(m); return m;
+}
+
+// ======================================================================= scenes
+const MOVES = [
+  {id: 'gavel_strike', name: 'Gavel Strike', len: 34, beats: [[0, 'Antic: the gavel goes up behind the head (5 t), body leaning back.'], [7, 'Contact: straight down onto the target, 9 HP; the gavel\'s square brass seal stamps across the face of the blow with indigo rays.'], [9, 'Recovery to 14: the gavel comes back to rest.']]},
+  {id: 'gavel_grow', name: 'Gavel Grow', len: 36, beats: [[0, 'Antic: drawn far back to the right while it swells to 5 blocks (7 t).'], [9, 'Contact: one flat sweep across the front, 14 HP to all three; ink and brass smear at waist height, dust under the arc.'], [12, 'Follow-through, the gavel shrinks back by 18.']]},
+  {id: 'judgeman', name: 'Judgeman', len: 60, beats: [[0, 'Antic 10: the gavel raised high, the open left hand palm up (the gavel sign).'], [12, 'Contact: struck into the ground 2.2 blocks ahead; a pool of ink with a brass rim spreads, six parchment ribbons wind up.'], [14, 'Judgeman rises out of it (0.8 s rise clip) and floats as a 10 s decoy drawing every hostile within 16 blocks.']]},
+  {id: 'executioners_sword', name: "Executioner's Sword", len: 40, beats: [[0, 'Only after a Death Penalty: the gavel turns into the sword. Antic 6: raised two-handed over the head.'], [9, 'Contact: one vertical cut down through the convicted, a black line with gold edges; it dies outright, no armor, Infinity or totem saves it.'], [12, 'Held low, recovery to 18. The sword stays in hand 60 s for the convicted only.']]},
+];
+const COURT = [
+  {id: 'read', name: 'Read the charge', len: 44, beats: [[0, 'The court seals: white walls, high windows, a coffered ceiling with a round light. Judgeman sits above the bench and reads the heaviest count on the record.'], [20, 'Prosecutor at the right stand, defendant at the left, both rooted; no violence until the verdict.']]},
+  {id: 'verdict', name: 'Verdict', len: 40, beats: [[0, 'Both answered: the gavel rises.'], [10, 'The gavel lands (the cinematic\'s impact mark, 0.5 s): Guilty: Death Penalty is stamped across the screen.'], [16, 'The Executioner\'s Sword can now be drawn against the convicted.']]},
+  {id: 'wide', name: 'From the back wall', len: 40, beats: [[0, 'The whole room from the back wall, about 20 blocks from the seat: the bench, the seat\'s tall back and brass crest read at a distance.']]},
+];
+let mode = 'moves', pick = 0, tick = 0, playing = true, spin = false, angled = false, last = 0, orbit = 0, CAM = null;
+const ui = id => document.getElementById(id);
+const toggle = (b, v) => { b.setAttribute('aria-pressed', String(v)); return v; };
+const qsa = (el, q) => el.querySelectorAll ? [...el.querySelectorAll(q)] : [];
+let gavel, gavelBig, sword, jmDecoy, jmJudge, toolMeshes = [];
+const hold = new T.Group(); caster.parts.handR.add(hold);
+function list() { return mode === 'moves' ? MOVES : mode === 'court' ? COURT : IDS.concat(['judgeman_gavel', 'executioners_sword']).map(id => ({id, name: NAMES[id], len: 80, beats: []})); }
+function buildPicks() {
+  ui('picks').innerHTML = '';
+  const L = list();
+  if (mode === 'tools') { const b = document.createElement('button'); b.textContent = 'All'; b.onclick = () => setPick(-1); ui('picks').appendChild(b); }
+  L.forEach((m, i) => { const b = document.createElement('button'); b.textContent = m.name; b.onclick = () => setPick(i); ui('picks').appendChild(b); });
+}
+function setMode(m) { mode = m; qsa(ui('modes'), 'button').forEach(b => toggle(b, b.dataset.mode === m)); buildPicks(); setPick(m === 'tools' ? -1 : 0); }
+function setPick(i) {
+  pick = i; tick = 0;
+  const L = list(), cur = L[i];
+  [...ui('picks').children].forEach((b, k) => toggle(b, mode === 'tools' ? k === i + 1 : k === i));
+  ui('scrub').max = cur ? cur.len : 80;
+  const tl = ui('tl'); tl.innerHTML = '';
+  if (mode === 'moves') {
+    const c = CLIPS[cur.id], w = x => (100 * x / cur.len) + '%';
+    const seg = (a, b, col, txt) => { const s = document.createElement('span'); s.style.left = w(a); s.style.width = w(b - a); s.style.background = col; s.textContent = txt; tl.appendChild(s); };
+    seg(0, c.ph.antic, '#3A3480', 'antic'); seg(c.ph.antic, c.ph.contact, '#6E5A2E', 'strike'); seg(c.ph.contact, c.ph.contact + 1, '#E8D9A8', '');
+    seg(c.ph.contact + 1, c.ph.rec, '#2a2530', 'recovery');
+  }
+  const head = document.createElement('i'); head.id = 'head'; tl.appendChild(head);
+  info();
+}
+function info() {
+  const L = list();
+  if (mode === 'tools') {
+    if (pick < 0) { ui('info').innerHTML = '<b>The 13 cursed tools</b> · plus the gavel and the sword the technique draws'; return; }
+    const id = L[pick].id, s = SPEC[id];
+    ui('info').innerHTML = '<b>' + NAMES[id] + '</b>' + (s ? ' · ' + GRADES[s[0]] + ' · ' + s[1] : ' · drawn by Deadly Sentencing during its moves');
+    return;
+  }
+  const cur = L[pick]; let beat = cur.beats[0][1];
+  for (const [t, b] of cur.beats) if (tick >= t) beat = b;
+  ui('info').innerHTML = '<b>' + cur.name + '</b> · tick ' + tick.toFixed(1) + ' · ' + beat;
+}
+function camAt(pos, look, fov = 45) { cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(look); }
+function orbitCam(target, dist, h, yawDeg) { const y = yawDeg * Math.PI / 180; camAt(v3(target.x + Math.sin(y) * dist, target.y + h, target.z + Math.cos(y) * dist), target); }
+
+function frameMoves() {
+  ground.visible = true; if (court) court.visible = false; scene.background = new T.Color(0x9fb4c8);
+  const m = MOVES[pick], c = CLIPS[m.id], t = tick - 4, yaw = angled ? 35 : 0, yr = yaw * Math.PI / 180;
+  const f = v3(-Math.sin(yr), 0, Math.cos(yr)), rt = v3(-f.z, 0, f.x);
+  const O = v3(0, 0, 0);
+  caster.place(O, yaw);
+  poseCaster(t < 0 ? clipAt(m.id, 0) : clipAt(m.id, t));
+  // the prop in hand: the gavel (grown for Gavel Grow), or the sword
+  hold.clear();
+  const p = t < 0 ? clipAt(m.id, 0) : clipAt(m.id, t);
+  hold.rotation.set(p.tool, 0, 0);
+  let prop = m.id === 'executioners_sword' ? sword : gavel, scale = 1;
+  if (m.id === 'gavel_grow') scale = 1 + 4 * smooth(t / c.ph.antic) * (1 - smooth((t - 13) / 5));
+  prop.scale.setScalar(scale);
+  if (m.id === 'gavel_grow') {
+    // the grown gavel swings flat at waist height: drawn back to the right (antic), across the front to the left (contact)
+    const sw = [[0, 20], [4, 95], [7, 118], [9, -10], [11, -75], [18, 20]];
+    let a = 20; const tt = clamp(t, 0, 18);
+    for (let i = 0; i < sw.length - 1; i++) if (tt >= sw[i][0] && tt <= sw[i + 1][0]) a = sw[i][1] + (sw[i + 1][1] - sw[i][1]) * smooth((tt - sw[i][0]) / (sw[i + 1][0] - sw[i][0]));
+    const ang = (yaw - a) * Math.PI / 180, d = v3(-Math.sin(ang), 0, Math.cos(ang));  // +a is the right side
+    const base = O.clone().add(v3(0, 1.0, 0)).add(d.clone().multiplyScalar(0.5));
+    fx.add(prop); prop.position.copy(base.add(d.clone().multiplyScalar(0.36 * scale)));
+    prop.quaternion.setFromUnitVectors(v3(0, 1, 0), d);
+  } else { prop.quaternion.identity(); prop.position.set(0, 0.36 * scale, 0); hold.add(prop); }
+  // targets
+  husks.forEach(h => h.g.visible = false); standDef.g.visible = false; if (jmDecoy) jmDecoy.root.visible = false;
+  const hitAge = t - c.ph.contact;
+  const knock = k => hitAge > 0 ? Math.min(0.6, hitAge * 0.12) * k : 0;
+  if (m.id === 'gavel_strike') {
+    const at = O.clone().add(f.clone().multiplyScalar(2.6 + knock(1)));
+    husks[0].place(at, yaw + 180); impact(at.clone().add(v3(0, 1.15, 0)).sub(f.clone().multiplyScalar(0.3)), f.clone().negate(), hitAge, false);
+  } else if (m.id === 'gavel_grow') {
+    [[-2.2, 3.0], [0.3, 3.6], [2.6, 2.8]].forEach(([s, a], i) => { const at = O.clone().add(f.clone().multiplyScalar(a)).add(rt.clone().multiplyScalar(s));
+      const d = at.clone().normalize(); husks[i].place(at.add(d.multiplyScalar(knock(1.4))), yaw + 180); });
+    sweep(O, yaw, t - (c.ph.contact - 2));
+  } else if (m.id === 'judgeman') {
+    const at = O.clone().add(f.clone().multiplyScalar(2.2));
+    if (hitAge >= 0) impact(at.clone().add(v3(0, 0.05, 0)), f, hitAge, true);
+    rising(at, hitAge);
+    if (hitAge >= 2) { jmDecoy.place(at.clone().add(v3(0, 0.15, 0)), yaw); const rt2 = (hitAge - 2) / 20; jmDecoy.pose(rt2 < 0.8 ? 'rise' : 'float', rt2 < 0.8 ? rt2 : rt2 - 0.8); }
+  } else {
+    const at = O.clone().add(f.clone().multiplyScalar(2.2));
+    if (hitAge < 2) husks[0].place(at, yaw + 180);
+    else if (hitAge < 12) { husks[0].place(at, yaw + 180); husks[0].g.rotation.x = 0; }
+    execute(at.clone().add(v3(0, 1.0, 0)), f, hitAge);
+  }
+  const target = v3(0, 1.1, 0).add(f.clone().multiplyScalar(1.4));
+  if (CAM) camAt(v3(...CAM.pos), v3(...CAM.look), CAM.fov || 45);
+  else if (m.id === 'judgeman') orbitCam(target.clone().add(v3(0, 0.6, 0)), 7.5, 2.2, yaw + 135 + orbit);
+  else orbitCam(target, m.id === 'gavel_grow' ? 9.5 : 6, m.id === 'gavel_grow' ? 3.5 : 1.6, yaw + 120 + orbit);
+}
+function frameCourt() {
+  ground.visible = false; if (!court) court = buildCourt(RAD); court.visible = true; scene.background = new T.Color(0xEDE8DC);
+  husks.forEach(h => h.g.visible = false); if (jmDecoy) jmDecoy.root.visible = false;
+  const cur = COURT[pick];
+  // stands: right of the axis is -X here
+  caster.place(v3(-STAND_SIDE, 0, -STAND_BACK), 0); poseCaster(clipAt('gavel_strike', 0)); hold.clear(); hold.add(gavel); gavel.quaternion.identity(); gavel.scale.setScalar(1); gavel.position.set(0, 0.36, 0); hold.rotation.set(1.5, 0, 0);
+  standDef.place(v3(STAND_SIDE, 0, -STAND_BACK), 0);
+  const seat = v3(0, SEAT_UP, BENCH + 1.4);
+  jmJudge.place(seat, 180);
+  if (cur.id === 'read') jmJudge.pose('read', (tick % 44) / 20);
+  else if (cur.id === 'verdict') jmJudge.pose('slam', Math.max(0, tick - 2) / 20);
+  else jmJudge.pose('seated', tick / 20);
+  if (cur.id === 'verdict' && tick >= 10) execute(v3(STAND_SIDE, 1.0, -STAND_BACK).add(v3(0, 0, 0)), v3(1, 0, 0), tick - 10 - 30);
+  if (CAM) camAt(v3(...CAM.pos), v3(...CAM.look), CAM.fov || 50);
+  else if (cur.id === 'read') orbitCam(v3(0, 2.2, 2), 11, 2.4, 200 + orbit);
+  else if (cur.id === 'verdict') camAt(v3(-2.5, 2.6, 2.2), v3(0, 4.2, BENCH), 42);
+  else camAt(v3(0, 1.9, -RAD + 2.5), v3(0, 2.6, BENCH), 62);
+}
+function frameTools() {
+  ground.visible = false; if (court) court.visible = false; scene.background = new T.Color(0x1c1822);
+  caster.g.visible = false; standDef.g.visible = false; husks.forEach(h => h.g.visible = false); if (jmDecoy) jmDecoy.root.visible = false; jmJudge.root.visible = false;
+  const all = IDS.concat(['judgeman_gavel', 'executioners_sword']);
+  toolMeshes.forEach(m => m.visible = false);
+  if (pick < 0) {
+    all.forEach((id, i) => { const m = toolMeshes[i]; m.visible = true; const col = i % 5, row = Math.floor(i / 5);
+      m.position.set((col - 2) * 1.5, 2.6 - row * 1.7, 0); m.rotation.set(0.15, tick * 0.05 + i * 0.4, 0);
+      m.scale.setScalar(m.userData.fit * 1.1); });
+    camAt(v3(0, 0.8, -5.6), v3(0, 0.8, 0), 52);
+  } else {
+    const m = toolMeshes[pick]; m.visible = true; m.position.set(0, 0, 0); m.rotation.set(0.2, tick * 0.05 + orbit * 0.02, 0);
+    m.scale.setScalar(m.userData.fit * 2.2);
+    camAt(v3(0, 0.3, -4.2), v3(0, 0, 0), 45);
+  }
+}
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now;
+  const L = list(), cur = L[Math.max(0, pick)];
+  if (playing) { tick += dt * 20; if (cur && tick > cur.len) tick = 0; }
+  if (spin) orbit += dt * 20;
+  clearFx();
+  caster.g.visible = true; if (jmJudge) jmJudge.root.visible = mode === 'court';
+  if (mode === 'moves') frameMoves(); else if (mode === 'court') frameCourt(); else frameTools();
+  ui('scrub').value = tick; const hd = document.getElementById('head'); if (hd && cur) hd.style.left = (100 * tick / cur.len) + '%';
+  if (mode !== 'tools' || playing) info();
+  R.render(scene, cam);
+}
+function resize() { const w = cv.clientWidth || 960, h = cv.clientHeight || 540; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+const ready = (async () => {
+  await Promise.all(IDS.concat(['judgeman_gavel', 'executioners_sword']).map(loadItem));
+  await loadJudgeman();
+  gavel = itemMesh('judgeman_gavel'); sword = itemMesh('executioners_sword');
+  jmDecoy = judgeman(); jmJudge = judgeman();
+  for (const id of IDS.concat(['judgeman_gavel', 'executioners_sword'])) {
+    const inner = itemMesh(id), box = new T.Box3().setFromObject(inner), sz = box.getSize(v3(0, 0, 0)), c = box.getCenter(v3(0, 0, 0));
+    inner.position.sub(c); const m = new T.Group(); m.add(inner); m.userData.fit = 1.25 / Math.max(sz.x, sz.y, sz.z);
+    scene.add(m); toolMeshes.push(m); m.visible = false; }
+  setMode('moves'); resize();
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
+  if (!window.__headless) { const loop = n => { frame(n); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+})();
+qsa(ui('modes'), 'button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+ui('play').onclick = () => { playing = toggle(ui('play'), !playing); };
+ui('spin').onclick = () => { spin = toggle(ui('spin'), !spin); };
+ui('angle').onclick = () => { angled = toggle(ui('angle'), !angled); };
+ui('scrub').addEventListener('input', e => { tick = +e.target.value; playing = toggle(ui('play'), false); });
+window.__jjk = {ready, frame: () => frame(last), set(v) { tick = v; playing = false; },
+  opt(o) { if (o.mode && o.mode !== mode) setMode(o.mode); if (o.pick !== undefined) setPick(o.pick); angled = !!o.angled; orbit = o.orbit || 0; CAM = o.cam || null; }};
+}
+</script>
+</body>
+</html>
