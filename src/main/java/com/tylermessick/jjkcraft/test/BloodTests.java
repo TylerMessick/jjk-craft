@@ -34,6 +34,8 @@ public final class BloodTests {
         float[] hp0 = new float[4];
         float self = p.getHealth();
         h.runAtTickTime(2, () -> {
+            // stand on the same floor the dummies landed on, so the palms are at chest height to them
+            p.setPos(p.getX(), line.get(0).getY(), p.getZ());
             for (int i = 0; i < 4; i++) hp0[i] = line.get(i).getHealth();
             Reject r = CastPipeline.press(p, "z", false, new Vec3(0, 0, 1), -1);
             h.assertTrue(r == Reject.NONE, "Piercing Blood should start charging, got " + r);
