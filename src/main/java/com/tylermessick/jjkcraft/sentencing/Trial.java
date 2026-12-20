@@ -157,6 +157,11 @@ public final class Trial implements SureHit {
     /** Judgeman reads the charge from the bench. */
     static void readCharge(Session s) {
         s.readBegun = true;
+        // the stands again: the expansion cinematic holds everyone where they stood until it ends
+        if (s.settleT > 0) {
+            place(s, s.domain.owner(), s.prosecutorStand());
+            if (s.defendant != null && s.defendant.isAlive()) place(s, s.defendant, s.defendantStand());
+        }
         Vec3 b = s.bench();
         s.domain.level().playSound(null, b.x, b.y, b.z, com.tylermessick.jjkcraft.vow.VowSounds.TRIAL_CHARGE.get(), SoundSource.PLAYERS, 1.4f, 1f);
         if (s.judge != null) s.judge.act(Judgeman.ACT_READ);

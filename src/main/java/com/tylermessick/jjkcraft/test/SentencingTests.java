@@ -79,7 +79,7 @@ public final class SentencingTests {
     }
 
     /** The trial run end to end on a stand-in domain: read, answers, verdict on the impact, Confiscation sealing the moves. */
-    @GameTest(template = "empty", timeoutTicks = 260)
+    @GameTest(template = "empty", timeoutTicks = 300)
     public static void trialConfiscates(GameTestHelper h) {
         ServerPlayer judge = CastTests.sorcerer(h, "deadly_sentencing", 4);
         ServerPlayer defendant = CastTests.sorcerer(h, "straw_doll", 2);
@@ -104,12 +104,12 @@ public final class SentencingTests {
             if (Trial.sessionFor(v) != null) v.sureHit().tick(v, v.params());
             t[0]++;
         });
-        h.runAtTickTime(80, () -> {
+        h.runAtTickTime(100, () -> {
             h.assertTrue(s.phase == Trial.ANSWER, "after the reading the court waits for answers, phase " + s.phase);
             answer(s, defendant, Court.SILENT);
             answer(s, judge, Court.RECORD);
         });
-        h.runAtTickTime(230, () -> {
+        h.runAtTickTime(250, () -> {
             h.assertTrue(s.phase == Trial.DONE, "the verdict has landed, phase " + s.phase);
             h.assertTrue(s.verdict == Verdict.CONFISCATION, "a villager kill: Confiscation, got " + s.verdict);
             SorcererData d = defendant.getData(ModAttachments.SORCERER);

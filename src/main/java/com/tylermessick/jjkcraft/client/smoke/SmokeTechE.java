@@ -254,7 +254,7 @@ final class SmokeTechE {
             clear();
             cmd("summon minecraft:husk " + at(7.2, 3, -7.5) + " " + huskNbt(150, "ds_t"));
         });
-        m.at(102, () -> SmokeTechB.stand(X0 + 5.0, Y0 + 1, Z0 - 5.5, X0 + 7.2, Y0 + 4.1, Z0 - 7.5));
+        m.at(102, () -> SmokeTechB.stand(X0 + 5.0, Y0 + 1, Z0 - 5.5, X0 + 7.2, Y0 + 3.5, Z0 - 7.5));
         m.press(110, "z", 2, "gavel_strike", 134);
         m.cam(112, BACK);
         m.when(117, 130, has("ds_impact"), "ds_05_gavel_strike_angled_slope");
@@ -272,7 +272,7 @@ final class SmokeTechE {
             log("SMOKE ds judgeman decoys standing: " + n);
             if (n == 0) log("SMOKE FAIL ds: no Judgeman stood after the call");
         });
-        m.at(194, stand(7.2, 0, 1.2, 2.2, 1.6, 0));
+        m.at(194, stand(8.0, 0, 3.2, 2.2, 1.8, -1.4));
         m.cam(195, BACK);
         m.shot(200, "ds_08_judgeman_standing_front");
         // the 20 block reads: straight on, and three quarters
@@ -384,6 +384,7 @@ final class SmokeTechE {
             if (st.verdict() != 2) log("SMOKE FAIL ds: a 24 point record presented should be a Death Penalty, got " + st.verdict());
             shot("ds_22_verdict_stamp");
         }, "the verdict never landed");
+        add(70, () -> log("SMOKE ds the stamp has faded"));
         // the court from the back wall toward the bench, and from a high corner
         add(2, () -> {
             if (!courtUp()) return;
@@ -449,6 +450,7 @@ final class SmokeTechE {
             clear();
             refill();
             cmd("time set 14000");
+            cmd("jjk debug burnout 0");
             mc.options.setCameraType(BACK);
         });
         v.at(4, stand(0, 0, 0, 6, 1.4, 0));
@@ -496,7 +498,7 @@ final class SmokeTechE {
         });
         // Inverted Spear of Heaven against a husk behind Infinity
         t.at(4, () -> husk(2.6, 0, 90, "ds_inf"));
-        t.at(6, stand(0, 0, 0, 2.6, 1.2, 0));
+        t.at(6, stand(0, 0, 0, 2.6, 1.2, 1.6));
         t.at(8, () -> hold("jjkcraft:inverted_spear_of_heaven"));
         t.at(10, () -> withTagged(mc, "ds_inf", l -> l.forEach(e -> InfinitySystem.enable(e, 1f, 0.55f, 0.3f, 3f, 100,
                 List.of("amplification", "sure_hit", "inverted_spear", "black_flash", "soul")))));
@@ -516,42 +518,39 @@ final class SmokeTechE {
         // Playful Cloud: the three-section staff, a blow scaled by the user's own strength
         t.at(40, () -> { clear(); husk(2.6, 0, 90, "ds_t"); });
         t.at(42, () -> hold("jjkcraft:playful_cloud"));
-        t.at(44, stand(0, 0, 0, 2.6, 1.2, 0));
-        t.cam(45, FRONT);
+        t.at(44, stand(0, 0, 0, 2.6, 1.2, 1.6));
         t.shot(50, "vt_10_playful_cloud_held");
-        t.cam(51, BACK);
         t.at(54, () -> attack(mc));
         t.shot(57, "vt_11_playful_cloud_blow");
         t.at(62, () -> healths(mc, "ds_t", "after the cloud"));
-        // Split Soul Katana: the soul cut
-        t.at(66, () -> hold("jjkcraft:split_soul_katana"));
-        t.at(72, () -> attack(mc));
-        t.when(73, 84, has("tool_soul_cut"), "vt_12_split_soul_katana_soul_cut");
-        t.at(86, () -> healths(mc, "ds_t", "after the katana"));
+        // Split Soul Katana: the soul cut (a fresh husk, the blade fully readied)
+        t.at(64, () -> { clear(); husk(2.6, 0, 90, "ds_t"); hold("jjkcraft:split_soul_katana"); });
+        t.at(88, () -> attack(mc));
+        t.when(89, 100, has("tool_soul_cut"), "vt_12_split_soul_katana_soul_cut");
+        t.at(102, () -> healths(mc, "ds_t", "after the katana"));
         // Kamutoke: lightning on the target under the crosshair
-        t.at(90, () -> { clear(); husk(8, 0, 90, "ds_t"); });
-        t.at(92, () -> hold("jjkcraft:kamutoke"));
-        t.at(94, stand(0, 0, 0, 8, 1.0, 0));
-        t.at(100, () -> mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND));
-        t.when(101, 114, has("tool_lightning"), "vt_13_kamutoke_lightning");
-        t.at(118, () -> healths(mc, "ds_t", "after kamutoke"));
+        t.at(106, () -> { clear(); husk(8, 0, 90, "ds_t"); });
+        t.at(108, () -> hold("jjkcraft:kamutoke"));
+        t.at(110, stand(0, 0, 0, 8, 1.0, 0));
+        t.at(116, () -> mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND));
+        t.when(117, 130, has("tool_lightning"), "vt_13_kamutoke_lightning");
+        t.at(134, () -> healths(mc, "ds_t", "after kamutoke"));
         // Prison Realm: opens on a boss-tier target within 4 blocks and seals it after a second
-        t.at(122, () -> { clear(); husk(2.8, 0, 90, "ds_t"); });
-        t.at(124, () -> hold("jjkcraft:prison_realm"));
-        t.at(126, stand(0, 0, 0, 2.8, 1.0, 0));
-        t.at(132, () -> mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND));
-        t.when(133, 144, has("tool_prison"), "vt_14_prison_realm_opens");
-        t.at(160, () -> withTagged(mc, "ds_t", l -> {
+        t.at(138, () -> { clear(); husk(2.8, 0, 90, "ds_t"); });
+        t.at(140, () -> hold("jjkcraft:prison_realm"));
+        t.at(142, stand(0, 0, 0, 2.8, 1.0, 0));
+        t.at(148, () -> mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND));
+        t.when(149, 160, has("tool_prison"), "vt_14_prison_realm_opens");
+        t.at(176, () -> withTagged(mc, "ds_t", l -> {
             boolean sealed = l.stream().anyMatch(ToolAbilities::sealed);
             log("SMOKE vt prison realm sealed the husk: " + sealed);
             if (!sealed) log("SMOKE FAIL vt: the Prison Realm did not seal the husk");
         }));
-        t.shot(162, "vt_15_prison_realm_sealed");
-        t.cam(164, FRONT);
-        t.shot(168, "vt_16_prison_realm_sealed_front");
-        t.cam(170, BACK);
-        t.at(174, SmokeTechE::clear);
-        t.commit(178);
+        t.shot(178, "vt_15_prison_realm_sealed");
+        t.at(180, stand(-2.2, 0, 2.6, 2.8, 1.0, 0));
+        t.shot(186, "vt_16_prison_realm_sealed_angle");
+        t.at(190, SmokeTechE::clear);
+        t.commit(196);
     }
 
     // ================================================================ The Cursed Forge
@@ -562,19 +561,21 @@ final class SmokeTechE {
         f.at(0, () -> {
             cmd("clear @s");
             cmd(String.format(Locale.ROOT, "setblock %d %d %d jjkcraft:cursed_forge", pos.getX(), pos.getY(), pos.getZ()));
-            cmd("give @s jjkcraft:cursed_core_g4 2");
-            cmd("give @s minecraft:iron_ingot 3");
-            cmd("give @s minecraft:leather 1");
-            cmd("give @s jjkcraft:cursed_core_g3 1");
             mc.options.setCameraType(BACK);
         });
         f.at(4, stand(-0.5, 0, 0.5, 2.5, 0.6, 0.5));
         f.cam(6, FRONT);
         f.shot(10, "vt_17_cursed_forge_block");
         f.cam(11, FP);
-        f.at(14, () -> cmd("item replace entity @s weapon.mainhand with air"));
+        f.at(14, () -> {
+            cmd("item replace entity @s weapon.mainhand with air");
+            cmd("give @s jjkcraft:cursed_core_g4 2");
+            cmd("give @s minecraft:iron_ingot 3");
+            cmd("give @s minecraft:leather 1");
+            cmd("give @s jjkcraft:cursed_core_g3 1");
+        });
         boolean[] forged = {false};
-        f.at(18, () -> {
+        f.at(20, () -> {
             onScreen("ForgeScreen",
                     8, (Runnable) () -> { log("SMOKE vt forge screen open"); shot("vt_18_forge_screen_slaughter_demon"); },
                     2, (Runnable) () -> forgeButton(mc, 2),
@@ -589,7 +590,7 @@ final class SmokeTechE {
                     2, (Runnable) SmokeTechE::closeScreen);
             mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos).add(-0.5, 0, 0), Direction.WEST, pos, false));
         });
-        f.at(24, () -> { if (!forged[0]) log("SMOKE FAIL vt: the Cursed Forge did not open or did not forge the Slaughter Demon"); });
+        f.at(26, () -> { if (!forged[0]) log("SMOKE FAIL vt: the Cursed Forge did not open or did not forge the Slaughter Demon"); });
         f.at(58, () -> cmd(String.format(Locale.ROOT, "setblock %d %d %d minecraft:air", pos.getX(), pos.getY(), pos.getZ())));
         f.commit(62);
     }
