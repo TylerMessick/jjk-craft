@@ -66,20 +66,20 @@ public final class BossTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "bosses")
     public static void phaseChangeAtThresholdRootmaw(GameTestHelper h) { phases(h, "rootmaw", 600); }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "bosses")
     public static void phaseChangeAtThresholdTidewyrm(GameTestHelper h) { phases(h, "tidewyrm", 700); }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "bosses")
     public static void phaseChangeAtThresholdCindercrown(GameTestHelper h) { phases(h, "cindercrown", 650); }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "bosses")
     public static void phaseChangeAtThresholdPatchwork(GameTestHelper h) { phases(h, "patchwork", 600); }
 
     /** HP +60% per extra player within 48 blocks, keeping the fraction; players further off do not count. */
-    @GameTest(template = "empty", timeoutTicks = 120)
+    @GameTest(template = "empty", timeoutTicks = 120, batch = "bosses")
     public static void scalesWithPlayers(GameTestHelper h) {
         DisasterBoss b = spawn(h, "tidewyrm");
         List<FakePlayer> ps = new ArrayList<>();
@@ -113,7 +113,7 @@ public final class BossTests {
     }
 
     /** Rootmaw's bark: plain hits do 35% until a soul hit cracks a plate; Patchwork halves non-soul hits. */
-    @GameTest(template = "empty", timeoutTicks = 120)
+    @GameTest(template = "empty", timeoutTicks = 120, batch = "bosses")
     public static void barkAndSoulResistance(GameTestHelper h) {
         Rootmaw r = (Rootmaw) spawn(h, "rootmaw");
         Patchwork pw = (Patchwork) spawn(h, "patchwork");
@@ -137,7 +137,7 @@ public final class BossTests {
     }
 
     /** Cindercrown drops a Reroll Token set to Disaster Flames (and the finger the ledger holds for it). */
-    @GameTest(template = "empty", timeoutTicks = 160)
+    @GameTest(template = "empty", timeoutTicks = 160, batch = "bosses")
     public static void dropsRerollToken(GameTestHelper h) {
         DisasterBoss b = spawn(h, "cindercrown");
         h.runAfterDelay(4, b::kill);
