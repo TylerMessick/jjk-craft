@@ -31,7 +31,7 @@ import java.util.Set;
  * SavedData "jjkcraft_tool_ledger"). Their canon sources (tool/*.json "source") are M6/M7 bosses, events and vaults;
  * until those exist, each drops from the Special-grade wanderer curse that stands in for its source:
  * <pre>
- * split_soul_katana            boss:rootmaw (M6)              grave_bloom (a flowering curse, as the Rootmaw is)
+ * split_soul_katana            boss:rootmaw (M6, dropped by the Rootmaw itself)
  * inverted_spear, chain        vault:veiled_star_temple (M6)  veil_keeper (one each, the spear first)
  * kamutoke, prison_realm       event:shibuya (M7)             shibuya_conductor (one each, Kamutoke first)
  * playful_cloud                event:culling_game (M7)        wanderer_of_ruin
@@ -45,7 +45,7 @@ public final class ToolSources {
     private ToolSources() {}
 
     public static final Map<String, List<String>> INTERIM = Map.of(
-            "grave_bloom", List.of("split_soul_katana"),
+            "rootmaw", List.of("split_soul_katana"),
             "veil_keeper", List.of("inverted_spear_of_heaven", "chain_of_a_thousand_miles"),
             "shibuya_conductor", List.of("kamutoke", "prison_realm"),
             "wanderer_of_ruin", List.of("playful_cloud"),

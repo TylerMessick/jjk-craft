@@ -1,0 +1,22 @@
+{
+  "id": "horizon_of_the_captivating_skandha",
+  "technique": "boss",
+  "type": "closed",
+  "ce": 400,
+  "base_refinement": 9,
+  "barrier_hp": {
+    "inside": 320,
+    "outside": 110
+  },
+  "interior": "jjkcraft:beach",
+  "sure_hit": {
+    "executor": "skandha_bite",
+    "interval_t": 20,
+    "params": {
+      "damage": 4
+    }
+  },
+  "rules": [],
+  "cinematic": "jjkcraft:domain_horizon_of_the_captivating_skandha",
+  "hand_sign": "none"
+}

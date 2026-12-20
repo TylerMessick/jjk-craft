@@ -1,0 +1,58 @@
+{
+  "id": "patchwork",
+  "grade": 5,
+  "hp": 600,
+  "armor": 6,
+  "speed": 0.28,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 1000,
+    "ne_max": 1000,
+    "weight": 0,
+    "light_max": 0,
+    "biomes": "none"
+  },
+  "ai": "disaster_boss",
+  "attacks": [
+    {
+      "id": "stitch_lash",
+      "damage": 11,
+      "reach": 7.5,
+      "cooldown_t": 34,
+      "anim": "attack_lash"
+    },
+    {
+      "id": "soul_touch",
+      "damage": 10,
+      "reach": 3.4,
+      "cooldown_t": 80,
+      "anim": "attack_touch"
+    },
+    {
+      "id": "transfigured_horde",
+      "damage": 0,
+      "reach": 30,
+      "cooldown_t": 260,
+      "anim": "attack_horde"
+    },
+    {
+      "id": "spike_shell",
+      "damage": 14,
+      "reach": 5,
+      "cooldown_t": 140,
+      "anim": "attack_spikes"
+    },
+    {
+      "id": "instant_spirit_body",
+      "damage": 0,
+      "reach": 30,
+      "cooldown_t": 2400,
+      "anim": "attack_spirit"
+    }
+  ],
+  "drops": [],
+  "model": "jjkcraft:patchwork"
+}

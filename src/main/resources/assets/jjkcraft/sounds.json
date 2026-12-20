@@ -2842,5 +2842,227 @@
   },
   "voice.domain_deadly_sentencing": {
     "sounds": []
+  },
+  "rootmaw.roar": {
+    "subtitle": "subtitles.jjkcraft.rootmaw.roar",
+    "sounds": [
+      "jjkcraft:rootmaw/roar"
+    ]
+  },
+  "rootmaw.swing": {
+    "subtitle": "subtitles.jjkcraft.rootmaw.swing",
+    "sounds": [
+      "jjkcraft:rootmaw/swing"
+    ]
+  },
+  "rootmaw.slam": {
+    "subtitle": "subtitles.jjkcraft.rootmaw.slam",
+    "sounds": [
+      "jjkcraft:rootmaw/slam"
+    ]
+  },
+  "rootmaw.phase": {
+    "subtitle": "subtitles.jjkcraft.rootmaw.phase",
+    "sounds": [
+      "jjkcraft:rootmaw/phase"
+    ]
+  },
+  "rootmaw.death": {
+    "subtitle": "subtitles.jjkcraft.rootmaw.death",
+    "sounds": [
+      "jjkcraft:rootmaw/death"
+    ]
+  },
+  "rootmaw.telegraph": {
+    "subtitle": "subtitles.jjkcraft.rootmaw.telegraph",
+    "sounds": [
+      "jjkcraft:rootmaw/telegraph"
+    ]
+  },
+  "tidewyrm.roar": {
+    "subtitle": "subtitles.jjkcraft.tidewyrm.roar",
+    "sounds": [
+      "jjkcraft:tidewyrm/roar"
+    ]
+  },
+  "tidewyrm.swing": {
+    "subtitle": "subtitles.jjkcraft.tidewyrm.swing",
+    "sounds": [
+      "jjkcraft:tidewyrm/swing"
+    ]
+  },
+  "tidewyrm.slam": {
+    "subtitle": "subtitles.jjkcraft.tidewyrm.slam",
+    "sounds": [
+      "jjkcraft:tidewyrm/slam"
+    ]
+  },
+  "tidewyrm.phase": {
+    "subtitle": "subtitles.jjkcraft.tidewyrm.phase",
+    "sounds": [
+      "jjkcraft:tidewyrm/phase"
+    ]
+  },
+  "tidewyrm.death": {
+    "subtitle": "subtitles.jjkcraft.tidewyrm.death",
+    "sounds": [
+      "jjkcraft:tidewyrm/death"
+    ]
+  },
+  "tidewyrm.telegraph": {
+    "subtitle": "subtitles.jjkcraft.tidewyrm.telegraph",
+    "sounds": [
+      "jjkcraft:tidewyrm/telegraph"
+    ]
+  },
+  "cindercrown.roar": {
+    "subtitle": "subtitles.jjkcraft.cindercrown.roar",
+    "sounds": [
+      "jjkcraft:cindercrown/roar"
+    ]
+  },
+  "cindercrown.swing": {
+    "subtitle": "subtitles.jjkcraft.cindercrown.swing",
+    "sounds": [
+      "jjkcraft:cindercrown/swing"
+    ]
+  },
+  "cindercrown.slam": {
+    "subtitle": "subtitles.jjkcraft.cindercrown.slam",
+    "sounds": [
+      "jjkcraft:cindercrown/slam"
+    ]
+  },
+  "cindercrown.phase": {
+    "subtitle": "subtitles.jjkcraft.cindercrown.phase",
+    "sounds": [
+      "jjkcraft:cindercrown/phase"
+    ]
+  },
+  "cindercrown.death": {
+    "subtitle": "subtitles.jjkcraft.cindercrown.death",
+    "sounds": [
+      "jjkcraft:cindercrown/death"
+    ]
+  },
+  "cindercrown.telegraph": {
+    "subtitle": "subtitles.jjkcraft.cindercrown.telegraph",
+    "sounds": [
+      "jjkcraft:cindercrown/telegraph"
+    ]
+  },
+  "patchwork.roar": {
+    "subtitle": "subtitles.jjkcraft.patchwork.roar",
+    "sounds": [
+      "jjkcraft:patchwork/roar"
+    ]
+  },
+  "patchwork.swing": {
+    "subtitle": "subtitles.jjkcraft.patchwork.swing",
+    "sounds": [
+      "jjkcraft:patchwork/swing"
+    ]
+  },
+  "patchwork.slam": {
+    "subtitle": "subtitles.jjkcraft.patchwork.slam",
+    "sounds": [
+      "jjkcraft:patchwork/slam"
+    ]
+  },
+  "patchwork.phase": {
+    "subtitle": "subtitles.jjkcraft.patchwork.phase",
+    "sounds": [
+      "jjkcraft:patchwork/phase"
+    ]
+  },
+  "patchwork.death": {
+    "subtitle": "subtitles.jjkcraft.patchwork.death",
+    "sounds": [
+      "jjkcraft:patchwork/death"
+    ]
+  },
+  "patchwork.telegraph": {
+    "subtitle": "subtitles.jjkcraft.patchwork.telegraph",
+    "sounds": [
+      "jjkcraft:patchwork/telegraph"
+    ]
+  },
+  "rootmaw.root_burst": {
+    "subtitle": "subtitles.jjkcraft.rootmaw.root_burst",
+    "sounds": [
+      "jjkcraft:rootmaw/root_burst"
+    ]
+  },
+  "rootmaw.bark_crack": {
+    "subtitle": "subtitles.jjkcraft.rootmaw.bark_crack",
+    "sounds": [
+      "jjkcraft:rootmaw/bark_crack"
+    ]
+  },
+  "rootmaw.bark_block": {
+    "subtitle": "subtitles.jjkcraft.rootmaw.bark_block",
+    "sounds": [
+      "jjkcraft:rootmaw/bark_block"
+    ]
+  },
+  "rootmaw.bloom": {
+    "subtitle": "subtitles.jjkcraft.rootmaw.bloom",
+    "sounds": [
+      "jjkcraft:rootmaw/bloom"
+    ]
+  },
+  "tidewyrm.wave": {
+    "subtitle": "subtitles.jjkcraft.tidewyrm.wave",
+    "sounds": [
+      "jjkcraft:tidewyrm/wave"
+    ]
+  },
+  "tidewyrm.swarm": {
+    "subtitle": "subtitles.jjkcraft.tidewyrm.swarm",
+    "sounds": [
+      "jjkcraft:tidewyrm/swarm"
+    ]
+  },
+  "tidewyrm.bite": {
+    "subtitle": "subtitles.jjkcraft.tidewyrm.bite",
+    "sounds": [
+      "jjkcraft:tidewyrm/bite"
+    ]
+  },
+  "tidewyrm.whirl": {
+    "subtitle": "subtitles.jjkcraft.tidewyrm.whirl",
+    "sounds": [
+      "jjkcraft:tidewyrm/whirl"
+    ]
+  },
+  "cindercrown.palm": {
+    "subtitle": "subtitles.jjkcraft.cindercrown.palm",
+    "sounds": [
+      "jjkcraft:cindercrown/palm"
+    ]
+  },
+  "cindercrown.crown_flare": {
+    "subtitle": "subtitles.jjkcraft.cindercrown.crown_flare",
+    "sounds": [
+      "jjkcraft:cindercrown/crown_flare"
+    ]
+  },
+  "patchwork.stitch": {
+    "subtitle": "subtitles.jjkcraft.patchwork.stitch",
+    "sounds": [
+      "jjkcraft:patchwork/stitch"
+    ]
+  },
+  "patchwork.spike": {
+    "subtitle": "subtitles.jjkcraft.patchwork.spike",
+    "sounds": [
+      "jjkcraft:patchwork/spike"
+    ]
+  },
+  "patchwork.horde": {
+    "subtitle": "subtitles.jjkcraft.patchwork.horde",
+    "sounds": [
+      "jjkcraft:patchwork/horde"
+    ]
   }
 }

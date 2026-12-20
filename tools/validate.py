@@ -126,7 +126,7 @@ techs = content['technique']
 for mid, (p, m) in content['move'].items():
     if m.get('technique') not in techs and m.get('technique') != 'any': err(p, f'technique {m.get("technique")!r} does not exist')
 for did, (p, dd) in content['domain'].items():
-    if dd.get('technique') not in techs: err(p, f'technique {dd.get("technique")!r} does not exist')
+    if dd.get('technique') not in techs and dd.get('technique') != 'boss': err(p, f'technique {dd.get("technique")!r} does not exist')  # 'boss': a boss-only domain (M6 Tidewyrm)
 for tid, (p, t) in techs.items():
     dom = t.get('domain')
     if dom and f'domain.jjkcraft.{dom}' not in lang: err(LANG, f'missing lang key domain.jjkcraft.{dom}')

@@ -59,6 +59,11 @@ public final class CurseEntities {
         curse("shibuya_conductor", 1.2f, 3.2f);
         curse("veil_keeper", 1.6f, 3.4f);
         curse("wanderer_of_ruin", 1.6f, 3.0f);
+        // M6 disaster-curse bosses
+        curse("rootmaw", 2.2f, 5.4f, com.tylermessick.jjkcraft.boss.Rootmaw::new);
+        curse("tidewyrm", 2.6f, 4.4f, com.tylermessick.jjkcraft.boss.Tidewyrm::new);
+        curse("cindercrown", 1.2f, 4.0f, com.tylermessick.jjkcraft.boss.Cindercrown::new);
+        curse("patchwork", 1.0f, 3.0f, com.tylermessick.jjkcraft.boss.Patchwork::new);
     }
 
     private static void curse(String id, float w, float h) {

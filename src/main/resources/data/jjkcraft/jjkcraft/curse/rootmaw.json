@@ -1,0 +1,58 @@
+{
+  "id": "rootmaw",
+  "grade": 5,
+  "hp": 600,
+  "armor": 14,
+  "speed": 0.24,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 1000,
+    "ne_max": 1000,
+    "weight": 0,
+    "light_max": 0,
+    "biomes": "none"
+  },
+  "ai": "disaster_boss",
+  "attacks": [
+    {
+      "id": "branch_sweep",
+      "damage": 12,
+      "reach": 4.8,
+      "cooldown_t": 30,
+      "anim": "attack_sweep"
+    },
+    {
+      "id": "root_eruption",
+      "damage": 14,
+      "reach": 20,
+      "cooldown_t": 90,
+      "anim": "attack_roots"
+    },
+    {
+      "id": "seed_volley",
+      "damage": 6,
+      "reach": 20,
+      "cooldown_t": 120,
+      "anim": "attack_seeds"
+    },
+    {
+      "id": "flower_field",
+      "damage": 1,
+      "reach": 16,
+      "cooldown_t": 300,
+      "anim": "attack_bloom"
+    },
+    {
+      "id": "root_cage",
+      "damage": 20,
+      "reach": 14,
+      "cooldown_t": 200,
+      "anim": "attack_cage"
+    }
+  ],
+  "drops": [],
+  "model": "jjkcraft:rootmaw"
+}

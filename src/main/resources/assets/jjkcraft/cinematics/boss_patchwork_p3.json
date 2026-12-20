@@ -1,0 +1,138 @@
+{
+  "id": "boss_patchwork_p3",
+  "length": 2.6,
+  "short": [
+    0.0,
+    2.6
+  ],
+  "marks": {
+    "impact": 1.5,
+    "release": 2.6
+  },
+  "camera": [
+    {
+      "t": 0.0,
+      "anchor": "caster",
+      "pos": [
+        -2.03,
+        0.4,
+        3.625
+      ],
+      "look": [
+        0,
+        2.32,
+        0
+      ],
+      "fov": 44,
+      "ease": "snap",
+      "clear": true
+    },
+    {
+      "t": 1.0,
+      "anchor": "caster",
+      "pos": [
+        -1.015,
+        0.35,
+        2.755
+      ],
+      "look": [
+        0,
+        2.465,
+        0
+      ],
+      "fov": 38,
+      "ease": "in_out",
+      "clear": true
+    },
+    {
+      "t": 1.6,
+      "anchor": "caster",
+      "pos": [
+        0.0,
+        1.16,
+        5.4375
+      ],
+      "look": [
+        0,
+        1.595,
+        0
+      ],
+      "fov": 58,
+      "ease": "snap",
+      "clear": true
+    },
+    {
+      "t": 2.6,
+      "anchor": "caster",
+      "pos": [
+        0.87,
+        1.45,
+        6.1625
+      ],
+      "look": [
+        0,
+        1.45,
+        0
+      ],
+      "fov": 62,
+      "ease": "linear",
+      "clear": true
+    }
+  ],
+  "post": [
+    {
+      "t": 0.0,
+      "letterbox": 0.12,
+      "saturation": 0.4,
+      "keep_hues": [
+        "#3FD6E0",
+        "#8A6A5A",
+        "#C9B7A6"
+      ],
+      "vignette": 0.5
+    },
+    {
+      "t": 1.4,
+      "chromatic": 0.2
+    },
+    {
+      "t": 1.5,
+      "chromatic": 0.55,
+      "radial_blur": 0.3,
+      "saturation": 0.3
+    },
+    {
+      "t": 1.75,
+      "chromatic": 0.12,
+      "radial_blur": 0.05
+    },
+    {
+      "t": 2.4,
+      "letterbox": 0,
+      "saturation": 1,
+      "keep_hues": [],
+      "chromatic": 0,
+      "radial_blur": 0,
+      "vignette": 0
+    }
+  ],
+  "vfx": [],
+  "sound": [
+    {
+      "t": 0.0,
+      "event": "jjkcraft:patchwork.phase"
+    }
+  ],
+  "shake": [
+    {
+      "t": 0.9,
+      "trauma": 0.2,
+      "decay": 2.0
+    },
+    {
+      "t": 1.5,
+      "trauma": 0.6,
+      "decay": 1.5
+    }
+  ]
+}
