@@ -222,9 +222,9 @@ final class SmokeTechE {
         m.at(98, () -> {
             refill();
             clear();
-            cmd("summon minecraft:husk " + at(7.5, 3, -8.5) + " " + huskNbt(150, "ds_t"));
+            cmd("summon minecraft:husk " + at(7.5, 4, -8.5) + " " + huskNbt(150, "ds_t"));
         });
-        m.at(102, () -> SmokeTechB.stand(X0 + 6.6, Y0 + 2, Z0 - 6.6, X0 + 7.5, Y0 + 4.2, Z0 - 8.5));
+        m.at(102, () -> SmokeTechB.stand(X0 + 6.6, Y0 + 2, Z0 - 6.6, X0 + 7.5, Y0 + 5.2, Z0 - 8.5));
         m.press(110, "z", 2, "gavel_strike", 134);
         m.cam(112, BACK);
         m.when(117, 130, has("ds_impact"), "ds_05_gavel_strike_angled_slope");
@@ -318,7 +318,7 @@ final class SmokeTechE {
         }, "the prosecutor's answer screen never opened");
         add(6, () -> { TrialClient.answer(0); log("SMOKE ds prosecutor presents the record"); });
         // VERDICT: the gavel, the verdict cinematic, the stamp
-        until(() -> CinematicDirector.active() && CinematicDirector.data().id().startsWith("ds_verdict"), 120,
+        until(() -> CinematicDirector.active() && CinematicDirector.data().id().contains("ds_verdict"), 120,
                 () -> log("SMOKE ds verdict cinematic " + CinematicDirector.data().id()), "the verdict cinematic never played");
         SmokeTenShadows.TL v = new SmokeTenShadows.TL();
         v.when(0, 20, () -> SmokeDomainContent.cineAt(0.3f), "ds_19_verdict_bench_gavel_up");
