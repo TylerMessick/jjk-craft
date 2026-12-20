@@ -1,0 +1,34 @@
+{
+  "id": "flame_breath",
+  "technique": "disaster_flames",
+  "slot": "c",
+  "unlock": {
+    "grade": 1,
+    "fingers": 0
+  },
+  "input": "hold",
+  "ce_per_s": 15,
+  "cooldown_t": 0,
+  "executor": "breath_cone",
+  "params": {
+    "dps": 4,
+    "range": 6,
+    "cone_deg": 26,
+    "burn_t": 60,
+    "interval_t": 5,
+    "ignores_fire_res": true
+  },
+  "tags": [
+    "ignores_fire_res"
+  ],
+  "anim": {
+    "cast": "jjkcraft:flame_breath"
+  },
+  "vfx": "flame_breath",
+  "sounds": {
+    "cast": "jjkcraft:flame_breath.cast",
+    "travel": "jjkcraft:flame_breath.travel",
+    "impact": "jjkcraft:flame_breath.impact",
+    "voice": "jjkcraft:voice.flame_breath"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "polymorphic_soul_isomer",
+  "technique": "idle_transfiguration",
+  "slot": "c",
+  "unlock": {
+    "grade": 1,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 70,
+  "cooldown_t": 300,
+  "executor": "minion_launch",
+  "params": {
+    "damage": 8,
+    "range": 24,
+    "speed": 0.95,
+    "turn": 0.2,
+    "stagger_t": 4
+  },
+  "tags": [
+    "soul"
+  ],
+  "anim": {
+    "cast": "jjkcraft:isomer_launch"
+  },
+  "vfx": "polymorphic_soul_isomer",
+  "sounds": {
+    "cast": "jjkcraft:polymorphic_soul_isomer.cast",
+    "travel": "jjkcraft:polymorphic_soul_isomer.travel",
+    "impact": "jjkcraft:polymorphic_soul_isomer.impact",
+    "voice": "jjkcraft:voice.polymorphic_soul_isomer"
+  }
+}

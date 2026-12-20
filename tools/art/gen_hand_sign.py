@@ -232,7 +232,18 @@ SIGNS['gavel'] = dict(frames=13, target=pose(
     hp((3.0, 5.0, 0.4), (-1, 0, 0), (0, 0.5, -1), FIST,
        {'dir': (0.85, 0.05, -0.65), 'nail': (0, 0.6, 1), 'curl': 28})))
 
-ORDER = ['dog', 'bird', 'toad', 'cross_fingers', 'palms_thumb', 'enmaten', 'clap', 'seal_mouth', 'blood_palms', 'prayer', 'gavel']
+# Coffin of the Iron Mountain (M5, m5-c): palms pressed, the other fingers folded down over the backs of the hands, the
+# two index fingers straight up and pressed into one peak (the mountain), thumbs crossed in front of it.
+SIGNS['ember_seal'] = dict(frames=12, target=pose(
+    hp((-0.82, 1.5, 0.4), (1, 0, 0), (0, 0.97, -0.25),
+       {'index': (2, 2, 1), 'middle': (62, 74, 2), 'ring': (64, 76, 3), 'pinky': (66, 76, 4)},
+       {'dir': (0.1, 0.55, 0.85), 'nail': (-0.8, 0.2, 0.5), 'curl': 18}),
+    hp((0.82, 1.5, 0.4), (-1, 0, 0), (0, 0.97, -0.25),
+       {'index': (2, 2, 1), 'middle': (62, 74, 2), 'ring': (64, 76, 3), 'pinky': (66, 76, 4)},
+       {'dir': (0.35, 0.5, 0.8), 'nail': (-0.8, 0.2, 0.5), 'curl': 18})))
+
+ORDER = ['dog', 'bird', 'toad', 'cross_fingers', 'palms_thumb', 'enmaten', 'clap', 'seal_mouth', 'blood_palms', 'prayer', 'gavel',
+         'ember_seal']
 
 # ------------------------------------------------------------------ pose -> bone euler (BB space, radians) and position
 def bone_values(P, near=None):

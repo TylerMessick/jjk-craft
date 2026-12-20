@@ -359,3 +359,6 @@ CLIPS = {
 # M5-b clips (Cursed Speech, Ratio, Boogie Woogie, Cursed Spirit Manipulation) live in clips_m5b.py
 from clips_m5b import CLIPS_M5B
 CLIPS.update(CLIPS_M5B)
+# M5 (m5-c): Blood Manipulation, Disaster Flames, Idle Transfiguration (tools/anim/clips_m5c.py)
+from clips_m5c import CLIPS_M5C  # noqa: E402
+CLIPS.update(CLIPS_M5C)

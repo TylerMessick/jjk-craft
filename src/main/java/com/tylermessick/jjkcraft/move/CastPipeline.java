@@ -82,6 +82,12 @@ public final class CastPipeline {
      */
     public static java.util.function.BiPredicate<ServerPlayer, MoveDef> FREE = (pl, mv) -> false;
     public static java.util.function.Predicate<ServerPlayer> STUNNED = pl -> false;
+    /** GameTests: fake players (never in the player list) whose casts the server tick still runs. */
+    public static final Map<UUID, ServerPlayer> TEST_PLAYERS = new java.util.concurrent.ConcurrentHashMap<>();
+    /** HP a move's hp_cost still takes from the caster's health after any reserve paid its share (Blood Packs). */
+    public static java.util.function.BiFunction<ServerPlayer, Float, Float> HP_COST = (pl, hp) -> hp;
+    /** HP worth of reserve the caster can spend on hp_cost (Blood Packs; 0 by default). */
+    public static java.util.function.ToDoubleFunction<ServerPlayer> HP_RESERVE = pl -> 0;
 
     static final class Cast {
         final String slot;
@@ -144,7 +150,7 @@ public final class CastPipeline {
         Reject r = validate(p, d, m);
         if (r == Reject.NONE && !m.isToggle() && st.cast != null) r = Reject.BUSY;
         if (r != Reject.NONE) return reject(p, slot, m.id(), r);
-        MoveExecutor exec = Executors.create(m.executor());
+        MoveExecutor exec = Executors.create(m.executor(), m.id());
         if (exec == null) {
             JjkCraft.LOG.error("move {} names unknown executor '{}'", m.id(), m.executor());
             return reject(p, slot, m.id(), Reject.UNKNOWN);
@@ -181,7 +187,10 @@ public final class CastPipeline {
         float cost = free ? 0f : Moves.cost(d, m);
         d.ce = Math.max(0f, d.ce - cost);
         ctx.spent = cost;
-        if (m.cost().hpCost() > 0 && !free) p.setHealth(Math.max(1f, p.getHealth() - m.cost().hpCost()));
+        if (m.cost().hpCost() > 0 && !free) {
+            float hp = HP_COST.apply(p, m.cost().hpCost()); // a Blood Pack reserve pays first (Blood Manipulation)
+            if (hp > 0) p.setHealth(Math.max(1f, p.getHealth() - hp));
+        }
         if (m.cooldownT() > 0 && !free) d.cooldowns.put(key, now + m.cooldownT());
         Cast c = new Cast(slot, m, exec, ctx);
         st.cast = c;
@@ -214,7 +223,7 @@ public final class CastPipeline {
         if (ready != null && ready > now && !free) return Reject.COOLDOWN;
         float need = free ? 0f : m.isToggle() ? Moves.drainPerTick(m) : Moves.cost(d, m);
         if (d.ce < need || (m.isToggle() && d.ce <= 0)) return Reject.LOW_CE;
-        if (m.cost().hpCost() > 0 && p.getHealth() <= m.cost().hpCost()) return Reject.LOW_HP;
+        if (m.cost().hpCost() > 0 && p.getHealth() + HP_RESERVE.applyAsDouble(p) <= m.cost().hpCost()) return Reject.LOW_HP;
         if (d.simpleDomainOn || d.amplificationOn) return Reject.STATE;
         return Reject.NONE;
     }
@@ -242,6 +251,8 @@ public final class CastPipeline {
             if (MISSING_CINEMATICS.add(cine)) JjkCraft.LOG.warn("move {}: cinematic {} is not authored yet; casting without it", c.move.id(), cine);
             cine = null;
         }
+        // a charge move whose cinematic plays only on a full charge (Piercing Blood): an early release fires without it
+        if (cine != null && c.move.chargeT() > 0 && ctx.params().b("cinematic_full_charge", false) && ctx.chargeTicks() < c.move.chargeT()) cine = null;
         if (cine != null) {
             c.waitingImpact = true;
             List<Entity> targets = new ArrayList<>();
@@ -267,6 +278,7 @@ public final class CastPipeline {
         MinecraftServer server = e.getServer();
         for (Map.Entry<UUID, State> en : new ArrayList<>(STATES.entrySet())) {
             ServerPlayer p = server.getPlayerList().getPlayer(en.getKey());
+            if (p == null) p = TEST_PLAYERS.get(en.getKey());
             if (p == null) {
                 STATES.remove(en.getKey());
                 continue;

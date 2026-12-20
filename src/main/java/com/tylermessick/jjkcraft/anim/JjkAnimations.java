@@ -58,6 +58,21 @@ public final class JjkAnimations {
         add(new Clip("hairpin_snap", Kind.UPPER, 9, 4, 0.06F, 0));
         add(new Clip("resonance_strike", Kind.FULL, 14, 7, 0.06F, 10));
         add(new Clip("hammer_slam", Kind.FULL, 14, 7, 0.05F, 10));
+        // M5 (m5-c): Blood Manipulation, Disaster Flames, Idle Transfiguration
+        add(new Clip("piercing_blood_charge", Kind.UPPER_LOOP, 24, 0, 0.08F, 0));
+        add(new Clip("piercing_blood_fire", Kind.UPPER, 12, 2, 0.04F, 0));
+        add(new Clip("slicing_exorcism", Kind.UPPER, 12, 4, 0.06F, 0));
+        add(new Clip("flowing_red_scale", Kind.UPPER, 16, 7, 0.08F, 0));
+        add(new Clip("supernova", Kind.FULL, 34, 8, 0.08F, 12));
+        add(new Clip("ember_insects", Kind.UPPER, 12, 4, 0.06F, 0));
+        add(new Clip("volcano", Kind.FULL, 18, 7, 0.06F, 10));
+        add(new Clip("flame_breath", Kind.UPPER_LOOP, 20, 0, 0.08F, 0));
+        add(new Clip("maximum_meteor", Kind.FULL, 40, 10, 0.1F, 30));
+        add(new Clip("soul_touch", Kind.FULL, 14, 6, 0.05F, 8));
+        add(new Clip("transfigure", Kind.UPPER, 14, 5, 0.06F, 0));
+        add(new Clip("isomer_launch", Kind.UPPER, 14, 5, 0.06F, 0));
+        add(new Clip("body_repel", Kind.UPPER, 12, 5, 0.06F, 0));
+        add(new Clip("spirit_body", Kind.FULL, 30, 8, 0.1F, 24));
         // M3 counters (any technique)
         add(new Clip("simple_domain_stance", Kind.UPPER_LOOP, 40, 0, 0.12F, 0));
         add(new Clip("amplification_stance", Kind.UPPER_LOOP, 40, 0, 0.12F, 0));

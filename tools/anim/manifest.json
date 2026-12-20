@@ -355,5 +355,143 @@
       "recovery_end": 44
     },
     "loop": false
+  },
+  "piercing_blood_charge": {
+    "length_ticks": 24,
+    "layer": "upper",
+    "phases": {
+      "loop": 24
+    },
+    "loop": true
+  },
+  "piercing_blood_fire": {
+    "length_ticks": 12,
+    "layer": "upper",
+    "phases": {
+      "antic": 1,
+      "contact": 2,
+      "recovery_end": 12
+    },
+    "loop": false
+  },
+  "slicing_exorcism": {
+    "length_ticks": 12,
+    "layer": "upper",
+    "phases": {
+      "antic": 3,
+      "contact": 4,
+      "recovery_end": 12
+    },
+    "loop": false
+  },
+  "flowing_red_scale": {
+    "length_ticks": 16,
+    "layer": "upper",
+    "phases": {
+      "antic": 5,
+      "contact": 7,
+      "recovery_end": 16
+    },
+    "loop": false
+  },
+  "supernova": {
+    "length_ticks": 34,
+    "layer": "full",
+    "phases": {
+      "antic": 6,
+      "contact": 8,
+      "burst": 26,
+      "recovery_end": 34
+    },
+    "loop": false
+  },
+  "ember_insects": {
+    "length_ticks": 12,
+    "layer": "upper",
+    "phases": {
+      "antic": 3,
+      "contact": 4,
+      "recovery_end": 12
+    },
+    "loop": false
+  },
+  "volcano": {
+    "length_ticks": 18,
+    "layer": "full",
+    "phases": {
+      "antic": 5,
+      "contact": 7,
+      "recovery_end": 18
+    },
+    "loop": false
+  },
+  "flame_breath": {
+    "length_ticks": 20,
+    "layer": "upper",
+    "phases": {
+      "loop": 20
+    },
+    "loop": true
+  },
+  "maximum_meteor": {
+    "length_ticks": 40,
+    "layer": "full",
+    "phases": {
+      "antic": 8,
+      "contact": 10,
+      "drop": 30,
+      "recovery_end": 40
+    },
+    "loop": false
+  },
+  "soul_touch": {
+    "length_ticks": 14,
+    "layer": "full",
+    "phases": {
+      "antic": 5,
+      "contact": 6,
+      "recovery_end": 14
+    },
+    "loop": false
+  },
+  "transfigure": {
+    "length_ticks": 14,
+    "layer": "upper",
+    "phases": {
+      "antic": 4,
+      "contact": 5,
+      "recovery_end": 14
+    },
+    "loop": false
+  },
+  "isomer_launch": {
+    "length_ticks": 14,
+    "layer": "upper",
+    "phases": {
+      "antic": 4,
+      "contact": 5,
+      "recovery_end": 14
+    },
+    "loop": false
+  },
+  "body_repel": {
+    "length_ticks": 12,
+    "layer": "upper",
+    "phases": {
+      "antic": 3,
+      "contact": 5,
+      "recovery_end": 12
+    },
+    "loop": false
+  },
+  "spirit_body": {
+    "length_ticks": 30,
+    "layer": "full",
+    "phases": {
+      "antic": 6,
+      "contact": 8,
+      "recovery_end": 30
+    },
+    "loop": false
   }
 }

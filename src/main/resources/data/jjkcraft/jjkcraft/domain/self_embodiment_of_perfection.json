@@ -1,0 +1,25 @@
+{
+  "id": "self_embodiment_of_perfection",
+  "technique": "idle_transfiguration",
+  "type": "closed",
+  "ce": 400,
+  "base_refinement": 10,
+  "barrier_hp": {
+    "inside": 300,
+    "outside": 100
+  },
+  "interior": "jjkcraft:hands_ribcage",
+  "sure_hit": {
+    "executor": "soul_touch_aura",
+    "interval_t": 20,
+    "params": {
+      "damage": 8,
+      "slow_t": 40,
+      "stacks": 5,
+      "player_damage": 30
+    }
+  },
+  "rules": [],
+  "cinematic": "jjkcraft:domain_self_embodiment_of_perfection",
+  "hand_sign": "prayer"
+}

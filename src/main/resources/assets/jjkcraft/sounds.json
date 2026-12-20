@@ -2296,5 +2296,332 @@
   },
   "voice.uzumaki": {
     "sounds": []
+  },
+  "piercing_blood.cast": {
+    "subtitle": "subtitles.jjkcraft.piercing_blood.cast",
+    "sounds": [
+      "jjkcraft:piercing_blood/cast"
+    ]
+  },
+  "piercing_blood.travel": {
+    "subtitle": "subtitles.jjkcraft.piercing_blood.travel",
+    "sounds": [
+      "jjkcraft:piercing_blood/travel"
+    ]
+  },
+  "piercing_blood.impact": {
+    "subtitle": "subtitles.jjkcraft.piercing_blood.impact",
+    "sounds": [
+      "jjkcraft:piercing_blood/impact"
+    ]
+  },
+  "slicing_exorcism.cast": {
+    "subtitle": "subtitles.jjkcraft.slicing_exorcism.cast",
+    "sounds": [
+      "jjkcraft:slicing_exorcism/cast"
+    ]
+  },
+  "slicing_exorcism.travel": {
+    "subtitle": "subtitles.jjkcraft.slicing_exorcism.travel",
+    "sounds": [
+      "jjkcraft:slicing_exorcism/travel"
+    ]
+  },
+  "slicing_exorcism.impact": {
+    "subtitle": "subtitles.jjkcraft.slicing_exorcism.impact",
+    "sounds": [
+      "jjkcraft:slicing_exorcism/impact"
+    ]
+  },
+  "flowing_red_scale.cast": {
+    "subtitle": "subtitles.jjkcraft.flowing_red_scale.cast",
+    "sounds": [
+      "jjkcraft:flowing_red_scale/cast"
+    ]
+  },
+  "flowing_red_scale.travel": {
+    "subtitle": "subtitles.jjkcraft.flowing_red_scale.travel",
+    "sounds": [
+      "jjkcraft:flowing_red_scale/travel"
+    ]
+  },
+  "flowing_red_scale.impact": {
+    "subtitle": "subtitles.jjkcraft.flowing_red_scale.impact",
+    "sounds": [
+      "jjkcraft:flowing_red_scale/impact"
+    ]
+  },
+  "supernova.cast": {
+    "subtitle": "subtitles.jjkcraft.supernova.cast",
+    "sounds": [
+      "jjkcraft:supernova/cast"
+    ]
+  },
+  "supernova.travel": {
+    "subtitle": "subtitles.jjkcraft.supernova.travel",
+    "sounds": [
+      "jjkcraft:supernova/travel"
+    ]
+  },
+  "supernova.impact": {
+    "subtitle": "subtitles.jjkcraft.supernova.impact",
+    "sounds": [
+      "jjkcraft:supernova/impact"
+    ]
+  },
+  "ember_insects.cast": {
+    "subtitle": "subtitles.jjkcraft.ember_insects.cast",
+    "sounds": [
+      "jjkcraft:ember_insects/cast"
+    ]
+  },
+  "ember_insects.travel": {
+    "subtitle": "subtitles.jjkcraft.ember_insects.travel",
+    "sounds": [
+      "jjkcraft:ember_insects/travel"
+    ]
+  },
+  "ember_insects.impact": {
+    "subtitle": "subtitles.jjkcraft.ember_insects.impact",
+    "sounds": [
+      "jjkcraft:ember_insects/impact"
+    ]
+  },
+  "volcano.cast": {
+    "subtitle": "subtitles.jjkcraft.volcano.cast",
+    "sounds": [
+      "jjkcraft:volcano/cast"
+    ]
+  },
+  "volcano.travel": {
+    "subtitle": "subtitles.jjkcraft.volcano.travel",
+    "sounds": [
+      "jjkcraft:volcano/travel"
+    ]
+  },
+  "volcano.impact": {
+    "subtitle": "subtitles.jjkcraft.volcano.impact",
+    "sounds": [
+      "jjkcraft:volcano/impact"
+    ]
+  },
+  "flame_breath.cast": {
+    "subtitle": "subtitles.jjkcraft.flame_breath.cast",
+    "sounds": [
+      "jjkcraft:flame_breath/cast"
+    ]
+  },
+  "flame_breath.travel": {
+    "subtitle": "subtitles.jjkcraft.flame_breath.travel",
+    "sounds": [
+      "jjkcraft:flame_breath/travel"
+    ]
+  },
+  "flame_breath.impact": {
+    "subtitle": "subtitles.jjkcraft.flame_breath.impact",
+    "sounds": [
+      "jjkcraft:flame_breath/impact"
+    ]
+  },
+  "maximum_meteor.cast": {
+    "subtitle": "subtitles.jjkcraft.maximum_meteor.cast",
+    "sounds": [
+      "jjkcraft:maximum_meteor/cast"
+    ]
+  },
+  "maximum_meteor.travel": {
+    "subtitle": "subtitles.jjkcraft.maximum_meteor.travel",
+    "sounds": [
+      "jjkcraft:maximum_meteor/travel"
+    ]
+  },
+  "maximum_meteor.impact": {
+    "subtitle": "subtitles.jjkcraft.maximum_meteor.impact",
+    "sounds": [
+      "jjkcraft:maximum_meteor/impact"
+    ]
+  },
+  "soul_touch.cast": {
+    "subtitle": "subtitles.jjkcraft.soul_touch.cast",
+    "sounds": [
+      "jjkcraft:soul_touch/cast"
+    ]
+  },
+  "soul_touch.travel": {
+    "subtitle": "subtitles.jjkcraft.soul_touch.travel",
+    "sounds": [
+      "jjkcraft:soul_touch/travel"
+    ]
+  },
+  "soul_touch.impact": {
+    "subtitle": "subtitles.jjkcraft.soul_touch.impact",
+    "sounds": [
+      "jjkcraft:soul_touch/impact"
+    ]
+  },
+  "transfigured_humans.cast": {
+    "subtitle": "subtitles.jjkcraft.transfigured_humans.cast",
+    "sounds": [
+      "jjkcraft:transfigured_humans/cast"
+    ]
+  },
+  "transfigured_humans.travel": {
+    "subtitle": "subtitles.jjkcraft.transfigured_humans.travel",
+    "sounds": [
+      "jjkcraft:transfigured_humans/travel"
+    ]
+  },
+  "transfigured_humans.impact": {
+    "subtitle": "subtitles.jjkcraft.transfigured_humans.impact",
+    "sounds": [
+      "jjkcraft:transfigured_humans/impact"
+    ]
+  },
+  "polymorphic_soul_isomer.cast": {
+    "subtitle": "subtitles.jjkcraft.polymorphic_soul_isomer.cast",
+    "sounds": [
+      "jjkcraft:polymorphic_soul_isomer/cast"
+    ]
+  },
+  "polymorphic_soul_isomer.travel": {
+    "subtitle": "subtitles.jjkcraft.polymorphic_soul_isomer.travel",
+    "sounds": [
+      "jjkcraft:polymorphic_soul_isomer/travel"
+    ]
+  },
+  "polymorphic_soul_isomer.impact": {
+    "subtitle": "subtitles.jjkcraft.polymorphic_soul_isomer.impact",
+    "sounds": [
+      "jjkcraft:polymorphic_soul_isomer/impact"
+    ]
+  },
+  "body_repel.cast": {
+    "subtitle": "subtitles.jjkcraft.body_repel.cast",
+    "sounds": [
+      "jjkcraft:body_repel/cast"
+    ]
+  },
+  "body_repel.travel": {
+    "subtitle": "subtitles.jjkcraft.body_repel.travel",
+    "sounds": [
+      "jjkcraft:body_repel/travel"
+    ]
+  },
+  "body_repel.impact": {
+    "subtitle": "subtitles.jjkcraft.body_repel.impact",
+    "sounds": [
+      "jjkcraft:body_repel/impact"
+    ]
+  },
+  "instant_spirit_body.cast": {
+    "subtitle": "subtitles.jjkcraft.instant_spirit_body.cast",
+    "sounds": [
+      "jjkcraft:instant_spirit_body/cast"
+    ]
+  },
+  "instant_spirit_body.travel": {
+    "subtitle": "subtitles.jjkcraft.instant_spirit_body.travel",
+    "sounds": [
+      "jjkcraft:instant_spirit_body/travel"
+    ]
+  },
+  "instant_spirit_body.impact": {
+    "subtitle": "subtitles.jjkcraft.instant_spirit_body.impact",
+    "sounds": [
+      "jjkcraft:instant_spirit_body/impact"
+    ]
+  },
+  "domain.cim_cast": {
+    "subtitle": "subtitles.jjkcraft.domain.cim_cast",
+    "sounds": [
+      "jjkcraft:domain/cim_cast"
+    ]
+  },
+  "domain.cim_swell": {
+    "subtitle": "subtitles.jjkcraft.domain.cim_swell",
+    "sounds": [
+      "jjkcraft:domain/cim_swell"
+    ]
+  },
+  "domain.cim_ambience": {
+    "subtitle": "subtitles.jjkcraft.domain.cim_ambience",
+    "sounds": [
+      "jjkcraft:domain/cim_ambience"
+    ]
+  },
+  "domain.cim_pulse": {
+    "subtitle": "subtitles.jjkcraft.domain.cim_pulse",
+    "sounds": [
+      "jjkcraft:domain/cim_pulse"
+    ]
+  },
+  "domain.sep_cast": {
+    "subtitle": "subtitles.jjkcraft.domain.sep_cast",
+    "sounds": [
+      "jjkcraft:domain/sep_cast"
+    ]
+  },
+  "domain.sep_swell": {
+    "subtitle": "subtitles.jjkcraft.domain.sep_swell",
+    "sounds": [
+      "jjkcraft:domain/sep_swell"
+    ]
+  },
+  "domain.sep_ambience": {
+    "subtitle": "subtitles.jjkcraft.domain.sep_ambience",
+    "sounds": [
+      "jjkcraft:domain/sep_ambience"
+    ]
+  },
+  "domain.sep_pulse": {
+    "subtitle": "subtitles.jjkcraft.domain.sep_pulse",
+    "sounds": [
+      "jjkcraft:domain/sep_pulse"
+    ]
+  },
+  "voice.body_repel": {
+    "sounds": []
+  },
+  "voice.ember_insects": {
+    "sounds": []
+  },
+  "voice.flame_breath": {
+    "sounds": []
+  },
+  "voice.flowing_red_scale": {
+    "sounds": []
+  },
+  "voice.instant_spirit_body": {
+    "sounds": []
+  },
+  "voice.maximum_meteor": {
+    "sounds": []
+  },
+  "voice.piercing_blood": {
+    "sounds": []
+  },
+  "voice.polymorphic_soul_isomer": {
+    "sounds": []
+  },
+  "voice.slicing_exorcism": {
+    "sounds": []
+  },
+  "voice.soul_touch": {
+    "sounds": []
+  },
+  "voice.supernova": {
+    "sounds": []
+  },
+  "voice.transfigured_humans": {
+    "sounds": []
+  },
+  "voice.volcano": {
+    "sounds": []
+  },
+  "voice.domain_coffin_of_the_iron_mountain": {
+    "sounds": []
+  },
+  "voice.domain_self_embodiment_of_perfection": {
+    "sounds": []
   }
 }
