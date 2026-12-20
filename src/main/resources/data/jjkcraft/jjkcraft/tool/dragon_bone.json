@@ -1,0 +1,16 @@
+{
+  "id": "dragon_bone",
+  "grade": 2,
+  "weapon": "epicfight:greatsword",
+  "damage": 11,
+  "speed": 0.8,
+  "effects": [
+    {
+      "type": "store_damage",
+      "share": 0.2,
+      "cap": 40
+    }
+  ],
+  "unique": false,
+  "source": "forge"
+}

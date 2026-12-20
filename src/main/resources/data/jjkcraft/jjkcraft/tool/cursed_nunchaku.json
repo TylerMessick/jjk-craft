@@ -1,0 +1,18 @@
+{
+  "id": "cursed_nunchaku",
+  "grade": 1,
+  "weapon": "epicfight:dagger",
+  "damage": 5,
+  "speed": 2.2,
+  "effects": [
+    {
+      "type": "chain_stack",
+      "hits": 4,
+      "gap_t": 25,
+      "stacks": 4,
+      "black_flash_window_bonus_t": 2
+    }
+  ],
+  "unique": false,
+  "source": "forge"
+}

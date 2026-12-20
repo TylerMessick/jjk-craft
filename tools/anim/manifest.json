@@ -119,6 +119,46 @@
     },
     "loop": false
   },
+  "gavel_strike": {
+    "length_ticks": 14,
+    "layer": "full",
+    "phases": {
+      "antic": 5,
+      "contact": 7,
+      "recovery_end": 14
+    },
+    "loop": false
+  },
+  "gavel_grow": {
+    "length_ticks": 18,
+    "layer": "full",
+    "phases": {
+      "antic": 7,
+      "contact": 9,
+      "recovery_end": 18
+    },
+    "loop": false
+  },
+  "judgeman_call": {
+    "length_ticks": 20,
+    "layer": "upper",
+    "phases": {
+      "antic": 10,
+      "contact": 12,
+      "recovery_end": 20
+    },
+    "loop": false
+  },
+  "execution": {
+    "length_ticks": 18,
+    "layer": "full",
+    "phases": {
+      "antic": 6,
+      "contact": 9,
+      "recovery_end": 18
+    },
+    "loop": false
+  },
   "simple_domain_stance": {
     "length_ticks": 40,
     "layer": "upper",

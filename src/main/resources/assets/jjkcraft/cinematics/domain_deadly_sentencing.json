@@ -1,0 +1,216 @@
+{
+  "id": "domain_deadly_sentencing",
+  "length": 3.4,
+  "short": [
+    0.7,
+    2.3
+  ],
+  "marks": {
+    "impact": 1.4,
+    "release": 3.4
+  },
+  "camera": [
+    {
+      "t": 0.0,
+      "pos": [
+        0.28,
+        1.32,
+        1.3
+      ],
+      "look": [
+        0.0,
+        1.26,
+        0.3
+      ],
+      "fov": 40,
+      "ease": "snap"
+    },
+    {
+      "t": 0.5,
+      "pos": [
+        0.2,
+        1.3,
+        1.02
+      ],
+      "look": [
+        0.0,
+        1.26,
+        0.3
+      ],
+      "fov": 35,
+      "ease": "in_out"
+    },
+    {
+      "t": 0.55,
+      "pos": [
+        -2.2,
+        0.5,
+        3.6
+      ],
+      "look": [
+        0.0,
+        1.4,
+        0.0
+      ],
+      "fov": 56,
+      "ease": "snap"
+    },
+    {
+      "t": 1.35,
+      "pos": [
+        -3.0,
+        0.6,
+        4.8
+      ],
+      "look": [
+        0.0,
+        1.6,
+        0.0
+      ],
+      "fov": 60,
+      "ease": "linear"
+    },
+    {
+      "t": 1.42,
+      "pos": [
+        1.25,
+        5.5,
+        -5.5
+      ],
+      "look": [
+        -1.25,
+        2.8,
+        10.0
+      ],
+      "fov": 58,
+      "ease": "snap"
+    },
+    {
+      "t": 2.6,
+      "pos": [
+        1.25,
+        4.6,
+        -3.8
+      ],
+      "look": [
+        -1.25,
+        3.4,
+        10.0
+      ],
+      "fov": 54,
+      "ease": "linear"
+    },
+    {
+      "t": 2.65,
+      "pos": [
+        0.9,
+        1.9,
+        -2.6
+      ],
+      "look": [
+        0.0,
+        1.5,
+        6.0
+      ],
+      "fov": 62,
+      "ease": "snap"
+    },
+    {
+      "t": 3.4,
+      "pos": [
+        0.8,
+        1.9,
+        -2.4
+      ],
+      "look": [
+        0.0,
+        1.5,
+        6.0
+      ],
+      "fov": 66,
+      "ease": "linear"
+    }
+  ],
+  "post": [
+    {
+      "t": 0.0,
+      "letterbox": 0.12,
+      "saturation": 0.45,
+      "keep_hues": [
+        "#E8D9A8",
+        "#6E5A2E"
+      ],
+      "vignette": 0.4
+    },
+    {
+      "t": 0.55,
+      "vignette": 0.5
+    },
+    {
+      "t": 1.3,
+      "chromatic": 0.25
+    },
+    {
+      "t": 1.5,
+      "saturation": 0.8,
+      "chromatic": 0.0,
+      "vignette": 0.3
+    },
+    {
+      "t": 2.65,
+      "letterbox": 0,
+      "saturation": 1,
+      "keep_hues": [],
+      "vignette": 0
+    }
+  ],
+  "title": {
+    "t": 1.42,
+    "kanji": "\u9818\u57df\u5c55\u958b\u300c\u8a85\u4f0f\u8cdc\u6b7b\u300d",
+    "en": "Domain Expansion: Deadly Sentencing",
+    "hold": 1.1
+  },
+  "vfx": [
+    {
+      "t": 0.0,
+      "preset": "hand_sign",
+      "sign": "gavel"
+    },
+    {
+      "t": 0.55,
+      "preset": "barrier_close",
+      "over": 0.85
+    },
+    {
+      "t": 1.3,
+      "preset": "black",
+      "frames": 4
+    }
+  ],
+  "sound": [
+    {
+      "t": 0.0,
+      "event": "jjkcraft:domain.ds_cast"
+    },
+    {
+      "t": 1.35,
+      "event": "jjkcraft:domain.ds_swell"
+    },
+    {
+      "t": 0.05,
+      "event": "jjkcraft:voice.domain_deadly_sentencing"
+    }
+  ],
+  "shake": [
+    {
+      "t": 0.55,
+      "trauma": 0.15,
+      "decay": 1.6
+    },
+    {
+      "t": 1.42,
+      "trauma": 0.2,
+      "decay": 2.0
+    }
+  ]
+}

@@ -62,6 +62,14 @@ public final class Hit {
         boolean blocks(Info hit);
     }
 
+    /** M5 binding vows: the vowMult of the output formula for one hit (1 = no vow). */
+    @FunctionalInterface
+    public interface VowMult {
+        float mult(@Nullable LivingEntity attacker, @Nullable MoveDef move, LivingEntity target);
+    }
+
+    public static VowMult VOW_MULT = (a, m, t) -> 1f;
+
     private static final List<Blocker> BLOCKERS = new CopyOnWriteArrayList<>();
 
     public static void addBlocker(Blocker b) {
@@ -135,7 +143,7 @@ public final class Hit {
         }
         float pvp = pvpMult(attacker, target, move);
         if (pvp <= 0) return 0f;
-        return CeMath.outgoingDamage(damage, output, 1f, zone, pvp);
+        return CeMath.outgoingDamage(damage, output, VOW_MULT.mult(attacker, move, target), zone, pvp);
     }
 
     /**

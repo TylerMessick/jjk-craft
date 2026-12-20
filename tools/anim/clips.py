@@ -215,6 +215,70 @@ CLIPS = {
           chest=S(0, 0, 0), torso=S(0, 0, 0), head=S(0, 0, 0), root=R(off=(0, 0, 0)),
           leg_r=L((0.125, 0, 0)), leg_l=L((-0.125, 0, 0))),
     ]),
+    # ------------------------------------------------------------------ Higuruma (Deadly Sentencing, m5-e)
+    # Heavy melee: the gavel goes up behind the head (antic 5) and comes straight down (contact 7), recovery 7.
+    'gavel_strike': dict(layer='full', length=14, phases={'antic': 5, 'contact': 7, 'recovery_end': 14}, keys=[
+        K(0),
+        K(3, 'out', arm_r=A((0.40, -0.06, 0.30), pole=(0.8, -0.6, -0.4), roll=-10), arm_l=A((-0.36, 0.14, -0.20), pole=(-0.6, -0.6, -1.0)),
+          chest=S(yaw=10, lean=-4), head=S(lean=4)),
+        K(5, 'inout', arm_r=A((0.24, -0.14, 0.78), pole=(0.7, 1.0, 0.3), roll=-25),
+          chest=S(yaw=14, lean=-12), torso=S(lean=-4), head=S(lean=8), root=R(off=(0, 0, 0.03)),
+          arm_l=A((-0.32, 0.24, -0.10), pole=(-0.8, -0.4, -1.0))),
+        K(7, 'snap', arm_r=A((0.08, 0.46, 0.02), pole=(0.8, -0.2, -1.0), roll=-40, stretch=1.12),
+          chest=S(yaw=-8, lean=18), torso=S(lean=6), head=S(lean=12), root=R(off=(0, 0, -0.10)),
+          arm_l=A((-0.40, -0.06, -0.22), pole=(-0.4, -1.0, -0.4)), leg_r=L((0.16, -0.06, 0)), leg_l=L((-0.17, 0.08, 0))),
+        K(9, 'out', arm_r=A((0.08, 0.44, -0.02), stretch=1.0), chest=S(yaw=-7, lean=16), root=R(off=(0, 0, -0.09))),
+        K(14, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), arm_l=A(REST_L, pole=POLE_L, roll=0),
+          chest=S(0, 0, 0), torso=S(0, 0, 0), head=S(0, 0, 0), root=R(off=(0, 0, 0)),
+          leg_r=L((0.125, 0, 0)), leg_l=L((-0.125, 0, 0))),
+    ]),
+    # Heavy sweep: the gavel is drawn far back to the right as it grows (antic 7), one flat sweep across the front to
+    # the left (contact 9), a long follow-through (recovery to 18).
+    'gavel_grow': dict(layer='full', length=18, frames={'r': 'body', 'l': 'body'}, phases={'antic': 7, 'contact': 9, 'recovery_end': 18}, keys=[
+        K(0),
+        K(4, 'out', arm_r=A((0.50, -0.18, 0.08), pole=(0.6, -0.2, -1.0), roll=-20), arm_l=A((0.10, 0.26, -0.02), pole=(-0.8, -0.2, -1.0)),
+          chest=S(yaw=26, lean=-2), torso=S(yaw=10), head=S(yaw=-22), root=R(off=(0, 0, -0.04))),
+        K(7, 'inout', arm_r=A((0.52, -0.30, 0.12), pole=(0.4, 0.2, -1.0), roll=-30), arm_l=A((0.16, 0.14, -0.04), pole=(-0.6, -0.4, -1.0)),
+          chest=S(yaw=40, lean=4), torso=S(yaw=16, lean=2), head=S(yaw=-34, lean=-4), root=R(off=(0, 0, -0.12)),
+          leg_r=L((0.24, -0.10, 0)), leg_l=L((-0.20, 0.14, 0))),
+        K(9, 'snap', arm_r=A((-0.14, 0.52, 0.06), pole=(0.6, -0.6, -1.0), roll=-70, stretch=1.15),
+          arm_l=A((-0.44, 0.18, -0.10), pole=(-0.6, -0.8, -0.6)),
+          chest=S(yaw=-26, lean=10), torso=S(yaw=-10, lean=4), head=S(yaw=18, lean=-6), root=R(off=(0, 0, -0.14))),
+        K(11, 'out', arm_r=A((-0.42, 0.30, 0.04), pole=(0.2, -1.0, -0.6), roll=-80, stretch=1.05),
+          chest=S(yaw=-40, lean=8), torso=S(yaw=-14), head=S(yaw=26, lean=-4)),
+        K(18, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), arm_l=A(REST_L, pole=POLE_L, roll=0),
+          chest=S(0, 0, 0), torso=S(0, 0, 0), head=S(0, 0, 0), root=R(off=(0, 0, 0)),
+          leg_r=L((0.125, 0, 0)), leg_l=L((-0.125, 0, 0))),
+    ]),
+    # Summon with sign (antic 10): the gavel is raised high and held while the open left hand turns palm up (the
+    # gavel grip sign), then struck down into the ground in front (12); recovery 6.
+    'judgeman_call': dict(layer='upper', length=20, phases={'antic': 10, 'contact': 12, 'recovery_end': 20}, keys=[
+        K(0),
+        K(4, 'out', arm_r=A((0.30, 0.06, 0.62), pole=(0.8, 0.6, -0.2), roll=-20), arm_l=A((-0.20, 0.32, -0.06), pole=(-1.0, -0.2, -0.6), roll=60),
+          chest=S(lean=-6), head=S(lean=-6)),
+        K(10, 'inout', arm_r=A((0.26, 0.10, 0.74), pole=(0.8, 0.8, 0.0), roll=-25), arm_l=A((-0.18, 0.36, -0.02), pole=(-1.0, -0.2, -0.6), roll=80),
+          chest=S(lean=-10, yaw=4), head=S(lean=-10)),
+        K(12, 'snap', arm_r=A((0.14, 0.44, -0.22), pole=(0.8, -0.2, -1.0), roll=-40, stretch=1.1), arm_l=A((-0.36, 0.20, -0.20), pole=(-0.8, -0.6, -1.0)),
+          chest=S(lean=20, yaw=-4), head=S(lean=18)),
+        K(14, 'out', arm_r=A((0.14, 0.42, -0.24), stretch=1.0), chest=S(lean=18)),
+        K(20, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), arm_l=A(REST_L, pole=POLE_L, roll=0), chest=S(0, 0, 0), head=S(0, 0, 0)),
+    ]),
+    # The execution: the sword raised two-handed high over the head (antic 6), one vertical cut down through the
+    # convicted (contact 9), held low, recovery to 18.
+    'execution': dict(layer='full', length=18, phases={'antic': 6, 'contact': 9, 'recovery_end': 18}, keys=[
+        K(0),
+        K(6, 'inout', arm_r=A((0.12, -0.04, 0.80), pole=(0.9, 0.6, 0.2), roll=-10), arm_l=A((0.02, -0.02, 0.78), pole=(-0.9, 0.6, 0.2), roll=10),
+          chest=S(lean=-14), torso=S(lean=-5), head=S(lean=10), root=R(off=(0, 0, 0.04)),
+          leg_r=L((0.14, -0.18, 0)), leg_l=L((-0.14, 0.20, 0))),
+        K(9, 'snap', arm_r=A((0.06, 0.48, -0.10), pole=(0.8, -0.4, -1.0), roll=-20, stretch=1.12),
+          arm_l=A((-0.04, 0.46, -0.08), pole=(-0.8, -0.4, -1.0), roll=20, stretch=1.12),
+          chest=S(lean=24), torso=S(lean=8), head=S(lean=6), root=R(off=(0, 0, -0.16)),
+          leg_r=L((0.16, -0.24, 0)), leg_l=L((-0.15, 0.30, 0))),
+        K(11, 'out', arm_r=A((0.06, 0.44, -0.18), stretch=1.0), arm_l=A((-0.04, 0.42, -0.16), stretch=1.0), chest=S(lean=26)),
+        K(18, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), arm_l=A(REST_L, pole=POLE_L, roll=0),
+          chest=S(0, 0, 0), torso=S(0, 0, 0), head=S(0, 0, 0), root=R(off=(0, 0, 0)),
+          leg_r=L((0.125, 0, 0)), leg_l=L((-0.125, 0, 0))),
+    ]),
     # ------------------------------------------------------------------ M3 counters (any technique)
     # Simple Domain stance (loop, 40t breath): Miwa's draw-ready stance over the slow walk. Chest low and turned,
     # right hand across the body at the left hip (where the grip would be), left hand on the "scabbard" at the hip,

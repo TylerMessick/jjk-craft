@@ -25,6 +25,6 @@ public abstract class PatchedItemInHandLayerMixin {
     private void jjkcraft$hideDuringStrawDoll(LivingEntityPatch patch, LivingEntity entity, RenderLayer layer, PoseStack pose,
                                               MultiBufferSource buffers, int light, OpenMatrix4f[] poses, float bob, float yaw,
                                               float pitch, float partial, CallbackInfo ci) {
-        if (StrawDollProps.hidesHeldItems(entity)) ci.cancel();
+        if (StrawDollProps.hidesHeldItems(entity) || com.tylermessick.jjkcraft.client.sentencing.GavelProps.hidesHeldItems(entity)) ci.cancel();
     }
 }

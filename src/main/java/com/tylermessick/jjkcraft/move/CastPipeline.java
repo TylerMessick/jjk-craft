@@ -80,6 +80,10 @@ public final class CastPipeline {
      */
     public static java.util.function.BiPredicate<ServerPlayer, MoveDef> FREE = (pl, mv) -> false;
     public static java.util.function.Predicate<ServerPlayer> STUNNED = pl -> false;
+    /** M5 (vows, confiscation, Hollow Wicker Basket, a trial in session): a pure extra VALIDATE check, NONE to pass. */
+    public static java.util.function.BiFunction<ServerPlayer, MoveDef, Reject> GATE = (pl, mv) -> Reject.NONE;
+    /** M5 (time vow): runs once a cast has passed every check, before anything is spent; may refuse (and act). */
+    public static java.util.function.BiFunction<ServerPlayer, MoveDef, Reject> COMMIT = (pl, mv) -> Reject.NONE;
 
     static final class Cast {
         final String slot;
@@ -155,6 +159,8 @@ public final class CastPipeline {
             need = Reject.UNKNOWN;
         }
         if (need != Reject.NONE) return reject(p, slot, m.id(), need);
+        Reject commit = COMMIT.apply(p, m);
+        if (commit != Reject.NONE) return reject(p, slot, m.id(), commit);
 
         long now = p.level().getGameTime();
         int seed = (int) (now * 31L + p.getId() * 7919L + m.id().hashCode());
@@ -205,6 +211,8 @@ public final class CastPipeline {
         if (!p.isAlive() || p.isSpectator()) return Reject.STATE;
         if (!Moves.owns(p.registryAccess(), d, m)) return Reject.NOT_OWNED;
         if (!Moves.unlocked(d, m)) return Reject.LOCKED;
+        Reject gate = GATE.apply(p, m);
+        if (gate != Reject.NONE) return gate;
         if (d.burnedOut(now) && !m.tags().contains("tool")) return Reject.BURNOUT;
         if (Freeze.isLocked(p) || CinematicLock.isActive(p) || STUNNED.test(p)) return Reject.CINEMATIC;
         boolean free = FREE.test(p, m);
