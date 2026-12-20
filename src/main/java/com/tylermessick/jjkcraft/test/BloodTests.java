@@ -30,7 +30,8 @@ public final class BloodTests {
         p.setXRot(0);
         CastPipeline.TEST_PLAYERS.put(p.getUUID(), p);
         List<TrainingDummy> line = new ArrayList<>();
-        for (int i = 0; i < 4; i++) line.add(h.spawn(ModRegistries.TRAINING_DUMMY.get(), new BlockPos(2, 1, 3 + i * 2)));
+        // one block apart: the empty test plot is only a few blocks deep, and past its edge the beam meets the next plot
+        for (int i = 0; i < 4; i++) line.add(h.spawn(ModRegistries.TRAINING_DUMMY.get(), new BlockPos(2, 1, 1 + i)));
         float[] hp0 = new float[4];
         float self = p.getHealth();
         h.runAtTickTime(2, () -> {
