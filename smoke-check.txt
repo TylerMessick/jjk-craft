@@ -1,0 +1,41 @@
+screenshots: 708
+sections:
+  M0-M1        shots  19  casts ok   0  fails 0
+  Limitless    shots  48  casts ok  13  moves 5/5  fails 0
+      blue x2, hollow_purple x4, infinity x1, maximum_blue x2, red x4
+  Ten Shadows  shots  60  casts ok  17  moves 6/6  fails 0
+      divine_dogs x4, max_elephant x2, nue x3, rabbit_escape x2, shadow_travel x3, toad x3
+  Straw Doll   shots  49  casts ok  13  moves 4/4  fails 0
+      hairpin x2, hammer_slam x4, nail_volley x4, resonance x3
+  Counters     shots  36  casts ok   0  fails 0
+  World        shots  14  casts ok   0  fails 0
+  Hub (M4: Jujutsu High, exams, Detention Center, Finger Bearer) shots  39  casts ok   0  fails 0
+  Domain content shots  36  casts ok   0  fails 0
+  Domain core  shots  22  casts ok   2  fails 0
+      domain_expansion x2
+  Curses G4-G3 shots  52  casts ok   0  fails 1
+      SMOKE FAIL curse stair_crawler did not die (dying true, removed false)
+  Curses G2-Special shots  85  casts ok   0  fails 0
+  Progression  shots   6  casts ok   0  fails 0
+  Shrine       shots  41  casts ok   5  moves 5/5  fails 0
+      cleave x1, dismantle x1, dismantle_web x1, fuga x1, world_cutting_slash x1
+  Cursed Speech shots  19  casts ok   6  moves 5/5  fails 0
+      blast_away x1, dont_move x2, explode x1, get_crushed x1, sleep x1
+  Ratio        shots  19  casts ok   5  moves 4/4  fails 0
+      cleaver_rush x2, collapse x1, overtime x1, ratio_mark x1
+  Boogie Woogie shots  15  casts ok   5  moves 4/4  fails 0
+      brother_rush x1, fake_clap x1, swap_pair x1, swap_self x2
+  Cursed Spirit Manipulation shots  19  casts ok   6  moves 5/5  fails 0
+      absorb x1, prism_serpent x2, release x1, roster_swap x1, uzumaki x1
+  Blood Manipulation shots  18  casts ok   6  moves 4/4  fails 0
+      flowing_red_scale x1, piercing_blood x2, slicing_exorcism x2, supernova x1
+  Disaster Flames shots  27  casts ok   6  moves 4/4  fails 0
+      ember_insects x2, flame_breath x1, maximum_meteor x1, volcano x2
+  Idle Transfiguration shots  26  casts ok  10  moves 5/5  fails 0
+      body_repel x4, instant_spirit_body x1, polymorphic_soul_isomer x1, soul_touch x1, transfigured_humans x3
+  Deadly Sentencing shots  28  casts ok   6  moves 4/4  fails 0
+      executioners_sword x1, gavel_grow x1, gavel_strike x3, judgeman x1
+  Fingers, Takeover, King's Vessel shots   9  casts ok   0  fails 0
+  Vows, cursed tools, Cursed Forge shots  21  casts ok   0  fails 0
+PROBLEMS:
+SMOKE FAIL curse stair_crawler did not die (dying true, removed false)
