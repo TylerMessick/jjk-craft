@@ -1,6 +1,10 @@
 package com.tylermessick.jjkcraft.move;
 
+import com.tylermessick.jjkcraft.move.boogie.BoogieMoves;
+import com.tylermessick.jjkcraft.move.csm.CsmMoves;
 import com.tylermessick.jjkcraft.move.limitless.LimitlessMoves;
+import com.tylermessick.jjkcraft.move.ratio.RatioMoves;
+import com.tylermessick.jjkcraft.move.speech.SpeechMoves;
 import com.tylermessick.jjkcraft.move.strawdoll.StrawDollMoves;
 import com.tylermessick.jjkcraft.move.tenshadows.TenShadowsMoves;
 import net.neoforged.bus.api.IEventBus;
@@ -15,11 +19,19 @@ public final class TechniqueBootstrap {
         TenShadowsMoves.init(modBus);
         StrawDollMoves.init(modBus);
         com.tylermessick.jjkcraft.move.shrine.ShrineMoves.init(modBus);
+        SpeechMoves.init(modBus);
+        RatioMoves.init(modBus);
+        BoogieMoves.init(modBus);
+        CsmMoves.init(modBus);
         modBus.addListener(FMLCommonSetupEvent.class, e -> e.enqueueWork(() -> {
             LimitlessMoves.register();
             TenShadowsMoves.register();
             StrawDollMoves.register();
             com.tylermessick.jjkcraft.move.shrine.ShrineMoves.register();
+            SpeechMoves.register();
+            RatioMoves.register();
+            BoogieMoves.register();
+            CsmMoves.register();
         }));
     }
 }

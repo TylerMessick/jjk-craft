@@ -355,3 +355,7 @@ CLIPS = {
           leg_r=L((0.125, 0, 0)), leg_l=L((-0.125, 0, 0))),
     ]),
 }
+
+# M5-b clips (Cursed Speech, Ratio, Boogie Woogie, Cursed Spirit Manipulation) live in clips_m5b.py
+from clips_m5b import CLIPS_M5B
+CLIPS.update(CLIPS_M5B)

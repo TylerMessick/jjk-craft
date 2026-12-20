@@ -1,0 +1,31 @@
+{
+  "id": "release",
+  "technique": "cursed_spirit_manipulation",
+  "slot": "x",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 0,
+  "cooldown_t": 100,
+  "executor": "release_summon",
+  "params": {
+    "ce_per_grade": 20,
+    "dur_t": 1200,
+    "ahead": 2.5,
+    "rise_t": 14,
+    "leash": 24
+  },
+  "tags": [],
+  "anim": {
+    "cast": "jjkcraft:sm_release"
+  },
+  "vfx": "release",
+  "sounds": {
+    "cast": "jjkcraft:release.cast",
+    "travel": "jjkcraft:release.travel",
+    "impact": "jjkcraft:release.impact",
+    "voice": "jjkcraft:voice.release"
+  }
+}

@@ -21,6 +21,7 @@ public final class TechniqueKindsBootstrap {
             TenShadowsKinds.register();
             StrawDollKinds.register();
             com.tylermessick.jjkcraft.client.spell.shrine.ShrineKinds.register();
+            com.tylermessick.jjkcraft.client.spell.techb.TechBKinds.register();
         });
     }
 }

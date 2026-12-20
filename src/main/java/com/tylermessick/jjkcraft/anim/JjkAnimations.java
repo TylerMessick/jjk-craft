@@ -71,6 +71,8 @@ public final class JjkAnimations {
         add(new Clip("shrine_web", Kind.UPPER, 14, 6, 0.06F, 0));
         add(new Clip("shrine_fuga", Kind.FULL, 44, 28, 0.08F, 40));
         add(new Clip("shrine_world_cut", Kind.FULL, 52, 40, 0.08F, 46));
+        // M5-b techniques (TechBClips)
+        for (Clip c : TechBClips.CLIPS) add(c);
     }
 
     private static void add(Clip c) {

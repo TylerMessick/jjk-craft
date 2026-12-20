@@ -47,3 +47,8 @@ ProgressionTests.climbFromAwakeningToSpecial
 FingerTests.nonVesselTakesDamage
 FingerTests.unlockOrder
 TakeoverTests.cannotDieDuringTakeover
+# M5-b Cursed Speech, Ratio, Boogie Woogie, Cursed Spirit Manipulation
+SpeechTests.strainOverflowSilences
+BoogieTests.swapPreservesVelocity
+RatioTests.lineHitIsCritical
+CsmTests.absorbStoresWeakCurse

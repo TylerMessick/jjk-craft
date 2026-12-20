@@ -1,0 +1,44 @@
+{
+  "id": "brother_rush",
+  "technique": "boogie_woogie",
+  "slot": "v",
+  "unlock": {
+    "grade": 2,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 60,
+  "cooldown_t": 300,
+  "executor": "swap_combo",
+  "params": {
+    "range": 30,
+    "damage": 6,
+    "swaps": 3,
+    "clap_ticks": [
+      2,
+      11,
+      20
+    ],
+    "punch_ticks": [
+      6,
+      15,
+      25
+    ],
+    "pebble_ahead": 1.8,
+    "last_can_black_flash": true
+  },
+  "tags": [
+    "swap"
+  ],
+  "anim": {
+    "cast": "jjkcraft:bw_brother_rush",
+    "hand_sign": "clap"
+  },
+  "vfx": "brother_rush",
+  "sounds": {
+    "cast": "jjkcraft:brother_rush.cast",
+    "travel": "jjkcraft:brother_rush.travel",
+    "impact": "jjkcraft:brother_rush.impact",
+    "voice": "jjkcraft:voice.brother_rush"
+  }
+}

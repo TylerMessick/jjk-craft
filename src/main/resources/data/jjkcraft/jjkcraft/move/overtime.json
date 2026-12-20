@@ -1,0 +1,32 @@
+{
+  "id": "overtime",
+  "technique": "ratio",
+  "slot": "x",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "toggle",
+  "ce_per_s": 0,
+  "cooldown_t": 0,
+  "executor": "buff_window",
+  "params": {
+    "from_time": 12000,
+    "to_time": 24000,
+    "output": 1.5
+  },
+  "tags": [
+    "toggle",
+    "state"
+  ],
+  "anim": {
+    "cast": "jjkcraft:ra_overtime"
+  },
+  "vfx": "overtime",
+  "sounds": {
+    "cast": "jjkcraft:overtime.cast",
+    "travel": "jjkcraft:overtime.travel",
+    "impact": "jjkcraft:overtime.impact",
+    "voice": "jjkcraft:voice.overtime"
+  }
+}
