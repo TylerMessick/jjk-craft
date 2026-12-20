@@ -1,0 +1,46 @@
+{
+  "id": "bus_stop_mother",
+  "grade": 1,
+  "hp": 36,
+  "armor": 2,
+  "speed": 0.34,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 31,
+    "ne_max": 55,
+    "weight": 16,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "unseen_approach",
+  "attacks": [
+    {
+      "id": "embrace",
+      "damage": 6,
+      "reach": 1.8,
+      "cooldown_t": 50,
+      "anim": "attack_embrace",
+      "contact_t": 13,
+      "recovery_t": 19
+    },
+    {
+      "id": "wail",
+      "damage": 2,
+      "reach": 5.0,
+      "cooldown_t": 200,
+      "anim": "attack_wail",
+      "contact_t": 12,
+      "recovery_t": 28
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g3",
+      "chance": 0.6
+    }
+  ],
+  "model": "jjkcraft:bus_stop_mother"
+}

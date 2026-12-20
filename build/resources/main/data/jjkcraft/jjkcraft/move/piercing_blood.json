@@ -1,0 +1,40 @@
+{
+  "id": "piercing_blood",
+  "technique": "blood_manipulation",
+  "slot": "z",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "charge",
+  "charge_t": 20,
+  "ce": 50,
+  "hp_cost": 2,
+  "cooldown_t": 160,
+  "executor": "beam",
+  "params": {
+    "damage": 18,
+    "length": 40,
+    "radius": 0.35,
+    "pierce": 3,
+    "min_charge": 0.35,
+    "knock": 0.5,
+    "cinematic_full_charge": true,
+    "fire_delay_t": 2
+  },
+  "tags": [
+    "projectile"
+  ],
+  "anim": {
+    "cast": "jjkcraft:piercing_blood_charge",
+    "hand_sign": "blood_palms"
+  },
+  "cinematic": "jjkcraft:piercing_blood",
+  "vfx": "piercing_blood",
+  "sounds": {
+    "cast": "jjkcraft:piercing_blood.cast",
+    "travel": "jjkcraft:piercing_blood.travel",
+    "impact": "jjkcraft:piercing_blood.impact",
+    "voice": "jjkcraft:voice.piercing_blood"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "school_bell",
+  "grade": 1,
+  "hp": 34,
+  "armor": 6,
+  "speed": 0.2,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 31,
+    "ne_max": 55,
+    "weight": 16,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "bell_toll",
+  "attacks": [
+    {
+      "id": "toll",
+      "damage": 2,
+      "reach": 7.0,
+      "cooldown_t": 160,
+      "anim": "attack_toll",
+      "contact_t": 20,
+      "recovery_t": 24
+    },
+    {
+      "id": "bite",
+      "damage": 4,
+      "reach": 1.8,
+      "cooldown_t": 28,
+      "anim": "attack_bite",
+      "contact_t": 8,
+      "recovery_t": 10
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g3",
+      "chance": 0.6
+    }
+  ],
+  "model": "jjkcraft:school_bell"
+}

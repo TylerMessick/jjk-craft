@@ -1,0 +1,15 @@
+{
+  "id": "playful_cloud",
+  "grade": 5,
+  "weapon": "epicfight:longsword",
+  "damage": 8,
+  "speed": 1.4,
+  "effects": [
+    {
+      "type": "physical_scaling",
+      "per_melee_damage": 0.35
+    }
+  ],
+  "unique": true,
+  "source": "event:culling_game"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "split_soul_katana",
+  "grade": 5,
+  "weapon": "epicfight:tachi",
+  "damage": 11,
+  "speed": 1.6,
+  "effects": [
+    {
+      "type": "soul_damage"
+    }
+  ],
+  "unique": true,
+  "source": "boss:rootmaw"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "night_parade_herald",
+  "grade": 5,
+  "hp": 300,
+  "armor": 10,
+  "speed": 0.2,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 91,
+    "ne_max": 100,
+    "weight": 1,
+    "light_max": 15,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "night_parade_herald",
+  "attacks": [
+    {
+      "id": "pole",
+      "damage": 9,
+      "reach": 3.8,
+      "cooldown_t": 35,
+      "anim": "attack_pole"
+    },
+    {
+      "id": "gaze",
+      "damage": 3,
+      "reach": 18,
+      "cooldown_t": 120,
+      "anim": "attack_gaze"
+    },
+    {
+      "id": "procession",
+      "damage": 8,
+      "reach": 20,
+      "cooldown_t": 200,
+      "anim": "attack_procession"
+    },
+    {
+      "id": "drum",
+      "damage": 7,
+      "reach": 8,
+      "cooldown_t": 50,
+      "anim": "attack_drum"
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_special",
+      "chance": 1.0
+    }
+  ],
+  "model": "jjkcraft:night_parade_herald"
+}

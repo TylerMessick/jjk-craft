@@ -1,0 +1,16 @@
+{
+  "id": "ce_reinforcement",
+  "technique": "any",
+  "slot": "alt",
+  "unlock": { "grade": 0, "fingers": 0 },
+  "input": "hold",
+  "ce_per_s": 4,
+  "cooldown_t": 0,
+  "executor": "reinforce",
+  "params": { "melee": 0.3, "armor": 4, "kbres": 0.5 },
+  "tags": ["state", "enables_black_flash"],
+  "anim": { "cast": "jjkcraft:any/ce_aura" },
+  "vfx": "ce_aura",
+  "sounds": { "cast": "jjkcraft:reinforce.on", "travel": "jjkcraft:reinforce.loop", "impact": "jjkcraft:reinforce.hit", "voice": "jjkcraft:voice.ce_reinforcement" },
+  "pvp": { "damage_mult": 1.0 }
+}

@@ -1,0 +1,151 @@
+{
+  "id": "piercing_blood",
+  "length": 1.2,
+  "short": [
+    0.5,
+    1.2
+  ],
+  "marks": {
+    "impact": 0.85,
+    "release": 1.2
+  },
+  "camera": [
+    {
+      "t": 0.0,
+      "pos": [
+        0.55,
+        1.36,
+        1.15
+      ],
+      "look": [
+        0.0,
+        1.28,
+        0.45
+      ],
+      "fov": 30,
+      "ease": "snap"
+    },
+    {
+      "t": 0.45,
+      "pos": [
+        0.42,
+        1.33,
+        0.95
+      ],
+      "look": [
+        0.0,
+        1.28,
+        0.45
+      ],
+      "fov": 27,
+      "ease": "in_out"
+    },
+    {
+      "t": 0.8,
+      "pos": [
+        0.32,
+        1.31,
+        0.8
+      ],
+      "look": [
+        0.0,
+        1.28,
+        0.46
+      ],
+      "fov": 24,
+      "ease": "in"
+    },
+    {
+      "t": 0.82,
+      "pos": [
+        0.5,
+        1.55,
+        -1.7
+      ],
+      "look": [
+        0.0,
+        1.3,
+        9.0
+      ],
+      "fov": 48,
+      "ease": "snap"
+    },
+    {
+      "t": 1.2,
+      "pos": [
+        0.38,
+        1.5,
+        -1.3
+      ],
+      "look": [
+        0.0,
+        1.3,
+        12.0
+      ],
+      "fov": 56,
+      "ease": "out"
+    }
+  ],
+  "post": [
+    {
+      "t": 0.0,
+      "letterbox": 0.12,
+      "saturation": 0.55,
+      "keep_hues": [
+        "#FF2A3D",
+        "#7A0010"
+      ],
+      "vignette": 0.35
+    },
+    {
+      "t": 0.7,
+      "vignette": 0.5,
+      "radial_blur": 0.12
+    },
+    {
+      "t": 0.9,
+      "chromatic": 0.45,
+      "radial_blur": 0.35
+    },
+    {
+      "t": 1.0,
+      "chromatic": 0.15,
+      "radial_blur": 0.1
+    },
+    {
+      "t": 1.15,
+      "letterbox": 0,
+      "saturation": 1,
+      "keep_hues": [],
+      "chromatic": 0,
+      "vignette": 0,
+      "radial_blur": 0
+    }
+  ],
+  "title": {
+    "t": 0.86,
+    "kanji": "穿血",
+    "en": "Piercing Blood",
+    "hold": 0.3,
+    "size": "small"
+  },
+  "vfx": [],
+  "sound": [
+    {
+      "t": 0.0,
+      "event": "jjkcraft:piercing_blood.cast"
+    }
+  ],
+  "shake": [
+    {
+      "t": 0.5,
+      "trauma": 0.1,
+      "decay": 2.0
+    },
+    {
+      "t": 0.9,
+      "trauma": 0.45,
+      "decay": 2.2
+    }
+  ]
+}

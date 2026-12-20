@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "jjkcraft:block/cursed_forge"
+  },
+  "facing=east": {
+   "model": "jjkcraft:block/cursed_forge",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "jjkcraft:block/cursed_forge",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "jjkcraft:block/cursed_forge",
+   "y": 270
+  }
+ }
+}

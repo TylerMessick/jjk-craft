@@ -1,0 +1,18 @@
+{
+  "id": "hollow_wicker_basket",
+  "grade": 4,
+  "weapon": "none",
+  "damage": 0,
+  "speed": 4,
+  "effects": [
+    {
+      "type": "sure_hit_counter",
+      "ce_per_s": 4
+    },
+    {
+      "type": "hands_locked"
+    }
+  ],
+  "unique": false,
+  "source": "shop:kyoto"
+}
