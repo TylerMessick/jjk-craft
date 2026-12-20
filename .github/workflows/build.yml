@@ -55,7 +55,6 @@ jobs:
           git add -A && git commit -qm "classpath ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" classpath
       - name: GameTests
-        continue-on-error: true  # TEMP m5-e2: smoke while m5's blood test is being fixed; reverted before the final push
         run: |
           set -o pipefail
           timeout 1200 ./gradlew runGameTestServer --no-daemon 2>&1 | tee gametest.log

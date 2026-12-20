@@ -42,7 +42,7 @@ public class ForgeScreen extends AbstractContainerScreen<ForgeMenu> {
         g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF8A7238);
         g.fill(x + 2, y + 2, x + imageWidth - 2, y + imageHeight - 2, 0xFF1E1B24);
         g.fill(x + 36, y + 16, x + imageWidth - 6, y + 102, 0xFF141218);
-        for (int k = 0; k < 6; k++) g.fill(x + 40 + k * 22, y + 98 - k % 3, x + 52 + k * 22, y + 101, 0xFF6A40D8); // the fire's glow
+        for (int k = 0; k < 6; k++) g.fill(x + 40 + k * 22, y + 100 - k % 2, x + 52 + k * 22, y + 102, 0xFF6A40D8); // the fire's glow, along the panel's foot
         for (int r = 0; r < 4; r++) for (int c = 0; c < 9; c++) {
             int sx = x + 7 + c * 18, sy = y + (r == 3 ? 173 : 115 + r * 18);
             g.fill(sx, sy, sx + 18, sy + 18, 0xFF37323F);
@@ -82,7 +82,7 @@ public class ForgeScreen extends AbstractContainerScreen<ForgeMenu> {
             int have = ForgeRecipes.have(menu.inventory(), p.get());
             boolean enough = have >= p.count() || menu.inventory().player.getAbilities().instabuild;
             ok &= enough;
-            int py = topPos + 70 + k * 12;
+            int py = topPos + 67 + k * 11;
             g.pose().pushPose();
             g.pose().translate(leftPos + 40, py - 2, 0);
             g.pose().scale(0.75f, 0.75f, 1f);
