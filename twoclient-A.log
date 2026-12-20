@@ -1,0 +1,60 @@
+TWOCLIENT begin role A user smokeA server 127.0.0.1:25565
+TWOCLIENT joined as smokeA at tick 501
+TWOCLIENT scenario basics starts at 926
+EXPECT basics.c1.infinity.smokeA=0
+EXPECT basics.c1.infinity.smokeB=1
+EXPECT basics.c1.reinforcing.smokeA=1
+EXPECT basics.c1.reinforcing.smokeB=0
+EXPECT basics.c1.zone.smokeA=0
+EXPECT basics.c1.zone.smokeB=0
+EXPECT basics.black_flash=smokeA>jjkcraft:training_dummy
+EXPECT basics.c2.zone.smokeA=1
+EXPECT basics.c2.infinity.smokeB=1
+EXPECT basics.c2.reinforcing.smokeA=1
+EXPECT basics.c3.infinity.smokeB=0
+EXPECT basics.c3.reinforcing.smokeA=0
+EXPECT basics.c3.zone.smokeA=1
+SYNC basics.c1.infinity.smokeA=0
+SYNC basics.c1.zone.smokeA=0
+SYNC basics.c1.reinforcing.smokeA=1
+SYNC basics.c1.infinity.smokeB=1
+SYNC basics.c1.zone.smokeB=0
+SYNC basics.c1.reinforcing.smokeB=0
+TWOCLIENT shot basics_c1
+SYNC basics.black_flash=smokeA>jjkcraft:training_dummy
+SYNC basics.dummy_bf=3.3dmg/2t
+TWOCLIENT shot basics_black_flash
+SYNC basics.c2.infinity.smokeA=0
+SYNC basics.c2.zone.smokeA=1
+SYNC basics.c2.reinforcing.smokeA=1
+SYNC basics.c2.infinity.smokeB=1
+SYNC basics.c2.zone.smokeB=0
+SYNC basics.c2.reinforcing.smokeB=0
+TWOCLIENT shot basics_c2
+SYNC basics.c3.infinity.smokeA=0
+SYNC basics.c3.zone.smokeA=1
+SYNC basics.c3.reinforcing.smokeA=0
+SYNC basics.c3.infinity.smokeB=0
+SYNC basics.c3.zone.smokeB=0
+SYNC basics.c3.reinforcing.smokeB=0
+TWOCLIENT shot basics_c3
+TWOCLIENT scenario basics done
+TWOCLIENT scenario clash starts at 1247
+EXPECT clash.running=1
+EXPECT clash.sides=smokeA|smokeB|23|16
+EXPECT clash.result=smokeA
+EXPECT clash.winner=smokeA
+EXPECT clash.inside=jjkcraft:domain ACTIVE unlimited_void owner=smokeA
+EXPECT clash.after=minecraft:overworld NONE
+TWOCLIENT shot clash_clash_running
+SYNC clash.running=1
+SYNC clash.sides=smokeA|smokeB|23|16
+SYNC clash.result=smokeA
+SYNC clash.winner=smokeA
+TWOCLIENT shot clash_clash_result
+SYNC clash.inside=jjkcraft:domain ACTIVE unlimited_void owner=smokeA
+TWOCLIENT shot clash_inside_winner_domain
+SYNC clash.after=minecraft:overworld NONE
+TWOCLIENT scenario clash done
+TWOCLIENT finishing at 1628
+TWOCLIENT done
