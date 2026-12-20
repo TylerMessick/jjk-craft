@@ -36,11 +36,13 @@ SECTIONS = [  # (key, label, first digits, technique id in the move data)
     ('deadly-sentencing', 'Deadly Sentencing', '', 'deadly_sentencing'),
     ('fingers', 'Fingers, Takeover, King\'s Vessel', '', None),
     ('vows-tools', 'Vows, cursed tools, Cursed Forge', '', None),
+    # M6
+    ('bosses', 'Disaster bosses (Rootmaw, Tidewyrm, Cindercrown, Patchwork)', '', None),
 ]
 # shot-name prefix -> section key (M5 sections)
 PREFIX = {'sr': 'shrine', 'cs': 'cursed-speech', 'ra': 'ratio', 'bw': 'boogie-woogie', 'sm': 'spirit-manipulation',
           'bm': 'blood', 'df': 'disaster-flames', 'it': 'idle-transfiguration', 'ds': 'deadly-sentencing',
-          'fg': 'fingers', 'vt': 'vows-tools'}
+          'fg': 'fingers', 'vt': 'vows-tools', 'bo': 'bosses'}
 OTHER = ('other', 'Other', '', None)
 
 _NUM = re.compile(r'^(?:smoke_)?(\d)')

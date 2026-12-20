@@ -52,6 +52,7 @@ public class BarrierRenderer extends EntityRenderer<BarrierEntity> {
         if (domainId.endsWith("chimera_shadow_garden")) return new float[]{0.37f, 0.25f, 0.66f};
         if (domainId.endsWith("coffin_of_the_iron_mountain")) return new float[]{1.0f, 0.42f, 0.05f};
         if (domainId.endsWith("self_embodiment_of_perfection")) return new float[]{0.36f, 0.89f, 0.83f};
+        if (domainId.endsWith("horizon_of_the_captivating_skandha")) return new float[]{0.12f, 0.55f, 0.62f};
         return new float[]{0.55f, 0.1f, 0.14f};
     }
 

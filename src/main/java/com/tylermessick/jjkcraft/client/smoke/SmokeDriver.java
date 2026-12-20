@@ -242,6 +242,7 @@ public final class SmokeDriver {
         SmokeTechB.scene(mc);
         SmokeTechC.scene(mc);
         SmokeTechE.scene(mc);
+        SmokeBosses.scene(mc);
         SmokeCursesLow.scene(mc);
         SmokeCursesHigh.scene(mc);
         SmokeProgression.scene(mc);

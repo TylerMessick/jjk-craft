@@ -64,3 +64,9 @@ VowTests.breakLocksTechniques
 SentencingTests.verdictUsesLogs
 SentencingTests.trialConfiscates
 ToolTests.spearBypassesInfinity
+# M6 m6-a: disaster bosses
+BossTests.phaseChangeAtThresholdRootmaw
+BossTests.phaseChangeAtThresholdTidewyrm
+BossTests.phaseChangeAtThresholdCindercrown
+BossTests.phaseChangeAtThresholdPatchwork
+BossTests.scalesWithPlayers

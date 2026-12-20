@@ -409,6 +409,7 @@ public abstract class DisasterBoss extends CurseEntity {
     // ---------------------------------------------------------------- damage and death
 
     float onHurt(DamageSource src, float amount) {
+        if (src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return amount;   // /kill
         if (state == S.PHASE || state == S.SPAWN) return 0f;
         if (amount <= 0) return amount;
         return defend(src, amount);
