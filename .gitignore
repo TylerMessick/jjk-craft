@@ -38,6 +38,6 @@ run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
-release/
+/release/
 tools/codex/out/
 __pycache__/
