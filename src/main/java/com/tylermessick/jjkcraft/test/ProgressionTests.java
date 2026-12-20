@@ -67,8 +67,15 @@ public final class ProgressionTests {
         Optional<CurseDef> first = CurseSpawner.choose(defs, NegativeEnergy.value(L, here), 0, s -> true, L.random, false);
         h.assertTrue(first.isPresent() && CurseGrades.tier(first.get().grade()) == 0,
                 "the spawner should put a Grade 4 curse in a quiet field at night, got " + first.map(CurseDef::id).orElse("none"));
-        for (CurseEntity c : CurseSpawner.spawnGroup(L, first.get(), here)) fight(p, c);
-        h.assertTrue(d.awakened() && d.technique != null, "killing a Grade 4 curse should awaken the player");
+        // a curse whose timed defence outlasts the fight is discarded, not killed; meet another one, as a player would
+        String met = "";
+        for (int tries = 0; tries < 6 && !d.awakened(); tries++) {
+            CurseDef g4 = tries == 0 ? first.get()
+                    : CurseSpawner.choose(defs, NegativeEnergy.value(L, here), 0, s -> true, L.random, false).orElse(first.get());
+            met += g4.id() + " ";
+            for (CurseEntity c : CurseSpawner.spawnGroup(L, g4, here)) fight(p, c);
+        }
+        h.assertTrue(d.awakened() && d.technique != null, "killing a Grade 4 curse should awaken the player (met " + met.trim() + ")");
         h.assertTrue(d.gradeIndex == 0, "awakening starts at Grade 4");
         String tech = d.technique.getPath();
         h.assertTrue(JjkRegistries.moves(L.registryAccess()).stream().anyMatch(m -> m.technique().equals(tech)),
@@ -162,7 +169,7 @@ public final class ProgressionTests {
     private static int unlocked(ServerLevel L, SorcererData d) {
         int n = 0;
         for (MoveDef m : JjkRegistries.moves(L.registryAccess()))
-            if (owned(m, d) && m.unlock().grade() <= d.gradeIndex) n++;
+            if (owned(m, d) && m.unlock().fingers() == 0 && m.unlock().grade() <= d.gradeIndex) n++;
         return n;
     }
 
