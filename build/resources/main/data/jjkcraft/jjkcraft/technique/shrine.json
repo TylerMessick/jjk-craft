@@ -1,0 +1,21 @@
+{
+  "id": "shrine",
+  "rarity": "vessel",
+  "roll_weight": 0,
+  "palette": {
+    "dark": "#1A0000",
+    "mid": "#8B0000",
+    "light": "#E8DCC4",
+    "accent": "#FF2A3D"
+  },
+  "slots": {
+    "z": "dismantle",
+    "x": "cleave",
+    "c": "dismantle_web",
+    "v": "fuga",
+    "b": "world_cutting_slash"
+  },
+  "domain": "malevolent_shrine",
+  "passives": [],
+  "simple_domain_grade": 1
+}

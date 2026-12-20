@@ -1,0 +1,32 @@
+{
+  "id": "shadow_travel",
+  "technique": "ten_shadows",
+  "slot": "b",
+  "unlock": {
+    "grade": 3,
+    "fingers": 0
+  },
+  "input": "toggle",
+  "ce_per_s": 20,
+  "cooldown_t": 0,
+  "executor": "shadow_travel",
+  "params": {
+    "max_light": 11,
+    "inventory_slots": 9,
+    "speed": 0.35
+  },
+  "tags": [
+    "toggle",
+    "state"
+  ],
+  "anim": {
+    "cast": "jjkcraft:shadow_sink"
+  },
+  "vfx": "shadow_travel",
+  "sounds": {
+    "cast": "jjkcraft:shadow_travel.cast",
+    "travel": "jjkcraft:shadow_travel.travel",
+    "impact": "jjkcraft:shadow_travel.impact",
+    "voice": "jjkcraft:voice.shadow_travel"
+  }
+}

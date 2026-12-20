@@ -1,0 +1,25 @@
+{
+  "id": "deadly_sentencing",
+  "technique": "deadly_sentencing",
+  "type": "closed",
+  "ce": 300,
+  "base_refinement": 9,
+  "barrier_hp": {
+    "inside": 320,
+    "outside": 100
+  },
+  "interior": "jjkcraft:courtroom",
+  "sure_hit": {
+    "executor": "trial",
+    "interval_t": 20,
+    "params": {
+      "read_t": 40,
+      "answer_t": 200
+    }
+  },
+  "rules": [
+    "no_violence"
+  ],
+  "cinematic": "jjkcraft:domain_deadly_sentencing",
+  "hand_sign": "gavel"
+}

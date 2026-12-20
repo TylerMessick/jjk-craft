@@ -1,0 +1,27 @@
+{
+  "id": "boss_finger_bearer_p2",
+  "length": 2.5,
+  "short": [0.0, 2.5],
+  "marks": {"impact": 1.5, "release": 2.5},
+  "camera": [
+    {"t": 0.0, "anchor": "caster", "pos": [2.2, 0.9, 5.4], "look": [0.0, 2.2, 0.0], "fov": 50, "ease": "snap", "clear": true},
+    {"t": 0.9, "anchor": "caster", "pos": [1.1, 2.1, 3.7], "look": [0.0, 2.1, 0.4], "fov": 40, "ease": "in_out", "clear": true},
+    {"t": 1.5, "anchor": "caster", "pos": [-1.5, 0.45, 4.3], "look": [0.0, 2.7, 0.0], "fov": 46, "ease": "snap", "clear": true},
+    {"t": 2.5, "anchor": "caster", "pos": [-2.0, 0.6, 5.0], "look": [0.0, 2.4, 0.0], "fov": 54, "ease": "linear", "clear": true}
+  ],
+  "post": [
+    {"t": 0.0, "letterbox": 0.12, "saturation": 0.35, "keep_hues": ["#8E1B2C", "#C9C25A"], "vignette": 0.55},
+    {"t": 0.8, "chromatic": 0.2},
+    {"t": 1.5, "chromatic": 0.65, "radial_blur": 0.35, "saturation": 0.25},
+    {"t": 1.75, "chromatic": 0.15, "radial_blur": 0.05},
+    {"t": 2.3, "letterbox": 0, "saturation": 1, "keep_hues": [], "chromatic": 0, "radial_blur": 0, "vignette": 0}
+  ],
+  "vfx": [],
+  "sound": [
+    {"t": 0.0, "event": "jjkcraft:finger_bearer.mouth"}
+  ],
+  "shake": [
+    {"t": 0.8, "trauma": 0.25, "decay": 2.0},
+    {"t": 1.5, "trauma": 0.6, "decay": 1.5}
+  ]
+}

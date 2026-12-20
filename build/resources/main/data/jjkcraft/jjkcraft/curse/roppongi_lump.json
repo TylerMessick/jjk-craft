@@ -1,0 +1,37 @@
+{
+  "id": "roppongi_lump",
+  "grade": 1,
+  "hp": 30,
+  "armor": 3,
+  "speed": 0.18,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 31,
+    "ne_max": 55,
+    "weight": 25,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "lump_split",
+  "attacks": [
+    {
+      "id": "slam",
+      "damage": 5,
+      "reach": 2.6,
+      "cooldown_t": 50,
+      "anim": "attack_slam",
+      "contact_t": 14,
+      "recovery_t": 16
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g3",
+      "chance": 0.6
+    }
+  ],
+  "model": "jjkcraft:roppongi_lump"
+}
