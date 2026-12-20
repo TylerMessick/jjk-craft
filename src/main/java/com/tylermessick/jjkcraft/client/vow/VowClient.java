@@ -73,7 +73,9 @@ public final class VowClient {
             seal(g, x + i * 14, y, idx < 0 ? '?' : GLYPH[idx], 0xFF8A7238, 0xFFE8D9A8);
             i++;
         }
-        int bandY = g.guiHeight() - 59;
+        // above the heart rows (two rows at 40 HP) and the armour row, so the band never runs under them
+        int rows = Math.max(1, net.minecraft.util.Mth.ceil((mc.player.getMaxHealth() + mc.player.getAbsorptionAmount()) / 20f));
+        int bandY = g.guiHeight() - 39 - rows * 10 - (mc.player.getArmorValue() > 0 ? 10 : 0) - 12;
         if (d.vowLockUntil > now) {
             String t = Component.translatable("jjkcraft.vow.locked", clock(d.vowLockUntil - now)).getString();
             band(g, mc, t, bandY, 0xFF9A1E26);

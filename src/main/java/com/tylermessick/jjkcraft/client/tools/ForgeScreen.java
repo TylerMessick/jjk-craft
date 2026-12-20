@@ -68,16 +68,26 @@ public class ForgeScreen extends AbstractContainerScreen<ForgeMenu> {
         ForgeRecipes.Recipe r = ForgeRecipes.ALL.get(sel);
         ItemStack out = new ItemStack(r.item());
         g.drawString(font, out.getHoverName(), leftPos + 40, topPos + 20, 0xFFE8D9A8, false);
-        g.drawString(font, font.plainSubstrByWidth(Component.translatable(r.item().getDescriptionId() + ".desc").getString(), 130), leftPos + 40, topPos + 31, 0xFF9A90A8, false);
-        g.drawString(font, Component.translatable("jjkcraft.forge.needs"), leftPos + 40, topPos + 44, 0xFFB0A080, false);
+        // the description wrapped to the panel at three-quarter size (four lines at most), never cut mid-word
+        var lines = font.split(Component.translatable(r.item().getDescriptionId() + ".desc"), 168);
+        g.pose().pushPose();
+        g.pose().translate(leftPos + 40, topPos + 30, 0);
+        g.pose().scale(0.75f, 0.75f, 1f);
+        for (int k = 0; k < Math.min(4, lines.size()); k++) g.drawString(font, lines.get(k), 0, k * 9, 0xFF9A90A8, false);
+        g.pose().popPose();
+        g.drawString(font, Component.translatable("jjkcraft.forge.needs"), leftPos + 40, topPos + 60, 0xFFB0A080, false);
         boolean ok = true;
         for (int k = 0; k < r.parts().size(); k++) {
             ForgeRecipes.Part p = r.parts().get(k);
             int have = ForgeRecipes.have(menu.inventory(), p.get());
             boolean enough = have >= p.count() || menu.inventory().player.getAbilities().instabuild;
             ok &= enough;
-            int py = topPos + 55 + k * 14;
-            g.renderItem(new ItemStack(p.get()), leftPos + 40, py - 4);
+            int py = topPos + 70 + k * 12;
+            g.pose().pushPose();
+            g.pose().translate(leftPos + 40, py - 2, 0);
+            g.pose().scale(0.75f, 0.75f, 1f);
+            g.renderItem(new ItemStack(p.get()), 0, 0);
+            g.pose().popPose();
             g.drawString(font, have + " / " + p.count(), leftPos + 60, py, enough ? 0xFF9AD89A : 0xFFE06060, false);
         }
         forge.active = ok;
