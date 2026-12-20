@@ -1,0 +1,9 @@
+{
+  "structures": [{"structure": "jjkcraft:detention_center", "weight": 1}],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 56,
+    "separation": 24,
+    "salt": 20261218
+  }
+}

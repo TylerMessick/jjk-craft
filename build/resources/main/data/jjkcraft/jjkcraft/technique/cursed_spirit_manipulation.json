@@ -1,0 +1,20 @@
+{
+  "id": "cursed_spirit_manipulation",
+  "rarity": "rare",
+  "roll_weight": 6,
+  "palette": {
+    "dark": "#0E0A14",
+    "mid": "#4B2A63",
+    "light": "#B89BD9",
+    "accent": "#3FD18A"
+  },
+  "slots": {
+    "z": "absorb",
+    "x": "release",
+    "c": "roster_swap",
+    "v": "prism_serpent",
+    "b": "uzumaki"
+  },
+  "passives": [],
+  "simple_domain_grade": 1
+}

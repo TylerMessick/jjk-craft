@@ -1,0 +1,56 @@
+{
+  "id": "tunnel_maw",
+  "grade": 4,
+  "hp": 170,
+  "armor": 8,
+  "speed": 0.2,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 76,
+    "ne_max": 90,
+    "weight": 6,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "tunnel_maw",
+  "attacks": [
+    {
+      "id": "inhale",
+      "damage": 0,
+      "reach": 12,
+      "cooldown_t": 200,
+      "anim": "inhale"
+    },
+    {
+      "id": "swallow",
+      "damage": 8,
+      "reach": 2.5,
+      "cooldown_t": 20,
+      "anim": "swallow"
+    },
+    {
+      "id": "burrow",
+      "damage": 0,
+      "reach": 24,
+      "cooldown_t": 260,
+      "anim": "burrow"
+    },
+    {
+      "id": "emerge",
+      "damage": 12,
+      "reach": 3,
+      "cooldown_t": 0,
+      "anim": "emerge"
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g1",
+      "chance": 1.0
+    }
+  ],
+  "model": "jjkcraft:tunnel_maw"
+}
