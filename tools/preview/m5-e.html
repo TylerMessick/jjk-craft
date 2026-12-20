@@ -215,7 +215,7 @@ function judgeman() {
       }
     },
     /** yaw: the vanilla yaw the entity faces (0 = +Z). */
-    place(p, yaw, alpha = 1) { root.position.copy(p); ent.rotation.y = -yaw * Math.PI / 180; root.visible = alpha > 0.01; mat.opacity = alpha; gmat.opacity = alpha; },
+    place(p, yaw, alpha = 1) { root.position.copy(p); ent.rotation.y = (180 - yaw) * Math.PI / 180; root.visible = alpha > 0.01; mat.opacity = alpha; gmat.opacity = alpha; },
   };
 }
 
@@ -364,7 +364,7 @@ const ground = new T.Group(); scene.add(ground);
   const gr = new T.GridHelper(60, 60, 0x4a6034, 0x4a6034); gr.position.y = 0.003; ground.add(gr); }
 
 // ======================================================================= the courtroom (client/sentencing/Courtroom.Geo, x right of the axis, z along it)
-const BENCH = 7, STAND_BACK = 3, STAND_SIDE = 2.5, SEAT_UP = 2.6, HEIGHT = 12.5, RAD = 16;
+const BENCH = 7, STAND_BACK = 3, STAND_SIDE = 2.5, SEAT_UP = 2.2, SEAT_BACK = 1.5, JUDGE_SCALE = 2.1, HEIGHT = 12.5, RAD = 24;
 let court = null;
 function buildCourt(r) {
   const pos = [], col = [];
@@ -430,7 +430,7 @@ const MOVES = [
 const COURT = [
   {id: 'read', name: 'Read the charge', len: 44, beats: [[0, 'The court seals: white walls, high windows, a coffered ceiling with a round light. Judgeman sits above the bench and reads the heaviest count on the record.'], [20, 'Prosecutor at the right stand, defendant at the left, both rooted; no violence until the verdict.']]},
   {id: 'verdict', name: 'Verdict', len: 40, beats: [[0, 'Both answered: the gavel rises.'], [10, 'The gavel lands (the cinematic\'s impact mark, 0.5 s): Guilty: Death Penalty is stamped across the screen.'], [16, 'The Executioner\'s Sword can now be drawn against the convicted.']]},
-  {id: 'wide', name: 'From the back wall', len: 40, beats: [[0, 'The whole room from the back wall, about 20 blocks from the seat: the bench, the seat\'s tall back and brass crest read at a distance.']]},
+  {id: 'wide', name: 'From the back wall', len: 40, beats: [[0, 'The whole room from the back wall, 28 blocks from the seat: Judgeman, drawn twice life size as the judge, looms over the bench; the seat\'s tall back and brass crest read at a distance.']]},
 ];
 let mode = 'moves', pick = 0, tick = 0, playing = true, spin = false, angled = false, last = 0, orbit = 0, CAM = null;
 const ui = id => document.getElementById(id);
@@ -524,7 +524,7 @@ function frameMoves() {
   }
   const target = v3(0, 1.1, 0).add(f.clone().multiplyScalar(1.4));
   if (CAM) camAt(v3(...CAM.pos), v3(...CAM.look), CAM.fov || 45);
-  else if (m.id === 'judgeman') orbitCam(target.clone().add(v3(0, 0.6, 0)), 7.5, 2.2, yaw + 135 + orbit);
+  else if (m.id === 'judgeman') orbitCam(target.clone().add(v3(0, 0.6, 0)), 8, 2.2, yaw + 35 + orbit);
   else orbitCam(target, m.id === 'gavel_grow' ? 9.5 : 6, m.id === 'gavel_grow' ? 3.5 : 1.6, yaw + 120 + orbit);
 }
 function frameCourt() {
@@ -534,16 +534,16 @@ function frameCourt() {
   // stands: right of the axis is -X here
   caster.place(v3(-STAND_SIDE, 0, -STAND_BACK), 0); poseCaster(clipAt('gavel_strike', 0)); hold.clear(); hold.add(gavel); gavel.quaternion.identity(); gavel.scale.setScalar(1); gavel.position.set(0, 0.36, 0); hold.rotation.set(1.5, 0, 0);
   standDef.place(v3(STAND_SIDE, 0, -STAND_BACK), 0);
-  const seat = v3(0, SEAT_UP, BENCH + 1.4);
-  jmJudge.place(seat, 180);
+  const seat = v3(0, SEAT_UP, BENCH + SEAT_BACK);
+  jmJudge.place(seat, 180); jmJudge.root.scale.setScalar(JUDGE_SCALE);
   if (cur.id === 'read') jmJudge.pose('read', (tick % 44) / 20);
   else if (cur.id === 'verdict') jmJudge.pose('slam', Math.max(0, tick - 2) / 20);
   else jmJudge.pose('seated', tick / 20);
   if (cur.id === 'verdict' && tick >= 10) execute(v3(STAND_SIDE, 1.0, -STAND_BACK).add(v3(0, 0, 0)), v3(1, 0, 0), tick - 10 - 30);
   if (CAM) camAt(v3(...CAM.pos), v3(...CAM.look), CAM.fov || 50);
   else if (cur.id === 'read') orbitCam(v3(0, 2.2, 2), 11, 2.4, 200 + orbit);
-  else if (cur.id === 'verdict') camAt(v3(-2.5, 2.6, 2.2), v3(0, 4.2, BENCH), 42);
-  else camAt(v3(0, 1.9, -RAD + 2.5), v3(0, 2.6, BENCH), 62);
+  else if (cur.id === 'verdict') camAt(v3(-2.5, 2.8, 1.5), v3(0, 5.6, BENCH), 46);
+  else camAt(v3(0, 1.9, -(RAD - 2.5)), v3(0, 3.2, BENCH), 62);
 }
 function frameTools() {
   ground.visible = false; if (court) court.visible = false; scene.background = new T.Color(0x1c1822);
