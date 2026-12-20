@@ -14,10 +14,12 @@ public final class TechniqueBootstrap {
         LimitlessMoves.init(modBus);
         TenShadowsMoves.init(modBus);
         StrawDollMoves.init(modBus);
+        com.tylermessick.jjkcraft.move.shrine.ShrineMoves.init(modBus);
         modBus.addListener(FMLCommonSetupEvent.class, e -> e.enqueueWork(() -> {
             LimitlessMoves.register();
             TenShadowsMoves.register();
             StrawDollMoves.register();
+            com.tylermessick.jjkcraft.move.shrine.ShrineMoves.register();
         }));
     }
 }

@@ -20,6 +20,7 @@ public final class TechniqueKindsBootstrap {
             LimitlessKinds.register();
             TenShadowsKinds.register();
             StrawDollKinds.register();
+            com.tylermessick.jjkcraft.client.spell.shrine.ShrineKinds.register();
         });
     }
 }

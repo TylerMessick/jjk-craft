@@ -1756,5 +1756,161 @@
     "sounds": [
       "jjkcraft:curse/wanderer_of_ruin/burst"
     ]
+  },
+  "dismantle.cast": {
+    "subtitle": "subtitles.jjkcraft.dismantle.cast",
+    "sounds": [
+      "jjkcraft:shrine/dismantle_cast"
+    ]
+  },
+  "dismantle.travel": {
+    "subtitle": "subtitles.jjkcraft.dismantle.travel",
+    "sounds": [
+      "jjkcraft:shrine/dismantle_travel"
+    ]
+  },
+  "dismantle.impact": {
+    "subtitle": "subtitles.jjkcraft.dismantle.impact",
+    "sounds": [
+      "jjkcraft:shrine/dismantle_impact"
+    ]
+  },
+  "cleave.cast": {
+    "subtitle": "subtitles.jjkcraft.cleave.cast",
+    "sounds": [
+      "jjkcraft:shrine/cleave_cast"
+    ]
+  },
+  "cleave.travel": {
+    "subtitle": "subtitles.jjkcraft.cleave.travel",
+    "sounds": [
+      "jjkcraft:shrine/cleave_travel"
+    ]
+  },
+  "cleave.impact": {
+    "subtitle": "subtitles.jjkcraft.cleave.impact",
+    "sounds": [
+      "jjkcraft:shrine/cleave_impact"
+    ]
+  },
+  "dismantle_web.cast": {
+    "subtitle": "subtitles.jjkcraft.dismantle_web.cast",
+    "sounds": [
+      "jjkcraft:shrine/web_cast"
+    ]
+  },
+  "dismantle_web.travel": {
+    "subtitle": "subtitles.jjkcraft.dismantle_web.travel",
+    "sounds": [
+      "jjkcraft:shrine/web_travel"
+    ]
+  },
+  "dismantle_web.impact": {
+    "subtitle": "subtitles.jjkcraft.dismantle_web.impact",
+    "sounds": [
+      "jjkcraft:shrine/web_impact"
+    ]
+  },
+  "fuga.cast": {
+    "subtitle": "subtitles.jjkcraft.fuga.cast",
+    "sounds": [
+      "jjkcraft:shrine/fuga_cast"
+    ]
+  },
+  "fuga.travel": {
+    "subtitle": "subtitles.jjkcraft.fuga.travel",
+    "sounds": [
+      "jjkcraft:shrine/fuga_travel"
+    ]
+  },
+  "fuga.impact": {
+    "subtitle": "subtitles.jjkcraft.fuga.impact",
+    "sounds": [
+      "jjkcraft:shrine/fuga_impact"
+    ]
+  },
+  "world_cutting_slash.cast": {
+    "subtitle": "subtitles.jjkcraft.world_cutting_slash.cast",
+    "sounds": [
+      "jjkcraft:shrine/world_cast"
+    ]
+  },
+  "world_cutting_slash.travel": {
+    "subtitle": "subtitles.jjkcraft.world_cutting_slash.travel",
+    "sounds": [
+      "jjkcraft:shrine/world_travel"
+    ]
+  },
+  "world_cutting_slash.impact": {
+    "subtitle": "subtitles.jjkcraft.world_cutting_slash.impact",
+    "sounds": [
+      "jjkcraft:shrine/world_impact"
+    ]
+  },
+  "malevolent_shrine.creak": {
+    "subtitle": "subtitles.jjkcraft.malevolent_shrine.creak",
+    "sounds": [
+      "jjkcraft:shrine/domain_creak"
+    ]
+  },
+  "malevolent_shrine.rumble": {
+    "subtitle": "subtitles.jjkcraft.malevolent_shrine.rumble",
+    "sounds": [
+      "jjkcraft:shrine/domain_rumble"
+    ]
+  },
+  "malevolent_shrine.gate": {
+    "subtitle": "subtitles.jjkcraft.malevolent_shrine.gate",
+    "sounds": [
+      "jjkcraft:shrine/domain_gate"
+    ]
+  },
+  "malevolent_shrine.choir": {
+    "subtitle": "subtitles.jjkcraft.malevolent_shrine.choir",
+    "sounds": [
+      "jjkcraft:shrine/domain_choir"
+    ]
+  },
+  "malevolent_shrine.storm": {
+    "subtitle": "subtitles.jjkcraft.malevolent_shrine.storm",
+    "sounds": [
+      "jjkcraft:shrine/domain_storm"
+    ]
+  },
+  "malevolent_shrine.slash": {
+    "subtitle": "subtitles.jjkcraft.malevolent_shrine.slash",
+    "sounds": [
+      "jjkcraft:shrine/domain_slash"
+    ]
+  },
+  "shrine.unlock": {
+    "subtitle": "subtitles.jjkcraft.shrine.unlock",
+    "sounds": [
+      "jjkcraft:shrine/unlock"
+    ]
+  },
+  "shrine.takeover": {
+    "subtitle": "subtitles.jjkcraft.shrine.takeover",
+    "sounds": [
+      "jjkcraft:shrine/takeover"
+    ]
+  },
+  "voice.dismantle": {
+    "sounds": []
+  },
+  "voice.cleave": {
+    "sounds": []
+  },
+  "voice.dismantle_web": {
+    "sounds": []
+  },
+  "voice.fuga": {
+    "sounds": []
+  },
+  "voice.world_cutting_slash": {
+    "sounds": []
+  },
+  "voice.domain_malevolent_shrine": {
+    "sounds": []
   }
 }

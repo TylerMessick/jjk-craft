@@ -275,4 +275,83 @@ CLIPS = {
         K(11, 'out', chest=S(lean=-3), head=S(lean=-8, side=2)),
         K(16, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), chest=S(0, 0, 0), head=S(0, 0, 0)),
     ]),
+    # ------------------------------------------------------------------ Shrine (M5)
+    # Dismantle, quick technique (3/1/4): the right hand rises to the left shoulder, then flicks out and down across the
+    # body to the right; the cut leaves the fingertips on the contact frame.
+    'shrine_dismantle': dict(layer='upper', length=8, phases={'antic': 3, 'contact': 4, 'recovery_end': 8}, keys=[
+        K(0),
+        K(3, 'inout', arm_r=A((-0.12, 0.22, 0.16), pole=(0.7, -0.5, -1.0), roll=-50), chest=S(yaw=16, lean=-3),
+          head=S(yaw=-10), arm_l=A((-0.40, 0.02, -0.27))),
+        K(4, 'snap', arm_r=A((0.26, 0.47, -0.17), pole=(0.7, -0.2, -1.0), roll=-80, stretch=1.08, frame='reach'),
+          chest=S(yaw=-14, lean=5), head=S(yaw=6, lean=-2), arm_l=A((-0.42, -0.06, -0.29))),
+        K(5, 'back', arm_r=A((0.27, 0.46, -0.18), stretch=1.0, frame='reach'), chest=S(yaw=-12, lean=4)),
+        K(8, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), arm_l=A(REST_L), chest=S(0, 0, 0), head=S(0, 0, 0)),
+    ]),
+    # Cleave, heavy touch (antic 4, contact 6): palm drawn back by the hip as the body coils, then thrust flat into the
+    # target at chest height with a step; follow-through settles over 6 ticks.
+    'shrine_cleave': dict(layer='full', length=12, frames={'r': 'body'},
+                          phases={'antic': 4, 'contact': 6, 'recovery_end': 12}, keys=[
+        K(0),
+        K(4, 'inout', arm_r=A((0.38, -0.20, -0.10), pole=(0.4, -1.0, -0.3), roll=40),
+          arm_l=A((-0.20, 0.30, 0.02), pole=(-0.7, -0.3, -1.0), roll=10),
+          chest=S(yaw=24, lean=-2), torso=S(yaw=8), head=S(yaw=-24), root=R(off=(0, 0, -0.06)),
+          leg_r=L((0.17, -0.10, 0)), leg_l=L((-0.15, 0.08, 0))),
+        K(6, 'snap', arm_r=A((-0.06, 0.56, 0.02), pole=(0.6, -0.4, -1.0), roll=-10, stretch=1.1, frame='reach'),
+          arm_l=A((-0.40, -0.14, -0.18), pole=(-0.3, -1.0, -0.4)),
+          chest=S(yaw=-16, lean=9), torso=S(yaw=-6, lean=3), head=S(yaw=10, lean=-4), root=R(off=(0, 0, -0.08)),
+          leg_r=L((0.15, -0.16, 0)), leg_l=L((-0.14, 0.18, 0))),
+        K(8, 'back', arm_r=A((-0.06, 0.555, 0.0), stretch=1.0, frame='reach'), chest=S(yaw=-14, lean=8)),
+        K(12, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), arm_l=A(REST_L, pole=POLE_L, roll=0),
+          chest=S(0, 0, 0), torso=S(0, 0, 0), head=S(0, 0, 0), root=R(off=(0, 0, 0)),
+          leg_r=L((0.125, 0, 0)), leg_l=L((-0.125, 0, 0))),
+    ]),
+    # Dismantle Web (antic 4, contact 6): hands cross in front of the chest, then sweep apart and out, opening the net.
+    'shrine_web': dict(layer='upper', length=14, phases={'antic': 4, 'contact': 6, 'recovery_end': 14}, keys=[
+        K(0),
+        K(4, 'inout', arm_r=A((-0.10, 0.26, 0.06), pole=(0.9, -0.3, -1.0), roll=-30),
+          arm_l=A((0.10, 0.24, 0.02), pole=(-0.9, -0.3, -1.0), roll=-30), chest=S(lean=6), head=S(lean=4)),
+        K(6, 'snap', arm_r=A((0.40, 0.38, 0.06), pole=(0.6, -0.6, -1.0), roll=-70, frame='reach'),
+          arm_l=A((-0.40, 0.38, 0.06), pole=(-0.6, -0.6, -1.0), roll=-70, frame='reach'), chest=S(lean=-6), head=S(lean=-4)),
+        K(8, 'back', arm_r=A((0.41, 0.37, 0.05), frame='reach'), arm_l=A((-0.41, 0.37, 0.05), frame='reach')),
+        K(14, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), arm_l=A(REST_L, pole=POLE_L, roll=0),
+          chest=S(0, 0, 0), head=S(0, 0, 0)),
+    ]),
+    # Fuga (contact 28 = release): fire kindles in the right palm, the left arm reaches out with the bow, the right
+    # hand draws the arrow back to the cheek as the body turns side-on, then lets go; the arrow strikes at 36.
+    'shrine_fuga': dict(layer='full', length=44, frames={'l': 'body'},
+                        phases={'kindle': 6, 'bow': 12, 'drawn': 26, 'contact': 28, 'recovery_end': 44}, keys=[
+        K(0),
+        K(6, 'out', arm_r=A((0.14, 0.32, -0.04), pole=(0.8, -0.4, -1.0), roll=70), chest=S(lean=4), head=S(lean=8)),
+        K(12, 'inout', arm_l=A((-0.10, 0.56, 0.08), pole=(-0.8, 0.0, -1.0), roll=-80, frame='reach'),
+          arm_r=A((-0.02, 0.44, 0.06), pole=(0.8, -0.4, -1.0), roll=20),
+          chest=S(yaw=18, lean=0), torso=S(yaw=8), head=S(yaw=-20), leg_r=L((0.18, -0.10, 0)), leg_l=L((-0.14, 0.12, 0))),
+        K(24, 'inout', arm_r=A((0.10, 0.06, 0.40), pole=(1.0, -0.6, 0.2), roll=0), chest=S(yaw=34, lean=-3), torso=S(yaw=12),
+          head=S(yaw=-34, lean=-2), root=R(off=(0, 0, -0.03))),
+        K(26, 'inout', arm_r=A((0.13, 0.03, 0.40)), chest=S(yaw=35, lean=-3), shake={'amp': 0.6}),
+        K(28, 'snap', arm_r=A((0.34, -0.16, 0.32), pole=(1.0, -0.8, 0.0), roll=20), chest=S(yaw=30, lean=-5),
+          head=S(yaw=-32, lean=-3), shake={'amp': 0.0}),
+        K(32, 'back', arm_r=A((0.36, -0.16, 0.26)), arm_l=A((-0.10, 0.555, 0.06), frame='reach')),
+        K(44, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), arm_l=A(REST_L, pole=POLE_L, roll=0),
+          chest=S(0, 0, 0), torso=S(0, 0, 0), head=S(0, 0, 0), root=R(off=(0, 0, 0)),
+          leg_r=L((0.125, 0, 0)), leg_l=L((-0.125, 0, 0))),
+    ]),
+    # World-Cutting Slash (contact 40): the hand sign held at the chest through the chant, the right hand drawn to the
+    # left hip, then one flat sweep out to the right and down: the cut.
+    'shrine_world_cut': dict(layer='full', length=52, phases={'sign': 4, 'chant': 30, 'wind': 38, 'contact': 40, 'recovery_end': 52},
+                             keys=[
+        K(0),
+        K(4, 'inout', arm_r=A((0.04, 0.26, 0.12), pole=(1.0, -0.4, -0.7), roll=30),
+          arm_l=A((-0.04, 0.26, 0.12), pole=(-1.0, -0.4, -0.7), roll=30), chest=S(lean=4), head=S(lean=6)),
+        K(30, 'inout', arm_r=A((0.04, 0.27, 0.14)), arm_l=A((-0.04, 0.27, 0.14)), chest=S(lean=3), head=S(lean=5),
+          root=R(off=(0, 0, -0.04)), shake={'amp': 0.5}),
+        K(38, 'in', arm_r=A((0.02, 0.22, -0.14), pole=(0.6, -1.0, -0.4), roll=-30),
+          arm_l=A((-0.38, 0.0, -0.25), pole=POLE_L, roll=0), chest=S(yaw=30, lean=2), torso=S(yaw=10),
+          head=S(yaw=-26), root=R(off=(0, 0, -0.08)), leg_r=L((0.18, -0.10, 0)), leg_l=L((-0.16, 0.10, 0)), shake={'amp': 0.0}),
+        K(40, 'snap', arm_r=A((0.46, 0.30, -0.12), pole=(0.6, -0.4, -1.0), roll=-80, stretch=1.12, frame='reach'),
+          chest=S(yaw=-26, lean=8), torso=S(yaw=-8, lean=3), head=S(yaw=8, lean=-3)),
+        K(43, 'back', arm_r=A((0.47, 0.28, -0.14), stretch=1.0, frame='reach'), chest=S(yaw=-24, lean=7)),
+        K(52, 'inout', arm_r=A(REST_R, pole=POLE_R, roll=0), arm_l=A(REST_L, pole=POLE_L, roll=0),
+          chest=S(0, 0, 0), torso=S(0, 0, 0), head=S(0, 0, 0), root=R(off=(0, 0, 0)),
+          leg_r=L((0.125, 0, 0)), leg_l=L((-0.125, 0, 0))),
+    ]),
 }

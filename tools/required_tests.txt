@@ -43,3 +43,7 @@ CursesLowTests.jarHeadShatters
 CursesLowTests.lumpSplits
 # Progression (Tyler: "make sure the progression is real and playable")
 ProgressionTests.climbFromAwakeningToSpecial
+# M5 Shrine
+FingerTests.nonVesselTakesDamage
+FingerTests.unlockOrder
+TakeoverTests.cannotDieDuringTakeover

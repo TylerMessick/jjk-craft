@@ -65,6 +65,12 @@ public final class JjkAnimations {
         add(new Clip("rct_output", Kind.UPPER_LOOP, 30, 0, 0.12F, 0));
         add(new Clip("rct_cleanse", Kind.UPPER, 14, 7, 0.06F, 0));
         add(new Clip("rct_reset", Kind.UPPER, 16, 8, 0.08F, 0));
+        // Shrine (M5)
+        add(new Clip("shrine_dismantle", Kind.UPPER, 8, 4, 0.05F, 0));
+        add(new Clip("shrine_cleave", Kind.FULL, 12, 6, 0.05F, 8));
+        add(new Clip("shrine_web", Kind.UPPER, 14, 6, 0.06F, 0));
+        add(new Clip("shrine_fuga", Kind.FULL, 44, 28, 0.08F, 40));
+        add(new Clip("shrine_world_cut", Kind.FULL, 52, 40, 0.08F, 46));
     }
 
     private static void add(Clip c) {
