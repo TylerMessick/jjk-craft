@@ -273,7 +273,9 @@ final class SmokeTechC {
     static void idle(Minecraft mc) {
         SmokeTenShadows.TL i = new SmokeTenShadows.TL();
         tech(i, 0, "idle_transfiguration");
-        i.at(1, () -> { cmd("kill @e[tag=jjk_m5c]"); cmd("jjk domain endall"); });
+        i.at(1, () -> { cmd("kill @e[tag=jjk_m5c]"); cmd("jjk domain endall");
+            // put out the Disaster Flames fire field, whose smoke would otherwise drift through every Idle shot
+            cmd("execute as @p at @s run fill ~-20 ~-6 ~-20 ~20 ~9 ~20 minecraft:air replace minecraft:fire"); });
         dummies(i, 2);
         tp(i, 4, 0, 0, -90, 2);
         i.cam(6, BACK);
