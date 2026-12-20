@@ -1,0 +1,17 @@
+neoforge 21.1.x:
+<version>21.1.266</version>
+<version>21.1.267</version>
+<version>21.1.268</version>
+geckolib 1.21.1:
+<version>4.9.4</version>
+<version>4.9.5</version>
+<version>4.9.6</version>
+epic fight 1.21.1 neoforge (version_number id type date):
+21.17.3.1-mc1.21.1-neoforge 8HHhJt6i release 2026-05-31
+21.17.3-mc1.21.1-neoforge VK0u97Q8 release 2026-05-31
+21.17.2-mc1.21.1-neoforge NQynI1o8 release 2026-05-12
+21.17.1-mc1.21.1-neoforge BWo6bwu3 release 2026-05-11
+21.16.4-mc1.21.1-neoforge dSV7xWi5 release 2026-04-20
+21.16.3-mc1.21.1-neoforge qbin25em release 2026-04-13
+21.16.2-mc1.21.1-neoforge VeYx7VVf release 2026-04-05
+21.16.1-mc1.21.1-neoforge VTCxCmbq release 2026-03-28
