@@ -1,0 +1,1237 @@
+SMOKE begin
+SMOKE in world
+SMOKE shot 00_before_awakening
+SMOKE shot 01_awakened
+SMOKE shot 02_full_grade4
+SMOKE shot 03_half
+SMOKE shot 04_low_flicker_a
+SMOKE shot 05_low_flicker_b
+SMOKE shot 06_full_special
+SMOKE shot 07_regen_in_combat
+SMOKE shot 08_heavenly_restriction_no_bar
+SMOKE shot 10_reinforced_aura_front
+SMOKE shot 11_reinforced_aura_front_b
+SMOKE shot 12_reinforced_first_person
+SMOKE attack dummy
+SMOKE black flash cinematic playing
+SMOKE shot 13_black_flash_t1
+SMOKE shot 14_black_flash_t3
+SMOKE shot 15_black_flash_t6
+SMOKE shot 16_black_flash_t10
+SMOKE shot 17_after_black_flash_zone
+SMOKE attack dummy
+SMOKE shot 18_late_readout
+SMOKE shot 19_zone_crackle_third_person
+SMOKE shot 40_techbar_limitless_ready
+SMOKE cast z (limitless)
+SMOKE shot 41a_infinity_on_shimmer
+SMOKE cast ok infinity
+SMOKE shot 41_infinity_arrows_hang
+SMOKE shot 41b_infinity_husk_fist_stops
+SMOKE shot 41c_infinity_front
+SMOKE cast x (limitless)
+SMOKE shot 42_blue_tap_blink_slope
+SMOKE shot 42b_blue_tap_landed
+SMOKE cast ok blue
+SMOKE blue blink landed at 28.1 -58.0 -0.2
+SMOKE blue hold facing yaw 55.0 pitch 0.0 look -0.82 -0.00 0.57 at 20.0 -60.0 0.0
+SMOKE cast x (limitless)
+SMOKE shot 43_blue_hold_pull
+SMOKE shot 43b_blue_hold_debris
+SMOKE cast ok blue
+SMOKE shot 43c_blue_hold_collapse
+SMOKE cast c (limitless)
+SMOKE shot 44a_red_charge
+SMOKE shot 44b_red_charge_glint
+SMOKE red fired, shape 140
+SMOKE shot 44c_red_fire
+SMOKE shot 44cc_red_burst
+SMOKE shot 44cd_red_shock_front
+SMOKE shot 44ce_red_dust_wave
+SMOKE shot 44d_red_impact
+SMOKE cast ok red
+SMOKE shot 44e_red_aftermath
+SMOKE cast c (limitless)
+SMOKE red fired, shape 186
+SMOKE shot 45_red_angled_slope
+SMOKE shot 45a_red_slope_splash
+SMOKE shot 45ab_red_slope_dust
+SMOKE shot 45b_red_angled_aftermath
+SMOKE cast ok red
+SMOKE cast c (limitless)
+SMOKE red fired, shape 223
+SMOKE shot 45c_red_first_person
+SMOKE cast ok red
+SMOKE cast c (limitless)
+SMOKE red fired, shape 249
+SMOKE shot 45d_red_from_20_blocks
+SMOKE shot 45e_red_from_20_blocks_late
+SMOKE cast ok red
+SMOKE maximum blue angled facing yaw 125.0 pitch 4.0 look -0.82 -0.07 -0.57 at 20.0 -60.0 0.0
+SMOKE cast v (limitless)
+SMOKE cast ok maximum_blue
+SMOKE shot 46b_maximum_blue_column
+SMOKE shot 46c_maximum_blue_column_angle
+SMOKE shot 46e_maximum_blue_after
+SMOKE maximum blue slope facing yaw 55.0 pitch -5.0 look -0.82 0.09 0.57 at 21.0 -60.0 1.0
+SMOKE cast v (limitless)
+SMOKE cast ok maximum_blue
+SMOKE shot 46f_maximum_blue_slope_lift
+SMOKE shot 46g_maximum_blue_slope_column
+SMOKE cast b (limitless)
+SMOKE hollow purple cinematic playing
+SMOKE shot 47a_purple_blue_left
+SMOKE shot 47b_purple_red_right
+SMOKE shot 47c_purple_orbit_title
+SMOKE shot 47d_purple_fusion
+SMOKE shot 47e_purple_closeup
+SMOKE shot 47f_purple_launch_wide
+SMOKE shot 47g_purple_tearing
+SMOKE cast ok hollow_purple
+SMOKE shot 47h_purple_wide_tunnel
+SMOKE shot 47i_purple_full_end
+SMOKE shot 47j_purple_aftermath_back
+SMOKE shot 47k_purple_aftermath_front
+SMOKE hollow purple angled facing yaw 145.0 pitch 0.0 look -0.57 -0.00 -0.82 at 14.0 -60.0 -3.0
+SMOKE cast b (limitless)
+SMOKE shot 47l_purple_short_orbit
+SMOKE cast ok hollow_purple
+SMOKE shot 47m_purple_short_wide
+SMOKE shot 47n_purple_short_released
+SMOKE cast b (limitless)
+SMOKE shot 47o_purple_sign_front
+SMOKE cast ok hollow_purple
+SMOKE cast b (limitless)
+SMOKE shot 47p_purple_sign_first_person
+SMOKE cast ok hollow_purple
+SMOKE shot 48_techbar_cooldowns
+SMOKE shot 49_fizzle_on_cooldown
+SMOKE refused ok b:hollow_purple:COOLDOWN
+SMOKE cast z hold 2t
+SMOKE shot 50_infinity_off
+SMOKE shot 51_techbar_ten_shadows
+SMOKE cast z hold 2t -> divine_dogs
+SMOKE shot 52a_dogs_pools_flow
+SMOKE cast ok divine_dogs
+SMOKE shot 52c_dogs_out
+SMOKE shot 52d_dogs_flank
+SMOKE dog bite seen (bite mark 706, age 2, tick 32)
+SMOKE shot 52e_dogs_bite
+SMOKE cast z hold 2t -> divine_dogs
+SMOKE shot 52g_dogs_sign_dog
+SMOKE shot 52h_dogs_angled_run
+SMOKE cast ok divine_dogs
+SMOKE dog bite seen (bite mark 734, age 1, tick 22)
+SMOKE shot 52i_dogs_angled_bite
+SMOKE cast z hold 12t -> divine_dogs
+SMOKE shot 53a_totality_pool
+SMOKE cast ok divine_dogs
+SMOKE shot 53c_totality_out
+SMOKE cast x hold 2t -> nue
+SMOKE shot 54a_nue_rising
+SMOKE cast ok nue
+SMOKE shot 54b_nue_out
+SMOKE shot 54c_nue_dive
+SMOKE shot 54e_nue_strike
+SMOKE cast x hold 2t -> nue
+SMOKE shot 54g_nue_sign_bird
+SMOKE cast ok nue
+SMOKE shot 54h_nue_angled_out
+SMOKE nue takeoff: mode 2, ahead 8.5, right 0.0, up 0.6, facing -55 (look -50)
+SMOKE shot 54i_nue_angled_dive
+SMOKE shot 54j_nue_angled_strike
+SMOKE nue t30: mode 3, ahead 9.9, right -0.1, up 10.1, facing -56 (look -50)
+SMOKE nue t36: mode 1, ahead 9.4, right -1.5, up 12.7, facing -149 (look -50)
+SMOKE cast x hold 12t -> nue
+SMOKE cast ok nue
+SMOKE shot 55b_nue_carry_grab
+SMOKE shot 55c_nue_carry_flight
+SMOKE nue carry pose: riding=true epicFightModel=false vanillaHangPoseCalls=35
+SMOKE shot 55d_nue_carry_front
+SMOKE nue carry released
+SMOKE shot 55e_nue_release_slow_fall
+SMOKE cast c hold 2t -> toad
+SMOKE shot 56a_toad_rising
+SMOKE cast ok toad
+SMOKE shot 56b_toad_tongue_out
+SMOKE shot 56c_toad_reel
+SMOKE shot 56d_toad_bound
+SMOKE shot 56f_toad_sinks
+SMOKE cast c hold 2t -> toad
+SMOKE shot 56g_toad_sign_toad
+SMOKE shot 56h_toad_angled_lash
+SMOKE cast ok toad
+SMOKE shot 56i_toad_angled_bound
+SMOKE cast v hold 2t -> max_elephant
+SMOKE shot 57a_elephant_pool_rising
+SMOKE cast ok max_elephant
+SMOKE shot 57b_elephant_out
+SMOKE shot 57c_elephant_stomp
+SMOKE shot 57d_elephant_spray
+SMOKE shot 57e_flood_start
+SMOKE shot 57f_flood_wave
+SMOKE shot 57h_flood_drains
+SMOKE cast v hold 2t -> max_elephant
+SMOKE shot 58e_elephant_sign_palms_thumb
+SMOKE cast ok max_elephant
+SMOKE shot 58a_elephant_slope
+SMOKE shot 58b_flood_slope
+SMOKE shot 58d_flood_slope_drain
+SMOKE cast c hold 2t -> toad
+SMOKE shot 56j_toad_slope_lash
+SMOKE cast ok toad
+SMOKE shot 56k_toad_slope_reel
+SMOKE cast v hold 12t -> rabbit_escape
+SMOKE shot 59a_rabbits_burst
+SMOKE cast ok rabbit_escape
+SMOKE shot 59c_rabbits_decoys
+SMOKE shot 59d_rabbits_swirl
+SMOKE shot 59e_rabbits_sink
+SMOKE cast v hold 12t -> rabbit_escape
+SMOKE shot 59f_rabbits_sign_prayer
+SMOKE shot 59g_rabbits_angled_burst
+SMOKE cast ok rabbit_escape
+SMOKE shot 59h_rabbits_angled_swirl
+SMOKE cast b hold 2t
+SMOKE shot 5a_st_refused_daylight
+SMOKE refused ok b:shadow_travel:LOCKED (daylight)
+SMOKE cast b hold 2t -> shadow_travel
+SMOKE shot 5b_st_sinking
+SMOKE cast ok shadow_travel
+SMOKE shot 5d_st_under_pool
+SMOKE shot 5e_st_travel_wake
+SMOKE shot 5f_st_fp_vignette
+SMOKE cast b hold 2t
+SMOKE shot 5g_st_rise
+SMOKE shot 5h_st_risen
+SMOKE cast b hold 2t -> shadow_travel
+SMOKE cast ok shadow_travel
+SMOKE shot 5i_st_slope_up
+SMOKE shot 5j_st_slope_down
+SMOKE shadow travel slope: up to y -55.00, back down to y -59.15
+SMOKE cast b hold 2t
+SMOKE straw doll: living things in the scene before the section: [training_dummy@25,-60,2]
+SMOKE shot 60_techbar_straw_doll
+SMOKE cast z -> nail_volley (angled)
+SMOKE shot 61a_volley_strike_angled
+SMOKE 61a_volley_strike_angled taken late: the nails were not seen at that beat
+SMOKE shot 61b_volley_in_flight_angled
+SMOKE 61b_volley_in_flight_angled taken late: the nails were not seen at that beat
+SMOKE shot 61c_volley_landing_angled
+SMOKE 61c_volley_landing_angled taken late: the nails were not seen at that beat
+SMOKE volley angled: stage 0
+SMOKE cast ok nail_volley
+SMOKE shot 61d_volley_embedded_side_18
+SMOKE cast z -> nail_volley (side)
+SMOKE shot 61e_volley_flight_side_17
+SMOKE 61e_volley_flight_side_17 at +5t, nails flying 3, embedded 3
+SMOKE shot 61f_volley_flight_side_17b
+SMOKE 61f_volley_flight_side_17b at +7t, nails flying 3, embedded 3
+SMOKE volley side: nails in flight at +2t; stage 6
+SMOKE cast ok nail_volley
+SMOKE cast z -> nail_volley
+SMOKE shot 62a_volley_into_dummy
+SMOKE shot 62b_remnant_flies_back
+SMOKE cast ok nail_volley
+SMOKE remnant taken from the dummy
+SMOKE shot 63a_embedded_marks_side
+SMOKE cast x -> hairpin
+SMOKE shot 63b_hairpin_snap_primed
+SMOKE shot 63c_hairpin_burst
+SMOKE shot 63d_hairpin_ripple
+SMOKE shot 63e_hairpin_shards
+SMOKE cast ok hairpin
+SMOKE remnants carried before Resonance: [Training Dummy]
+SMOKE cast c -> resonance (resonance)
+SMOKE resonance: cinematic resonance starts at 0.06 s, FULL
+SMOKE shot 64a_resonance_doll
+SMOKE 64a_resonance_doll at 0.16 s (+2t)
+SMOKE shot 64b_resonance_hammer_down
+SMOKE 64b_resonance_hammer_down at 0.46 s (+5t)
+SMOKE shot 64d_resonance_doll_glow
+SMOKE 64d_resonance_doll_glow at 0.71 s (+7t)
+SMOKE shot 64e_resonance_cut_target
+SMOKE 64e_resonance_cut_target at 1.01 s (+10t)
+SMOKE shot 64f_resonance_light_nail
+SMOKE 64f_resonance_light_nail at 1.21 s (+12t)
+SMOKE shot 64g_resonance_title
+SMOKE 64g_resonance_title at 1.51 s (+15t)
+SMOKE cast ok resonance
+SMOKE resonance cut camera: resonance turn -70 scale 1.0
+SMOKE hand positions in the body frame {right, up, forward}: left (-0.30486053228378296, 1.010535791516304, 0.21690106391906738) right (0.31998276710510254, 1.0275548249483109, -0.16376566886901855)
+SMOKE remnant spent by Resonance
+SMOKE shot 64h_resonance_needs_remnant
+SMOKE refused ok c:resonance:NEEDS
+SMOKE cast z -> nail_volley (Remnant for the SHORT Resonance)
+SMOKE remnant taken again for the SHORT Resonance
+SMOKE cast c -> resonance (resonance_short)
+SMOKE resonance_short: cinematic resonance starts at 0.31 s, SHORT
+SMOKE shot 64i_resonance_short_doll
+SMOKE 64i_resonance_short_doll at 0.51 s (+3t)
+SMOKE shot 64j_resonance_short_title
+SMOKE 64j_resonance_short_title at 1.21 s (+10t)
+SMOKE cast ok resonance
+SMOKE remnant spent by the SHORT Resonance
+SMOKE cast z -> nail_volley
+SMOKE shot 66a_fp_volley_nails_up
+SMOKE shot 66b_fp_volley_toss
+SMOKE shot 66c_fp_volley_strike
+SMOKE shot 66d_fp_volley_away
+SMOKE cast ok nail_volley
+SMOKE first-person props drawn 11 frames
+SMOKE cast x -> hairpin
+SMOKE shot 66e_fp_hairpin_gather
+SMOKE shot 66f_fp_hairpin_snap
+SMOKE shot 66g_fp_hairpin_burst
+SMOKE cast ok hairpin
+SMOKE remnants carried before first-person Resonance: [Training Dummy]
+SMOKE cast c -> resonance
+SMOKE shot 66h_fp_resonance_doll
+SMOKE 66h_fp_resonance_doll in cinematic resonance handL (-0.30489087104797363, 1.01067216694355, 0.21671032905578613) handR (0.3200153112411499, 1.0274641066789627, -0.16396713256835938)
+SMOKE shot 66j_fp_resonance_drive
+SMOKE 66j_fp_resonance_drive in cinematic resonance handL (-0.30489087104797363, 1.01067216694355, 0.21671032905578613) handR (0.3200153112411499, 1.0274641066789627, -0.16396713256835938)
+SMOKE shot 66k_fp_resonance_struck
+SMOKE 66k_fp_resonance_struck in cinematic resonance handL (-0.30489087104797363, 1.01067216694355, 0.21671032905578613) handR (0.3200153112411499, 1.0274641066789627, -0.16396713256835938)
+SMOKE shot 66l_fp_resonance_after
+SMOKE 66l_fp_resonance_after in cinematic resonance handL (-0.30489087104797363, 1.01067216694355, 0.21671032905578613) handR (0.3200153112411499, 1.0274641066789627, -0.16396713256835938)
+SMOKE cast ok resonance
+SMOKE cast v -> hammer_slam
+SMOKE shot 65a_hammer_windup_angled
+SMOKE shot 65b_hammer_swing_angled
+SMOKE shot 65c_hammer_impact_angled
+SMOKE shot 65d_hammer_launch_angled
+SMOKE shot 65e_hammer_airborne_angled
+SMOKE cast ok hammer_slam
+SMOKE cast v -> hammer_slam
+SMOKE shot 65f_hammer_windup_front
+SMOKE shot 65g_hammer_impact_front
+SMOKE cast ok hammer_slam
+SMOKE cast v -> hammer_slam
+SMOKE shot 65h_fp_hammer_windup
+SMOKE shot 65i_fp_hammer_swing
+SMOKE shot 65j_fp_hammer_impact
+SMOKE shot 65k_fp_hammer_launch
+SMOKE cast ok hammer_slam
+SMOKE cast v -> hammer_slam (slope)
+SMOKE shot 65l_hammer_impact_slope
+SMOKE shot 65m_hammer_launch_slope
+SMOKE 65m_hammer_launch_slope at +9t, villager 1.43 above its step
+SMOKE cast ok hammer_slam
+SMOKE counters: begin
+SMOKE counters: CE 1000.0
+SMOKE shot 70a_sd_open
+SMOKE counters ok: simple domain on
+SMOKE counters: simple domain speed attribute 0.023164234767226344
+SMOKE shot 70b_sd_front34
+SMOKE shot 70c_sd_side
+SMOKE shot 70d_sd_far20
+SMOKE shot 70e_sd_back_hud
+SMOKE shot 70f_sd_first_person
+SMOKE shot 70g_sd_arrow_struck
+SMOKE shot 70h_sd_arrow_after
+SMOKE shot 70i_sd_intruder
+SMOKE shot 70j_sd_cut
+SMOKE shot 70k_sd_slope_front34
+SMOKE shot 70l_sd_slope_side
+SMOKE shot 70m_sd_day
+SMOKE shot 70n_sd_day_far20
+SMOKE shot 70o_sd_close
+SMOKE counters ok: simple domain off
+SMOKE shot 71a_amp_coat
+SMOKE counters ok: amplification on
+SMOKE shot 71b_amp_front34
+SMOKE shot 71c_amp_side
+SMOKE shot 71d_amp_back
+SMOKE shot 71e_amp_far20
+SMOKE shot 71f_amp_back_hud
+SMOKE shot 71g_amp_nullify
+SMOKE counters ok: amplification nullified the technique strike (hp 45.0 -> 45.0)
+SMOKE shot 71h_amp_nullify_after
+SMOKE shot 71i_amp_through_infinity
+SMOKE counters ok: amplification off
+SMOKE shot 71j_infinity_stops_plain_blow
+SMOKE counters ok: RCT glow shown
+SMOKE shot 72a_rct_front34
+SMOKE shot 72b_rct_side
+SMOKE shot 72c_rct_far20
+SMOKE counters ok: RCT healed from 8.0 to 45.0
+SMOKE shot 72d_rct_back_hud
+SMOKE counters ok: RCT locked at fatigue 60
+SMOKE shot 72e_rct_lock
+SMOKE shot 72f_rct_lock_hud
+SMOKE shot 72g_rct_cleanse
+SMOKE counters ok: cleanse removed poison, slowness, wither
+SMOKE shot 72h_rct_cleanse_end
+SMOKE shot 72i_rct_reset
+SMOKE counters ok: burnout cleared
+SMOKE shot 72j_rct_ally_side
+SMOKE shot 72k_rct_ally_back
+SMOKE counters ok: output RCT healed the ally from 16.0 to 33.0
+SMOKE counters ok: Simple Domain refused at Grade 4: [b:hollow_purple:COOLDOWN, b:shadow_travel:LOCKED, c:resonance:NEEDS, n:simple_domain:LOCKED]
+SMOKE counters: end
+SMOKE dom: gem before cast, ce 1000.0
+SMOKE shot 70_dom_gem_castable
+SMOKE dom: hold G (yaw0, yaw 0)
+SMOKE shot 71a_dom_sign_yaw0
+SMOKE cast ok domain_expansion
+SMOKE shot 71b_dom_building_yaw0
+SMOKE dom: inside the domain cell at BlockPos{x=10000, y=-36, z=0} phase ACTIVE
+SMOKE shot 71c_dom_active_yaw0
+SMOKE dom: caught with the caster 2
+SMOKE shot 71d_dom_inside_fp_yaw0
+SMOKE dom: returned to entry (off 0.00)
+SMOKE dom: pigs near the entry after collapse 1
+SMOKE shot 72_dom_returned_burnout
+SMOKE dom: burnout after collapse
+SMOKE refused ok x:blue:BURNOUT
+SMOKE shot 73_dom_burnout_refused
+SMOKE dom: hold G (yaw135, yaw 135)
+SMOKE shot 74a_dom_sign_yaw135
+SMOKE cast ok domain_expansion
+SMOKE shot 74b_dom_building_yaw135
+SMOKE dom: inside the domain cell at BlockPos{x=10000, y=-36, z=0} phase ACTIVE
+SMOKE shot 74c_dom_active_yaw135
+SMOKE dom: caught with the caster 2
+SMOKE shot 74d_dom_inside_fp_yaw135
+SMOKE dom: angled cast returned (off 0.00)
+SMOKE shot 75_dom_barrier_building_outside
+SMOKE dom: outer barrier seen, r 16.0 phase 4
+SMOKE shot 76_dom_barrier_outside
+SMOKE dom: swing hit the barrier
+SMOKE dom: swing hit the barrier
+SMOKE dom: swing hit the barrier
+SMOKE dom: barrier hp 0.975
+SMOKE shot 77_dom_barrier_hit
+SMOKE shot 78_dom_barrier_broken
+SMOKE dom: barrier gone after breaking
+SMOKE shot 79_dom_csg_sign
+SMOKE dom: CSG phase BUILDING in minecraft:overworld
+SMOKE shot 80_dom_csg_active
+SMOKE dom: clash started
+SMOKE shot 81_dom_clash_start
+SMOKE shot 82_dom_clash_mid
+SMOKE shot 83_dom_clash_beat
+SMOKE dom: clash presses 10 results [1:A:96] in jjkcraft:domain
+SMOKE shot 84_dom_clash_result
+SMOKE dom: after the clash phase ACTIVE in jjkcraft:domain
+SMOKE shot 85_dom_clash_winner_inside
+SMOKE dom: section done, in minecraft:overworld
+SMOKE domain content: Unlimited Void expanded at yaw 35
+SMOKE shot 90a_uv_casting_sign
+SMOKE cinematic domain_unlimited_void at 1.68 s
+SMOKE shot 90b_uv_sign_closeup
+SMOKE cinematic domain_unlimited_void at 2.63 s
+SMOKE shot 90c_uv_barrier_closing_wide
+SMOKE note 90d_uv_black_title: its moment was not seen, shot at the end of its window
+SMOKE shot 90d_uv_black_title
+SMOKE note 90e_uv_void_reveal: its moment was not seen, shot at the end of its window
+SMOKE shot 90e_uv_void_reveal
+SMOKE note 90f_uv_eyes: its moment was not seen, shot at the end of its window
+SMOKE shot 90f_uv_eyes
+SMOKE note 90g_uv_release: its moment was not seen, shot at the end of its window
+SMOKE shot 90g_uv_release
+SMOKE void interior on, domain phase 4
+SMOKE overload shapes on frozen bodies: 2
+SMOKE shot 90h_uv_frozen_husk
+SMOKE shot 90i_uv_mirror_back
+SMOKE shot 90j_uv_mirror_down
+SMOKE shot 90k_uv_galaxies_up
+SMOKE shot 90l_uv_horizon_rim_shell
+SMOKE shot 90m_uv_collapse_shards
+SMOKE void after the domain ended: off
+SMOKE overload screen on, cinematic locked false
+SMOKE shot 91a_overload_screen
+SMOKE shot 91b_overload_mid
+SMOKE shot 91d_overload_again
+SMOKE note 91c_overload_free_second: its moment was not seen, shot at the end of its window
+SMOKE shot 91c_overload_free_second
+SMOKE shot 91e_overload_reduced_flashing
+SMOKE note 92a_barrier_closing: its moment was not seen, shot at the end of its window
+SMOKE shot 92a_barrier_closing
+SMOKE note 92b_barrier_closing_top: its moment was not seen, shot at the end of its window
+SMOKE shot 92b_barrier_closing_top
+SMOKE shot 92c_barrier_closed
+SMOKE shot 92d_barrier_cracked_angled
+SMOKE shot 92e_barrier_cracked_heavy
+SMOKE shot 92f_barrier_shatter_start
+SMOKE shot 92g_barrier_shattering
+SMOKE shot 92h_barrier_shards_falling
+SMOKE domain content: Chimera Shadow Garden expanded at yaw -35
+SMOKE shot 93a_csg_casting_sign
+SMOKE cinematic domain_chimera_shadow_garden at 0.31 s
+SMOKE shot 93b_csg_sign_closeup
+SMOKE cinematic domain_chimera_shadow_garden at 1.06 s
+SMOKE shot 93c_csg_ink_spreading_low
+SMOKE cinematic domain_chimera_shadow_garden at 2.06 s
+SMOKE shot 93d_csg_title
+SMOKE cinematic domain_chimera_shadow_garden at 3.06 s
+SMOKE shot 93e_csg_floor_wide
+SMOKE garden floor shape present
+SMOKE cast z hold 2t -> divine_dogs
+SMOKE cast ok divine_dogs
+SMOKE garden summons: 4 Divine Dogs
+SMOKE shot 93f_csg_dogs_doubled
+SMOKE shot 93g_csg_floor_angled
+SMOKE shot 93h_csg_ink_over_steps
+SMOKE cast b hold 2t -> shadow_travel
+SMOKE cast ok shadow_travel
+SMOKE shot 93i_csg_shadow_travel_daylight
+SMOKE cast b hold 2t
+SMOKE shot 93j_csg_floor_receding
+SMOKE section SmokeShrine
+SMOKE finger eaten by a Sorcerer
+SMOKE shot fg_01_non_vessel_rejected
+SMOKE finger 1 eaten by the Vessel
+SMOKE shot fg_02_first_finger_flare
+SMOKE shot fg_03_techbar_one_finger
+SMOKE shot fg_04_tenth_finger_domain
+SMOKE shot fg_05_twenty_pips
+SMOKE takeover forced for 160t
+SMOKE shot fg_06_takeover_front
+SMOKE takeover on the client, input locked
+SMOKE shot fg_07_takeover_red_view
+SMOKE shot fg_08_takeover_strikes
+SMOKE shot fg_09_takeover_ended
+SMOKE cast z hold 2t -> dismantle
+SMOKE shot sr_01_dismantle_line
+SMOKE shot sr_02_dismantle_grooves
+SMOKE cast ok dismantle
+SMOKE cast z hold 2t
+SMOKE note sr_03_dismantle_second_line: its moment was not seen, shot at the end of its window
+SMOKE shot sr_03_dismantle_second_line
+SMOKE shot sr_04_dismantle_x_on_wall
+SMOKE dismantle onto the slope facing yaw -145.3 pitch 14.0 look 0.55 -0.24 -0.80 at -160.0 -60.0 160.0
+SMOKE cast z hold 2t
+SMOKE note sr_05_dismantle_slope_angle: its moment was not seen, shot at the end of its window
+SMOKE shot sr_05_dismantle_slope_angle
+SMOKE shot sr_06_dismantle_slope_grooves
+SMOKE cast x hold 2t -> cleave
+SMOKE shot sr_07_cleave_contact
+SMOKE shot sr_08_cleave_star_side
+SMOKE cast ok cleave
+SMOKE cast c hold 2t -> dismantle_web
+SMOKE shot sr_09_web_flight
+SMOKE note sr_10_web_cuts: its moment was not seen, shot at the end of its window
+SMOKE shot sr_10_web_cuts
+SMOKE cast ok dismantle_web
+SMOKE shot sr_11_web_lattice_carved
+SMOKE cast v hold 2t -> fuga
+SMOKE cinematic fuga at 0.34 s
+SMOKE shot sr_12_fuga_palm_fire
+SMOKE cinematic fuga at 1.14 s
+SMOKE shot sr_13_fuga_bow_side
+SMOKE cast ok fuga
+SMOKE cinematic fuga at 2.14 s
+SMOKE shot sr_14_fuga_arrow_flight
+SMOKE cinematic fuga at 2.79 s
+SMOKE shot sr_15_fuga_dome_wide
+SMOKE note sr_16_fuga_blast: its moment was not seen, shot at the end of its window
+SMOKE shot sr_16_fuga_blast
+SMOKE shot sr_17_fuga_fire_field
+SMOKE shot sr_18_fuga_field_front
+SMOKE fuga onto the slope facing yaw -147.3 pitch 12.0 look 0.53 -0.21 -0.82 at -160.0 -60.0 160.0
+SMOKE cast v hold 2t
+SMOKE shot sr_19_fuga_bow_front_world
+SMOKE shot sr_20_fuga_drawn
+SMOKE shot sr_21_fuga_slope_blast
+SMOKE cast b hold 2t -> world_cutting_slash
+SMOKE cinematic world_cutting_slash at 0.45 s
+SMOKE shot sr_22_world_sign_closeup
+SMOKE cinematic world_cutting_slash at 1.40 s
+SMOKE shot sr_23_world_chant_low
+SMOKE cast ok world_cutting_slash
+SMOKE note sr_24_world_screen_split: its moment was not seen, shot at the end of its window
+SMOKE shot sr_24_world_screen_split
+SMOKE note sr_25_world_cut_wide: its moment was not seen, shot at the end of its window
+SMOKE shot sr_25_world_cut_wide
+SMOKE shot sr_26_world_slice_after
+SMOKE shot sr_27_world_slice_ground
+SMOKE world cut onto the slope facing yaw -151.9 pitch 10.0 look 0.46 -0.17 -0.87 at -160.0 -60.0 160.0
+SMOKE cast b hold 2t
+SMOKE shot sr_28_world_slope_angle
+SMOKE shot sr_29_world_slope_after
+SMOKE domain key held (Malevolent Shrine)
+SMOKE shot sr_30_shrine_casting_sign
+SMOKE cinematic domain_malevolent_shrine at 0.30 s
+SMOKE shot sr_31_shrine_sign_low
+SMOKE cinematic domain_malevolent_shrine at 1.20 s
+SMOKE shot sr_32_shrine_cracks
+SMOKE cinematic domain_malevolent_shrine at 2.85 s
+SMOKE shot sr_33_shrine_rising
+SMOKE cinematic domain_malevolent_shrine at 3.80 s
+SMOKE shot sr_34_shrine_title_aerial
+SMOKE note sr_35_shrine_first_slashes: its moment was not seen, shot at the end of its window
+SMOKE shot sr_35_shrine_first_slashes
+SMOKE malevolent shrine: domain malevolent_shrine phase 4, interior on
+SMOKE shot sr_36_shrine_storm_front
+SMOKE shot sr_37_shrine_storm_back
+SMOKE shot sr_38_shrine_aerial
+SMOKE shot sr_39_shrine_ground_diced
+SMOKE malevolent shrine ended (20 fingers: closing Fuga)
+SMOKE shot sr_40_shrine_closing_fuga_bow
+SMOKE note sr_41_shrine_closing_fuga_blast: its moment was not seen, shot at the end of its window
+SMOKE shot sr_41_shrine_closing_fuga_blast
+SMOKE section SmokeShrine done
+SMOKE section SmokeTechB
+SMOKE shot cs_00_techbar_strain
+SMOKE cast z -> dont_move
+SMOKE shot cs_01_dont_move_seal
+SMOKE shot cs_02_dont_move_voice
+SMOKE shot cs_03_dont_move_bind
+SMOKE cast ok dont_move
+SMOKE cast x -> blast_away
+SMOKE shot cs_04_blast_away_voice
+SMOKE shot cs_05_blast_away_thrown
+SMOKE cast ok blast_away
+SMOKE cast c -> get_crushed
+SMOKE shot cs_06_get_crushed_falls
+SMOKE shot cs_07_get_crushed_impact
+SMOKE cast ok get_crushed
+SMOKE cast v -> sleep
+SMOKE shot cs_08_sleep_voice
+SMOKE shot cs_09_sleep_drowse
+SMOKE cast ok sleep
+SMOKE cast b -> explode
+SMOKE shot cs_10_explode_seal
+SMOKE shot cs_11_explode_word
+SMOKE shot cs_12_explode_blast
+SMOKE shot cs_13_explode_after
+SMOKE cast ok explode
+SMOKE cast z -> dont_move
+SMOKE shot cs_14_dont_move_angled_slope
+SMOKE shot cs_15_bind_on_slope
+SMOKE cast ok dont_move
+SMOKE shot cs_16_strain_95_hud
+SMOKE shot cs_17_overflow_cough
+SMOKE refused ok z:dont_move:SILENCED
+SMOKE shot cs_18_silenced_hud
+SMOKE shot ra_00_techbar
+SMOKE cast z -> ratio_mark
+SMOKE shot ra_01_mark_ruler
+SMOKE shot ra_02_mark_line
+SMOKE cast ok ratio_mark
+SMOKE shot ra_03_line_critical
+SMOKE ratio line crits seen=1
+SMOKE shot ra_04_overtime_daytime
+SMOKE refused ok x:overtime:NEEDS
+SMOKE cast x -> overtime
+SMOKE shot ra_05_overtime_tie
+SMOKE shot ra_06_overtime_tie_off
+SMOKE shot ra_07_overtime_held
+SMOKE cast ok overtime
+SMOKE cast c -> collapse
+SMOKE shot ra_08_collapse_grid
+SMOKE shot ra_09_collapse_strike
+SMOKE shot ra_10_collapse_shatter
+SMOKE shot ra_11_collapse_shrapnel
+SMOKE shot ra_12_collapse_rubble
+SMOKE cast ok collapse
+SMOKE cast v -> cleaver_rush
+SMOKE shot ra_13_cleave_1
+SMOKE shot ra_14_cleave_2
+SMOKE shot ra_15_cleave_3
+SMOKE shot ra_16_cleave_line
+SMOKE cast ok cleaver_rush
+SMOKE cast v -> cleaver_rush
+SMOKE shot ra_17_cleaver_angled_slope
+SMOKE shot ra_18_cleaver_slope_line
+SMOKE cast ok cleaver_rush
+SMOKE shot bw_00_techbar
+SMOKE cast z -> swap_self
+SMOKE shot bw_01_clap
+SMOKE shot bw_02_swap_self
+SMOKE shot bw_03_swap_after
+SMOKE cast ok swap_self
+SMOKE shot bw_04_two_tagged
+SMOKE boogie tags=2
+SMOKE cast x -> swap_pair
+SMOKE shot bw_05_swap_pair
+SMOKE cast ok swap_pair
+SMOKE cast c -> fake_clap
+SMOKE shot bw_06_fake_clap
+SMOKE shot bw_07_fake_clap_flinch
+SMOKE cast ok fake_clap
+SMOKE cast v -> brother_rush
+SMOKE shot bw_08_rush_pebble_swap
+SMOKE shot bw_09_rush_punch_1
+SMOKE shot bw_10_rush_behind
+SMOKE shot bw_11_rush_punch_2
+SMOKE shot bw_12_rush_last_punch
+SMOKE cast ok brother_rush
+SMOKE cast z -> swap_self
+SMOKE shot bw_13_swap_angled_slope
+SMOKE shot bw_14_swapped_onto_slope
+SMOKE cast ok swap_self
+SMOKE shot sm_00_techbar_empty_roster
+SMOKE cast z -> absorb
+SMOKE shot sm_01_absorb_pull
+SMOKE shot sm_02_absorb_into_palm
+SMOKE shot sm_03_absorb_swallow
+SMOKE cast ok absorb
+SMOKE shot sm_04_roster_hud
+SMOKE cast c -> roster_swap
+SMOKE shot sm_05_roster_swap
+SMOKE cast ok roster_swap
+SMOKE cast x -> release
+SMOKE shot sm_06_release_rift
+SMOKE shot sm_07_release_rises
+SMOKE shot sm_08_released_ally
+SMOKE cast ok release
+SMOKE cast v -> prism_serpent
+SMOKE shot sm_09_serpent_surge
+SMOKE shot sm_10_serpent_ram
+SMOKE shot sm_11_serpent_after
+SMOKE cast ok prism_serpent
+SMOKE cast v -> prism_serpent
+SMOKE shot sm_12_serpent_angled_slope
+SMOKE cast ok prism_serpent
+SMOKE cast b -> uzumaki
+SMOKE shot sm_13_uzumaki_pour
+SMOKE shot sm_14_uzumaki_vortex
+SMOKE shot sm_15_uzumaki_full_vortex
+SMOKE shot sm_16_uzumaki_blast
+SMOKE shot sm_17_uzumaki_after
+SMOKE cast ok uzumaki
+SMOKE shot sm_18_roster_spent_hud
+SMOKE section SmokeTechC
+SMOKE shot bm_00_techbar_blood
+SMOKE cast z hold 26t -> piercing_blood
+SMOKE shot bm_01a_charge_ball_back
+SMOKE shot bm_01b_charge_ball_front
+SMOKE cinematic piercing_blood at 0.52 s
+SMOKE shot bm_01c_cine_palms
+SMOKE cinematic piercing_blood at 1.07 s
+SMOKE shot bm_01d_cine_beam_fires
+SMOKE cinematic piercing_blood at 1.17 s
+SMOKE shot bm_01e_cine_beam_line
+SMOKE cast ok piercing_blood
+SMOKE piercing blood splashes 0
+SMOKE cast z hold 8t -> piercing_blood
+SMOKE shot bm_02a_beam_angled_slope
+SMOKE shot bm_02b_beam_angled_side
+SMOKE cast ok piercing_blood
+SMOKE cast x hold 2t -> slicing_exorcism
+SMOKE shot bm_03a_discs_launch
+SMOKE shot bm_03b_discs_flight_side
+SMOKE shot bm_03c_disc_cuts
+SMOKE cast ok slicing_exorcism
+SMOKE cast x hold 2t -> slicing_exorcism
+SMOKE shot bm_03d_discs_angled_slope
+SMOKE cast ok slicing_exorcism
+SMOKE cast c hold 2t -> flowing_red_scale
+SMOKE shot bm_04a_scale_front
+SMOKE shot bm_04b_scale_back
+SMOKE shot bm_04c_scale_angled
+SMOKE cast ok flowing_red_scale
+SMOKE cast v hold 2t -> supernova
+SMOKE shot bm_05a_orbs_forming_front
+SMOKE shot bm_05b_orbs_ring_angled
+SMOKE shot bm_05c_shrapnel_burst
+SMOKE cast ok supernova
+SMOKE shot df_00_techbar_flames
+SMOKE cast z hold 2t -> ember_insects
+SMOKE shot df_06a_insects_takeoff
+SMOKE shot df_06b_insects_homing_side
+SMOKE shot df_06c_insects_burst
+SMOKE cast ok ember_insects
+SMOKE cast z hold 2t -> ember_insects
+SMOKE shot df_06d_insects_angled_slope
+SMOKE cast ok ember_insects
+SMOKE cast x hold 2t -> volcano
+SMOKE shot df_07a_mark_cracks
+SMOKE shot df_07b_eruption
+SMOKE shot df_07c_lava_pool
+SMOKE cast ok volcano
+SMOKE cast x hold 2t -> volcano
+SMOKE shot df_07d_eruption_slope
+SMOKE cast ok volcano
+SMOKE cast c hold 44t -> flame_breath
+SMOKE shot df_08a_breath_back
+SMOKE shot df_08b_breath_front
+SMOKE shot df_08c_breath_angled
+SMOKE cast ok flame_breath
+SMOKE cast b hold 2t -> maximum_meteor
+SMOKE cinematic maximum_meteor at 0.75 s
+SMOKE shot df_09a_cine_hand
+SMOKE cinematic maximum_meteor at 1.35 s
+SMOKE shot df_09b_cine_sky_meteor
+SMOKE cinematic maximum_meteor at 2.60 s
+SMOKE shot df_09c_cine_falling_wide
+SMOKE cast ok maximum_meteor
+SMOKE note df_09d_cine_impact: its moment was not seen, shot at the end of its window
+SMOKE shot df_09d_cine_impact
+SMOKE note df_09e_cine_dust_wall: its moment was not seen, shot at the end of its window
+SMOKE shot df_09e_cine_dust_wall
+SMOKE shot df_09f_crater_fire_field
+SMOKE m5-c: Coffin of the Iron Mountain expanded at yaw -55
+SMOKE cinematic domain_coffin_of_the_iron_mountain at 0.38 s
+SMOKE shot df_10a_coffin_sign
+SMOKE cinematic domain_coffin_of_the_iron_mountain at 1.08 s
+SMOKE shot df_10b_coffin_barrier_closing
+SMOKE cinematic domain_coffin_of_the_iron_mountain at 1.93 s
+SMOKE shot df_10c_coffin_title
+SMOKE cinematic domain_coffin_of_the_iron_mountain at 2.68 s
+SMOKE shot df_10d_coffin_reveal
+SMOKE note df_10e_coffin_eyes: its moment was not seen, shot at the end of its window
+SMOKE shot df_10e_coffin_eyes
+SMOKE coffin interior on, domain phase 4
+SMOKE shot df_10f_coffin_lava_floor
+SMOKE shot df_10g_coffin_floor_down
+SMOKE shot df_10h_coffin_vault
+SMOKE coffin sear shapes on occupants: 2
+SMOKE shot df_10i_coffin_sear_husk
+SMOKE coffin after the domain ended: off
+SMOKE shot it_00_techbar_idle
+SMOKE cast z hold 2t -> soul_touch
+SMOKE shot it_11a_soul_touch_contact
+SMOKE shot it_11b_soul_touch_side
+SMOKE cast ok soul_touch
+SMOKE cast x hold 2t -> transfigured_humans
+SMOKE shot it_12a_transfig_twist
+SMOKE shot it_12b_transfigured_rising
+SMOKE cast ok transfigured_humans
+SMOKE cast x hold 2t -> transfigured_humans
+SMOKE cast ok transfigured_humans
+SMOKE cast x hold 2t -> transfigured_humans
+SMOKE cast ok transfigured_humans
+SMOKE transfigured humans: 3
+SMOKE shot it_12c_transfigured_group
+SMOKE cast c hold 2t -> polymorphic_soul_isomer
+SMOKE shot it_13a_isomer_launch
+SMOKE shot it_13b_isomer_flight_side
+SMOKE shot it_13c_isomer_burst
+SMOKE cast ok polymorphic_soul_isomer
+SMOKE cast v hold 2t -> body_repel
+SMOKE shot it_14a_blade_arm_front
+SMOKE shot it_14b_blade_arm_angled
+SMOKE cast ok body_repel
+SMOKE cast v hold 2t -> body_repel
+SMOKE shot it_14c_wings_back
+SMOKE cast ok body_repel
+SMOKE shot it_14d_wings_glide
+SMOKE cast v hold 2t -> body_repel
+SMOKE shot it_14e_spike_shell_front
+SMOKE cast ok body_repel
+SMOKE cast v hold 2t -> body_repel
+SMOKE cast ok body_repel
+SMOKE cast b hold 2t -> instant_spirit_body
+SMOKE cinematic instant_spirit_body at 1.01 s
+SMOKE shot it_15a_cine_fold
+SMOKE cinematic instant_spirit_body at 1.61 s
+SMOKE shot it_15b_cine_face
+SMOKE note it_15c_cine_wide: its moment was not seen, shot at the end of its window
+SMOKE shot it_15c_cine_wide
+SMOKE cast ok instant_spirit_body
+SMOKE shot it_15d_spirit_body_front
+SMOKE shot it_15e_spirit_body_back
+SMOKE m5-c: Self-Embodiment of Perfection expanded at yaw 35
+SMOKE cinematic domain_self_embodiment_of_perfection at 0.44 s
+SMOKE shot it_16a_perfection_sign
+SMOKE cinematic domain_self_embodiment_of_perfection at 1.04 s
+SMOKE shot it_16b_perfection_barrier_closing
+SMOKE cinematic domain_self_embodiment_of_perfection at 1.99 s
+SMOKE shot it_16c_perfection_title
+SMOKE cinematic domain_self_embodiment_of_perfection at 2.79 s
+SMOKE shot it_16d_perfection_reveal
+SMOKE perfection interior on, domain phase 4
+SMOKE shot it_16e_ribcage_overhead
+SMOKE shot it_16f_ribcage_wall
+SMOKE soul marks on occupants: 1
+SMOKE shot it_16g_soul_marks_golem
+SMOKE perfection after the domain ended: off
+SMOKE section SmokeTechE
+SMOKE shot ds_00_techbar_gavel
+SMOKE cast z hold 2t -> gavel_strike
+SMOKE shot ds_01_gavel_strike_raised
+SMOKE shot ds_02_gavel_strike_impact
+SMOKE cast ok gavel_strike
+SMOKE ds after gavel strike: husk 381/400
+SMOKE cast x hold 2t -> gavel_grow
+SMOKE shot ds_03_gavel_grow_drawn
+SMOKE shot ds_04_gavel_grow_sweep
+SMOKE cast ok gavel_grow
+SMOKE ds after gavel grow: husk 370/400 husk 370/400 husk 370/400
+SMOKE cast z hold 2t -> gavel_strike
+SMOKE shot ds_05_gavel_strike_angled_slope
+SMOKE cast ok gavel_strike
+SMOKE ds after the angled strike: husk 381/400
+SMOKE cast c hold 2t -> judgeman
+SMOKE shot ds_06_judgeman_call_gavel
+SMOKE shot ds_07_judgeman_rising
+SMOKE cast ok judgeman
+SMOKE ds judgeman decoys standing: 1
+SMOKE shot ds_08_judgeman_standing_front
+SMOKE shot ds_09_judgeman_20_blocks
+SMOKE shot ds_10_judgeman_20_blocks_angle
+SMOKE shot ds_11_sword_refused_no_verdict
+SMOKE refused ok v:executioners_sword:NEEDS
+SMOKE ds defendant record written: 1 husk(s), 3 entries
+SMOKE ds: Deadly Sentencing expanded
+SMOKE cinematic domain_deadly_sentencing at 0.87 s
+SMOKE shot ds_12_domain_gavel_sign
+SMOKE cinematic domain_deadly_sentencing at 0.92 s
+SMOKE shot ds_13_domain_barrier_closing
+SMOKE cinematic domain_deadly_sentencing at 1.62 s
+SMOKE shot ds_14_domain_title
+SMOKE note ds_15_domain_court_reveal: its moment was not seen, shot at the end of its window
+SMOKE shot ds_15_domain_court_reveal
+SMOKE ds courtroom up: domain deadly_sentencing interior on, trial phase 0, charge villager_kill, defendant 2388 at (9997.69403167825, -36.0, -3.151588504084621), prosecutor at (9996.484246528125, -36.0, 1.6998463239370856), centre (10000.0, -36.0, 0.0), axis (0.970286967066095, 0.0, 0.2419570241627195)
+SMOKE shot ds_16_court_judge_reads_charge
+SMOKE ds court frames 760
+SMOKE shot ds_17_court_stands_front
+SMOKE shot ds_18_court_answer_screen
+SMOKE ds prosecutor presents the record
+SMOKE ds verdict cinematic ds_verdict_death_penalty
+SMOKE cinematic ds_verdict_death_penalty at 0.37 s
+SMOKE shot ds_19_verdict_bench_gavel_up
+SMOKE cinematic ds_verdict_death_penalty at 0.57 s
+SMOKE shot ds_20_verdict_gavel_lands
+SMOKE cinematic ds_verdict_death_penalty at 0.97 s
+SMOKE shot ds_21_verdict_title_death_penalty
+SMOKE ds verdict 2 (2 = death penalty), score 24.0, stamp frames 19
+SMOKE shot ds_22_verdict_stamp
+SMOKE ds the stamp has faded
+SMOKE ds court view from 28.6 blocks (radius 24.0)
+SMOKE shot ds_23_court_back_wall_to_bench
+SMOKE shot ds_24_court_high_corner
+SMOKE cast v hold 2t -> executioners_sword
+SMOKE shot ds_25_executioners_sword_drawn
+SMOKE shot ds_26_executioners_sword_execution
+SMOKE cast ok executioners_sword
+SMOKE shot ds_27_executed_after
+SMOKE ds convicted alive after the sword: false
+SMOKE vt vow page open
+SMOKE shot vt_00_vow_page
+SMOKE vt vows bound, HUD frames 23
+SMOKE shot vt_01_vows_bound_hud
+SMOKE shot vt_02_vows_bound_front
+SMOKE cast z hold 2t -> gavel_strike
+SMOKE shot vt_03_time_vow_night_strike
+SMOKE cast ok gavel_strike
+SMOKE shot vt_04_vow_broken_daylight
+SMOKE refused ok z:gavel_strike:LOCKED
+SMOKE shot vt_05_vow_broken_hud
+SMOKE shot vt_06_vow_broken_front
+SMOKE shot vt_07_locked_cast_refused
+SMOKE refused ok x:gavel_grow:LOCKED
+SMOKE vt infinity on the husk: true
+SMOKE shot vt_08_spear_held_infinity_target
+SMOKE ds before the spear: husk 400/400
+SMOKE shot vt_09_spear_through_infinity
+SMOKE ds after the spear: husk 391/400
+SMOKE vt infinity after the spear: false
+SMOKE shot vt_10_playful_cloud_held
+SMOKE shot vt_11_playful_cloud_blow
+SMOKE ds after the cloud: husk 392/400
+SMOKE shot vt_12_split_soul_katana_soul_cut
+SMOKE ds after the katana: husk 389/400
+SMOKE shot vt_13_kamutoke_lightning
+SMOKE ds after kamutoke: husk 383/400
+SMOKE shot vt_14_prison_realm_opens
+SMOKE vt prison realm sealed the husk: true
+SMOKE shot vt_15_prison_realm_sealed
+SMOKE shot vt_16_prison_realm_sealed_angle
+SMOKE shot vt_17_cursed_forge_block
+SMOKE vt forge screen open
+SMOKE shot vt_18_forge_screen_slaughter_demon
+SMOKE shot vt_19_forge_screen_nunchaku_short
+SMOKE vt forged a slaughter demon: true
+SMOKE shot vt_20_forge_screen_forged
+SMOKE section SmokeTechE done
+SMOKE curses-low: 12 curses, Grade 5 sorcerer, awakened
+SMOKE curse ok fly_head spawned (0.6x0.6, grade 0)
+SMOKE shot cl_01a_fly_head_idle
+SMOKE shot cl_01b_fly_head_night
+SMOKE curse fly_head: fight on, player 2.6 blocks ahead of it
+SMOKE curse ok fly_head attacked (nip landed on the player)
+SMOKE shot cl_01c_fly_head_nip
+SMOKE shot cl_01d_fly_head_death
+SMOKE curse ok fly_head died
+SMOKE curse ok crawling_mouth spawned (1.2x0.6, grade 0)
+SMOKE shot cl_02a_crawling_mouth_idle
+SMOKE shot cl_02b_crawling_mouth_night
+SMOKE curse crawling_mouth: fight on, player 3.6 blocks ahead of it
+SMOKE curse ok crawling_mouth attacked (lunge landed on the player)
+SMOKE shot cl_02c_crawling_mouth_lunge
+SMOKE shot cl_02d_crawling_mouth_death
+SMOKE curse ok crawling_mouth died
+SMOKE curse ok grass_lurker spawned (1.0x0.8, grade 0)
+SMOKE shot cl_03a_grass_lurker_idle
+SMOKE shot cl_03b_grass_lurker_night
+SMOKE curse grass_lurker: fight on, player 5.5 blocks ahead of it
+SMOKE curse ok grass_lurker attacked (snare landed on the player)
+SMOKE shot cl_03c_grass_lurker_snare
+SMOKE shot cl_03d_grass_lurker_death
+SMOKE curse ok grass_lurker died
+SMOKE curse ok jar_head spawned (0.8x1.4, grade 0)
+SMOKE shot cl_04a_jar_head_idle
+SMOKE shot cl_04b_jar_head_night
+SMOKE shot cl_04e_jar_head_shatter
+SMOKE curse jar_head: fight on, player 3.1 blocks ahead of it
+SMOKE curse ok jar_head attacked (spill landed on the player)
+SMOKE shot cl_04c_jar_head_spill
+SMOKE shot cl_04d_jar_head_death
+SMOKE curse ok jar_head died
+SMOKE curse ok lamp_moth spawned (0.9x0.9, grade 0)
+SMOKE shot cl_05a_lamp_moth_idle
+SMOKE shot cl_05b_lamp_moth_night
+SMOKE curse lamp_moth: fight on, player 3.2 blocks ahead of it
+SMOKE curse ok lamp_moth attacked (dust landed on the player)
+SMOKE shot cl_05c_lamp_moth_dust
+SMOKE shot cl_05d_lamp_moth_death
+SMOKE curse ok lamp_moth died
+SMOKE curse ok drain_eye spawned (0.8x0.8, grade 0)
+SMOKE shot cl_06a_drain_eye_idle
+SMOKE shot cl_06b_drain_eye_night
+SMOKE curse drain_eye: fight on, player 5.0 blocks ahead of it
+SMOKE curse ok drain_eye attacked (glare landed on the player)
+SMOKE shot cl_06c_drain_eye_glare
+SMOKE shot cl_06d_drain_eye_death
+SMOKE curse ok drain_eye died
+SMOKE curse ok roppongi_lump spawned (1.6x1.8, grade 1)
+SMOKE shot cl_07a_roppongi_lump_idle
+SMOKE shot cl_07b_roppongi_lump_night
+SMOKE curse roppongi_lump: fight on, player 2.9 blocks ahead of it
+SMOKE curse ok roppongi_lump attacked (slam landed on the player)
+SMOKE shot cl_07c_roppongi_lump_slam
+SMOKE curse roppongi_lump split into 2 lumps
+SMOKE shot cl_07e_roppongi_lump_split
+SMOKE shot cl_07d_roppongi_lump_death
+SMOKE curse ok roppongi_lump died
+SMOKE curse ok hospital_hand spawned (1.0x2.4, grade 1)
+SMOKE shot cl_08a_hospital_hand_idle
+SMOKE shot cl_08b_hospital_hand_night
+SMOKE curse hospital_hand: fight on, player 4.4 blocks ahead of it
+SMOKE curse ok hospital_hand attacked (grab landed on the player)
+SMOKE shot cl_08c_hospital_hand_grab
+SMOKE shot cl_08d_hospital_hand_death
+SMOKE curse ok hospital_hand died
+SMOKE curse ok stair_crawler spawned (1.4x1.0, grade 1)
+SMOKE shot cl_09a_stair_crawler_idle
+SMOKE shot cl_09b_stair_crawler_night
+SMOKE curse stair_crawler: fight on, player 4.5 blocks ahead of it
+SMOKE shot cl_09e_stair_crawler_climbing
+SMOKE curse ok stair_crawler attacked (pounce landed on the player)
+SMOKE shot cl_09c_stair_crawler_pounce
+SMOKE shot cl_09d_stair_crawler_death
+SMOKE curse ok stair_crawler died
+SMOKE curse ok bus_stop_mother spawned (1.0x2.6, grade 1)
+SMOKE shot cl_10a_bus_stop_mother_idle
+SMOKE shot cl_10b_bus_stop_mother_night
+SMOKE curse bus_stop_mother: fight on, player 6.0 blocks ahead of it
+SMOKE shot cl_10e_bus_stop_mother_watched
+SMOKE curse bus_stop_mother stayed still while watched (moved 0.00)
+SMOKE curse ok bus_stop_mother attacked (embrace landed on the player)
+SMOKE shot cl_10c_bus_stop_mother_embrace
+SMOKE shot cl_10d_bus_stop_mother_death
+SMOKE curse ok bus_stop_mother died
+SMOKE curse ok mirror_twin spawned (0.6x1.9, grade 1)
+SMOKE shot cl_11a_mirror_twin_idle
+SMOKE shot cl_11b_mirror_twin_night
+SMOKE curse mirror_twin: fight on, player 2.4 blocks ahead of it
+SMOKE curse mirror_twin: struck by the player first (its next blow copies it)
+SMOKE curse ok mirror_twin attacked (mirror landed on the player)
+SMOKE shot cl_11c_mirror_twin_mirror
+SMOKE shot cl_11d_mirror_twin_death
+SMOKE curse ok mirror_twin died
+SMOKE curse ok school_bell spawned (1.2x1.6, grade 1)
+SMOKE shot cl_12a_school_bell_idle
+SMOKE shot cl_12b_school_bell_night
+SMOKE curse school_bell: fight on, player 4.0 blocks ahead of it
+SMOKE curse ok school_bell attacked (toll landed on the player)
+SMOKE shot cl_12c_school_bell_toll
+SMOKE shot cl_12d_school_bell_death
+SMOKE curse ok school_bell died
+SMOKE curses-high begin
+SMOKE shot 8h_00_smile_curse_a_idle_day
+SMOKE shot 8h_00_smile_curse_b_idle_night_glow
+SMOKE shot 8h_00_smile_curse_ca_teleport_behind
+SMOKE shot 8h_00_smile_curse_cb_bite
+SMOKE shot 8h_00_smile_curse_f_death
+SMOKE curse ok smile_curse spawned/attacked/died
+SMOKE shot 8h_01_bridge_weeper_a_idle_day
+SMOKE shot 8h_01_bridge_weeper_b_idle_night_glow
+SMOKE shot 8h_01_bridge_weeper_ca_tear_pool
+SMOKE shot 8h_01_bridge_weeper_f_death
+SMOKE curse ok bridge_weeper spawned/attacked/died
+SMOKE shot 8h_02_rail_centipede_a_idle_day
+SMOKE shot 8h_02_rail_centipede_b_idle_night_glow
+SMOKE shot 8h_02_rail_centipede_ca_rails_laid
+SMOKE shot 8h_02_rail_centipede_cb_charge
+SMOKE shot 8h_02_rail_centipede_cc_derail
+SMOKE shot 8h_02_rail_centipede_f_death
+SMOKE curse ok rail_centipede spawned/attacked/died
+SMOKE curse rail_centipede derailed: true
+SMOKE shot 8h_03_well_mouth_a_idle_day
+SMOKE shot 8h_03_well_mouth_b_idle_night_glow
+SMOKE shot 8h_03_well_mouth_ca_pull_under
+SMOKE shot 8h_03_well_mouth_f_death
+SMOKE curse ok well_mouth spawned/attacked/died
+SMOKE shot 8h_04_doll_choir_a_idle_day
+SMOKE shot 8h_04_doll_choir_b_idle_night_glow
+SMOKE shot 8h_04_doll_choir_ca_song_roots
+SMOKE shot 8h_04_doll_choir_f_death
+SMOKE curse ok doll_choir spawned/attacked/died
+SMOKE shot 8h_05_fog_tailor_a_idle_day
+SMOKE shot 8h_05_fog_tailor_b_idle_night_glow
+SMOKE shot 8h_05_fog_tailor_ca_stitched
+SMOKE shot 8h_05_fog_tailor_f_death
+SMOKE curse ok fog_tailor spawned/attacked/died
+SMOKE shot 8h_06_prism_serpent_a_idle_day
+SMOKE shot 8h_06_prism_serpent_b_idle_night_glow
+SMOKE shot 8h_06_prism_serpent_ca_ram_line
+SMOKE shot 8h_06_prism_serpent_cb_ram
+SMOKE shot 8h_06_prism_serpent_f_death
+SMOKE curse ok prism_serpent spawned/attacked/died
+SMOKE shot 8h_07_tunnel_maw_a_idle_day
+SMOKE shot 8h_07_tunnel_maw_b_idle_night_glow
+SMOKE shot 8h_07_tunnel_maw_ca_inhale
+SMOKE shot 8h_07_tunnel_maw_f_death
+SMOKE curse ok tunnel_maw spawned/attacked/died
+SMOKE shot 8h_08_hanging_shrine_a_idle_day
+SMOKE shot 8h_08_hanging_shrine_b_idle_night_glow
+SMOKE shot 8h_08_hanging_shrine_ca_hoisted
+SMOKE shot 8h_08_hanging_shrine_f_death
+SMOKE curse ok hanging_shrine spawned/attacked/died
+SMOKE shot 8h_09_crowd_of_hands_a_idle_day
+SMOKE shot 8h_09_crowd_of_hands_b_idle_night_glow
+SMOKE shot 8h_09_crowd_of_hands_ca_hands_erupt
+SMOKE shot 8h_09_crowd_of_hands_f_death
+SMOKE curse ok crowd_of_hands spawned/attacked/died
+SMOKE shot 8h_10_kiln_father_a_idle_day
+SMOKE shot 8h_10_kiln_father_b_idle_night_glow
+SMOKE shot 8h_10_kiln_father_ca_clay_flight
+SMOKE shot 8h_10_kiln_father_cb_clay_hardened
+SMOKE shot 8h_10_kiln_father_f_death
+SMOKE curse ok kiln_father spawned/attacked/died
+SMOKE shot 8h_11_orchard_widow_a_idle_day
+SMOKE shot 8h_11_orchard_widow_b_idle_night_glow
+SMOKE shot 8h_11_orchard_widow_ca_roots_erupt
+SMOKE shot 8h_11_orchard_widow_f_death
+SMOKE curse ok orchard_widow spawned/attacked/died
+SMOKE shot 8h_12_grave_bloom_a_idle_day
+SMOKE shot 8h_12_grave_bloom_b_idle_night_glow
+SMOKE shot 8h_12_grave_bloom_ca_petals
+SMOKE shot 8h_12_grave_bloom_d_phase_burst
+SMOKE shot 8h_12_grave_bloom_e_phase_two_aura
+SMOKE shot 8h_12_grave_bloom_f_death
+SMOKE curse ok grave_bloom spawned/attacked/phase/died
+SMOKE shot 8h_13_night_parade_herald_a_idle_day
+SMOKE shot 8h_13_night_parade_herald_b_idle_night_glow
+SMOKE shot 8h_13_night_parade_herald_ca_procession
+SMOKE shot 8h_13_night_parade_herald_d_phase_burst
+SMOKE shot 8h_13_night_parade_herald_e_phase_two_aura
+SMOKE shot 8h_13_night_parade_herald_f_death
+SMOKE curse ok night_parade_herald spawned/attacked/phase/died
+SMOKE shot 8h_14_shibuya_conductor_a_idle_day
+SMOKE shot 8h_14_shibuya_conductor_b_idle_night_glow
+SMOKE shot 8h_14_shibuya_conductor_ca_rails
+SMOKE shot 8h_14_shibuya_conductor_cb_last_train
+SMOKE shot 8h_14_shibuya_conductor_d_phase_burst
+SMOKE shot 8h_14_shibuya_conductor_e_phase_two_aura
+SMOKE shot 8h_14_shibuya_conductor_f_death
+SMOKE curse ok shibuya_conductor spawned/attacked/phase/died
+SMOKE shot 8h_15_veil_keeper_a_idle_day
+SMOKE shot 8h_15_veil_keeper_b_idle_night_glow
+SMOKE shot 8h_15_veil_keeper_ca_veil_drop
+SMOKE shot 8h_15_veil_keeper_d_phase_burst
+SMOKE shot 8h_15_veil_keeper_e_phase_two_aura
+SMOKE shot 8h_15_veil_keeper_f_death
+SMOKE curse ok veil_keeper spawned/attacked/phase/died
+SMOKE shot 8h_16_wanderer_of_ruin_a_idle_day
+SMOKE shot 8h_16_wanderer_of_ruin_b_idle_night_glow
+SMOKE shot 8h_16_wanderer_of_ruin_ca_rubble_warn
+SMOKE shot 8h_16_wanderer_of_ruin_cb_rubble_fall
+SMOKE shot 8h_16_wanderer_of_ruin_d_phase_burst
+SMOKE shot 8h_16_wanderer_of_ruin_e_phase_two_aura
+SMOKE shot 8h_16_wanderer_of_ruin_f_death
+SMOKE curse ok wanderer_of_ruin spawned/attacked/phase/died
+SMOKE curses-high end
+SMOKE progression: start awakened=false grade=0 xp=0
+SMOKE shot pg_01_non_sorcerer_sees_shimmer
+SMOKE shot pg_02_awakening
+SMOKE progression ok: awakened by a Grade 4 kill, technique jjkcraft:ratio
+SMOKE shot pg_03_grade4_bar
+SMOKE progression: after round 0 grade=0 xp=225
+SMOKE progression: after round 1 grade=0 xp=425
+SMOKE shot pg_04_exorcising
+SMOKE progression: after round 2 grade=0 xp=625
+SMOKE progression: after round 3 grade=0 xp=825
+SMOKE progression: after round 4 grade=1 xp=25
+SMOKE progression: after round 5 grade=1 xp=225
+SMOKE progression ok: promoted to Grade 3 by exorcisms, xp 225
+SMOKE shot pg_05_promoted_grade3
+SMOKE shot pg_06_grade3_bar
+SMOKE shot 80a_hub_gate
+SMOKE shot 80b_hub_above
+SMOKE shot 80c_hub_above_west
+SMOKE shot 80d_hub_training_ground
+SMOKE shot 80e_hub_dorm_room
+SMOKE shot 80f_hub_forge_room
+SMOKE shot 81a_hub_board_block
+SMOKE shot 81b_hub_board_screen
+SMOKE shot 81c_hub_board_taken
+SMOKE hub mission taken: exorcise
+SMOKE shot 81d_hub_mission_tracker
+SMOKE shot 81e_hub_board_complete
+SMOKE shot 81f_hub_board_turned_in
+SMOKE hub mission completed, XP 0 -> 400
+SMOKE shot 82a_hub_exam_bow
+SMOKE shot 82b_hub_exam_engage
+SMOKE shot 82c_hub_exam_fight
+SMOKE shot 82d_hub_exam_fight_side
+SMOKE shot 82e_hub_exam_yield
+SMOKE shot 82f_hub_promoted
+SMOKE hub exam won: promoted to Grade 2
+SMOKE shot 83a_hub_detention_outside
+SMOKE shot 83b_hub_detention_veil
+SMOKE hub entered the Detention Center
+SMOKE shot 83c_hub_detention_hall
+SMOKE shot 83d_hub_room_before_shift
+SMOKE shot 83e_hub_room_after_shift
+SMOKE shot 83f_hub_room_after_shift_2
+SMOKE shot 83g_hub_vault_room
+SMOKE hub finger bearer awake
+SMOKE shot 84a_hub_bearer_awake
+SMOKE shot 84b_hub_bearer_t30
+SMOKE shot 84c_hub_bearer_t60
+SMOKE shot 84d_hub_bearer_t90
+SMOKE shot 84e_hub_bearer_t120
+SMOKE shot 84f_hub_bearer_limb_torn
+SMOKE shot 84g_hub_bearer_p2_cine_a
+SMOKE shot 84h_hub_bearer_p2_cine_b
+SMOKE shot 84i_hub_bearer_p2_cine_c
+SMOKE hub finger bearer phase 2 with cinematic
+SMOKE shot 84j_hub_bearer_p2_mouth
+SMOKE shot 84k_hub_bearer_p2_spit
+SMOKE hub spat curses 1
+SMOKE shot 84l_hub_bearer_p2_later
+SMOKE shot 84m_hub_bearer_death
+SMOKE shot 84n_hub_bearer_drop
+SMOKE hub finger dropped
+SMOKE world: non-sorcerer view, awakened=false, shimmer=true
+SMOKE shot 80_world_shimmer_non_sorcerer
+SMOKE shot 81_world_shimmer_third_person
+SMOKE world: sorcerer view, shimmer=false
+SMOKE shot 82_world_seen_by_sorcerer
+SMOKE shot 83_world_seen_by_heavenly_restriction
+SMOKE world: NE readout 23 (villagers 8, deaths 0, night 15, structures 0, exorcised -0)
+SMOKE shot 84_world_ne_readout_villagers_night
+SMOKE shot 85_world_ne_pinned_45
+SMOKE world: NE 45 (band 1) spawned [mirror_twin/g1], curse data files 30
+SMOKE shot 86_world_night_spawn_ne45
+SMOKE shot 86_world_night_spawn_ne45_back
+SMOKE world: NE 70 (band 2) spawned [rail_centipede/g2], curse data files 30
+SMOKE shot 87_world_night_spawn_ne70
+SMOKE shot 87_world_night_spawn_ne70_back
+SMOKE world: before the exorcism NE 45, xp 0
+SMOKE shot 88_world_exorcism_death_clip
+SMOKE shot 89a_world_exorcism_dissolve
+SMOKE shot 89b_world_exorcism_gone
+SMOKE world: after the exorcism NE 41, xp 25
+SMOKE world: exorcism lowered Negative Energy 45 -> 41
+SMOKE shot 89c_world_ne_after_exorcism
+SMOKE shot 65_techbar_locked_grade4
+SMOKE shot 66_techbar_burnout
+SMOKE moves registered=60 cast=60 missing=0
+SMOKE OK
