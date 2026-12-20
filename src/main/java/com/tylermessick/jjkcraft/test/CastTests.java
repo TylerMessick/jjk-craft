@@ -44,6 +44,13 @@ public final class CastTests {
             }
         };
         p.setPos(h.absoluteVec(new Vec3(2.5, 1, 2.5)));
+        try { // a new player is spawn-invulnerable for 60 ticks and a FakePlayer never ticks it down
+            var f = ServerPlayer.class.getDeclaredField("spawnInvulnerableTime");
+            f.setAccessible(true);
+            f.setInt(p, 0);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
         SorcererData d = p.getData(ModAttachments.SORCERER);
         d.origin = Origin.SORCERER;
         d.gradeIndex = grade;
