@@ -1,0 +1,284 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "jjkcraft:block/cursed_forge_side",
+  "side": "jjkcraft:block/cursed_forge_side",
+  "front": "jjkcraft:block/cursed_forge_front",
+  "top": "jjkcraft:block/cursed_forge_top",
+  "anvil": "jjkcraft:block/cursed_forge_anvil"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    11,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      5,
+      16,
+      16
+     ],
+     "texture": "#front"
+    },
+    "south": {
+     "uv": [
+      0,
+      5,
+      16,
+      16
+     ],
+     "texture": "#side"
+    },
+    "east": {
+     "uv": [
+      0,
+      5,
+      16,
+      16
+     ],
+     "texture": "#side"
+    },
+    "west": {
+     "uv": [
+      0,
+      5,
+      16,
+      16
+     ],
+     "texture": "#side"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#top"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#side"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    11,
+    5
+   ],
+   "to": [
+    12,
+    13,
+    11
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      4,
+      12,
+      10
+     ],
+     "texture": "#anvil"
+    },
+    "south": {
+     "uv": [
+      4,
+      4,
+      12,
+      10
+     ],
+     "texture": "#anvil"
+    },
+    "east": {
+     "uv": [
+      4,
+      4,
+      12,
+      10
+     ],
+     "texture": "#anvil"
+    },
+    "west": {
+     "uv": [
+      4,
+      4,
+      12,
+      10
+     ],
+     "texture": "#anvil"
+    },
+    "up": {
+     "uv": [
+      4,
+      4,
+      12,
+      10
+     ],
+     "texture": "#anvil"
+    },
+    "down": {
+     "uv": [
+      4,
+      4,
+      12,
+      10
+     ],
+     "texture": "#anvil"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    13,
+    4
+   ],
+   "to": [
+    14,
+    15.5,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2,
+      4,
+      14,
+      12
+     ],
+     "texture": "#anvil"
+    },
+    "south": {
+     "uv": [
+      2,
+      4,
+      14,
+      12
+     ],
+     "texture": "#anvil"
+    },
+    "east": {
+     "uv": [
+      2,
+      4,
+      14,
+      12
+     ],
+     "texture": "#anvil"
+    },
+    "west": {
+     "uv": [
+      2,
+      4,
+      14,
+      12
+     ],
+     "texture": "#anvil"
+    },
+    "up": {
+     "uv": [
+      2,
+      4,
+      14,
+      12
+     ],
+     "texture": "#anvil"
+    },
+    "down": {
+     "uv": [
+      2,
+      4,
+      14,
+      12
+     ],
+     "texture": "#anvil"
+    }
+   }
+  },
+  {
+   "from": [
+    14,
+    13.5,
+    6.5
+   ],
+   "to": [
+    16,
+    15,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      2,
+      3
+     ],
+     "texture": "#anvil"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      2,
+      3
+     ],
+     "texture": "#anvil"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      2,
+      3
+     ],
+     "texture": "#anvil"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      2,
+      3
+     ],
+     "texture": "#anvil"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      2,
+      3
+     ],
+     "texture": "#anvil"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      2,
+      3
+     ],
+     "texture": "#anvil"
+    }
+   }
+  }
+ ]
+}

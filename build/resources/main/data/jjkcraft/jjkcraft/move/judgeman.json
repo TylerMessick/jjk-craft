@@ -1,0 +1,32 @@
+{
+  "id": "judgeman",
+  "technique": "deadly_sentencing",
+  "slot": "c",
+  "unlock": {
+    "grade": 1,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 40,
+  "cooldown_t": 600,
+  "executor": "decoy",
+  "params": {
+    "dur_t": 200,
+    "taunt": true,
+    "ahead": 2.2
+  },
+  "tags": [
+    "summon"
+  ],
+  "anim": {
+    "cast": "jjkcraft:judgeman_call",
+    "hand_sign": "gavel"
+  },
+  "vfx": "judgeman",
+  "sounds": {
+    "cast": "jjkcraft:judgeman.cast",
+    "travel": "jjkcraft:judgeman.travel",
+    "impact": "jjkcraft:judgeman.impact",
+    "voice": "jjkcraft:voice.judgeman"
+  }
+}

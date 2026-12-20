@@ -1,0 +1,37 @@
+{
+  "id": "crawling_mouth",
+  "grade": 0,
+  "hp": 12,
+  "armor": 0,
+  "speed": 0.27,
+  "group": [
+    1,
+    2
+  ],
+  "spawn": {
+    "ne_min": 0,
+    "ne_max": 30,
+    "weight": 30,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "ambush_grab",
+  "attacks": [
+    {
+      "id": "lunge",
+      "damage": 2,
+      "reach": 4.5,
+      "cooldown_t": 60,
+      "anim": "attack_lunge",
+      "contact_t": 9,
+      "recovery_t": 17
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g4",
+      "chance": 0.5
+    }
+  ],
+  "model": "jjkcraft:crawling_mouth"
+}

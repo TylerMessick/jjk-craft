@@ -1,0 +1,17 @@
+{
+  "id": "finger_bearer",
+  "grade": 5,
+  "hp": 300,
+  "armor": 8,
+  "speed": 0.27,
+  "group": [1, 1],
+  "spawn": {"ne_min": 1000, "ne_max": 1000, "weight": 0, "light_max": 0, "biomes": "none"},
+  "ai": "finger_bearer",
+  "attacks": [
+    {"id": "claw", "damage": 9, "reach": 3.8, "cooldown_t": 24, "anim": "claw"},
+    {"id": "wall_pounce", "damage": 14, "reach": 20, "cooldown_t": 120, "anim": "pounce"},
+    {"id": "second_mouth_spit", "damage": 0, "reach": 22, "cooldown_t": 170, "anim": "spit"}
+  ],
+  "drops": [{"item": "jjkcraft:cursed_core_special", "chance": 1.0}],
+  "model": "jjkcraft:finger_bearer"
+}

@@ -1,0 +1,40 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="jjkcraft"
+version="0.5.0"
+displayName="Jujutsu Craft"
+authors="Messick Media"
+description='''
+Jujutsu Craft: cursed energy, innate techniques rolled at Awakening, domains, curses and cinematic finishers.
+'''
+
+[[mixins]]
+config="jjkcraft.mixins.json"
+
+[[dependencies.jjkcraft]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.jjkcraft]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.jjkcraft]]
+    modId="geckolib"
+    type="required"
+    versionRange="[4.7,)"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.jjkcraft]]
+    modId="epicfight"
+    type="required"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"

@@ -1,0 +1,58 @@
+{
+  "id": "cindercrown",
+  "grade": 5,
+  "hp": 650,
+  "armor": 8,
+  "speed": 0.25,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 1000,
+    "ne_max": 1000,
+    "weight": 0,
+    "light_max": 0,
+    "biomes": "none"
+  },
+  "ai": "disaster_boss",
+  "attacks": [
+    {
+      "id": "magma_palm",
+      "damage": 12,
+      "reach": 4.2,
+      "cooldown_t": 30,
+      "anim": "attack_palm"
+    },
+    {
+      "id": "ember_insects",
+      "damage": 5,
+      "reach": 24,
+      "cooldown_t": 110,
+      "anim": "attack_cast"
+    },
+    {
+      "id": "volcano",
+      "damage": 20,
+      "reach": 18,
+      "cooldown_t": 140,
+      "anim": "attack_volcano"
+    },
+    {
+      "id": "crown_flare",
+      "damage": 14,
+      "reach": 7,
+      "cooldown_t": 160,
+      "anim": "attack_flare"
+    },
+    {
+      "id": "maximum_meteor",
+      "damage": 45,
+      "reach": 30,
+      "cooldown_t": 420,
+      "anim": "attack_meteor"
+    }
+  ],
+  "drops": [],
+  "model": "jjkcraft:cindercrown"
+}

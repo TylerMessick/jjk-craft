@@ -1,0 +1,37 @@
+{
+  "id": "volcano",
+  "technique": "disaster_flames",
+  "slot": "x",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 60,
+  "cooldown_t": 200,
+  "executor": "eruption",
+  "params": {
+    "damage": 14,
+    "range": 20,
+    "telegraph_t": 20,
+    "launch": 8,
+    "lava_t": 60,
+    "radius": 3,
+    "lava_r": 3.2,
+    "lava_dps": 4,
+    "burn_t": 80
+  },
+  "tags": [
+    "ignores_fire_res"
+  ],
+  "anim": {
+    "cast": "jjkcraft:volcano"
+  },
+  "vfx": "volcano",
+  "sounds": {
+    "cast": "jjkcraft:volcano.cast",
+    "travel": "jjkcraft:volcano.travel",
+    "impact": "jjkcraft:volcano.impact",
+    "voice": "jjkcraft:voice.volcano"
+  }
+}

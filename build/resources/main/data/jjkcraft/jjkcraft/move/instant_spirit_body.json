@@ -1,0 +1,33 @@
+{
+  "id": "instant_spirit_body",
+  "technique": "idle_transfiguration",
+  "slot": "b",
+  "unlock": {
+    "grade": 4,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 300,
+  "cooldown_t": 2400,
+  "executor": "transform",
+  "params": {
+    "dur_t": 400,
+    "melee": 1.0,
+    "armor": 20,
+    "scale": 0.3
+  },
+  "tags": [
+    "soul"
+  ],
+  "anim": {
+    "cast": "jjkcraft:spirit_body"
+  },
+  "cinematic": "jjkcraft:instant_spirit_body",
+  "vfx": "instant_spirit_body",
+  "sounds": {
+    "cast": "jjkcraft:instant_spirit_body.cast",
+    "travel": "jjkcraft:instant_spirit_body.travel",
+    "impact": "jjkcraft:instant_spirit_body.impact",
+    "voice": "jjkcraft:voice.instant_spirit_body"
+  }
+}

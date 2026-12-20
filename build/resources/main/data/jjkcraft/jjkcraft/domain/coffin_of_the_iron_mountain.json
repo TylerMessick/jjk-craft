@@ -1,0 +1,26 @@
+{
+  "id": "coffin_of_the_iron_mountain",
+  "technique": "disaster_flames",
+  "type": "closed",
+  "ce": 400,
+  "base_refinement": 10,
+  "barrier_hp": {
+    "inside": 300,
+    "outside": 100
+  },
+  "interior": "jjkcraft:volcano",
+  "sure_hit": {
+    "executor": "area_dot",
+    "interval_t": 20,
+    "params": {
+      "damage": 7,
+      "burn_t": 60,
+      "ignores_fire_res": true
+    }
+  },
+  "rules": [
+    "ash_fog"
+  ],
+  "cinematic": "jjkcraft:domain_coffin_of_the_iron_mountain",
+  "hand_sign": "ember_seal"
+}

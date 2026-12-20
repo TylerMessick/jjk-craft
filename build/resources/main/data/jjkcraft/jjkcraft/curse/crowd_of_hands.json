@@ -1,0 +1,49 @@
+{
+  "id": "crowd_of_hands",
+  "grade": 4,
+  "hp": 180,
+  "armor": 6,
+  "speed": 0.26,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 76,
+    "ne_max": 90,
+    "weight": 6,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "crowd_of_hands",
+  "attacks": [
+    {
+      "id": "grasp",
+      "damage": 8,
+      "reach": 10,
+      "cooldown_t": 90,
+      "anim": "attack_grasp"
+    },
+    {
+      "id": "leap",
+      "damage": 10,
+      "reach": 9,
+      "cooldown_t": 140,
+      "anim": "attack_leap"
+    },
+    {
+      "id": "throw",
+      "damage": 6,
+      "reach": 3,
+      "cooldown_t": 80,
+      "anim": "attack_throw"
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g1",
+      "chance": 1.0
+    }
+  ],
+  "model": "jjkcraft:crowd_of_hands"
+}

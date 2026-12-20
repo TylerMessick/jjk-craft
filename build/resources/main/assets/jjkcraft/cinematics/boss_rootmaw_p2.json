@@ -1,0 +1,138 @@
+{
+  "id": "boss_rootmaw_p2",
+  "length": 2.6,
+  "short": [
+    0.0,
+    2.6
+  ],
+  "marks": {
+    "impact": 1.5,
+    "release": 2.6
+  },
+  "camera": [
+    {
+      "t": 0.0,
+      "anchor": "caster",
+      "pos": [
+        3.12,
+        1.3,
+        7.800000000000001
+      ],
+      "look": [
+        0,
+        2.8600000000000003,
+        0
+      ],
+      "fov": 50,
+      "ease": "snap",
+      "clear": true
+    },
+    {
+      "t": 0.9,
+      "anchor": "caster",
+      "pos": [
+        1.56,
+        2.8600000000000003,
+        5.460000000000001
+      ],
+      "look": [
+        0,
+        3.12,
+        0.4
+      ],
+      "fov": 40,
+      "ease": "in_out",
+      "clear": true
+    },
+    {
+      "t": 1.5,
+      "anchor": "caster",
+      "pos": [
+        -2.08,
+        0.5,
+        6.5
+      ],
+      "look": [
+        0,
+        3.6399999999999997,
+        0
+      ],
+      "fov": 46,
+      "ease": "snap",
+      "clear": true
+    },
+    {
+      "t": 2.6,
+      "anchor": "caster",
+      "pos": [
+        -2.8600000000000003,
+        0.7,
+        8.06
+      ],
+      "look": [
+        0,
+        3.12,
+        0
+      ],
+      "fov": 56,
+      "ease": "linear",
+      "clear": true
+    }
+  ],
+  "post": [
+    {
+      "t": 0.0,
+      "letterbox": 0.12,
+      "saturation": 0.4,
+      "keep_hues": [
+        "#3B2A1A",
+        "#E3C45A",
+        "#E9A6C4"
+      ],
+      "vignette": 0.5
+    },
+    {
+      "t": 1.4,
+      "chromatic": 0.2
+    },
+    {
+      "t": 1.5,
+      "chromatic": 0.55,
+      "radial_blur": 0.3,
+      "saturation": 0.3
+    },
+    {
+      "t": 1.75,
+      "chromatic": 0.12,
+      "radial_blur": 0.05
+    },
+    {
+      "t": 2.4,
+      "letterbox": 0,
+      "saturation": 1,
+      "keep_hues": [],
+      "chromatic": 0,
+      "radial_blur": 0,
+      "vignette": 0
+    }
+  ],
+  "vfx": [],
+  "sound": [
+    {
+      "t": 0.0,
+      "event": "jjkcraft:rootmaw.phase"
+    }
+  ],
+  "shake": [
+    {
+      "t": 0.9,
+      "trauma": 0.2,
+      "decay": 2.0
+    },
+    {
+      "t": 1.5,
+      "trauma": 0.6,
+      "decay": 1.5
+    }
+  ]
+}

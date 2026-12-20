@@ -1,0 +1,32 @@
+{
+  "id": "world_cutting_slash",
+  "length": 2.8,
+  "short": [0.0, 2.4],
+  "marks": { "impact": 2.0, "release": 2.8 },
+  "camera": [
+    { "t": 0.0, "pos": [0.35, 1.45, 1.3], "look": [0.0, 1.3, 0.3], "fov": 40, "ease": "snap" },
+    { "t": 0.95, "pos": [0.25, 1.42, 1.05], "look": [0.0, 1.3, 0.3], "fov": 36, "ease": "in_out" },
+    { "t": 1.0, "pos": [-1.2, 0.4, -2.2], "look": [0.0, 1.6, 4.0], "fov": 55, "ease": "snap" },
+    { "t": 1.9, "pos": [-1.0, 0.5, -1.8], "look": [0.0, 1.6, 4.0], "fov": 52, "ease": "in_out" },
+    { "t": 1.95, "pos": [7.0, 3.0, 9.0], "look": [0.0, 1.2, 13.0], "fov": 62, "ease": "snap" },
+    { "t": 2.8, "pos": [7.6, 3.3, 9.6], "look": [0.0, 1.2, 13.0], "fov": 64, "ease": "linear" }
+  ],
+  "post": [
+    { "t": 0.0, "letterbox": 0.12, "saturation": 0.35, "keep_hues": ["#FF2A3D"], "vignette": 0.4 },
+    { "t": 1.0, "saturation": 0.3, "vignette": 0.5 },
+    { "t": 1.8, "chromatic": 0.4 },
+    { "t": 2.0, "invert_frames": 1, "chromatic": 1.0, "radial_blur": 0.4 },
+    { "t": 2.12, "chromatic": 0.3, "radial_blur": 0.1, "saturation": 0.5 },
+    { "t": 2.6, "letterbox": 0, "saturation": 1, "keep_hues": [], "chromatic": 0, "vignette": 0, "radial_blur": 0 }
+  ],
+  "title": { "t": 1.0, "kanji": "世界を断つ斬撃", "en": "World-Cutting Slash", "hold": 0.85, "size": "small" },
+  "vfx": [],
+  "sound": [
+    { "t": 0.6, "event": "jjkcraft:voice.world_cutting_slash" },
+    { "t": 1.95, "event": "jjkcraft:world_cutting_slash.travel" }
+  ],
+  "shake": [
+    { "t": 1.0, "trauma": 0.12, "decay": 1.5 },
+    { "t": 2.0, "trauma": 0.9, "decay": 1.2 }
+  ]
+}

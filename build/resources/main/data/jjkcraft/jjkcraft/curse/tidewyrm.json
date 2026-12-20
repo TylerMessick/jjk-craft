@@ -1,0 +1,51 @@
+{
+  "id": "tidewyrm",
+  "grade": 5,
+  "hp": 700,
+  "armor": 10,
+  "speed": 0.25,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 1000,
+    "ne_max": 1000,
+    "weight": 0,
+    "light_max": 0,
+    "biomes": "none"
+  },
+  "ai": "disaster_boss",
+  "attacks": [
+    {
+      "id": "fin_slash",
+      "damage": 11,
+      "reach": 4.6,
+      "cooldown_t": 28,
+      "anim": "attack_fin"
+    },
+    {
+      "id": "tide_surge",
+      "damage": 12,
+      "reach": 18,
+      "cooldown_t": 100,
+      "anim": "attack_surge"
+    },
+    {
+      "id": "fish_swarm",
+      "damage": 3,
+      "reach": 26,
+      "cooldown_t": 140,
+      "anim": "attack_swarm"
+    },
+    {
+      "id": "whirlpool",
+      "damage": 12,
+      "reach": 14,
+      "cooldown_t": 220,
+      "anim": "attack_whirl"
+    }
+  ],
+  "drops": [],
+  "model": "jjkcraft:tidewyrm"
+}

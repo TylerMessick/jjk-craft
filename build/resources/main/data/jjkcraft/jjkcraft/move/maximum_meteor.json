@@ -1,0 +1,41 @@
+{
+  "id": "maximum_meteor",
+  "technique": "disaster_flames",
+  "slot": "b",
+  "unlock": {
+    "grade": 4,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 350,
+  "cooldown_t": 2400,
+  "executor": "meteor",
+  "params": {
+    "damage": 45,
+    "range": 40,
+    "radius": 10,
+    "height": 80,
+    "size": 6,
+    "fall_t": 34,
+    "crater_r": 6,
+    "fire_r": 11,
+    "fire_t": 200,
+    "max_hardness": 5
+  },
+  "tags": [
+    "maximum",
+    "terrain_breaking",
+    "ignores_fire_res"
+  ],
+  "anim": {
+    "cast": "jjkcraft:maximum_meteor"
+  },
+  "cinematic": "jjkcraft:maximum_meteor",
+  "vfx": "maximum_meteor",
+  "sounds": {
+    "cast": "jjkcraft:maximum_meteor.cast",
+    "travel": "jjkcraft:maximum_meteor.travel",
+    "impact": "jjkcraft:maximum_meteor.impact",
+    "voice": "jjkcraft:voice.maximum_meteor"
+  }
+}

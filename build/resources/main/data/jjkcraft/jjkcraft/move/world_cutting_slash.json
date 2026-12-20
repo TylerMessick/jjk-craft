@@ -1,0 +1,45 @@
+{
+  "id": "world_cutting_slash",
+  "technique": "shrine",
+  "slot": "b",
+  "unlock": {
+    "grade": 0,
+    "fingers": 20
+  },
+  "input": "tap",
+  "ce": 400,
+  "cooldown_t": 2400,
+  "executor": "world_cut",
+  "params": {
+    "damage": 50,
+    "range": 40,
+    "half_width": 14,
+    "roll": -24,
+    "cut_hardness": 50,
+    "cut_max": 520,
+    "impact_t": 40,
+    "thickness": 0.6,
+    "pvp_floor_share": 0.5
+  },
+  "tags": [
+    "shrine",
+    "maximum",
+    "terrain_breaking",
+    "ignores_infinity",
+    "ignores_armor",
+    "ignores_barrier",
+    "soul"
+  ],
+  "anim": {
+    "cast": "jjkcraft:shrine_world_cut",
+    "hand_sign": "enmaten"
+  },
+  "cinematic": "jjkcraft:world_cutting_slash",
+  "vfx": "world_cutting_slash",
+  "sounds": {
+    "cast": "jjkcraft:world_cutting_slash.cast",
+    "travel": "jjkcraft:world_cutting_slash.travel",
+    "impact": "jjkcraft:world_cutting_slash.impact",
+    "voice": "jjkcraft:voice.world_cutting_slash"
+  }
+}

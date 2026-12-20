@@ -1,0 +1,42 @@
+{
+  "id": "transfigured_humans",
+  "technique": "idle_transfiguration",
+  "slot": "x",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 60,
+  "cooldown_t": 400,
+  "executor": "minion_convert",
+  "params": {
+    "max": 4,
+    "range": 6,
+    "hp": 30,
+    "damage": 5,
+    "from": [
+      "minecraft:villager",
+      "minecraft:zombie",
+      "minecraft:skeleton",
+      "minecraft:zombie_villager",
+      "minecraft:husk",
+      "minecraft:stray",
+      "minecraft:drowned",
+      "minecraft:wandering_trader"
+    ]
+  },
+  "tags": [
+    "soul"
+  ],
+  "anim": {
+    "cast": "jjkcraft:transfigure"
+  },
+  "vfx": "transfigured_humans",
+  "sounds": {
+    "cast": "jjkcraft:transfigured_humans.cast",
+    "travel": "jjkcraft:transfigured_humans.travel",
+    "impact": "jjkcraft:transfigured_humans.impact",
+    "voice": "jjkcraft:voice.transfigured_humans"
+  }
+}

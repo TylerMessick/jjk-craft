@@ -1,0 +1,155 @@
+{
+  "id": "domain_horizon_of_the_captivating_skandha",
+  "length": 3.6,
+  "short": [
+    1.0,
+    2.4
+  ],
+  "marks": {
+    "impact": 1.2,
+    "release": 3.6
+  },
+  "camera": [
+    {
+      "t": 0.0,
+      "anchor": "caster",
+      "pos": [
+        0.0,
+        2.6,
+        6.5
+      ],
+      "look": [
+        0,
+        2.6,
+        0
+      ],
+      "fov": 46,
+      "ease": "snap",
+      "clear": true
+    },
+    {
+      "t": 0.6,
+      "anchor": "caster",
+      "pos": [
+        0.0,
+        3.2,
+        4.2
+      ],
+      "look": [
+        0,
+        3.0,
+        0
+      ],
+      "fov": 38,
+      "ease": "in_out",
+      "clear": true
+    },
+    {
+      "t": 1.2,
+      "anchor": "caster",
+      "pos": [
+        3.5,
+        1.2,
+        7.0
+      ],
+      "look": [
+        0,
+        2.0,
+        0
+      ],
+      "fov": 52,
+      "ease": "snap",
+      "clear": true
+    },
+    {
+      "t": 2.2,
+      "anchor": "caster",
+      "pos": [
+        0.0,
+        1.0,
+        12.0
+      ],
+      "look": [
+        0,
+        2.4,
+        0
+      ],
+      "fov": 70,
+      "ease": "in_out",
+      "clear": true
+    },
+    {
+      "t": 3.6,
+      "anchor": "caster",
+      "pos": [
+        0.0,
+        1.4,
+        14.0
+      ],
+      "look": [
+        0,
+        2.6,
+        0
+      ],
+      "fov": 74,
+      "ease": "linear",
+      "clear": true
+    }
+  ],
+  "post": [
+    {
+      "t": 0.0,
+      "letterbox": 0.12,
+      "saturation": 0.4,
+      "keep_hues": [
+        "#7FE3E0",
+        "#F2D49B",
+        "#0E4A55"
+      ],
+      "vignette": 0.5
+    },
+    {
+      "t": 1.0999999999999999,
+      "chromatic": 0.2
+    },
+    {
+      "t": 1.2,
+      "chromatic": 0.55,
+      "radial_blur": 0.3,
+      "saturation": 0.3
+    },
+    {
+      "t": 1.45,
+      "chromatic": 0.12,
+      "radial_blur": 0.05
+    },
+    {
+      "t": 3.4,
+      "letterbox": 0,
+      "saturation": 1,
+      "keep_hues": [],
+      "chromatic": 0,
+      "radial_blur": 0,
+      "vignette": 0
+    }
+  ],
+  "vfx": [],
+  "sound": [
+    {
+      "t": 0.0,
+      "event": "jjkcraft:tidewyrm.wave"
+    }
+  ],
+  "shake": [
+    {
+      "t": 0.6,
+      "trauma": 0.2,
+      "decay": 2.0
+    },
+    {
+      "t": 1.2,
+      "trauma": 0.6,
+      "decay": 1.5
+    }
+  ]
+}

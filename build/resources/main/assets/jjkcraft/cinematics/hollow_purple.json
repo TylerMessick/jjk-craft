@@ -1,0 +1,45 @@
+{
+  "id": "hollow_purple",
+  "length": 3.4,
+  "short": [0.0, 2.2],
+  "marks": { "impact": 1.7, "release": 3.4 },
+  "camera": [
+    { "t": 0.0, "pos": [0.85, 1.05, -2.4], "look": [0.0, 1.6, 6.0], "fov": 62, "ease": "snap" },
+    { "t": 0.3, "pos": [0.72, 1.12, -1.95], "look": [0.0, 1.55, 6.0], "fov": 56, "ease": "in_out" },
+    { "t": 0.35, "pos": [-2.9, 1.6, 2.6], "look": [-0.7, 1.4, 0.15], "fov": 44, "ease": "snap" },
+    { "t": 0.68, "pos": [-2.6, 1.55, 2.3], "look": [-0.85, 1.42, 0.14], "fov": 40, "ease": "in_out" },
+    { "t": 0.7, "pos": [2.9, 1.6, 2.6], "look": [0.7, 1.4, 0.15], "fov": 44, "ease": "snap" },
+    { "t": 1.03, "pos": [2.6, 1.55, 2.3], "look": [0.85, 1.42, 0.14], "fov": 40, "ease": "in_out" },
+    { "t": 1.05, "orbit": { "deg": 100, "radius": 3.0, "from": -50, "over": 0.35, "around": "head" }, "look": "bone:hands_mid", "fov": 50, "ease": "snap" },
+    { "t": 1.4, "pos": [1.9, 1.75, 3.7], "look": "bone:hands_mid", "fov": 38, "ease": "snap" },
+    { "t": 1.68, "pos": [1.7, 1.72, 3.2], "look": "bone:hands_mid", "fov": 34, "ease": "in_out" },
+    { "t": 1.7, "pos": [-22.0, 7.0, 2.0], "look": [0.0, 2.0, 14.0], "fov": 56, "ease": "snap" },
+    { "t": 3.0, "pos": [-22.0, 7.5, 12.0], "look": [0.0, 1.6, 28.0], "fov": 58, "ease": "in_out" },
+    { "t": 3.4, "pos": [-22.0, 7.6, 13.0], "look": [0.0, 1.6, 29.0], "fov": 58, "ease": "linear" }
+  ],
+  "post": [
+    { "t": 0.0, "letterbox": 0.12, "saturation": 0.6, "keep_hues": ["#8A3BFF"], "vignette": 0.25 },
+    { "t": 1.4, "saturation": 0.3, "chromatic": 0.35, "vignette": 0.5 },
+    { "t": 1.6, "chromatic": 0.7, "radial_blur": 0.3 },
+    { "t": 1.65, "flash_white_frames": 1 },
+    { "t": 1.7, "invert_frames": 1, "chromatic": 1.0, "radial_blur": 0.7 },
+    { "t": 1.82, "chromatic": 0.3, "radial_blur": 0.15, "saturation": 0.4 },
+    { "t": 3.0, "letterbox": 0, "saturation": 1, "keep_hues": [], "chromatic": 0, "vignette": 0, "radial_blur": 0 }
+  ],
+  "title": { "t": 1.05, "kanji": "虚式「茈」", "en": "Hollow Purple", "hold": 1.0, "size": "small" },
+  "vfx": [
+    { "t": 0.3, "preset": "purple_charge:blue_orb", "anchor": "left_hand" },
+    { "t": 0.6, "preset": "purple_charge:red_orb", "anchor": "right_hand" },
+    { "t": 1.4, "preset": "purple_charge:fusion", "anchor": "hands_mid" },
+    { "t": 1.7, "preset": "purple_sphere" }
+  ],
+  "sound": [
+    { "t": 0.35, "event": "jjkcraft:blue.cast" },
+    { "t": 0.7, "event": "jjkcraft:red.cast" }
+  ],
+  "shake": [
+    { "t": 0.7, "trauma": 0.15, "decay": 2.0 },
+    { "t": 1.4, "trauma": 0.3, "decay": 2.0 },
+    { "t": 1.7, "trauma": 0.85, "decay": 1.4 }
+  ]
+}

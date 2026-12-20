@@ -1,0 +1,49 @@
+{
+  "id": "veil_keeper",
+  "grade": 5,
+  "hp": 360,
+  "armor": 12,
+  "speed": 0.22,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 91,
+    "ne_max": 100,
+    "weight": 1,
+    "light_max": 15,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "veil_keeper",
+  "attacks": [
+    {
+      "id": "unveil",
+      "damage": 9,
+      "reach": 4.5,
+      "cooldown_t": 40,
+      "anim": "attack_unveil"
+    },
+    {
+      "id": "drape",
+      "damage": 4,
+      "reach": 10,
+      "cooldown_t": 260,
+      "anim": "attack_drape"
+    },
+    {
+      "id": "gaze",
+      "damage": 3,
+      "reach": 15,
+      "cooldown_t": 100,
+      "anim": "attack_gaze"
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_special",
+      "chance": 1.0
+    }
+  ],
+  "model": "jjkcraft:veil_keeper"
+}

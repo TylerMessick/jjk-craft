@@ -1,0 +1,38 @@
+{
+  "id": "dismantle_web",
+  "technique": "shrine",
+  "slot": "c",
+  "unlock": {
+    "grade": 0,
+    "fingers": 6
+  },
+  "input": "tap",
+  "ce": 110,
+  "cooldown_t": 300,
+  "executor": "grid_slash",
+  "params": {
+    "damage": 6,
+    "cuts": 5,
+    "cut_every_t": 2,
+    "range": 16,
+    "grid": 6,
+    "lines": 7,
+    "depth": 3,
+    "travel_speed": 3.0,
+    "soft_hardness": 0.6
+  },
+  "tags": [
+    "shrine",
+    "slash"
+  ],
+  "anim": {
+    "cast": "jjkcraft:shrine_web"
+  },
+  "vfx": "dismantle_web",
+  "sounds": {
+    "cast": "jjkcraft:dismantle_web.cast",
+    "travel": "jjkcraft:dismantle_web.travel",
+    "impact": "jjkcraft:dismantle_web.impact",
+    "voice": "jjkcraft:voice.dismantle_web"
+  }
+}

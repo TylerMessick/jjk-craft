@@ -1,0 +1,20 @@
+{
+  "id": "deadly_sentencing",
+  "rarity": "rare",
+  "roll_weight": 6,
+  "palette": {
+    "dark": "#15121A",
+    "mid": "#6E5A2E",
+    "light": "#E8D9A8",
+    "accent": "#3A3480"
+  },
+  "slots": {
+    "z": "gavel_strike",
+    "x": "gavel_grow",
+    "c": "judgeman",
+    "v": "executioners_sword"
+  },
+  "domain": "deadly_sentencing",
+  "passives": [],
+  "simple_domain_grade": 1
+}

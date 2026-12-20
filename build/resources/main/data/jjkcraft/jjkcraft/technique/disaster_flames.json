@@ -1,0 +1,20 @@
+{
+  "id": "disaster_flames",
+  "rarity": "rare",
+  "roll_weight": 6,
+  "palette": {
+    "dark": "#3B3B3B",
+    "mid": "#FF6A00",
+    "light": "#FFD23F",
+    "accent": "#FF3A00"
+  },
+  "slots": {
+    "z": "ember_insects",
+    "x": "volcano",
+    "c": "flame_breath",
+    "b": "maximum_meteor"
+  },
+  "domain": "coffin_of_the_iron_mountain",
+  "passives": [],
+  "simple_domain_grade": 1
+}

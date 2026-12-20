@@ -1,0 +1,35 @@
+{
+  "id": "soul_touch",
+  "technique": "idle_transfiguration",
+  "slot": "z",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 30,
+  "cooldown_t": 60,
+  "executor": "touch_strike",
+  "params": {
+    "damage": 10,
+    "reach": 3,
+    "cone_deg": 40,
+    "slow_t": 60,
+    "slow_amp": 1,
+    "hitstop_t": 3
+  },
+  "tags": [
+    "melee",
+    "soul"
+  ],
+  "anim": {
+    "cast": "jjkcraft:soul_touch"
+  },
+  "vfx": "soul_touch",
+  "sounds": {
+    "cast": "jjkcraft:soul_touch.cast",
+    "travel": "jjkcraft:soul_touch.travel",
+    "impact": "jjkcraft:soul_touch.impact",
+    "voice": "jjkcraft:voice.soul_touch"
+  }
+}

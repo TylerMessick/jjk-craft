@@ -1,0 +1,16 @@
+{
+  "id": "slaughter_demon",
+  "grade": 0,
+  "weapon": "epicfight:sword",
+  "damage": 6,
+  "speed": 1.6,
+  "effects": [
+    {
+      "type": "curse_bonus",
+      "max_grade": 1,
+      "mult": 1.15
+    }
+  ],
+  "unique": false,
+  "source": "forge"
+}

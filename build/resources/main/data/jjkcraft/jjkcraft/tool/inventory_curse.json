@@ -1,0 +1,15 @@
+{
+  "id": "inventory_curse",
+  "grade": 5,
+  "weapon": "none",
+  "damage": 0,
+  "speed": 4,
+  "effects": [
+    {
+      "type": "storage",
+      "slots": 27
+    }
+  ],
+  "unique": true,
+  "source": "quest:heavenly_restriction"
+}
