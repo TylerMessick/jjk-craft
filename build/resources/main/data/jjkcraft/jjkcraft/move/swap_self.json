@@ -1,0 +1,32 @@
+{
+  "id": "swap_self",
+  "technique": "boogie_woogie",
+  "slot": "z",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 10,
+  "cooldown_t": 12,
+  "executor": "swap",
+  "params": {
+    "targets": "self+crosshair",
+    "range": 30,
+    "pick_inflate": 0.6
+  },
+  "tags": [
+    "swap"
+  ],
+  "anim": {
+    "cast": "jjkcraft:bw_clap",
+    "hand_sign": "clap"
+  },
+  "vfx": "swap_self",
+  "sounds": {
+    "cast": "jjkcraft:swap_self.cast",
+    "travel": "jjkcraft:swap_self.travel",
+    "impact": "jjkcraft:swap_self.impact",
+    "voice": "jjkcraft:voice.swap_self"
+  }
+}

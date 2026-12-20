@@ -1,0 +1,35 @@
+{
+  "id": "blast_away",
+  "technique": "cursed_speech",
+  "slot": "x",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 40,
+  "cooldown_t": 120,
+  "executor": "command_cone",
+  "params": {
+    "command": "blast_away",
+    "range": 10,
+    "cone_deg": 30,
+    "knockback": 12,
+    "strain": 20,
+    "wave_t": 6
+  },
+  "tags": [
+    "command"
+  ],
+  "anim": {
+    "cast": "jjkcraft:cs_command",
+    "hand_sign": "seal_mouth"
+  },
+  "vfx": "blast_away",
+  "sounds": {
+    "cast": "jjkcraft:blast_away.cast",
+    "travel": "jjkcraft:blast_away.travel",
+    "impact": "jjkcraft:blast_away.impact",
+    "voice": "jjkcraft:voice.blast_away"
+  }
+}

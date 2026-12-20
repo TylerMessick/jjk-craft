@@ -1,0 +1,45 @@
+{
+  "id": "fuga",
+  "technique": "shrine",
+  "slot": "v",
+  "unlock": {
+    "grade": 0,
+    "fingers": 15
+  },
+  "input": "tap",
+  "ce": 250,
+  "cooldown_t": 1200,
+  "executor": "flame_arrow",
+  "params": {
+    "damage": 30,
+    "edge_share": 0.5,
+    "range": 48,
+    "blast_radius": 8,
+    "fire_field": 20,
+    "field_radius": 10,
+    "field_dps": 2,
+    "pvp_fire_field": 10,
+    "release_t": 28,
+    "impact_t": 36,
+    "crater_radius": 3.2,
+    "crater_hardness": 3,
+    "knockback": 1.4
+  },
+  "tags": [
+    "shrine",
+    "maximum",
+    "terrain_breaking",
+    "fire"
+  ],
+  "anim": {
+    "cast": "jjkcraft:shrine_fuga"
+  },
+  "cinematic": "jjkcraft:fuga",
+  "vfx": "fuga",
+  "sounds": {
+    "cast": "jjkcraft:fuga.cast",
+    "travel": "jjkcraft:fuga.travel",
+    "impact": "jjkcraft:fuga.impact",
+    "voice": "jjkcraft:voice.fuga"
+  }
+}

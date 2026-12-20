@@ -1,0 +1,18 @@
+{
+  "id": "domain_amplification",
+  "technique": "any",
+  "slot": "n",
+  "unlock": { "grade": 4, "fingers": 0 },
+  "input": "toggle",
+  "ce_per_s": 12,
+  "cooldown_t": 0,
+  "executor": "amplification",
+  "params": {
+    "key": "alt+n",
+    "sound_off": "jjkcraft:domain_amplification.off"
+  },
+  "tags": ["state", "counter", "blocks_sure_hit", "nullifies_techniques"],
+  "anim": { "cast": "jjkcraft:amplification_stance" },
+  "vfx": "domain_amplification",
+  "sounds": { "cast": "jjkcraft:domain_amplification.on", "travel": "jjkcraft:domain_amplification.loop", "impact": "jjkcraft:domain_amplification.nullify", "voice": "jjkcraft:voice.domain_amplification" }
+}

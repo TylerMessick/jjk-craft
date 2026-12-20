@@ -1,0 +1,34 @@
+{
+  "id": "prism_serpent",
+  "technique": "cursed_spirit_manipulation",
+  "slot": "v",
+  "unlock": {
+    "grade": 2,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 100,
+  "cooldown_t": 800,
+  "executor": "mount_ram",
+  "params": {
+    "damage": 16,
+    "range": 30,
+    "speed": 1.0,
+    "dur_t": 40,
+    "width": 1.8,
+    "requires": "prism_serpent",
+    "damage_taken": 0.1,
+    "knockback": 1.4
+  },
+  "tags": [],
+  "anim": {
+    "cast": "jjkcraft:sm_mount"
+  },
+  "vfx": "prism_serpent",
+  "sounds": {
+    "cast": "jjkcraft:prism_serpent.cast",
+    "travel": "jjkcraft:prism_serpent.travel",
+    "impact": "jjkcraft:prism_serpent.impact",
+    "voice": "jjkcraft:voice.prism_serpent"
+  }
+}

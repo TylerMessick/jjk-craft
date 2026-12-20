@@ -1,0 +1,32 @@
+{
+  "id": "absorb",
+  "technique": "cursed_spirit_manipulation",
+  "slot": "z",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 30,
+  "cooldown_t": 40,
+  "executor": "absorb_curse",
+  "params": {
+    "range": 6,
+    "hp_below": 0.2,
+    "roster": 8,
+    "pull_t": 10,
+    "swallow_t": 12,
+    "cone_deg": 30
+  },
+  "tags": [],
+  "anim": {
+    "cast": "jjkcraft:sm_absorb"
+  },
+  "vfx": "absorb",
+  "sounds": {
+    "cast": "jjkcraft:absorb.cast",
+    "travel": "jjkcraft:absorb.travel",
+    "impact": "jjkcraft:absorb.impact",
+    "voice": "jjkcraft:voice.absorb"
+  }
+}

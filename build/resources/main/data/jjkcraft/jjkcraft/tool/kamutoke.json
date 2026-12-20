@@ -1,0 +1,17 @@
+{
+  "id": "kamutoke",
+  "grade": 4,
+  "weapon": "epicfight:spear",
+  "damage": 7,
+  "speed": 1.4,
+  "effects": [
+    {
+      "type": "lightning",
+      "range": 12,
+      "damage": 16,
+      "cooldown_t": 1200
+    }
+  ],
+  "unique": true,
+  "source": "event:shibuya"
+}

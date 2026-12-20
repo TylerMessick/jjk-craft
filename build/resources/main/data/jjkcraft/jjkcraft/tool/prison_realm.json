@@ -1,0 +1,18 @@
+{
+  "id": "prison_realm",
+  "grade": 5,
+  "weapon": "none",
+  "damage": 0,
+  "speed": 4,
+  "effects": [
+    {
+      "type": "seal",
+      "range": 4,
+      "hold_t": 20,
+      "seal_t": 1200,
+      "recharge_t": 168000
+    }
+  ],
+  "unique": true,
+  "source": "event:shibuya"
+}

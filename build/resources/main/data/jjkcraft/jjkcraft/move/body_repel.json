@@ -1,0 +1,35 @@
+{
+  "id": "body_repel",
+  "technique": "idle_transfiguration",
+  "slot": "v",
+  "unlock": {
+    "grade": 2,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 20,
+  "cooldown_t": 40,
+  "executor": "form_cycle",
+  "params": {
+    "forms": [
+      "blade_arm",
+      "wing_glide",
+      "spike_shell"
+    ],
+    "blade_reach": 1.5,
+    "blade_damage": 6,
+    "thorns": 4,
+    "glide_fall": 0.06
+  },
+  "tags": [],
+  "anim": {
+    "cast": "jjkcraft:body_repel"
+  },
+  "vfx": "body_repel",
+  "sounds": {
+    "cast": "jjkcraft:body_repel.cast",
+    "travel": "jjkcraft:body_repel.travel",
+    "impact": "jjkcraft:body_repel.impact",
+    "voice": "jjkcraft:voice.body_repel"
+  }
+}

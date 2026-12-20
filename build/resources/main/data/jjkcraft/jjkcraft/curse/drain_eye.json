@@ -1,0 +1,46 @@
+{
+  "id": "drain_eye",
+  "grade": 0,
+  "hp": 8,
+  "armor": 2,
+  "speed": 0.0,
+  "group": [
+    1,
+    1
+  ],
+  "spawn": {
+    "ne_min": 0,
+    "ne_max": 30,
+    "weight": 18,
+    "light_max": 7,
+    "biomes": "#minecraft:is_overworld"
+  },
+  "ai": "drain_gaze",
+  "attacks": [
+    {
+      "id": "glare",
+      "damage": 2,
+      "reach": 12,
+      "cooldown_t": 80,
+      "anim": "attack_glare",
+      "contact_t": 20,
+      "recovery_t": 10
+    },
+    {
+      "id": "whip",
+      "damage": 2,
+      "reach": 3.0,
+      "cooldown_t": 30,
+      "anim": "attack_whip",
+      "contact_t": 7,
+      "recovery_t": 9
+    }
+  ],
+  "drops": [
+    {
+      "item": "jjkcraft:cursed_core_g4",
+      "chance": 0.5
+    }
+  ],
+  "model": "jjkcraft:drain_eye"
+}

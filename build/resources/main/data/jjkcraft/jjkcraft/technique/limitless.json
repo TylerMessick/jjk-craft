@@ -1,0 +1,21 @@
+{
+  "id": "limitless",
+  "rarity": "legendary",
+  "roll_weight": 2,
+  "palette": {
+    "dark": "#0B1E5C",
+    "mid": "#2E6BFF",
+    "light": "#A8E6FF",
+    "accent": "#8A3BFF"
+  },
+  "slots": {
+    "z": "infinity",
+    "x": "blue",
+    "c": "red",
+    "v": "maximum_blue",
+    "b": "hollow_purple"
+  },
+  "domain": "unlimited_void",
+  "passives": [],
+  "simple_domain_grade": 1
+}

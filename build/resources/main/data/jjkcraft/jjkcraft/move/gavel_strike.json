@@ -1,0 +1,33 @@
+{
+  "id": "gavel_strike",
+  "technique": "deadly_sentencing",
+  "slot": "z",
+  "unlock": {
+    "grade": 0,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 15,
+  "cooldown_t": 20,
+  "executor": "melee_heavy",
+  "params": {
+    "damage": 9,
+    "reach": 3,
+    "cone_deg": 40,
+    "hitstop_t": 4,
+    "knock": 0.55
+  },
+  "tags": [
+    "melee"
+  ],
+  "anim": {
+    "cast": "jjkcraft:gavel_strike"
+  },
+  "vfx": "gavel_strike",
+  "sounds": {
+    "cast": "jjkcraft:gavel_strike.cast",
+    "travel": "jjkcraft:gavel_strike.travel",
+    "impact": "jjkcraft:gavel_strike.impact",
+    "voice": "jjkcraft:voice.gavel_strike"
+  }
+}

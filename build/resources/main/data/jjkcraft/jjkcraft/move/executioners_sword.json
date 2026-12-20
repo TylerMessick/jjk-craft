@@ -1,0 +1,33 @@
+{
+  "id": "executioners_sword",
+  "technique": "deadly_sentencing",
+  "slot": "v",
+  "unlock": {
+    "grade": 2,
+    "fingers": 0
+  },
+  "input": "tap",
+  "ce": 0,
+  "cooldown_t": 0,
+  "executor": "verdict_weapon",
+  "params": {
+    "lethal": true,
+    "reach": 4,
+    "requires": "death_penalty",
+    "dur_t": 1200
+  },
+  "tags": [
+    "melee",
+    "verdict"
+  ],
+  "anim": {
+    "cast": "jjkcraft:execution"
+  },
+  "vfx": "executioners_sword",
+  "sounds": {
+    "cast": "jjkcraft:executioners_sword.cast",
+    "travel": "jjkcraft:executioners_sword.travel",
+    "impact": "jjkcraft:executioners_sword.impact",
+    "voice": "jjkcraft:voice.executioners_sword"
+  }
+}
