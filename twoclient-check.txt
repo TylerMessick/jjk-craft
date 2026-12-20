@@ -1,0 +1,32 @@
+TWOCLIENT CHECK OK
+
+
+key                                              A                      B                      verdict
+basics.c1.infinity.smokeA                        0                      0                      ok (expect 0)
+basics.c1.zone.smokeA                            0                      0                      ok (expect 0)
+basics.c1.reinforcing.smokeA                     1                      1                      ok (expect 1)
+basics.c1.infinity.smokeB                        1                      1                      ok (expect 1)
+basics.c1.zone.smokeB                            0                      0                      ok (expect 0)
+basics.c1.reinforcing.smokeB                     0                      0                      ok (expect 0)
+basics.black_flash                               smokeA>jjkcraft:training_dummy smokeA>jjkcraft:training_dummy ok (expect smokeA>jjkcraft:training_dummy)
+basics.dummy_bf                                  3.3dmg/3t              3.3dmg/3t              ok
+basics.c2.infinity.smokeA                        0                      0                      ok
+basics.c2.zone.smokeA                            1                      1                      ok (expect 1)
+basics.c2.reinforcing.smokeA                     1                      1                      ok (expect 1)
+basics.c2.infinity.smokeB                        1                      1                      ok (expect 1)
+basics.c2.zone.smokeB                            0                      0                      ok
+basics.c2.reinforcing.smokeB                     0                      0                      ok
+basics.c3.infinity.smokeA                        0                      0                      ok
+basics.c3.zone.smokeA                            1                      1                      ok (expect 1)
+basics.c3.reinforcing.smokeA                     0                      0                      ok (expect 0)
+basics.c3.infinity.smokeB                        0                      0                      ok (expect 0)
+basics.c3.zone.smokeB                            0                      0                      ok
+basics.c3.reinforcing.smokeB                     0                      0                      ok
+clash.running                                    1                      1                      ok (expect 1)
+clash.sides                                      smokeA|smokeB|23|16    smokeA|smokeB|23|16    ok (expect smokeA|smokeB|23|16)
+clash.result                                     smokeA                 smokeA                 ok (expect smokeA)
+clash.winner                                     smokeA                 smokeA                 ok (expect smokeA)
+clash.inside                                     jjkcraft:domain ACTIVE unlimited_void owner=smokeA jjkcraft:domain ACTIVE unlimited_void owner=smokeA ok (expect jjkcraft:domain ACTIVE unlimited_void owner=smokeA)
+clash.after                                      minecraft:overworld NONE minecraft:overworld NONE ok (expect minecraft:overworld NONE)
+
+server: 2 join(s): smokeA joined the game, smokeB joined the game
