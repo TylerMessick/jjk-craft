@@ -38,7 +38,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * <pre>
  * ACTIVE start: the defendant is the occupant no counter protects with the heaviest record (players first on a tie);
  *               prosecutor (the caster) and defendant are set at their stands facing the bench, Judgeman takes his seat
- * READ   read_t:   Judgeman reads the charge (the heaviest count on the record) to everyone in the courtroom
+ * READ   settle_t + read_t: the court settles while the expansion cinematic ends (settle_t), then Judgeman reads the
+ *                  charge (the heaviest count on the record) to everyone in the courtroom
  * ANSWER answer_t: defendant and prosecutor each pick an answer (or stay silent); ends early once both have answered
  * VERDICT: the gavel; the verdict cinematic (ds_verdict_*); on its impact mark the verdict lands:
  *          not guilty -> the domain ends (burnout); confiscation -> the defendant's technique is taken;
@@ -69,7 +70,8 @@ public final class Trial implements SureHit {
         public int defendantAnswer = -1, prosecutorAnswer = -1;
         public Verdict verdict;
         public float score;
-        public long readT, answerT;
+        public long readT, answerT, settleT;
+        boolean readBegun;
 
         Session(DomainView d, Vec3 axis) {
             this.domain = d;
@@ -135,8 +137,10 @@ public final class Trial implements SureHit {
         Session s = new Session(d, axis.normalize());
         s.readT = intParam(params, "read_t", 40);
         s.answerT = intParam(params, "answer_t", 200);
+        s.settleT = intParam(params, "settle_t", 0);
         long now = d.level().getGameTime();
-        s.phaseStart = now;
+        // READ counts from after the settle: the charge is read once the expansion cinematic has ended
+        s.phaseStart = now + s.settleT;
         s.defendant = pickDefendant(d);
         if (s.defendant != null) {
             s.record = ActionLog.recent(s.defendant);
@@ -146,9 +150,16 @@ public final class Trial implements SureHit {
         seat(s);
         place(s, owner, s.prosecutorStand());
         if (s.defendant != null) place(s, s.defendant, s.defendantStand());
-        d.level().playSound(null, s.bench().x, s.bench().y, s.bench().z, com.tylermessick.jjkcraft.vow.VowSounds.TRIAL_CHARGE.get(), SoundSource.PLAYERS, 1.4f, 1f);
-        if (s.judge != null) s.judge.act(Judgeman.ACT_READ);
+        if (s.settleT <= 0) readCharge(s);
         TrialNet.broadcast(s);
+    }
+
+    /** Judgeman reads the charge from the bench. */
+    static void readCharge(Session s) {
+        s.readBegun = true;
+        Vec3 b = s.bench();
+        s.domain.level().playSound(null, b.x, b.y, b.z, com.tylermessick.jjkcraft.vow.VowSounds.TRIAL_CHARGE.get(), SoundSource.PLAYERS, 1.4f, 1f);
+        if (s.judge != null) s.judge.act(Judgeman.ACT_READ);
     }
 
     static int intParam(Map<String, JsonElement> p, String k, int def) {
@@ -214,6 +225,7 @@ public final class Trial implements SureHit {
         }
         switch (s.phase) {
             case READ -> {
+                if (!s.readBegun && in >= 0) readCharge(s);
                 if (s.defendant == null || !s.defendant.isAlive()) {
                     s.verdict = Verdict.NOT_GUILTY;
                     toVerdict(s, now);

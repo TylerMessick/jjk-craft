@@ -104,12 +104,12 @@ public final class SentencingTests {
             if (Trial.sessionFor(v) != null) v.sureHit().tick(v, v.params());
             t[0]++;
         });
-        h.runAtTickTime(50, () -> {
+        h.runAtTickTime(80, () -> {
             h.assertTrue(s.phase == Trial.ANSWER, "after the reading the court waits for answers, phase " + s.phase);
             answer(s, defendant, Court.SILENT);
             answer(s, judge, Court.RECORD);
         });
-        h.runAtTickTime(200, () -> {
+        h.runAtTickTime(230, () -> {
             h.assertTrue(s.phase == Trial.DONE, "the verdict has landed, phase " + s.phase);
             h.assertTrue(s.verdict == Verdict.CONFISCATION, "a villager kill: Confiscation, got " + s.verdict);
             SorcererData d = defendant.getData(ModAttachments.SORCERER);

@@ -13,6 +13,7 @@
     "executor": "trial",
     "interval_t": 20,
     "params": {
+      "settle_t": 30,
       "read_t": 40,
       "answer_t": 200
     }

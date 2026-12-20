@@ -90,7 +90,7 @@ final class SmokeTechE {
     /** Runs {@code fn} on the server with every living tagged {@code tag} near the site. */
     static void withTagged(Minecraft mc, String tag, Consumer<List<LivingEntity>> fn) {
         SmokeTechB.srv(mc, p -> fn.accept(p.serverLevel().getEntitiesOfClass(LivingEntity.class,
-                new AABB(X0 - 60, Y0 - 20, Z0 - 60, X0 + 60, Y0 + 30, Z0 + 60), e -> e.getTags().contains(tag))));
+                p.getBoundingBox().inflate(60), e -> e.getTags().contains(tag))));
     }
 
     /** Logs the health of every living tagged {@code tag} (server side), with a label. */
@@ -198,9 +198,7 @@ final class SmokeTechE {
         m.shot(16, "ds_00_techbar_gavel");
         // Gavel Strike: up behind the head, straight down on the contact frame
         m.press(20, "z", 2, "gavel_strike", 44);
-        m.cam(23, FRONT);
         m.shot(25, "ds_01_gavel_strike_raised");
-        m.cam(26, BACK);
         m.when(27, 40, has("ds_impact"), "ds_02_gavel_strike_impact");
         m.at(46, () -> healths(mc, "ds_t", "after gavel strike"));
         // Gavel Grow: three husks in the arc, the gavel swells to five blocks and sweeps
@@ -213,18 +211,16 @@ final class SmokeTechE {
         });
         m.at(54, stand(0, 0, 0, 3.4, 1.2, 0));
         m.press(60, "x", 2, "gavel_grow", 92);
-        m.cam(63, FRONT);
         m.shot(66, "ds_03_gavel_grow_drawn");
-        m.cam(67, BACK);
         m.when(68, 86, has("ds_sweep"), "ds_04_gavel_grow_sweep");
         m.at(94, () -> healths(mc, "ds_t", "after gavel grow"));
         // Gavel Strike at an angle, up the slope at a husk two steps up
         m.at(98, () -> {
             refill();
             clear();
-            cmd("summon minecraft:husk " + at(7.5, 4, -8.5) + " " + huskNbt(150, "ds_t"));
+            cmd("summon minecraft:husk " + at(7.2, 3, -7.5) + " " + huskNbt(150, "ds_t"));
         });
-        m.at(102, () -> SmokeTechB.stand(X0 + 6.6, Y0 + 2, Z0 - 6.6, X0 + 7.5, Y0 + 5.2, Z0 - 8.5));
+        m.at(102, () -> SmokeTechB.stand(X0 + 5.0, Y0 + 1, Z0 - 5.5, X0 + 7.2, Y0 + 4.1, Z0 - 7.5));
         m.press(110, "z", 2, "gavel_strike", 134);
         m.cam(112, BACK);
         m.when(117, 130, has("ds_impact"), "ds_05_gavel_strike_angled_slope");
@@ -242,7 +238,8 @@ final class SmokeTechE {
             log("SMOKE ds judgeman decoys standing: " + n);
             if (n == 0) log("SMOKE FAIL ds: no Judgeman stood after the call");
         });
-        m.cam(194, FRONT);
+        m.at(194, stand(7.2, 0, 1.2, 2.2, 1.6, 0));
+        m.cam(195, BACK);
         m.shot(200, "ds_08_judgeman_standing_front");
         // the 20 block reads: straight on, and three quarters
         m.view(204, X0 + 22.2, Y0, Z0, X0 + 2.2, Y0 + 2.2, Z0);
@@ -280,12 +277,14 @@ final class SmokeTechE {
     }
 
     static void court(Minecraft mc) {
+        // The server runs at 20 tps while this software-GL client ticks slower, so after the expansion every step waits
+        // on the trial's own state, not on a tick count.
         SmokeTenShadows.TL c = new SmokeTenShadows.TL();
         c.at(0, () -> {
             refill();
             clear();
             cmd("time set 6000");
-            TrialClient.noAutoScreen = false;
+            TrialClient.noAutoScreen = true;
         });
         // the defendant: a husk whose record holds three unprovoked villager kills (24 points: Death Penalty on the record)
         c.at(4, () -> husk(6, 1.5, 90, "ds_def"));
@@ -296,44 +295,50 @@ final class SmokeTechE {
         c.at(10, stand(0, 0, 0, 6, 1.5, 1.5));
         c.cam(12, BACK);
         c.at(20, () -> { cmd("jjk domain cast"); log("SMOKE ds: Deadly Sentencing expanded"); });
-        c.when(22, 50, () -> SmokeDomainContent.cineAt(0.3f), "ds_12_domain_gavel_sign");
-        c.when(30, 60, () -> SmokeDomainContent.cineAt(1.0f), "ds_13_domain_barrier_closing");
-        c.when(46, 80, () -> SmokeDomainContent.cineAt(1.7f), "ds_14_domain_title_court");
-        c.when(60, 96, () -> SmokeDomainContent.cineAt(2.9f), "ds_15_domain_reveal");
-        c.commit(100);
-        until(() -> !CinematicDirector.active() && Courtroom.inside(), 80, () -> log("SMOKE ds courtroom up: domain " + ClientDomainState.domainId
-                + " interior " + (Interiors.in(Courtroom.INTERIOR) ? "on" : "OFF") + " frames " + Courtroom.frames), "the courtroom interior never showed");
-        // READ: Judgeman reads the charge from the bench
-        until(() -> phase(Trial.READ) || phase(Trial.ANSWER), 60, () -> log("SMOKE ds trial in session, charge " + TrialClient.state.charge()),
-                "no trial state arrived");
-        add(6, () -> mc.options.setCameraType(BACK));
-        add(4, () -> shot("ds_16_court_judge_reads_charge"));
-        add(2, () -> mc.options.setCameraType(FRONT));
-        add(4, () -> shot("ds_17_court_stands_front"));
-        add(2, () -> mc.options.setCameraType(BACK));
+        c.commit(21);
+        until(() -> SmokeDomainContent.cineAt(0.3f), 60, () -> shot("ds_12_domain_gavel_sign"), "the expansion cinematic never played");
+        until(() -> SmokeDomainContent.cineAt(0.9f), 60, () -> shot("ds_13_domain_barrier_closing"), "the expansion cinematic stopped before 0.9 s");
+        until(() -> SmokeDomainContent.cineAt(1.6f), 60, () -> shot("ds_14_domain_title"), "the expansion cinematic stopped before its title");
+        until(() -> SmokeDomainContent.cineAt(2.7f), 60, () -> shot("ds_15_domain_court_reveal"), "the expansion cinematic stopped before the reveal");
+        // the domain lasts long enough for the whole trial and the sword in this slow client
+        add(1, () -> SmokeTechB.srv(mc, p -> {
+            var d = com.tylermessick.jjkcraft.domain.DomainManager.ownedBy(p);
+            if (d != null) d.setRemaining(2400);
+        }));
+        until(() -> !CinematicDirector.active() && Courtroom.inside() && TrialClient.state != null, 200, () -> log("SMOKE ds courtroom up: domain "
+                + ClientDomainState.domainId + " interior " + (Interiors.in(Courtroom.INTERIOR) ? "on" : "OFF") + ", trial phase " + TrialClient.state.phase()
+                + ", charge " + TrialClient.state.charge() + ", defendant " + TrialClient.state.defendantId()), "the court and its trial never came up");
+        // READ (or the start of ANSWER): Judgeman at the bench, the court panel, both stands
+        add(1, () -> {
+            if (!phase(Trial.READ)) log("SMOKE note the reading was over before the cinematic ended (phase " + (TrialClient.state == null ? -1 : TrialClient.state.phase()) + ")");
+            int frames = Courtroom.frames;
+            shot("ds_16_court_judge_reads_charge");
+            log("SMOKE ds court frames " + frames);
+        });
+        add(1, () -> mc.options.setCameraType(FRONT));
+        add(2, () -> shot("ds_17_court_stands_front"));
+        add(1, () -> { mc.options.setCameraType(BACK); TrialClient.noAutoScreen = false; });
         // ANSWER: the prosecutor's answer screen opens; present the record
-        until(() -> phase(Trial.ANSWER) && mc.screen != null, 120, () -> {
+        until(() -> phase(Trial.ANSWER) && mc.screen != null, 300, () -> {
             log("SMOKE ds answer screen open: " + mc.screen.getClass().getSimpleName());
             shot("ds_18_court_answer_screen");
         }, "the prosecutor's answer screen never opened");
-        add(6, () -> { TrialClient.answer(0); log("SMOKE ds prosecutor presents the record"); });
+        add(1, () -> { TrialClient.answer(0); log("SMOKE ds prosecutor presents the record"); });
         // VERDICT: the gavel, the verdict cinematic, the stamp
-        until(() -> CinematicDirector.active() && CinematicDirector.data().id().contains("ds_verdict"), 120,
+        until(() -> CinematicDirector.active() && CinematicDirector.data().id().contains("ds_verdict"), 300,
                 () -> log("SMOKE ds verdict cinematic " + CinematicDirector.data().id()), "the verdict cinematic never played");
-        SmokeTenShadows.TL v = new SmokeTenShadows.TL();
-        v.when(0, 20, () -> SmokeDomainContent.cineAt(0.3f), "ds_19_verdict_bench_gavel_up");
-        v.when(4, 30, () -> SmokeDomainContent.cineAt(0.55f), "ds_20_verdict_gavel_lands");
-        v.when(10, 40, () -> SmokeDomainContent.cineAt(1.0f), "ds_21_verdict_title_death_penalty");
-        v.commit(42);
-        until(() -> phase(Trial.DONE) && !CinematicDirector.active(), 80, () -> {
+        until(() -> SmokeDomainContent.cineAt(0.25f), 40, () -> shot("ds_19_verdict_bench_gavel_up"), "the verdict cinematic stopped before 0.25 s");
+        until(() -> SmokeDomainContent.cineAt(0.55f), 40, () -> shot("ds_20_verdict_gavel_lands"), "the verdict cinematic stopped before the gavel");
+        until(() -> SmokeDomainContent.cineAt(0.95f), 40, () -> shot("ds_21_verdict_title_death_penalty"), "the verdict cinematic stopped before its title");
+        until(() -> phase(Trial.DONE) && !CinematicDirector.active(), 200, () -> {
             var st = TrialClient.state;
             log("SMOKE ds verdict " + st.verdict() + " (2 = death penalty), score " + st.score() + ", stamp frames " + TrialClient.stampFrames);
             if (st.verdict() != 2) log("SMOKE FAIL ds: a 24 point record presented should be a Death Penalty, got " + st.verdict());
             shot("ds_22_verdict_stamp");
         }, "the verdict never landed");
         // the court from the back wall toward the bench, and from a high corner
-        SmokeTenShadows.TL w = new SmokeTenShadows.TL();
-        w.at(0, () -> {
+        add(2, () -> {
+            if (!courtUp()) return;
             Vec3 ctr = ClientDomainState.center, ax = courtAxis();
             double back = Math.max(8, ClientDomainState.radius - 2.5);
             Vec3 eye = ctr.subtract(ax.scale(back));
@@ -341,46 +346,50 @@ final class SmokeTechE {
             log(String.format(Locale.ROOT, "SMOKE ds court view from %.1f blocks (radius %.1f)", eye.distanceTo(tgt), ClientDomainState.radius));
             look(mc, eye, tgt);
         });
-        w.shot(10, "ds_23_court_back_wall_to_bench");
-        w.at(12, () -> {
+        add(6, () -> shot("ds_23_court_back_wall_to_bench"));
+        add(2, () -> {
+            if (!courtUp()) return;
             Vec3 ctr = ClientDomainState.center, ax = courtAxis();
             Vec3 right = new Vec3(-ax.z, 0, ax.x);
             double r = Math.max(8, ClientDomainState.radius - 2.5);
-            Vec3 eye = ctr.add(right.scale(r * 0.6)).subtract(ax.scale(r * 0.55)).add(0, 4, 0);
-            look(mc, eye, ctr.add(ax.scale(2.5)).add(0, 1.4, 0));
-            cmd("effect give @s minecraft:slow_falling 3 0 true");
+            cmd("effect give @s minecraft:slow_falling 4 0 true");
+            look(mc, ctr.add(right.scale(r * 0.6)).subtract(ax.scale(r * 0.55)).add(0, 4, 0), ctr.add(ax.scale(2.5)).add(0, 1.4, 0));
         });
-        w.shot(20, "ds_24_court_high_corner");
+        add(6, () -> shot("ds_24_court_high_corner"));
         // Executioner's Sword: drawn in hand, the convicted cut down
-        w.at(24, () -> {
+        add(2, () -> {
             SmokeTenShadows.hudOff = false;
             mc.options.setCameraType(BACK);
             refill();
-            var hs = mc.level.getEntitiesOfClass(Husk.class, new AABB(mc.player.blockPosition()).inflate(40), h -> h.getTags().contains("ds_def"));
+            var hs = mc.level.getEntitiesOfClass(Husk.class, mc.player.getBoundingBox().inflate(60), h -> h.getTags().contains("ds_def"));
             if (hs.isEmpty()) {
-                log("SMOKE FAIL ds: the convicted husk is gone before the sword");
+                log("SMOKE FAIL ds: the convicted husk is not near the prosecutor");
                 return;
             }
             Husk h = hs.get(0);
-            Vec3 to = mc.player.position().subtract(h.position());
-            Vec3 flat = new Vec3(to.x, 0, to.z);
-            Vec3 dir = flat.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : flat.normalize();
-            Vec3 st = h.position().add(dir.scale(2.2));
+            Vec3 ax = courtAxis(), side = new Vec3(-ax.z, 0, ax.x);
+            // the prosecutor steps across to the defendant's stand, beside the convicted
+            Vec3 st = h.position().add(side.scale(2.2));
             SmokeTechB.stand(st.x, h.getY(), st.z, h.getX(), h.getY() + 1.2, h.getZ());
         });
-        w.press(32, "v", 2, "executioners_sword", 64);
-        w.cam(35, FRONT);
-        w.shot(38, "ds_25_executioners_sword_drawn");
-        w.cam(39, BACK);
-        w.when(40, 60, has("ds_execute"), "ds_26_executioners_sword_execution");
-        w.shot(66, "ds_27_executed_after");
-        w.at(68, () -> withTagged(mc, "ds_def", l -> {
+        SmokeTenShadows.TL w = new SmokeTenShadows.TL();
+        w.press(4, "v", 2, "executioners_sword", 40);
+        w.shot(9, "ds_25_executioners_sword_drawn");
+        w.when(10, 36, has("ds_execute"), "ds_26_executioners_sword_execution");
+        w.shot(42, "ds_27_executed_after");
+        w.at(44, () -> withTagged(mc, "ds_def", l -> {
             boolean alive = l.stream().anyMatch(LivingEntity::isAlive);
             log("SMOKE ds convicted alive after the sword: " + alive);
             if (alive) log("SMOKE FAIL ds: the Executioner's Sword did not kill the convicted");
         }));
-        w.at(72, () -> cmd("jjk domain endall"));
-        w.commit(90);
+        w.at(48, () -> cmd("jjk domain endall"));
+        w.commit(70);
+    }
+
+    static boolean courtUp() {
+        boolean up = Courtroom.inside() && ClientDomainState.radius > 1;
+        if (!up) log("SMOKE FAIL ds: the courtroom was gone before its views");
+        return up;
     }
 
     // ================================================================ Binding vows

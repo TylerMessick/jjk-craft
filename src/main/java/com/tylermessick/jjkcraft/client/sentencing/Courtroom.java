@@ -69,7 +69,11 @@ public final class Courtroom {
 
     @SubscribeEvent
     static void onStage(RenderLevelStageEvent e) {
-        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_SOLID_BLOCKS || !inside()) return;
+        if (!inside()) return;
+        // once the level's blocks are hidden (LevelRendererMixin cancels the section layers, and with them the
+        // AFTER_SOLID_BLOCKS stage) the court is drawn right after the sky; while it fades in, after the solid blocks
+        var want = hideTerrain() ? RenderLevelStageEvent.Stage.AFTER_SKY : RenderLevelStageEvent.Stage.AFTER_SOLID_BLOCKS;
+        if (e.getStage() != want) return;
         float fade = Interiors.fade(e.getPartialTick().getGameTimeDeltaPartialTick(false));
         if (fade <= 0.02f) return;
         Vec3 cam = e.getCamera().getPosition();
