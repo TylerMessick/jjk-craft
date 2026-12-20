@@ -21,7 +21,7 @@ public final class BoogieTests {
 
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void swapPreservesVelocity(GameTestHelper h) {
-        ServerPlayer p = CastTests.sorcerer(h, "boogie_woogie", 5);
+        ServerPlayer p = CastTests.live(CastTests.sorcerer(h, "boogie_woogie", 5));
         Pig pig = h.spawn(EntityType.PIG, new Vec3(2.5, 1, 4.5));
         pig.setNoAi(true);
         Vec3 pp = p.position(), gp = pig.position();

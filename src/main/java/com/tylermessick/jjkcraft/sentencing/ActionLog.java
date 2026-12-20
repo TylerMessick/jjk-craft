@@ -176,8 +176,10 @@ public final class ActionLog extends SavedData {
         if (by == null || by == victim || e.getNewDamage() <= 0) return;
         STRUCK.put(pair(by, victim), victim.level().getGameTime());
         if (STRUCK.size() > 4096) STRUCK.clear();
-        if (victim instanceof Player) record(by, Kind.HARM_PLAYER, e.getNewDamage(), victim.getName().getString());
-        else if (victim instanceof AbstractVillager) record(by, Kind.HARM_VILLAGER, e.getNewDamage(), victim.getName().getString());
+        // harm counts only the health it took: overkill on a death is the kill's count, not extra harm
+        float dealt = Math.min(e.getNewDamage(), victim.getHealth() + victim.getAbsorptionAmount());
+        if (victim instanceof Player) record(by, Kind.HARM_PLAYER, dealt, victim.getName().getString());
+        else if (victim instanceof AbstractVillager) record(by, Kind.HARM_VILLAGER, dealt, victim.getName().getString());
     }
 
     @SubscribeEvent

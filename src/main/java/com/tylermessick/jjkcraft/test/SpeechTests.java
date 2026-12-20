@@ -22,7 +22,7 @@ public final class SpeechTests {
 
     @GameTest(template = "empty", timeoutTicks = 80)
     public static void strainOverflowSilences(GameTestHelper h) {
-        ServerPlayer p = CastTests.sorcerer(h, "cursed_speech", 5);
+        ServerPlayer p = CastTests.live(CastTests.sorcerer(h, "cursed_speech", 5));
         SorcererData d = p.getData(ModAttachments.SORCERER);
         Vec3 look = new Vec3(0, 0, 1);
         // a command within the limit lands and adds its strain

@@ -59,7 +59,14 @@ public final class CastTests {
         return p;
     }
 
+    /** Lets the cast pipeline tick this test player's running casts (a FakePlayer is not in the server's player list). */
+    static ServerPlayer live(ServerPlayer p) {
+        CastPipeline.TEST_PLAYERS.put(p.getUUID(), p);
+        return p;
+    }
+
     static void done(GameTestHelper h, ServerPlayer p) {
+        CastPipeline.TEST_PLAYERS.remove(p.getUUID());
         CastPipeline.reset(p);
         TechniqueHolders.get(p.server).release(p.getUUID());
         h.succeed();

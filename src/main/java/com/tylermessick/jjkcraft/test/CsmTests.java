@@ -22,7 +22,7 @@ public final class CsmTests {
 
     @GameTest(template = "empty", timeoutTicks = 80)
     public static void absorbStoresWeakCurse(GameTestHelper h) {
-        ServerPlayer p = CastTests.sorcerer(h, "cursed_spirit_manipulation", 5);
+        ServerPlayer p = CastTests.live(CastTests.sorcerer(h, "cursed_spirit_manipulation", 5));
         CurseEntity c = h.spawn(CurseEntities.type("fly_head"), new Vec3(2.5, 1.2, 4.5));
         c.setNoAi(true);
         Vec3 look = new Vec3(0, 0, 1);
