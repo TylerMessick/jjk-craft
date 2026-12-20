@@ -75,10 +75,12 @@ public final class ProgressionTests {
             met += g4.id() + " ";
             for (CurseEntity c : CurseSpawner.spawnGroup(L, g4, here)) fight(p, c);
         }
-        h.assertTrue(d.awakened() && d.technique != null, "killing a Grade 4 curse should awaken the player (met " + met.trim() + ")");
+        // a Heavenly Restriction awakening has no technique by design (body and tools instead); every other origin has one
+        boolean hr = d.origin == com.tylermessick.jjkcraft.core.Origin.HEAVENLY_RESTRICTION;
+        h.assertTrue(d.awakened() && (hr || d.technique != null), "killing a Grade 4 curse should awaken the player (met " + met.trim() + ", origin " + d.origin + ")");
         h.assertTrue(d.gradeIndex == 0, "awakening starts at Grade 4");
-        String tech = d.technique.getPath();
-        h.assertTrue(JjkRegistries.moves(L.registryAccess()).stream().anyMatch(m -> m.technique().equals(tech)),
+        String tech = hr ? "heavenly_restriction" : d.technique.getPath();
+        h.assertTrue(hr || JjkRegistries.moves(L.registryAccess()).stream().anyMatch(m -> m.technique().equals(tech)),
                 "awakened into " + tech + ", a technique with no moves in this build");
 
         // 2. The climb
